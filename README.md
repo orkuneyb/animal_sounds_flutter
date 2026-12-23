@@ -9,10 +9,10 @@ A feature-rich educational Flutter application designed to help children (ages 2
 ## Features
 
 ### Core
-- **30+ Animal Sounds** - Listen to realistic sounds with playback controls
+- **153 Animals** - More than 100 of them with a realistic sound and playback controls
 - **Animal Info Pages** - Descriptions, size, weight, lifespan, habitat, diet, fun facts
 - **Text-to-Speech** - All content is narrated in every supported language
-- **Category Filtering** - Browse by Wild, Domestic, Sea, Farm, Forest, Desert, Birds, Insects
+- **Category Filtering** - Browse by Farm, Wild, Birds, Water, Tiny
 
 ### Games & Activities
 - **Quiz Mode** - 5-question quizzes with hints, extra lives, and double score (rewarded ads)
@@ -23,7 +23,7 @@ A feature-rich educational Flutter application designed to help children (ages 2
 
 ### Engagement & Progression
 - **Daily Animal Discovery** - A new animal to discover every day with streak tracking
-- **Animal Collection** - Track progress discovering all 30 animals
+- **Animal Collection** - Track progress discovering all 153 animals
 - **20 Achievements** - Badges across 5 categories with confetti celebrations
 - **Weekly Challenges** - 3 rotating challenges per week
 - **Local Notifications** - Daily reminders and streak alerts

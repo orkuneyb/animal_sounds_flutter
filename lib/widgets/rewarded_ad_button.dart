@@ -21,7 +21,16 @@ class RewardedAdButton extends StatefulWidget {
   final String rewardDescription;
 
   /// Called when the user successfully watches the ad and earns the reward.
+  /// This button itself may be gone by then, but the page it is on is not.
   final Function(int amount) onRewardEarned;
+
+  /// Called on the tap that opens an ad, before [onAdFinished]. Not called
+  /// in premium mode, where no ad is shown.
+  final VoidCallback? onAdStarted;
+
+  /// Called once the ad is closed or turned out not to be available, even when
+  /// this button is no longer on screen. A reward, if any, comes before it.
+  final VoidCallback? onAdFinished;
 
   /// Optional icon to show. Defaults to a play-circle icon.
   final IconData icon;
@@ -41,6 +50,8 @@ class RewardedAdButton extends StatefulWidget {
     required this.rewardDescription,
     required this.placement,
     required this.onRewardEarned,
+    this.onAdStarted,
+    this.onAdFinished,
     this.icon = Icons.play_circle_filled_rounded,
     this.gradientColors,
     this.compact = false,
@@ -105,14 +116,18 @@ class _RewardedAdButtonState extends State<RewardedAdButton>
 
     setState(() => _isLoading = true);
 
+    // The page may take this button away while the ad plays; the reward must
+    // still arrive, for as long as the page itself is open.
+    final button = widget;
+    final page = ModalRoute.of(context);
+    button.onAdStarted?.call();
+
     _adService.showRewardedAd(
       onReward: (amount) {
-        if (mounted) {
-          setState(() => _isLoading = false);
-          AnalyticsService().rewardedAdWatched(widget.placement);
-          widget.onRewardEarned(amount);
-          _showRewardSnackBar();
-        }
+        if (mounted) setState(() => _isLoading = false);
+        AnalyticsService().rewardedAdWatched(button.placement);
+        if (page?.isActive ?? mounted) button.onRewardEarned(amount);
+        _showRewardSnackBar();
       },
       onAdNotReady: () {
         if (mounted) {
@@ -121,11 +136,13 @@ class _RewardedAdButtonState extends State<RewardedAdButton>
           // Try loading again for next attempt
           _adService.loadRewardedAd();
         }
+        button.onAdFinished?.call();
       },
       onAdDismissed: () {
         if (mounted) {
           setState(() => _isLoading = false);
         }
+        button.onAdFinished?.call();
       },
     );
   }

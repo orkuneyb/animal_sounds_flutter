@@ -8,6 +8,7 @@ import '../services/analytics_service.dart';
 import '../services/review_service.dart';
 import '../utils/colors/colors.dart';
 import '../utils/styles.dart';
+import '../widgets/animal_picture.dart';
 
 /// A professional, data-focused dashboard for parents.
 ///
@@ -59,36 +60,39 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
                 // ---- Overview Cards ----
                 _buildSectionTitle('dashboard_overview'.tr()),
                 const SizedBox(height: 8),
-                SizedBox(
-                  height: 110,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      _OverviewCard(
-                        icon: Icons.headphones_rounded,
-                        color: const Color(0xFF4A90D9),
-                        label: 'dashboard_sounds_listened'.tr(),
-                        value: '${stats.soundsListened}',
-                      ),
-                      _OverviewCard(
-                        icon: Icons.quiz_rounded,
-                        color: const Color(0xFF4CAF50),
-                        label: 'dashboard_quizzes_completed'.tr(),
-                        value: '${stats.quizzesCompleted}',
-                      ),
-                      _OverviewCard(
-                        icon: Icons.pets_rounded,
-                        color: const Color(0xFFFF9800),
-                        label: 'dashboard_animals_discovered'.tr(),
-                        value: '${stats.animalsDiscovered}',
-                      ),
-                      _OverviewCard(
-                        icon: Icons.phone_android_rounded,
-                        color: const Color(0xFF9C27B0),
-                        label: 'dashboard_app_opens'.tr(),
-                        value: '${stats.appOpens}',
-                      ),
-                    ],
+                // All cards are as high as the one with the longest text.
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _OverviewCard(
+                          icon: Icons.headphones_rounded,
+                          color: const Color(0xFF4A90D9),
+                          label: 'dashboard_sounds_listened'.tr(),
+                          value: '${stats.soundsListened}',
+                        ),
+                        _OverviewCard(
+                          icon: Icons.quiz_rounded,
+                          color: const Color(0xFF4CAF50),
+                          label: 'dashboard_quizzes_completed'.tr(),
+                          value: '${stats.quizzesCompleted}',
+                        ),
+                        _OverviewCard(
+                          icon: Icons.pets_rounded,
+                          color: const Color(0xFFFF9800),
+                          label: 'dashboard_animals_discovered'.tr(),
+                          value: '${stats.animalsDiscovered}',
+                        ),
+                        _OverviewCard(
+                          icon: Icons.phone_android_rounded,
+                          color: const Color(0xFF9C27B0),
+                          label: 'dashboard_app_opens'.tr(),
+                          value: '${stats.appOpens}',
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -156,7 +160,8 @@ class _OverviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 140,
-      margin: const EdgeInsets.only(right: 12),
+      constraints: const BoxConstraints(minHeight: 110),
+      margin: const EdgeInsetsDirectional.only(end: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -191,7 +196,7 @@ class _OverviewCard extends StatelessWidget {
             style: AppTextStyles.label.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -244,12 +249,17 @@ class _LearningProgressCard extends StatelessWidget {
                   valueColor: const AlwaysStoppedAnimation(AppColors.primary),
                   strokeCap: StrokeCap.round,
                 ),
-                Center(
-                  child: Text(
-                    '$explored/$totalAnimals',
-                    style: AppTextStyles.bodyLarge.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                // Shrinks large text so that it stays inside the ring.
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$explored/$totalAnimals',
+                      style: AppTextStyles.bodyLarge.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                 ),
@@ -279,12 +289,14 @@ class _LearningProgressCard extends StatelessWidget {
                     const Icon(Icons.quiz_rounded,
                         size: 16, color: Color(0xFF4CAF50)),
                     const SizedBox(width: 6),
-                    Text(
-                      'dashboard_quiz_average'.tr(
-                        namedArgs: {'score': quizAvg.toStringAsFixed(1)},
-                      ),
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                    Expanded(
+                      child: Text(
+                        'dashboard_quiz_average'.tr(
+                          namedArgs: {'score': quizAvg.toStringAsFixed(1)},
+                        ),
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
@@ -295,12 +307,14 @@ class _LearningProgressCard extends StatelessWidget {
                     const Icon(Icons.favorite_rounded,
                         size: 16, color: Color(0xFFE53935)),
                     const SizedBox(width: 6),
-                    Text(
-                      'dashboard_favorites_count'.tr(
-                        namedArgs: {'count': '${stats.favoriteCount}'},
-                      ),
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                    Expanded(
+                      child: Text(
+                        'dashboard_favorites_count'.tr(
+                          namedArgs: {'count': '${stats.favoriteCount}'},
+                        ),
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
@@ -347,6 +361,8 @@ class _PopularAnimalsSection extends StatelessWidget {
       height: 110,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
+        // Room for the count badges, which stick out above the pictures.
+        padding: const EdgeInsets.only(top: 6),
         itemCount: topAnimals.length,
         itemBuilder: (context, index) {
           final entry = topAnimals[index];
@@ -375,9 +391,9 @@ class _PopularAnimalsSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       clipBehavior: Clip.antiAlias,
-                      child: Image.asset(
+                      child: AnimalPicture(
                         animal.imagePath,
-                        fit: BoxFit.contain,
+                        shownWidth: 64,
                         errorBuilder: (_, __, ___) =>
                             const Icon(Icons.pets, size: 32),
                       ),
@@ -433,7 +449,8 @@ class _WeeklyActivityChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final activity = stats.getWeeklyActivity();
-    final labels = stats.getWeeklyLabels();
+    final labels =
+        stats.getWeeklyLabels(Localizations.localeOf(context).toString());
     final maxVal = activity.fold<int>(0, (a, b) => a > b ? a : b);
     final chartMax = maxVal > 0 ? maxVal.toDouble() : 1.0;
 
@@ -469,11 +486,14 @@ class _WeeklyActivityChart extends StatelessWidget {
                         if (value > 0)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
-                            child: Text(
-                              '$value',
-                              style: AppTextStyles.label.copyWith(
-                                color: AppColors.onSurfaceVariant,
-                                fontSize: 10,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '$value',
+                                style: AppTextStyles.label.copyWith(
+                                  color: AppColors.onSurfaceVariant,
+                                  fontSize: 10,
+                                ),
                               ),
                             ),
                           ),
@@ -499,13 +519,16 @@ class _WeeklyActivityChart extends StatelessWidget {
           Row(
             children: List.generate(7, (i) {
               return Expanded(
-                child: Text(
-                  labels[i],
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                    fontSize: 10,
+                // Arabic has no short day names; they shrink to fit.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    labels[i],
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                      fontSize: 10,
+                    ),
                   ),
-                  textAlign: TextAlign.center,
                 ),
               );
             }),
@@ -528,7 +551,6 @@ class _QuickActionsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
@@ -538,61 +560,71 @@ class _QuickActionsCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.star_outline_rounded,
-                color: Color(0xFFF9A825)),
-            title: Text(
-              'rate_app'.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.onSurface,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-            onTap: () => ReviewService().requestReview(automatic: false),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.share_outlined,
-                color: AppColors.onSurfaceVariant),
-            title: Text(
-              'share_app'.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.onSurface,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-            onTap: () => ReviewService().share(),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.notifications_outlined,
-                color: AppColors.onSurfaceVariant),
-            title: Text(
-              'dashboard_manage_notifications'.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.onSurface,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-            onTap: () => Navigator.pushNamed(context, '/settingsPage'),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.delete_outline_rounded,
-                color: AppColors.error),
-            title: Text(
-              'dashboard_reset_stats'.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.error,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-            onTap: () => _confirmReset(context),
-          ),
-        ],
+      // The colour sits on a Material so that the tiles show their ripple.
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: _buildTiles(context),
       ),
+    );
+  }
+
+  Widget _buildTiles(BuildContext context) {
+    return Column(
+      children: [
+        ListTile(
+          leading: const Icon(Icons.star_outline_rounded,
+              color: Color(0xFFF9A825)),
+          title: Text(
+            'rate_app'.tr(),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.onSurface,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
+          onTap: () => ReviewService().requestReview(automatic: false),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.share_outlined,
+              color: AppColors.onSurfaceVariant),
+          title: Text(
+            'share_app'.tr(),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.onSurface,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
+          onTap: () => ReviewService().share(),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.notifications_outlined,
+              color: AppColors.onSurfaceVariant),
+          title: Text(
+            'dashboard_manage_notifications'.tr(),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.onSurface,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
+          onTap: () => Navigator.pushNamed(context, '/settingsPage'),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.delete_outline_rounded,
+              color: AppColors.error),
+          title: Text(
+            'dashboard_reset_stats'.tr(),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.error,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
+          onTap: () => _confirmReset(context),
+        ),
+      ],
     );
   }
 

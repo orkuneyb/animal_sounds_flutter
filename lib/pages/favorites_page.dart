@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/transitions/page_transitions.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -214,17 +215,9 @@ class _EmptyFavoritesView extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'no_favorites'.tr(),
+              'no_favorites_yet'.tr(),
               style: AppTextStyles.headingSmall.copyWith(
                 color: AppColors.onSurface.withOpacity(0.7),
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Tap the heart icon on any animal\nto add it to your favorites.',
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.onSurfaceVariant.withOpacity(0.6),
               ),
               textAlign: TextAlign.center,
             ),
@@ -297,11 +290,9 @@ class _FavoriteAnimalCard extends StatelessWidget {
                   // Larger rounded-square image
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      animal.imagePath,
-                      width: 68,
-                      height: 68,
-                      fit: BoxFit.contain,
+                    child: SizedBox.square(
+                      dimension: 68,
+                      child: AnimalPicture(animal.imagePath, shownWidth: 68),
                     ),
                   ),
                   const SizedBox(width: 14),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:easy_localization/easy_localization.dart' show DateFormat;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -152,6 +153,7 @@ class UsageStatsProvider extends ChangeNotifier {
 
   Future<void> updateFavoriteCount(int count) async {
     await _ready;
+    if (_favoriteCount == count) return;
     _favoriteCount = count;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_keyFavoriteCount, _favoriteCount);
@@ -182,35 +184,38 @@ class UsageStatsProvider extends ChangeNotifier {
   /// Returns activity counts for the last 7 days (index 0 = 6 days ago,
   /// index 6 = today).
   List<int> getWeeklyActivity() {
-    final now = DateTime.now();
-    return List.generate(7, (i) {
-      final day = now.subtract(Duration(days: 6 - i));
-      final key = _dateKey(day);
-      return _dailyActivity[key] ?? 0;
-    });
+    return [for (final day in _lastSevenDays) _dailyActivity[_dateKey(day)] ?? 0];
   }
 
   /// Returns the day-of-week labels for the last 7 days, matching the order
-  /// of [getWeeklyActivity].
-  List<String> getWeeklyLabels() {
-    const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  /// of [getWeeklyActivity], in the language of [locale] (such as `tr_TR`).
+  ///
+  /// The day names are loaded by the app's localization delegates.
+  List<String> getWeeklyLabels(String locale) {
+    final format = DateFormat.E(locale);
+    return [for (final day in _lastSevenDays) format.format(day)];
+  }
+
+  /// Today and the six days before it, oldest first.
+  List<DateTime> get _lastSevenDays {
     final now = DateTime.now();
-    return List.generate(7, (i) {
-      final day = now.subtract(Duration(days: 6 - i));
-      return labels[day.weekday - 1];
-    });
+    return [
+      for (var ago = 6; ago >= 0; ago--)
+        DateTime(now.year, now.month, now.day - ago),
+    ];
   }
 
   // ---------------------------------------------------------------------------
   // Reset
   // ---------------------------------------------------------------------------
 
+  /// Clears what was counted. The favourite count stays: it mirrors the
+  /// favourites list, which a reset does not empty.
   Future<void> resetAll() async {
     _soundsListened = 0;
     _quizzesCompleted = 0;
     _infoVisited = 0;
     _appOpens = 0;
-    _favoriteCount = 0;
     _animalListenCounts = {};
     _animalInfoCounts = {};
     _quizScores = [];
@@ -221,7 +226,6 @@ class UsageStatsProvider extends ChangeNotifier {
     await prefs.remove(_keyQuizzesCompleted);
     await prefs.remove(_keyInfoVisited);
     await prefs.remove(_keyAppOpens);
-    await prefs.remove(_keyFavoriteCount);
     await prefs.remove(_keyAnimalListenCounts);
     await prefs.remove(_keyAnimalInfoCounts);
     await prefs.remove(_keyQuizScores);

@@ -34,6 +34,8 @@ class MainActivity : FlutterActivity() {
                     ) {
                         result.success(true)
                     } else {
+                        // A second request must not leave the first one unanswered.
+                        pendingResult?.success(false)
                         pendingResult = result
                         ActivityCompat.requestPermissions(
                             this,
@@ -49,6 +51,9 @@ class MainActivity : FlutterActivity() {
                             result.error("INVALID_PATH", "Path is required", null)
                             return@setMethodCallHandler
                         }
+                        // Never overwrite a running recorder: nobody could
+                        // turn its microphone off again.
+                        releaseRecorder()
                         mediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                             MediaRecorder(this)
                         } else {
@@ -67,6 +72,7 @@ class MainActivity : FlutterActivity() {
                         }
                         result.success(true)
                     } catch (e: Exception) {
+                        releaseRecorder()
                         result.error("RECORDING_ERROR", e.message, null)
                     }
                 }
@@ -103,9 +109,32 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    override fun onDestroy() {
-        mediaRecorder?.release()
+    /**
+     * Stops and releases the recorder, if there is one, so that the microphone
+     * is free. What was recorded so far stays playable.
+     */
+    private fun releaseRecorder() {
+        val recorder = mediaRecorder ?: return
         mediaRecorder = null
+        try {
+            recorder.stop()
+        } catch (e: RuntimeException) {
+            // It was not recording yet, or stopped before the first sound.
+        }
+        recorder.release()
+    }
+
+    /**
+     * The app left the screen: the microphone must not stay on. The permission
+     * dialog only pauses the activity, so it does not end up here.
+     */
+    override fun onStop() {
+        releaseRecorder()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        releaseRecorder()
         super.onDestroy()
     }
 }

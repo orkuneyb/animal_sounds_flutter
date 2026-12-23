@@ -1,4 +1,5 @@
 
+import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -23,16 +24,17 @@ class AdService {
 
   AdService._internal();
 
-  InterstitialAd? _interstitialAd;
-  bool _isInterstitialAdReady = false;
-
-  RewardedAd? _rewardedAd;
-  bool _isRewardedAdReady = false;
+  _AdSlot<InterstitialAd> _interstitial = _AdSlot<InterstitialAd>();
+  _AdSlot<RewardedAd> _rewarded = _AdSlot<RewardedAd>();
   int _rewardedAdRetryCount = 0;
   static const int _maxRetryCount = 3;
 
-  bool get isInterstitialAdReady => _isInterstitialAdReady;
-  bool get isRewardedAdReady => _isRewardedAdReady;
+  bool get isInterstitialAdReady => _interstitial.isReady(clock());
+  bool get isRewardedAdReady => _rewarded.isReady(clock());
+
+  /// The current time; tests set it to let a loaded ad grow old.
+  @visibleForTesting
+  DateTime Function() clock = DateTime.now;
 
   /// The app is made for children, so every ad request is tagged as
   /// child-directed and limited to G-rated content (Google Play Families
@@ -71,6 +73,11 @@ class AdService {
     adsDisabled = false;
     adsRemovedDecision = () async => false;
     _adsRemovedFuture = null;
+    _initialization = null;
+    _interstitial = _AdSlot<InterstitialAd>();
+    _rewarded = _AdSlot<RewardedAd>();
+    _rewardedAdRetryCount = 0;
+    clock = DateTime.now;
   }
 
   Future<void>? _initialization;
@@ -90,42 +97,46 @@ class AdService {
     await MobileAds.instance.initialize();
   }
 
-  Future<void> createInterstitialAd() async {
-    if (!await ensureAdsEnabled()) return;
-    await initialize();
-    InterstitialAd.load(
-      adUnitId: interstitialAdUnitId,
-      request: const AdRequest(),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) {
-          _interstitialAd = ad;
-          _isInterstitialAdReady = true;
-        },
-        onAdFailedToLoad: (error) {
-          _isInterstitialAdReady = false;
-        },
-      ),
-    );
-  }
+  /// Loads an interstitial. Safe to call on every page: it does nothing
+  /// while one is loading or waiting to be shown.
+  Future<void> createInterstitialAd() => _interstitial.load(clock(), (slot) async {
+        if (!await ensureAdsEnabled()) return false;
+        await initialize();
+        await InterstitialAd.load(
+          adUnitId: interstitialAdUnitId,
+          request: const AdRequest(),
+          adLoadCallback: InterstitialAdLoadCallback(
+            onAdLoaded: (ad) => slot.loaded(ad, clock()),
+            onAdFailedToLoad: (error) => slot.failed(),
+          ),
+        );
+        return true;
+      });
 
+  /// Shows the loaded interstitial and calls [onAdClosed] when it is gone, or
+  /// at once when there is none to show.
   void showInterstitialAd({Function? onAdClosed}) {
-    if (adsDisabled) {
+    final ad = adsDisabled ? null : _interstitial.take(clock());
+    if (ad == null) {
       onAdClosed?.call();
       return;
     }
-    if (_isInterstitialAdReady && _interstitialAd != null) {
-      _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
-        onAdDismissedFullScreenContent: (ad) {
-          ad.dispose();
-          _isInterstitialAdReady = false;
-          createInterstitialAd();
-          onAdClosed?.call();
-        },
-      );
-      _interstitialAd!.show();
-    } else {
+    void finish(InterstitialAd ad) {
+      ad.dispose();
+      createInterstitialAd();
       onAdClosed?.call();
     }
+
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: finish,
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        debugPrint('Interstitial ad failed to show: ${error.message}');
+        finish(ad);
+      },
+    );
+    // Nothing may be heard under the ad.
+    SoundStopper.stopAll();
+    ad.show();
   }
 
   BannerAd createBannerAd() {
@@ -147,28 +158,28 @@ class AdService {
   // -------------------------------------------------------------------------
 
   /// Loads a rewarded ad. Call this early so the ad is ready when needed.
-  Future<void> loadRewardedAd() async {
-    if (!await ensureAdsEnabled()) return;
-    await initialize();
-    RewardedAd.load(
-      adUnitId: rewardedAdUnitId,
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) {
-          _rewardedAd = ad;
-          _isRewardedAdReady = true;
-          _rewardedAdRetryCount = 0;
-          debugPrint('Rewarded ad loaded successfully.');
-        },
-        onAdFailedToLoad: (error) {
-          _isRewardedAdReady = false;
-          _rewardedAd = null;
-          debugPrint('Rewarded ad failed to load: ${error.message}');
-          _retryLoadRewardedAd();
-        },
-      ),
-    );
-  }
+  /// Does nothing while one is loading or waiting to be shown.
+  Future<void> loadRewardedAd() => _rewarded.load(clock(), (slot) async {
+        if (!await ensureAdsEnabled()) return false;
+        await initialize();
+        await RewardedAd.load(
+          adUnitId: rewardedAdUnitId,
+          request: const AdRequest(),
+          rewardedAdLoadCallback: RewardedAdLoadCallback(
+            onAdLoaded: (ad) {
+              slot.loaded(ad, clock());
+              _rewardedAdRetryCount = 0;
+              debugPrint('Rewarded ad loaded successfully.');
+            },
+            onAdFailedToLoad: (error) {
+              slot.failed();
+              debugPrint('Rewarded ad failed to load: ${error.message}');
+              _retryLoadRewardedAd();
+            },
+          ),
+        );
+        return true;
+      });
 
   /// Retries loading a rewarded ad with exponential backoff.
   void _retryLoadRewardedAd() {
@@ -193,39 +204,83 @@ class AdService {
     VoidCallback? onAdNotReady,
     VoidCallback? onAdDismissed,
   }) {
-    if (adsDisabled) {
+    final ad = adsDisabled ? null : _rewarded.take(clock());
+    if (ad == null) {
       onAdNotReady?.call();
       return;
     }
-    if (_isRewardedAdReady && _rewardedAd != null) {
-      _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
-        onAdDismissedFullScreenContent: (ad) {
-          ad.dispose();
-          _isRewardedAdReady = false;
-          _rewardedAd = null;
-          // Auto-reload for next use
-          loadRewardedAd();
-          onAdDismissed?.call();
-        },
-        onAdFailedToShowFullScreenContent: (ad, error) {
-          debugPrint('Rewarded ad failed to show: ${error.message}');
-          ad.dispose();
-          _isRewardedAdReady = false;
-          _rewardedAd = null;
-          loadRewardedAd();
-          onAdNotReady?.call();
-        },
-      );
-      _rewardedAd!.show(
-        onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
-          debugPrint(
-            'User earned reward: ${reward.amount} ${reward.type}',
-          );
-          onReward(reward.amount.toInt());
-        },
-      );
-    } else {
-      onAdNotReady?.call();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        // Auto-reload for next use
+        loadRewardedAd();
+        onAdDismissed?.call();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        debugPrint('Rewarded ad failed to show: ${error.message}');
+        ad.dispose();
+        loadRewardedAd();
+        onAdNotReady?.call();
+      },
+    );
+    // Nothing may be heard under the ad.
+    SoundStopper.stopAll();
+    ad.show(
+      onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
+        debugPrint(
+          'User earned reward: ${reward.amount} ${reward.type}',
+        );
+        onReward(reward.amount.toInt());
+      },
+    );
+  }
+}
+
+/// Holds the one ad of its kind that is loading or waiting to be shown, so
+/// that no second one is requested and none is left behind.
+class _AdSlot<T extends Ad> {
+  /// Google counts an ad as expired an hour after it was loaded.
+  static const Duration _lifetime = Duration(hours: 1);
+
+  T? _ad;
+  DateTime? _loadedAt;
+  bool _isLoading = false;
+
+  bool isReady(DateTime now) =>
+      _ad != null && now.difference(_loadedAt!) < _lifetime;
+
+  /// Runs [request] unless an ad is loading or ready. [request] returns false
+  /// when it asked for nothing; otherwise it reports to [loaded] or [failed].
+  Future<void> load(
+    DateTime now,
+    Future<bool> Function(_AdSlot<T> slot) request,
+  ) async {
+    if (_isLoading || isReady(now)) return;
+    _isLoading = true;
+    _ad?.dispose();
+    _ad = null;
+    try {
+      if (!await request(this)) _isLoading = false;
+    } catch (_) {
+      _isLoading = false;
+      rethrow;
     }
+  }
+
+  void loaded(T ad, DateTime now) {
+    _isLoading = false;
+    _ad = ad;
+    _loadedAt = now;
+  }
+
+  void failed() => _isLoading = false;
+
+  /// Hands out the ad to be shown and forgets it; whoever takes it disposes
+  /// it. Null when there is none, or only an expired one.
+  T? take(DateTime now) {
+    if (!isReady(now)) return null;
+    final ad = _ad;
+    _ad = null;
+    return ad;
   }
 }

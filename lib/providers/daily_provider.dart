@@ -7,25 +7,58 @@ import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/utils/daily_animal_cycle.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class DailyProvider with ChangeNotifier {
   static const String _streakPrefsKey = 'daily_streak_data';
   static const String _completedDaysPrefsKey = 'daily_completed_days';
 
+  final DateTime Function() _now;
+  late final AppLifecycleListener _lifecycle;
+
+  /// Completes once the saved streak is in memory.
+  late final Future<void> _ready;
+
+  /// The streak as of the last completed day. Read it through [streak], which
+  /// looks at it from today.
   DailyStreak _streak = DailyStreak();
   Set<String> _completedDays = {};
   AchievementProvider? _achievementProvider;
 
-  DailyStreak get streak => _streak;
-  int get currentStreak => _streak.currentStreak;
+  /// The streak as of today.
+  ///
+  /// Worked out from the last completed day on every read, so it is right
+  /// even when midnight passes while the app stays in memory.
+  DailyStreak get streak {
+    final last = _streak.lastVisitDate;
+    if (last == null) return _streak.copyWith(todayCompleted: false);
+
+    final daysSince = DailyAnimalCycle.dayNumber(_now()) -
+        DailyAnimalCycle.dayNumber(last);
+    if (daysSince == 0) return _streak.copyWith(todayCompleted: true);
+    // Yesterday was the last visit, streak continues but today not yet done
+    if (daysSince == 1) return _streak.copyWith(todayCompleted: false);
+    // Missed days, reset streak
+    return _streak.copyWith(currentStreak: 0, todayCompleted: false);
+  }
+
+  int get currentStreak => streak.currentStreak;
   int get longestStreak => _streak.longestStreak;
   int get totalDays => _streak.totalDays;
-  bool get isTodayCompleted => _streak.todayCompleted;
+  bool get isTodayCompleted => streak.todayCompleted;
 
-  DailyProvider() {
-    _init();
+  /// [clock] replaces the device clock in tests.
+  DailyProvider({DateTime Function()? clock}) : _now = clock ?? DateTime.now {
+    _ready = _init();
+    // The app may come back on another day than it was left.
+    _lifecycle = AppLifecycleListener(onResume: notifyListeners);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   /// Sets the achievement provider for integration.
@@ -35,7 +68,6 @@ class DailyProvider with ChangeNotifier {
 
   Future<void> _init() async {
     await _loadFromPrefs();
-    _checkStreakContinuity();
     notifyListeners();
   }
 
@@ -49,7 +81,7 @@ class DailyProvider with ChangeNotifier {
   Animal getDailyAnimal() {
     final animals = AnimalRepository.animals;
     final index = DailyAnimalCycle(animals.length)
-        .indexForDay(DailyAnimalCycle.dayNumber(DateTime.now()));
+        .indexForDay(DailyAnimalCycle.dayNumber(_now()));
     return animals[index];
   }
 
@@ -57,7 +89,7 @@ class DailyProvider with ChangeNotifier {
   String getDailyFunFact() {
     final animal = getDailyAnimal();
     if (animal.funFacts.isEmpty) return '';
-    final now = DateTime.now();
+    final now = _now();
     final seed = now.year * 10000 + now.month * 100 + now.day + 42;
     final random = Random(seed);
     return animal.funFacts[random.nextInt(animal.funFacts.length)];
@@ -69,19 +101,21 @@ class DailyProvider with ChangeNotifier {
 
   /// Marks today as completed and updates streak.
   Future<void> completeDailyDiscovery() async {
-    if (_streak.todayCompleted) return;
+    await _ready;
+    final before = streak;
+    if (before.todayCompleted) return;
 
-    final todayKey = _dateKey(DateTime.now());
-    _completedDays.add(todayKey);
+    final now = _now();
+    _completedDays.add(_dateKey(now));
 
-    final newStreak = _streak.currentStreak + 1;
-    final newLongest = max(newStreak, _streak.longestStreak);
+    final newStreak = before.currentStreak + 1;
+    final newLongest = max(newStreak, before.longestStreak);
 
-    _streak = _streak.copyWith(
+    _streak = before.copyWith(
       currentStreak: newStreak,
       longestStreak: newLongest,
-      totalDays: _streak.totalDays + 1,
-      lastVisitDate: DateTime.now(),
+      totalDays: before.totalDays + 1,
+      lastVisitDate: now,
       todayCompleted: true,
     );
 
@@ -96,12 +130,11 @@ class DailyProvider with ChangeNotifier {
   /// Returns the completion status of the last [days] days.
   /// Each entry is a map with 'date', 'completed', and 'isToday'.
   List<Map<String, dynamic>> getStreakCalendar(int days) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final now = _now();
     final List<Map<String, dynamic>> calendar = [];
 
     for (int i = days - 1; i >= 0; i--) {
-      final date = today.subtract(Duration(days: i));
+      final date = DateTime(now.year, now.month, now.day - i);
       final key = _dateKey(date);
       calendar.add({
         'date': date,
@@ -111,37 +144,6 @@ class DailyProvider with ChangeNotifier {
     }
 
     return calendar;
-  }
-
-  /// Checks if the streak has been broken (missed one or more days).
-  void _checkStreakContinuity() {
-    if (_streak.lastVisitDate == null) return;
-
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final lastVisit = DateTime(
-      _streak.lastVisitDate!.year,
-      _streak.lastVisitDate!.month,
-      _streak.lastVisitDate!.day,
-    );
-
-    final daysDiff = today.difference(lastVisit).inDays;
-
-    if (daysDiff == 0) {
-      // Same day, already completed or not
-      return;
-    } else if (daysDiff == 1) {
-      // Yesterday was the last visit, streak continues but today not yet done
-      _streak = _streak.copyWith(todayCompleted: false);
-    } else {
-      // Missed days, reset streak
-      _streak = _streak.copyWith(
-        currentStreak: 0,
-        todayCompleted: false,
-      );
-    }
-
-    _saveToPrefs();
   }
 
   void _checkStreakAchievements() {

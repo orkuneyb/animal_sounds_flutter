@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -208,10 +209,12 @@ class _AnimalsTabState extends State<AnimalsTab>
               color: group.color,
               selected: _group == group,
               onTap: () => setState(() => _group = group),
-              child: Image.asset(
-                'assets/animal_images/${_groupMascots[group]}.png',
-                width: 52,
-                height: 52,
+              child: SizedBox.square(
+                dimension: 52,
+                child: AnimalPicture(
+                  'assets/animal_images/${_groupMascots[group]}.png',
+                  shownWidth: 52,
+                ),
               ),
             ),
         ],
@@ -249,6 +252,8 @@ class _AnimalGrid extends StatelessWidget {
       builder: (context, constraints) {
         // Two columns on phones, more on tablets and in landscape.
         final columns = (constraints.maxWidth / 190).floor().clamp(2, 6);
+        final cardWidth =
+            (constraints.maxWidth - 2 * 16 - (columns - 1) * 14) / columns;
         return GridView.builder(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           physics: const BouncingScrollPhysics(),
@@ -263,6 +268,7 @@ class _AnimalGrid extends StatelessWidget {
             final animal = animals[index];
             return _AnimalCard(
               animal: animal,
+              pictureWidth: cardWidth - 2 * 14,
               isFavorite: favorites.isFavorite(animal.index),
               onTap: () => Navigator.push(
                 context,
@@ -282,16 +288,19 @@ class _AnimalGrid extends StatelessWidget {
 class _AnimalCard extends StatelessWidget {
   const _AnimalCard({
     required this.animal,
+    required this.pictureWidth,
     required this.isFavorite,
     required this.onTap,
   });
 
   final Animal animal;
+  final double pictureWidth;
   final bool isFavorite;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final picture = AnimalPicture(animal.imagePath, shownWidth: pictureWidth);
     return Pressable(
       onTap: onTap,
       semanticLabel: animal.name.tr(),
@@ -309,7 +318,11 @@ class _AnimalCard extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(14, 14, 14, 2),
                     child: Hero(
                       tag: 'animal_image_${animal.index}',
-                      child: Image.asset(animal.imagePath),
+                      // This picture is already decoded, so it flies while
+                      // the sound page is still decoding its larger one.
+                      flightShuttleBuilder: (_, _, _, _, _) =>
+                          picture,
+                      child: picture,
                     ),
                   ),
                 ),

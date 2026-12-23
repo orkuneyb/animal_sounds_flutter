@@ -1,12 +1,15 @@
-import 'package:audioplayers/audioplayers.dart';
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../models/animal.dart';
 import '../repositories/animal_repository.dart';
+import '../services/sound_player.dart';
 import '../utils/animal_data_parser.dart';
 import '../utils/colors/colors.dart';
 import '../utils/styles.dart';
+import '../widgets/animal_picture.dart';
 import '../widgets/comparison_bar_widget.dart';
 
 /// Side-by-side animal comparison page.
@@ -23,7 +26,7 @@ class ComparePage extends StatefulWidget {
 class _ComparePageState extends State<ComparePage> {
   Animal? _left;
   Animal? _right;
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  final SoundPlayer _sound = SoundPlayer();
   bool _isPlayingBoth = false;
 
   // Force a rebuild of comparison bars to re-trigger animations.
@@ -31,7 +34,7 @@ class _ComparePageState extends State<ComparePage> {
 
   @override
   void dispose() {
-    _audioPlayer.dispose();
+    _sound.dispose();
     super.dispose();
   }
 
@@ -45,6 +48,7 @@ class _ComparePageState extends State<ComparePage> {
       builder: (ctx) => _AnimalSelectorSheet(
         onSelected: (animal) {
           Navigator.pop(ctx);
+          _sound.stop();
           setState(() {
             if (isLeft) {
               _left = animal;
@@ -59,6 +63,7 @@ class _ComparePageState extends State<ComparePage> {
   }
 
   void _swap() {
+    _sound.stop();
     setState(() {
       final temp = _left;
       _left = _right;
@@ -71,19 +76,11 @@ class _ComparePageState extends State<ComparePage> {
     if (_left == null || _right == null || _isPlayingBoth) return;
     setState(() => _isPlayingBoth = true);
 
-    try {
-      // An animal whose sound is not added yet is skipped.
-      for (final animal in [_left!, _right!]) {
-        if (!animal.hasSound) continue;
-        await _audioPlayer.stop();
-        await _audioPlayer.play(
-          AssetSource(animal.soundPath.replaceFirst('assets/', '')),
-        );
-        await Future.delayed(const Duration(milliseconds: 1500));
-      }
-      await _audioPlayer.stop();
-    } catch (_) {
-      // Gracefully ignore playback errors.
+    // An animal whose sound is not added yet is skipped. Leaving the page,
+    // leaving the app or choosing another animal ends the playing.
+    for (final animal in [_left!, _right!]) {
+      if (!animal.hasSound) continue;
+      if (!await _sound.playToEnd(animal.soundPath)) break;
     }
 
     if (mounted) setState(() => _isPlayingBoth = false);
@@ -201,10 +198,10 @@ class _ComparePageState extends State<ComparePage> {
               child: animal != null
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(16),
-                      child: Image.asset(
+                      child: AnimalPicture(
                         animal.imagePath,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) =>
+                        shownWidth: 100,
+                        errorBuilder: (_, _, _) =>
                             const Icon(Icons.pets, size: 40),
                       ),
                     )
@@ -305,13 +302,12 @@ class _ComparePageState extends State<ComparePage> {
         _ComparisonSection(
           title: 'size'.tr(),
           icon: Icons.straighten_rounded,
-          child: ComparisonBarWidget(
-            leftLabel: _shortNumericLabel(leftSizeVal, 'cm'),
-            rightLabel: _shortNumericLabel(rightSizeVal, 'cm'),
-            leftValue: leftSizeVal,
-            rightValue: rightSizeVal,
-            leftColor: leftColor,
-            rightColor: rightColor,
+          child: _buildBars(
+            leftSizeVal,
+            rightSizeVal,
+            leftColor,
+            rightColor,
+            (value) => _shortNumericLabel(value, 'cm'),
           ),
         ),
 
@@ -319,13 +315,12 @@ class _ComparePageState extends State<ComparePage> {
         _ComparisonSection(
           title: 'weight'.tr(),
           icon: Icons.fitness_center_rounded,
-          child: ComparisonBarWidget(
-            leftLabel: _shortNumericLabel(leftWeightVal, 'kg'),
-            rightLabel: _shortNumericLabel(rightWeightVal, 'kg'),
-            leftValue: leftWeightVal,
-            rightValue: rightWeightVal,
-            leftColor: leftColor,
-            rightColor: rightColor,
+          child: _buildBars(
+            leftWeightVal,
+            rightWeightVal,
+            leftColor,
+            rightColor,
+            weightLabel,
           ),
         ),
 
@@ -333,13 +328,12 @@ class _ComparePageState extends State<ComparePage> {
         _ComparisonSection(
           title: 'lifespan'.tr(),
           icon: Icons.hourglass_bottom_rounded,
-          child: ComparisonBarWidget(
-            leftLabel: _shortNumericLabel(leftLifespanVal, 'compare_years'.tr()),
-            rightLabel: _shortNumericLabel(rightLifespanVal, 'compare_years'.tr()),
-            leftValue: leftLifespanVal,
-            rightValue: rightLifespanVal,
-            leftColor: leftColor,
-            rightColor: rightColor,
+          child: _buildBars(
+            leftLifespanVal,
+            rightLifespanVal,
+            leftColor,
+            rightColor,
+            (value) => _shortNumericLabel(value, 'compare_years'.tr()),
           ),
         ),
 
@@ -371,16 +365,49 @@ class _ComparePageState extends State<ComparePage> {
     );
   }
 
-  String _shortNumericLabel(double value, String unit) {
-    if (value == 0) return '-';
-    if (value >= 1000) {
-      return '${(value / 1000).toStringAsFixed(1)}k $unit';
-    }
-    final str = value == value.roundToDouble()
-        ? value.toInt().toString()
-        : value.toStringAsFixed(1);
-    return '$str $unit';
+  /// The shortest bar drawn, as a part of the longest one. An ant next to an
+  /// elephant would otherwise have no bar at all.
+  static const double _shortestBar = 0.06;
+
+  Widget _buildBars(
+    double left,
+    double right,
+    Color leftColor,
+    Color rightColor,
+    String Function(double value) label,
+  ) {
+    // An unknown value (0) keeps an empty bar.
+    double drawn(double value) => value == 0
+        ? 0
+        : math.max(value, math.max(left, right) * _shortestBar);
+
+    return ComparisonBarWidget(
+      leftLabel: label(left),
+      rightLabel: label(right),
+      leftValue: drawn(left),
+      rightValue: drawn(right),
+      leftColor: leftColor,
+      rightColor: rightColor,
+    );
   }
+}
+
+/// A weight with the unit that suits it: "5.5k kg", "3.5 kg", "21 g", "3 mg".
+@visibleForTesting
+String weightLabel(double kilograms) {
+  final grams = kilograms * 1000;
+  if (grams >= 1000) return _shortNumericLabel(kilograms, 'kg');
+  if (grams >= 1) return _shortNumericLabel(grams, 'g');
+  return _shortNumericLabel(grams * 1000, 'mg');
+}
+
+String _shortNumericLabel(double value, String unit) {
+  if (value == 0) return '-';
+  if (value >= 1000) {
+    return '${(value / 1000).toStringAsFixed(1)}k $unit';
+  }
+  final text = value.toStringAsFixed(1);
+  return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text} $unit';
 }
 
 // =============================================================================
@@ -549,10 +576,15 @@ class _AnimalSelectorSheet extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               clipBehavior: Clip.antiAlias,
-                              child: Image.asset(
+                              child: AnimalPicture(
                                 animal.imagePath,
-                                fit: BoxFit.contain,
-                                errorBuilder: (_, __, ___) =>
+                                // Four in a row; a sheet is 640 wide at most.
+                                shownWidth: math.min(
+                                      MediaQuery.sizeOf(context).width,
+                                      640,
+                                    ) /
+                                    4,
+                                errorBuilder: (_, _, _) =>
                                     const Icon(Icons.pets),
                               ),
                             ),

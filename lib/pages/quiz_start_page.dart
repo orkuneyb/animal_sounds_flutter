@@ -123,7 +123,7 @@ class _QuizStartPageState extends State<QuizStartPage>
                 ),
               ),
               child: SafeArea(
-                child: Padding(
+                child: _FillOrScroll(
                   padding: const EdgeInsets.symmetric(horizontal: 28.0),
                   child: Column(
                     children: [
@@ -295,15 +295,20 @@ class _QuizStartPageState extends State<QuizStartPage>
                                   size: 28,
                                 ),
                                 const SizedBox(width: 8),
-                                Text(
-                                  _selectedMode == GameMode.quiz
-                                      ? 'start_quiz'.tr()
-                                      : 'sound_guess_start'.tr(),
-                                  style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                    letterSpacing: 0.5,
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      _selectedMode == GameMode.quiz
+                                          ? 'start_quiz'.tr()
+                                          : 'sound_guess_start'.tr(),
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.white,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -465,6 +470,28 @@ class _QuizStartPageState extends State<QuizStartPage>
           Icons.volume_up_rounded,
           size: 16,
           color: AppColors.primaryDark,
+        ),
+      ),
+    );
+  }
+}
+
+/// Gives [child] the full height, so that its spacers work, and scrolls when
+/// it needs more than that, such as in landscape.
+class _FillOrScroll extends StatelessWidget {
+  const _FillOrScroll({required this.padding, required this.child});
+
+  final EdgeInsets padding;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: padding,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: child),
         ),
       ),
     );

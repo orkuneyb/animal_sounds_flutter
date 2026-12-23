@@ -5,15 +5,24 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/animal_traits.dart';
+import '../models/challenge_week.dart';
 import '../models/weekly_challenge.dart';
 import '../repositories/animal_repository.dart';
 
 class ChallengeProvider with ChangeNotifier {
   static const String _challengesKey = 'weekly_challenges';
-  static const String _weekNumberKey = 'weekly_challenge_week';
+  static const String _weekKey = 'weekly_challenge_week_key';
+
+  /// Written by versions up to 1.6.0, see [ChallengeWeek.legacyNumberOf].
+  static const String _legacyWeekNumberKey = 'weekly_challenge_week';
+
+  final DateTime Function() _now;
+  late final AppLifecycleListener _lifecycle;
 
   List<WeeklyChallenge> _challenges = [];
-  int _storedWeekNumber = -1;
+
+  /// The week [_challenges] belong to; null until they are loaded.
+  int? _challengesWeek;
 
   List<WeeklyChallenge> get challenges => _challenges;
 
@@ -27,61 +36,109 @@ class ChallengeProvider with ChangeNotifier {
   bool get allCompleted =>
       _challenges.isNotEmpty && _challenges.every((c) => c.isCompleted);
 
-  int get currentWeekNumber {
-    final now = DateTime.now();
-    final startOfYear = DateTime(now.year, 1, 1);
-    final dayOfYear = now.difference(startOfYear).inDays;
-    return (dayOfYear / 7).ceil();
-  }
+  /// The calendar week shown on the challenge screen.
+  int get currentWeekNumber => ChallengeWeek.numberOf(_now());
 
   Duration get timeRemaining {
-    final now = DateTime.now();
-    // Find next Monday
-    final daysUntilMonday = (DateTime.monday - now.weekday) % 7;
-    final nextMonday = DateTime(now.year, now.month, now.day)
-        .add(Duration(days: daysUntilMonday == 0 ? 7 : daysUntilMonday));
-    return nextMonday.difference(now);
+    final now = _now();
+    return ChallengeWeek.endOf(now).difference(now);
   }
 
   int get daysRemaining => timeRemaining.inDays;
 
-  ChallengeProvider() {
+  /// [clock] replaces the device clock in tests.
+  ChallengeProvider({DateTime Function()? clock})
+      : _now = clock ?? DateTime.now {
     _loadChallenges();
+    _lifecycle = AppLifecycleListener(onResume: _startNewWeekIfDue);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   Future<void> _loadChallenges() async {
     final prefs = await SharedPreferences.getInstance();
-    _storedWeekNumber = prefs.getInt(_weekNumberKey) ?? -1;
+    final now = _now();
+    final week = ChallengeWeek.keyOf(now);
+    final savedWeek = prefs.getInt(_weekKey);
+    // After the update from the old week numbers, the running challenges stay
+    // until Monday so that nobody loses a finished one.
+    final isSavedForNow = savedWeek != null
+        ? savedWeek == week
+        : prefs.getInt(_legacyWeekNumberKey) ==
+            ChallengeWeek.legacyNumberOf(now);
 
-    if (_storedWeekNumber != currentWeekNumber) {
-      // New week: generate new challenges
-      _challenges = _generateChallenges(currentWeekNumber);
-      await _saveChallenges();
-    } else {
-      // Load stored challenges
-      final stored = prefs.getString(_challengesKey);
-      if (stored != null) {
-        final List<dynamic> decoded = jsonDecode(stored);
-        _challenges =
-            decoded.map((e) => WeeklyChallenge.fromJson(e)).toList();
-      } else {
-        _challenges = _generateChallenges(currentWeekNumber);
-        await _saveChallenges();
-      }
-    }
+    // Load stored challenges, or generate new ones in a new week
+    final stored =
+        isSavedForNow ? _decode(prefs.getString(_challengesKey)) : null;
+    _challenges = stored ?? _generateChallenges(week);
+    _challengesWeek = week;
+    if (stored == null || savedWeek == null) await _saveChallenges();
     notifyListeners();
   }
 
-  List<WeeklyChallenge> _generateChallenges(int weekNumber) {
+  /// The saved challenges, or null when there are none or they are unreadable.
+  List<WeeklyChallenge>? _decode(String? stored) {
+    if (stored == null) return null;
+    try {
+      final templates = {for (final t in _getChallengeTemplates()) t['id']: t};
+      return (jsonDecode(stored) as List<dynamic>).map((e) {
+        final saved = WeeklyChallenge.fromJson(e as Map<String, dynamic>);
+        final template = templates[_templateId(saved)];
+        return template == null ? saved : _updated(saved, template);
+      }).toList();
+    } catch (e) {
+      debugPrint('ChallengeProvider: failed to load challenges: $e');
+      return null;
+    }
+  }
+
+  /// [saved] with the icon and target of this app version. A finished
+  /// challenge keeps its target, so it stays finished.
+  WeeklyChallenge _updated(
+      WeeklyChallenge saved, Map<String, dynamic> template) {
+    return WeeklyChallenge(
+      id: saved.id,
+      titleKey: saved.titleKey,
+      descriptionKey: saved.descriptionKey,
+      type: saved.type,
+      target: saved.isCompleted ? saved.target : template['target'] as int,
+      progress: saved.progress,
+      iconCodePoint: template['iconCodePoint'] as int,
+      seenAnimals: saved.seenAnimals,
+    );
+  }
+
+  /// Replaces the challenges when a new week began while the app stayed in
+  /// memory.
+  void _startNewWeekIfDue() {
+    final week = ChallengeWeek.keyOf(_now());
+    if (_challengesWeek == null || _challengesWeek == week) return;
+    _challenges = _generateChallenges(week);
+    _challengesWeek = week;
+    _saveChallenges();
+    notifyListeners();
+  }
+
+  /// The template a challenge was made from: its id without the week.
+  static String _templateId(WeeklyChallenge challenge) {
+    final cut = challenge.id.lastIndexOf('_w');
+    return cut == -1 ? challenge.id : challenge.id.substring(0, cut);
+  }
+
+  List<WeeklyChallenge> _generateChallenges(int week) {
     final templates = _getChallengeTemplates();
-    final random = Random(weekNumber * 1337);
+    final random = Random(week * 1337);
 
     final shuffled = List<Map<String, dynamic>>.from(templates);
     shuffled.shuffle(random);
 
     return shuffled.take(3).map((t) {
       return WeeklyChallenge(
-        id: '${t['id']}_w$weekNumber',
+        id: '${t['id']}_w$week',
         titleKey: t['titleKey'] as String,
         descriptionKey: t['descriptionKey'] as String,
         type: t['type'] as String,
@@ -171,7 +228,13 @@ class ChallengeProvider with ChangeNotifier {
         'titleKey': 'challenge_listen_sea_title',
         'descriptionKey': 'challenge_listen_sea_desc',
         'type': 'listen',
-        'target': 3,
+        // Only animals that can be heard; grows as sounds are added.
+        'target': max(
+          1,
+          AnimalRepository.withSound
+              .where((animal) => _seaAnimals.contains(animal.index))
+              .length,
+        ),
         'iconCodePoint': Icons.waves_rounded.codePoint,
       },
       {
@@ -228,8 +291,12 @@ class ChallengeProvider with ChangeNotifier {
   // Animal indexes per group, from the one animal list.
   static final Set<int> _farmAnimals =
       AnimalRepository.indexesIn(AnimalGroup.farm);
-  static final Set<int> _seaAnimals =
-      AnimalRepository.indexesIn(AnimalGroup.water);
+
+  /// The water group without the animals of lakes and rivers.
+  static final Set<int> _seaAnimals = {
+    for (final animal in AnimalRepository.inGroup(AnimalGroup.water))
+      if (animal.home != AnimalHome.lake) animal.index,
+  };
   static final Set<int> _wildAnimals =
       AnimalRepository.indexesIn(AnimalGroup.wild);
   static final Set<int> _birds = AnimalRepository.indexesIn(AnimalGroup.birds);
@@ -248,12 +315,11 @@ class ChallengeProvider with ChangeNotifier {
     bool usedHint = false,
     int? score,
   }) {
+    _startNewWeekIfDue();
     bool changed = false;
     for (final challenge in _challenges) {
       if (challenge.isCompleted) continue;
-      final cut = challenge.id.lastIndexOf('_w');
-      final template = cut == -1 ? challenge.id : challenge.id.substring(0, cut);
-      if (_advances(template, challenge, type,
+      if (_advances(_templateId(challenge), challenge, type,
           animalId: animalId,
           correct: correct,
           total: total,
@@ -324,11 +390,13 @@ class ChallengeProvider with ChangeNotifier {
   }
 
   Future<void> _saveChallenges() async {
-    final prefs = await SharedPreferences.getInstance();
+    // The list is saved with its own week, which may already be over.
+    final week = _challengesWeek;
     final encoded =
         jsonEncode(_challenges.map((c) => c.toJson()).toList());
+    final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_challengesKey, encoded);
-    await prefs.setInt(_weekNumberKey, currentWeekNumber);
+    if (week != null) await prefs.setInt(_weekKey, week);
   }
 
   Future<void> refresh() async {

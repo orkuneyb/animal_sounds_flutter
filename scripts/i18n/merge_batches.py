@@ -13,10 +13,12 @@ animals are appended to lib/repositories/animal_repository.dart in the order
 of docs/animal-art/animals.json (animals already listed are left alone, so
 saved ids never move). Afterwards run add_animals.py with the printed names.
 """
+import itertools
 import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "scripts" / "i18n" / "new_animals"
@@ -31,14 +33,43 @@ TRAITS = {
     "food": ["grass", "plants", "meat", "fish", "insects", "seeds", "fruit", "nectar", "everything"],
     "size": ["smaller", "same", "bigger"],
 }
-# The same patterns as lib/utils/animal_data_parser.dart.
-WEIGHT = re.compile(r"kg|кг|किलो|كغ|كجم|gram|(\d|\s)(g|gr|г)(\s|\.|$|,)|ग्राम|غرام|грамм")
-LENGTH = re.compile(r"cm|см|सेमी|سم|met(er|re|ro)|метр|मीटर|متر|(\d|\s)(m|м)(\s|\.|$|,)")
-DIGITS = re.compile(r"\d+(?:[.,]\d+)?")
+# The same patterns as lib/utils/animal_data_parser.dart. They match the
+# beginning of the word right after a number; "$" marks an abbreviation that
+# is the whole word.
+WEIGHT = re.compile(
+    r"t$|ton|т$|тонн|टन|طن|أطنان"
+    r"|kg|kilo|кг|кило|किलो|किग्रा|كغ|كجم|كيلو"
+    r"|g$|gr$|gram|г$|гр$|грамм|ग्राम|غرام|جرام")
+LENGTH = re.compile(
+    r"cm|centi|centí|zenti|santi|см|санти|सेमी|सेंटी|سم|سنتي"
+    r"|m$|met|м$|метр|मीटर|متر|أمتار")
+LIFESPAN = re.compile(
+    r"year|yıl|jahr|año|ano|год|лет|साल|वर्ष|سن|عام|أعوام"
+    r"|month|ay|monat|mes|mês|месяц|महीन|माह|شهر|أشهر|شهور"
+    r"|week|hafta|woche|seman|недел|हफ़्त|हफ्त|सप्ताह|أسبوع|أسابيع"
+    r"|day|gün|tag|día|dia|день|дня|дней|दिन|يوم|أيام")
+SPACE = "[ \u00a0\u202f]"
+# Thousands may be marked with a comma, a point or a space, also the Indian
+# way ("1,40,000"). A number starting with 0 is always a decimal.
+GROUPED = rf"[1-9]\d{{0,2}}(?:(?:[.,]|{SPACE})\d{{3}})+(?!\d)|[1-9]\d?(?:,\d{{2}})+,\d{{3}}(?!\d)"
+NUMBER = re.compile(rf"{GROUPED}|\d+(?:[.,]\d+)?")
 
 
 def numbers(text: str) -> list:
-    return [n.replace(",", ".") for n in DIGITS.findall(text)]
+    return [re.sub(r"\D", "", n) if re.fullmatch(GROUPED, n) else n.replace(",", ".")
+            for n in NUMBER.findall(text)]
+
+
+def has_unit(text: str, units: re.Pattern) -> bool:
+    """Whether the word right after one of the numbers is one of the units."""
+    text = text.lower()
+    for number in NUMBER.finditer(text):
+        rest = re.sub(rf"^{SPACE}*", "", text[number.end():])
+        word = "".join(itertools.takewhile(
+            lambda c: unicodedata.category(c)[0] in "LM", rest))
+        if units.match(word):
+            return True
+    return False
 
 
 def main() -> int:
@@ -68,11 +99,14 @@ def main() -> int:
                 if not isinstance(value, str) or not value.strip() or "\n" in value:
                     problems.append(f"{animal}{suffix} [{lang}]: missing, empty or multi-line")
             size, weight = texts[lang].get(animal + "_size", ""), texts[lang].get(animal + "_weight", "")
-            if not LENGTH.search(size.lower()):
+            if not has_unit(size, LENGTH):
                 problems.append(f"{animal}_size [{lang}]: no readable unit in {size!r}")
-            if not WEIGHT.search(weight.lower()):
+            if not has_unit(weight, WEIGHT):
                 problems.append(f"{animal}_weight [{lang}]: no readable unit in {weight!r}")
-            if re.search(r"[٠-٩०-९]", size + weight + texts[lang].get(animal + "_lifespan", "")):
+            lifespan = texts[lang].get(animal + "_lifespan", "")
+            if not has_unit(lifespan, LIFESPAN):
+                problems.append(f"{animal}_lifespan [{lang}]: no readable unit in {lifespan!r}")
+            if re.search(r"[٠-٩०-९]", size + weight + lifespan):
                 problems.append(f"{animal} [{lang}]: non-Western digits")
         for suffix in ("_size", "_weight", "_lifespan"):
             seen = {lang: numbers(texts[lang].get(animal + suffix, "")) for lang in LANGS}

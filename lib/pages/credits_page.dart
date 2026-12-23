@@ -3,9 +3,10 @@ import 'dart:convert';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart' show Unicode;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 
 /// One photo or sound credit, as stored in `assets/credits.json`.
 class Credit {
@@ -35,20 +36,26 @@ class Credit {
   final String licenseUrl;
 
   /// Author, licence and, for attribution licences, the licence address.
+  /// The licence is left out when the author already says it, as in
+  /// "AI-generated (OpenSpeaker, ...)".
   String get line {
     final url = licenseUrl
         .replaceFirst(RegExp(r'^https?://'), '')
         .replaceFirst(RegExp(r'/$'), '');
     final needsLink = license.toUpperCase().startsWith('CC BY');
+    final isRepeated = author == license || author.startsWith('$license (');
     return [
       if (author.isNotEmpty) author,
-      license,
+      if (license.isNotEmpty && !isRepeated) license,
       if (needsLink && url.isNotEmpty) url,
     ].join(' · ');
   }
 
-  static Future<List<Credit>> load() async {
-    final text = await rootBundle.loadString('assets/credits.json');
+  /// Licence value of a sound that was generated instead of recorded.
+  static const generated = 'AI-generated';
+
+  static Future<List<Credit>> load(AssetBundle bundle) async {
+    final text = await bundle.loadString('assets/credits.json');
     return [
       for (final item in jsonDecode(text) as List<dynamic>)
         Credit.fromJson(item as Map<String, dynamic>),
@@ -67,7 +74,23 @@ class CreditsPage extends StatefulWidget {
 }
 
 class _CreditsPageState extends State<CreditsPage> {
-  late final Future<List<Credit>> _credits = Credit.load();
+  late final Future<List<Credit>> _credits =
+      Credit.load(DefaultAssetBundle.of(context));
+
+  /// The text of one credit. Names and licences are Latin text; isolated,
+  /// their brackets stay in place in Arabic.
+  static String _text(Credit credit) {
+    String isolated(String text) => '${Unicode.LRI}$text${Unicode.PDI}';
+    if (credit.license != Credit.generated) return isolated(credit.line);
+
+    // That a sound is generated is said in the parent's language, once.
+    final label = 'ai_generated_sound'.tr();
+    if (credit.author.startsWith(label)) return isolated(credit.author);
+    return [
+      label,
+      if (credit.author.isNotEmpty) isolated(credit.author),
+    ].join(' · ');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +145,10 @@ class _CreditsPageState extends State<CreditsPage> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Image.asset(animal.imagePath, width: 44, height: 44),
+                      SizedBox.square(
+                        dimension: 44,
+                        child: AnimalPicture(animal.imagePath, shownWidth: 44),
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -139,7 +165,8 @@ class _CreditsPageState extends State<CreditsPage> {
                               Padding(
                                 padding: const EdgeInsets.only(top: 2),
                                 child: Text(
-                                  '${(credit.kind == 'image' ? 'credit_photo' : 'credit_sound').tr()}: ${credit.line}',
+                                  '${(credit.kind == 'image' ? 'credit_photo' : 'credit_sound').tr()}: '
+                                  '${_text(credit)}',
                                   style: AppTextStyles.bodySmall.copyWith(
                                     color: AppColors.inkSoft,
                                   ),

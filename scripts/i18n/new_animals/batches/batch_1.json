@@ -64,7 +64,7 @@
    "group": "birds",
    "home": "lake",
    "food": "everything",
-   "size": "bigger"
+   "size": "same"
   },
   "kingfisher": {
    "group": "birds",

@@ -55,44 +55,28 @@ class DiscoveryProvider extends ChangeNotifier {
   Future<void> markSoundListened(int animalId) async {
     final current = getDiscovery(animalId);
     if (current.soundListened) return;
-
-    final wasDiscovered = current.isDiscovered;
-    final updated = current.copyWith(
-      soundListened: true,
-      discoveredAt:
-          (!wasDiscovered && current.infoVisited) ? DateTime.now() : null,
-    );
-
-    _discoveries[animalId] = updated;
-    notifyListeners();
-
-    if (!wasDiscovered && updated.isDiscovered) {
-      onAnimalDiscovered?.call(animalId);
-    }
-
-    await _saveToPrefs();
+    await _update(current, current.copyWith(soundListened: true));
   }
 
   Future<void> markInfoVisited(int animalId) async {
     final current = getDiscovery(animalId);
     if (current.infoVisited) return;
+    await _update(current, current.copyWith(infoVisited: true));
+  }
 
-    final wasDiscovered = current.isDiscovered;
-    final updated = current.copyWith(
-      infoVisited: true,
-      discoveredAt:
-          (!wasDiscovered && current.soundListened) ? DateTime.now() : null,
-    );
-
-    _discoveries[animalId] = updated;
+  Future<void> _update(AnimalDiscovery before, AnimalDiscovery after) async {
+    final isNew = !before.isDiscovered && after.isDiscovered;
+    _discoveries[after.animalId] = _dated(after);
     notifyListeners();
-
-    if (!wasDiscovered && updated.isDiscovered) {
-      onAnimalDiscovered?.call(animalId);
-    }
-
+    if (isNew) onAnimalDiscovered?.call(after.animalId);
     await _saveToPrefs();
   }
+
+  /// Gives a discovered animal its date, which makes the discovery permanent.
+  AnimalDiscovery _dated(AnimalDiscovery discovery) =>
+      discovery.isDiscovered && discovery.discoveredAt == null
+          ? discovery.copyWith(discoveredAt: DateTime.now())
+          : discovery;
 
   // ---------------------------------------------------------------------------
   // Persistence
@@ -107,12 +91,16 @@ class DiscoveryProvider extends ChangeNotifier {
         final Map<String, dynamic> jsonMap =
             json.decode(jsonString) as Map<String, dynamic>;
 
+        var newlyDated = false;
         for (final entry in jsonMap.entries) {
-          final discovery = AnimalDiscovery.fromJson(
+          final saved = AnimalDiscovery.fromJson(
               entry.value as Map<String, dynamic>);
+          final discovery = _dated(saved);
+          newlyDated |= !identical(saved, discovery);
           _discoveries[discovery.animalId] = discovery;
         }
         notifyListeners();
+        if (newlyDated) await _saveToPrefs();
       } catch (e) {
         debugPrint('DiscoveryProvider: failed to load discoveries: $e');
       }

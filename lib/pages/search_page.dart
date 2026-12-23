@@ -1,6 +1,7 @@
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -257,11 +258,12 @@ class _AnimalSearchCardState extends State<_AnimalSearchCard>
                     // Animal image
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        widget.animal.imagePath,
-                        width: 56,
-                        height: 56,
-                        fit: BoxFit.contain,
+                      child: SizedBox.square(
+                        dimension: 56,
+                        child: AnimalPicture(
+                          widget.animal.imagePath,
+                          shownWidth: 56,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -340,11 +342,13 @@ class _SearchHistory extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'recent_searches'.tr(),
-                    style: AppTextStyles.bodyLarge.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.onSurface,
+                  Flexible(
+                    child: Text(
+                      'recent_searches'.tr(),
+                      style: AppTextStyles.bodyLarge.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.onSurface,
+                      ),
                     ),
                   ),
                   TextButton(
