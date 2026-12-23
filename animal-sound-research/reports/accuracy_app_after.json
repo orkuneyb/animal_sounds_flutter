@@ -2397,34 +2397,34 @@
  {
   "animal": "gazelle",
   "file": "assets/animal_sounds/gazelle.mp3",
-  "seconds": 2.9,
+  "seconds": 2.1,
   "references": 6,
-  "ref_rank": 17,
-  "ref_similarity": 0.316,
+  "ref_rank": 10,
+  "ref_similarity": 0.33,
   "ref_nearest": [
-   "penguin",
-   "goat",
-   "cat"
+   "duck",
+   "guineafowl",
+   "porcupine"
   ],
-  "text_rank": 5,
+  "text_rank": 17,
   "text_best": [
-   "goat",
-   "sheep",
-   "penguin"
+   "ibex",
+   "duck",
+   "fennec_fox"
   ],
-  "clap_rank": 20,
+  "clap_rank": 83,
   "clap_best": [
-   "sheep",
-   "goat",
-   "meerkat"
+   "duck",
+   "goose",
+   "moose"
   ],
   "heard": [
-   "Bleat 0.85",
-   "Sheep 0.81",
-   "Animal 0.19",
-   "Goat 0.10"
+   "Quack 0.24",
+   "Duck 0.08",
+   "Speech 0.07",
+   "Animal 0.05"
   ],
-  "speech": 0.03,
+  "speech": 0.07,
   "music": 0.01,
   "baseline_ref_rank": [
    1,

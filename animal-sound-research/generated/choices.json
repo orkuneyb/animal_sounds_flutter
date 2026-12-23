@@ -115,15 +115,15 @@
   "check": "place among 153: real recordings 4, name 42, second model 44; heard as Snicker 0.38; Giggle 0.20; Laughter 0.17"
  },
  "gazelle": {
-  "candidate": "gazelle/20.mp3",
+  "candidate": "gazelle/13.mp3",
   "segment": [
-   0,
-   2.9
+   0.25,
+   2.1
   ],
-  "highpass": 60,
+  "highpass": 100,
   "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 17, name 5, second model 20; heard as Bleat 0.85; Sheep 0.81; Animal 0.19. The owner listened to gazelle/02, 04, 10 and 12 on 2026-12-23 and wanted none of them; not listened to yet"
+  "check": "place among 153: real recordings 10, name 17, second model 83; heard as Quack 0.24; Duck 0.08; Speech 0.07. The owner rejected gazelle/02, 04, 10 and 12 and chose this one by ear on 2026-12-23"
  },
  "skunk": {
   "candidate": "skunk/04.mp3",

@@ -356,5 +356,11 @@
   "note": "",
   "pick": "tarsier/08.mp3",
   "decided": "2026-12-23T12:18:44"
+ },
+ "gazelle": {
+  "status": "good",
+  "note": "",
+  "pick": "gazelle/13.mp3",
+  "decided": "2026-12-23T12:30:13"
  }
 }

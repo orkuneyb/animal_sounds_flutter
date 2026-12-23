@@ -1,6 +1,15 @@
 {
  "gazelle": [
   {
+   "candidate": "gazelle/13.mp3",
+   "segment": [
+    0.25,
+    2.1
+   ],
+   "highpass": 100,
+   "squeeze": 8
+  },
+  {
    "candidate": "gazelle/20.mp3",
    "segment": [
     0,
@@ -25,15 +34,6 @@
     3.6
    ],
    "highpass": 150,
-   "squeeze": 8
-  },
-  {
-   "candidate": "gazelle/13.mp3",
-   "segment": [
-    0.25,
-    2.1
-   ],
-   "highpass": 100,
    "squeeze": 8
   }
  ]

@@ -226,20 +226,20 @@
  },
  "gazelle": {
   "kind": "voice",
-  "prompt": "Young antelope bleating loudly, short nasal calls, meh, meh, wildlife documentary recording, close",
-  "model": "eleven_text_to_sound_v3",
-  "task": "8baaa174-3e8d-4d87-888d-98121eecd121",
+  "prompt": "Dorcas gazelle alarm call: short nasal quacking grunts, a bit like a duck but deeper and softer, small desert antelope, three calls with pauses, close and clear, no birds",
+  "model": "eleven_text_to_sound_v2",
+  "task": "3fbf3943-900d-4d7c-8d7c-487c09c16cea",
   "segment": [
-   0,
-   2.9
+   0.25,
+   2.1
   ],
-  "highpass": 60,
+  "highpass": 100,
   "replaces": null,
-  "check": "place among 153: real recordings 17, name 5, second model 20; heard as Bleat 0.85; Sheep 0.81; Animal 0.19. The owner listened to gazelle/02, 04, 10 and 12 on 2026-12-23 and wanted none of them; not listened to yet",
-  "seconds": 2.9,
-  "gain_db": 23.4,
+  "check": "place among 153: real recordings 10, name 17, second model 83; heard as Quack 0.24; Duck 0.08; Speech 0.07. The owner rejected gazelle/02, 04, 10 and 12 and chose this one by ear on 2026-12-23",
+  "seconds": 2.1,
+  "gain_db": -1.9,
   "lufs": -17.0,
-  "peak_db": -1.5
+  "peak_db": -3.8
  },
  "hamster": {
   "kind": "voice",
