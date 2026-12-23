@@ -18,6 +18,7 @@ Bu metin hukuki danışmanlık yerine geçmez.
 | Kullanım bilgisi | `lib/services/analytics_service.dart` | [Otomatik olaylar](https://support.google.com/analytics/answer/9234069) |
 | Satın alma bilgisi (ürün, fiyat) | `lib/providers/purchase_provider.dart` | Analytics veri bildirimi, "In-app purchases" |
 | Çökme raporları | `lib/main.dart`, `_initFirebase` | Firebase veri bildirimi, "Crashlytics" |
+| Tanılama bilgisi: çökme kayıtları, açılış süresi, donma sıklığı, enerji kullanımı | `play-services-ads` 24.1.0 | AdMob veri bildirimi, "Diagnostic information" |
 | Reklam istekleri çocuklara yönelik, en çok G | `AdService.childDirectedConfiguration` | [AdMob hedefleme](https://developers.google.com/admob/android/targeting) |
 | Analytics reklam kimliğini almaz, reklam kişiselleştirmez | Manifest: `google_analytics_adid_collection_enabled`, `google_analytics_default_allow_ad_personalization_signals` | [Veri toplama ayarları](https://firebase.google.com/docs/analytics/android/configure-data-collection) |
 | Satın almadan sonra reklam yüklenmez | `AdService.ensureAdsEnabled` | |
