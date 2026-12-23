@@ -87,15 +87,11 @@
   "check": "place among 153: real recordings 49, name 6, second model 12; heard as Tearing 0.25; Scissors 0.07; Inside, small room 0.06"
  },
  "rhinoceros_beetle": {
-  "candidate": "rhinoceros_beetle/09.mp3",
-  "segment": [
-   0.3,
-   3.0
-  ],
-  "highpass": 100,
-  "squeeze": 12,
+  "candidate": "rhinoceros_beetle/08.mp3",
+  "highpass": 30,
+  "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 5, name 38, second model 105; heard as Scissors 0.11; Squeak 0.07; Sound effect 0.06. The owner listened to rhinoceros_beetle/02.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 1, name 55, second model 28; heard as Zipper (clothing) 0.47; Fart 0.13; Sound effect 0.04. The owner rejected rhinoceros_beetle/02.mp3 and chose this one by ear on 2026-12-23"
  },
  "praying_mantis": {
   "candidate": "praying_mantis/02.mp3",
@@ -111,7 +107,7 @@
   "highpass": 60,
   "squeeze": 12,
   "kind": "movement",
-  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner listened to centipede/02.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner rejected centipede/02.mp3 and chose this one by ear on 2026-12-23"
  },
  "llama": {
   "candidate": "llama/07.mp3",
@@ -119,15 +115,15 @@
   "check": "place among 153: real recordings 4, name 42, second model 44; heard as Snicker 0.38; Giggle 0.20; Laughter 0.17"
  },
  "gazelle": {
-  "candidate": "gazelle/10.mp3",
+  "candidate": "gazelle/20.mp3",
   "segment": [
-   0.1,
-   3.9
+   0,
+   2.9
   ],
   "highpass": 60,
   "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 1, name 25, second model 33; heard as Snort 0.26; Gasp 0.16; Sneeze 0.05. The owner listened to gazelle/02.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 17, name 5, second model 20; heard as Bleat 0.85; Sheep 0.81; Animal 0.19. The owner listened to gazelle/02, 04, 10 and 12 on 2026-12-23 and wanted none of them; not listened to yet"
  },
  "skunk": {
   "candidate": "skunk/04.mp3",
@@ -149,15 +145,15 @@
   "check": "place among 153: real recordings 1, name 3, second model 13; heard as Sound effect 0.15; Quack 0.14; Animal 0.12"
  },
  "leopard": {
-  "candidate": "leopard/05.mp3",
+  "candidate": "leopard/03.mp3",
   "segment": [
-   0.3,
-   4.0
+   0,
+   3.1
   ],
-  "highpass": 80,
-  "squeeze": 10,
+  "highpass": 120,
+  "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 11, name 2, second model 4; heard as Roar 0.82; Roaring cats (lions, tigers) 0.12; Sound effect 0.07. The owner listened to leopard/01.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 29, name 2, second model 10; heard as Roar 0.64; Sound effect 0.24; Animal 0.19. The owner rejected leopard/01.mp3 and chose this one by ear on 2026-12-23"
  },
  "snow_leopard": {
   "candidate": "snow_leopard/02.mp3",
@@ -177,7 +173,7 @@
   "highpass": 250,
   "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner listened to mandrill/03.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner rejected mandrill/03.mp3 and chose this one by ear on 2026-12-23"
  },
  "buffalo": {
   "candidate": "buffalo/01.mp3",
@@ -185,11 +181,11 @@
   "check": "place among 153: real recordings 8, name 4, second model 2; heard as Livestock, farm animals, working animals 0.95; Cattle, bovinae 0.94; Moo 0.94"
  },
  "orangutan": {
-  "candidate": "orangutan/15.mp3",
-  "highpass": 80,
+  "candidate": "orangutan/14.mp3",
+  "highpass": 30,
   "squeeze": 6,
   "kind": "voice",
-  "check": "place among 153: real recordings 41, name 18, second model 71; heard as Groan 0.35; Grunt 0.26; Sound effect 0.10. The owner listened to orangutan/05.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 93, name 57, second model 101; heard as Whistle 0.08; Screaming 0.05; Bird 0.04. The owner rejected orangutan/05.mp3 and chose this one by ear on 2026-12-23"
  },
  "tapir": {
   "candidate": "tapir/09.mp3",
@@ -200,7 +196,7 @@
   "highpass": 30,
   "squeeze": 6,
   "kind": "voice",
-  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner listened to tapir/02.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner rejected tapir/02.mp3 and chose this one by ear on 2026-12-23"
  },
  "ibex": {
   "candidate": "ibex/01.mp3",
@@ -244,7 +240,7 @@
   "highpass": 30,
   "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner listened to tarsier/05.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner rejected tarsier/05.mp3 and chose this one by ear on 2026-12-23"
  },
  "coati": {
   "candidate": "coati/12.mp3",
@@ -255,7 +251,7 @@
   "highpass": 30,
   "squeeze": 10,
   "kind": "voice",
-  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner listened to coati/05.mp3 on 2026-12-23 and asked for another sound"
+  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner rejected coati/05.mp3 and chose this one by ear on 2026-12-23"
  },
  "african_wild_dog": {
   "candidate": "african_wild_dog/01.mp3",

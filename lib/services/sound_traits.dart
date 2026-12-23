@@ -76,7 +76,7 @@ const List<Set<String>> soundAlikeGroups = [
     'fennec_fox',
     'african_wild_dog',
   },
-  {'sheep', 'goat', 'ibex'},
+  {'sheep', 'goat', 'ibex', 'gazelle'},
   {'cow', 'buffalo', 'bison', 'musk_ox'},
   {'pig', 'wild_boar', 'reindeer'},
   {'dog', 'wild_boar'},

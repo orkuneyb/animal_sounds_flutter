@@ -2397,35 +2397,35 @@
  {
   "animal": "gazelle",
   "file": "assets/animal_sounds/gazelle.mp3",
-  "seconds": 3.9,
+  "seconds": 2.9,
   "references": 6,
-  "ref_rank": 1,
-  "ref_similarity": 0.518,
+  "ref_rank": 17,
+  "ref_similarity": 0.316,
   "ref_nearest": [
-   "gazelle",
-   "fox",
-   "puma"
+   "penguin",
+   "goat",
+   "cat"
   ],
-  "text_rank": 25,
+  "text_rank": 5,
   "text_best": [
-   "snow_leopard",
-   "opossum",
-   "leopard"
+   "goat",
+   "sheep",
+   "penguin"
   ],
-  "clap_rank": 33,
+  "clap_rank": 20,
   "clap_best": [
-   "musk_ox",
-   "elephant",
-   "polar_bear"
+   "sheep",
+   "goat",
+   "meerkat"
   ],
   "heard": [
-   "Snort 0.26",
-   "Gasp 0.16",
-   "Sneeze 0.05",
-   "Breathing 0.05"
+   "Bleat 0.85",
+   "Sheep 0.81",
+   "Animal 0.19",
+   "Goat 0.10"
   ],
-  "speech": 0.01,
-  "music": 0.0,
+  "speech": 0.03,
+  "music": 0.01,
   "baseline_ref_rank": [
    1,
    5,
@@ -3576,35 +3576,35 @@
  {
   "animal": "leopard",
   "file": "assets/animal_sounds/leopard.mp3",
-  "seconds": 4.0,
+  "seconds": 3.1,
   "references": 6,
-  "ref_rank": 11,
-  "ref_similarity": 0.516,
+  "ref_rank": 29,
+  "ref_similarity": 0.348,
   "ref_nearest": [
-   "bison",
    "lion",
+   "crocodile",
    "tiger"
   ],
   "text_rank": 2,
   "text_best": [
-   "lion",
+   "snow_leopard",
    "leopard",
-   "snow_leopard"
+   "raccoon"
   ],
-  "clap_rank": 4,
+  "clap_rank": 10,
   "clap_best": [
    "lion",
-   "tiger",
-   "wild_boar"
+   "wild_boar",
+   "bear"
   ],
   "heard": [
-   "Roar 0.82",
-   "Roaring cats (lions, tigers) 0.12",
-   "Sound effect 0.07",
-   "Animal 0.06"
+   "Roar 0.64",
+   "Sound effect 0.24",
+   "Animal 0.19",
+   "Roaring cats (lions, tigers) 0.09"
   ],
   "speech": 0.01,
-  "music": 0.01,
+  "music": 0.0,
   "baseline_ref_rank": [
    5,
    11,
@@ -4263,32 +4263,32 @@
  {
   "animal": "orangutan",
   "file": "assets/animal_sounds/orangutan.mp3",
-  "seconds": 4.48,
+  "seconds": 4.0,
   "references": 5,
-  "ref_rank": 41,
-  "ref_similarity": 0.239,
+  "ref_rank": 93,
+  "ref_similarity": 0.218,
   "ref_nearest": [
    "whale",
-   "hyena",
-   "penguin"
+   "porcupine",
+   "dolphin"
   ],
-  "text_rank": 18,
+  "text_rank": 57,
   "text_best": [
-   "whale",
-   "sand_cat",
-   "cat"
+   "hyena",
+   "dog",
+   "dingo"
   ],
-  "clap_rank": 71,
+  "clap_rank": 101,
   "clap_best": [
-   "donkey",
-   "wolf",
-   "musk_ox"
+   "koala",
+   "hyena",
+   "chimpanzee"
   ],
   "heard": [
-   "Groan 0.35",
-   "Grunt 0.26",
-   "Sound effect 0.10",
-   "Roar 0.10"
+   "Whistle 0.08",
+   "Screaming 0.05",
+   "Bird 0.04",
+   "Sound effect 0.04"
   ],
   "speech": 0.01,
   "music": 0.0,
@@ -5400,35 +5400,35 @@
  {
   "animal": "rhinoceros_beetle",
   "file": "assets/animal_sounds/rhinoceros_beetle.mp3",
-  "seconds": 3.0,
+  "seconds": 4.0,
   "references": 6,
-  "ref_rank": 5,
-  "ref_similarity": 0.398,
+  "ref_rank": 1,
+  "ref_similarity": 0.567,
   "ref_nearest": [
-   "opossum",
-   "cicada",
-   "baboon"
+   "rhinoceros_beetle",
+   "skunk",
+   "snake"
   ],
-  "text_rank": 38,
+  "text_rank": 55,
   "text_best": [
-   "squirrel",
-   "cicada",
-   "coati"
+   "snake",
+   "stag_beetle",
+   "squirrel"
   ],
-  "clap_rank": 105,
+  "clap_rank": 28,
   "clap_best": [
-   "armadillo",
-   "otter",
-   "tortoise"
+   "dragonfly",
+   "sand_cat",
+   "clownfish"
   ],
   "heard": [
-   "Scissors 0.11",
-   "Squeak 0.07",
-   "Sound effect 0.06",
-   "Rattle 0.03"
+   "Zipper (clothing) 0.47",
+   "Fart 0.13",
+   "Sound effect 0.04",
+   "Buzz 0.04"
   ],
-  "speech": 0.01,
-  "music": 0.02,
+  "speech": 0.02,
+  "music": 0.01,
   "baseline_ref_rank": [
    6,
    8,

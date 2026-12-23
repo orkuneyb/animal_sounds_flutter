@@ -308,5 +308,53 @@
   "status": "good",
   "note": "",
   "decided": "2026-12-23T10:03:21"
+ },
+ "centipede": {
+  "status": "good",
+  "note": "",
+  "pick": "centipede/08.mp3",
+  "decided": "2026-12-23T12:15:28"
+ },
+ "orangutan": {
+  "status": "good",
+  "note": "",
+  "pick": "orangutan/14.mp3",
+  "decided": "2026-12-23T12:15:44"
+ },
+ "tapir": {
+  "status": "good",
+  "note": "",
+  "pick": "tapir/09.mp3",
+  "decided": "2026-12-23T12:16:02"
+ },
+ "rhinoceros_beetle": {
+  "status": "good",
+  "note": "",
+  "pick": "rhinoceros_beetle/08.mp3",
+  "decided": "2026-12-23T12:16:12"
+ },
+ "coati": {
+  "status": "good",
+  "note": "",
+  "pick": "coati/12.mp3",
+  "decided": "2026-12-23T12:18:08"
+ },
+ "leopard": {
+  "status": "good",
+  "note": "",
+  "pick": "leopard/03.mp3",
+  "decided": "2026-12-23T12:18:23"
+ },
+ "mandrill": {
+  "status": "good",
+  "note": "",
+  "pick": "mandrill/10.mp3",
+  "decided": "2026-12-23T12:18:32"
+ },
+ "tarsier": {
+  "status": "good",
+  "note": "",
+  "pick": "tarsier/08.mp3",
+  "decided": "2026-12-23T12:18:44"
  }
 }

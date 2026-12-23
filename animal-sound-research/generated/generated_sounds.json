@@ -111,7 +111,7 @@
   "segment": null,
   "highpass": 60,
   "replaces": null,
-  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner listened to centipede/02.mp3 on 2026-12-23 and asked for another sound",
+  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner rejected centipede/02.mp3 and chose this one by ear on 2026-12-23",
   "seconds": 4.0,
   "gain_db": 15.4,
   "lufs": -17.8,
@@ -170,7 +170,7 @@
   ],
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner listened to coati/05.mp3 on 2026-12-23 and asked for another sound",
+  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner rejected coati/05.mp3 and chose this one by ear on 2026-12-23",
   "seconds": 3.8,
   "gain_db": 1.7,
   "lufs": -17.2,
@@ -226,20 +226,20 @@
  },
  "gazelle": {
   "kind": "voice",
-  "prompt": "Antelope ram snorting: rhythmic nasal snorts and short grunts of an impala, close, clean wildlife recording",
+  "prompt": "Young antelope bleating loudly, short nasal calls, meh, meh, wildlife documentary recording, close",
   "model": "eleven_text_to_sound_v3",
-  "task": "11a21c46-2811-4310-9e78-100a32bff36b",
+  "task": "8baaa174-3e8d-4d87-888d-98121eecd121",
   "segment": [
-   0.1,
-   3.9
+   0,
+   2.9
   ],
   "highpass": 60,
   "replaces": null,
-  "check": "place among 153: real recordings 1, name 25, second model 33; heard as Snort 0.26; Gasp 0.16; Sneeze 0.05. The owner listened to gazelle/02.mp3 on 2026-12-23 and asked for another sound",
-  "seconds": 3.9,
-  "gain_db": 17.3,
-  "lufs": -17.6,
-  "peak_db": -1.3
+  "check": "place among 153: real recordings 17, name 5, second model 20; heard as Bleat 0.85; Sheep 0.81; Animal 0.19. The owner listened to gazelle/02, 04, 10 and 12 on 2026-12-23 and wanted none of them; not listened to yet",
+  "seconds": 2.9,
+  "gain_db": 23.4,
+  "lufs": -17.0,
+  "peak_db": -1.5
  },
  "hamster": {
   "kind": "voice",
@@ -339,19 +339,19 @@
  },
  "leopard": {
   "kind": "voice",
-  "prompt": "Leopard roar: rough rasping saw-like roars of a leopard, close, clean wildlife recording",
-  "model": "eleven_text_to_sound_v3",
-  "task": "6bb1a9bd-4b13-4751-8b3e-249556584bac",
+  "prompt": "Leopard growling: low rumbling throaty growl of a big cat that rises into a short snarling roar, close-up, natural, no music, no voices",
+  "model": "eleven_text_to_sound_v2",
+  "task": "faf4f7a3-de4e-4878-a02e-db542977d580",
   "segment": [
-   0.3,
-   4.0
+   0,
+   3.1
   ],
-  "highpass": 80,
+  "highpass": 120,
   "replaces": null,
-  "check": "place among 153: real recordings 11, name 2, second model 4; heard as Roar 0.82; Roaring cats (lions, tigers) 0.12; Sound effect 0.07. The owner listened to leopard/01.mp3 on 2026-12-23 and asked for another sound",
-  "seconds": 4.0,
-  "gain_db": 3.7,
-  "lufs": -17.3,
+  "check": "place among 153: real recordings 29, name 2, second model 10; heard as Roar 0.64; Sound effect 0.24; Animal 0.19. The owner rejected leopard/01.mp3 and chose this one by ear on 2026-12-23",
+  "seconds": 3.1,
+  "gain_db": 3.0,
+  "lufs": -17.0,
   "peak_db": -1.4
  },
  "lion": {
@@ -410,7 +410,7 @@
   ],
   "highpass": 250,
   "replaces": null,
-  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner listened to mandrill/03.mp3 on 2026-12-23 and asked for another sound",
+  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner rejected mandrill/03.mp3 and chose this one by ear on 2026-12-23",
   "seconds": 3.8,
   "gain_db": -3.7,
   "lufs": -17.0,
@@ -480,17 +480,17 @@
  },
  "orangutan": {
   "kind": "voice",
-  "prompt": "Big friendly ape voice: ooh-ooh-ooh, aah, ooh-ooh, deep orangutan calls with short grunts between them, close, clean, rainforest, no lion, no cow, no people",
+  "prompt": "Young orangutan calling: soft whimpering ape hoots, hoo-hoo-hoo, rising to a squealing cry, playful ape voice, close, clean, no birds, no music, no people",
   "model": "eleven_text_to_sound_v2",
-  "task": "fc1fa727-72fc-4848-b856-2cbdc302f669",
+  "task": "23ce74bc-fdf5-4fb1-97c5-5586ae40e1e8",
   "segment": null,
-  "highpass": 80,
+  "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 41, name 18, second model 71; heard as Groan 0.35; Grunt 0.26; Sound effect 0.10. The owner listened to orangutan/05.mp3 on 2026-12-23 and asked for another sound",
-  "seconds": 4.48,
-  "gain_db": -5.6,
+  "check": "place among 153: real recordings 93, name 57, second model 101; heard as Whistle 0.08; Screaming 0.05; Bird 0.04. The owner rejected orangutan/05.mp3 and chose this one by ear on 2026-12-23",
+  "seconds": 4.0,
+  "gain_db": 1.8,
   "lufs": -16.9,
-  "peak_db": -3.1
+  "peak_db": -4.7
  },
  "ostrich": {
   "kind": "voice",
@@ -587,20 +587,17 @@
  },
  "rhinoceros_beetle": {
   "kind": "voice",
-  "prompt": "Beetle stridulation: raspy chirping squeaks in rhythmic groups, loud, close, clean",
-  "model": "eleven_text_to_sound_v3",
-  "task": "d238c142-79f6-40df-921b-0701ab6ec32a",
-  "segment": [
-   0.3,
-   3.0
-  ],
-  "highpass": 100,
+  "prompt": "Dry raspy scraping in fast short strokes like a tiny washboard, six strokes, pause, six strokes, pause, six strokes, beetle stridulation, crisp, close, silent background",
+  "model": "eleven_text_to_sound_v2",
+  "task": "ce5b888a-a194-4353-a768-c05ddac4cd7c",
+  "segment": null,
+  "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 5, name 38, second model 105; heard as Scissors 0.11; Squeak 0.07; Sound effect 0.06. The owner listened to rhinoceros_beetle/02.mp3 on 2026-12-23 and asked for another sound",
-  "seconds": 3.0,
-  "gain_db": 6.5,
-  "lufs": -19.1,
-  "peak_db": -0.6
+  "check": "place among 153: real recordings 1, name 55, second model 28; heard as Zipper (clothing) 0.47; Fart 0.13; Sound effect 0.04. The owner rejected rhinoceros_beetle/02.mp3 and chose this one by ear on 2026-12-23",
+  "seconds": 4.0,
+  "gain_db": 5.4,
+  "lufs": -18.6,
+  "peak_db": -1.1
  },
  "salamander": {
   "kind": "movement",
@@ -793,7 +790,7 @@
   ],
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner listened to tapir/02.mp3 on 2026-12-23 and asked for another sound",
+  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner rejected tapir/02.mp3 and chose this one by ear on 2026-12-23",
   "seconds": 2.7,
   "gain_db": -9.4,
   "lufs": -17.0,
@@ -821,7 +818,7 @@
   "segment": null,
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner listened to tarsier/05.mp3 on 2026-12-23 and asked for another sound",
+  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner rejected tarsier/05.mp3 and chose this one by ear on 2026-12-23",
   "seconds": 4.0,
   "gain_db": 1.3,
   "lufs": -17.1,

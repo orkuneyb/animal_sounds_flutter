@@ -5,7 +5,7 @@
 - 153 hayvanın hepsinde ses var. Öncesinde 106 hayvanda vardı.
 - 97 ses gerçek kayıt, 56 ses OpenSpeaker (ElevenLabs) ile üretildi.
 - Üretilenlerin 46 tanesi yeni, 10 tanesi yanlış, anlaşılmaz veya telefonda duyulmayan eski kaydın yerine geçti.
-- Uygulama sahibi 56 yapay sesin hepsini ve 15 kaydı dinledi: 62'si beğenildi, 9 yapay ses yeniden üretildi. **Bu 9 yeni sesi henüz kimse dinlemedi.**
+- Uygulama sahibi 56 yapay sesin hepsini ve 15 kaydı dinledi, 9 yapay sesi beğenmedi. Yeniden üretilenlerden 8'ini kulakla seçti. **Ceylanın son sesini henüz kimse dinlemedi.**
 - Aşağıdaki sayılar ölçümdür, kanıt değildir.
 
 ## Nasıl ölçüldü
@@ -22,9 +22,9 @@ Modeller yaygın hayvanları iyi, nadir hayvanları kötü tanır. Gerçek kayı
 |---|---|---|---|
 | Değiştirilen 10 ses, önce | 57 | 48 | 22 |
 | Değiştirilen 10 ses, sonra | 2,5 | 2 | 9,5 |
-| Yeni eklenen 47 ses | 7 | 31 | 33 |
+| Yeni eklenen 47 ses | 8 | 34 | 28 |
 | Bütün uygulama, önce (106) | 2 | 3,5 | 6,5 |
-| Bütün uygulama, sonra (153) | 4 | 6 | 14 |
+| Bütün uygulama, sonra (153) | 4 | 5 | 14 |
 
 En az bir ölçümde ilk 10'a giren ses: 126 / 153.
 Bütün uygulamanın ortancası, eklenen 47 hayvan çoğunlukla zor tanınan türler olduğu için yükseldi.
@@ -57,21 +57,24 @@ Su samuru (Motion_S, Freesound 221761, CC BY 4.0) gerçek kayıttır. Kasım ay�
 ## Dinlendikten sonra yeniden üretilenler
 
 Uygulama sahibi 23.12.2026'da bu 9 sesi beğenmedi. Mandril için notu: "bu köpek sesi".
-Her biri için 4–9, toplam 62 yeni aday üretildi. En iyi 3 (orangutanda 4) aday dinleme sayfasında duruyor.
+Her biri için 4–9, toplam 62 yeni aday üretildi. En iyi 3 (orangutanda 4) aday dinleme sayfasına kondu, uygulama sahibi aralarından seçti.
+Gergedan böceği, leopar ve orangutanda ölçümün önerdiği değil, başka bir aday seçildi.
+Ceylanda hiçbiri beğenilmedi; 13 aday daha üretildi. Öncekilerin çoğu burun püskürtmesiydi, yenisi melemeye yakın.
 
 | Hayvan | Beğenilmeyen (kayıt/ad/ikinci) | Yeni |
 |---|---|---|
 | Çıyan | –/52/122 | –/29/42 |
 | Koati | 34/6/1 | 31/17/7 |
-| Ceylan | 33/101/8 | 1/25/33 |
-| Leopar | 7/12/14 | 11/2/4 |
+| Ceylan | 33/101/8, sonra 1/25/33 | 17/5/20 |
+| Leopar | 7/12/14 | 29/2/10 |
 | Mandril | 13/11/151 | 8/62/124 |
-| Orangutan | 70/47/4 | 41/18/71 |
-| Gergedan böceği | 7/34/22 | 5/38/105 |
+| Orangutan | 70/47/4 | 93/57/101 |
+| Gergedan böceği | 7/34/22 | 1/55/28 |
 | Tapir | 6/16/152 | 14/82/152 |
 | Tarsiyer | 39/51/150 | 1/48/148 |
 
-Tapir, Koati ve Orangutan ölçümde açıkça daha iyi değil; yalnızca farklı.
+Tapir ve koati ölçümde açıkça daha iyi değil. Orangutanın seçilen sesi ölçümde eskisinden zayıf; kulakla seçildiği için kondu.
+Ceylanın yeni sesini sınıflandırıcı koyun melemesi olarak duyuyor. Bu yüzden ses oyunlarında koyun, keçi ve dağ keçisiyle yan yana sorulmaz.
 
 ## Aynı kalan, düzeltilen kayıtlar
 
@@ -135,7 +138,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Bukalemun | 124 | 92 | 97 | üretildi |
 | Bülbül | 1 | 1 | 1 | kayıt |
 | Bıldırcın | 1 | 1 | 52 | kayıt |
-| Ceylan | 1 | 25 | 33 | üretildi |
+| Ceylan | 17 | 5 | 20 | üretildi |
 | Cırcır Böceği | 1 | 1 | 1 | kayıt |
 | Dağ keçisi | 5 | 6 | 129 | üretildi |
 | Deniz kaplumbağası | 4 | 38 | 40 | üretildi (hareket) |
@@ -154,7 +157,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Flamingo | 11 | 2 | 5 | kayıt |
 | Fok | 21 | 18 | 57 | kayıt |
 | Gergedan | 100 | 3 | 1 | kayıt |
-| Gergedan böceği | 5 | 38 | 105 | üretildi |
+| Gergedan böceği | 1 | 55 | 28 | üretildi |
 | Geyik | 1 | 1 | 27 | kayıt |
 | Geyik böceği | 6 | 4 | 15 | üretildi (hareket) |
 | Gibon | 5 | 11 | 46 | kayıt |
@@ -199,7 +202,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Kızıl panda | – | 47 | 34 | kayıt |
 | Lama | 4 | 38 | 54 | üretildi |
 | Lemur | 2 | 77 | 126 | kayıt |
-| Leopar | 11 | 2 | 4 | üretildi |
+| Leopar | 29 | 2 | 10 | üretildi |
 | Leylek | 1 | 1 | 25 | kayıt |
 | Mandril | 8 | 62 | 124 | üretildi |
 | Martı | 1 | 1 | 3 | kayıt |
@@ -212,7 +215,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Okapi | – | 128 | 105 | üretildi |
 | Oklu kirpi | 85 | 103 | 131 | kayıt |
 | Opossum | 26 | 14 | 106 | kayıt |
-| Orangutan | 41 | 18 | 71 | üretildi |
+| Orangutan | 93 | 57 | 101 | üretildi |
 | Palyaço balığı | – | 31 | 2 | üretildi |
 | Panda | – | 20 | 44 | kayıt |
 | Papağan | 1 | 1 | 7 | kayıt |
