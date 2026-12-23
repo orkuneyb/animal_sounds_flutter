@@ -34,6 +34,7 @@ void main() {
     service.parentDashboardOpened();
     service.reviewPrompted(automatic: false);
     service.shareTapped();
+    service.moreAppsTapped('animal_match');
     service.removeAdsOfferShown('profile');
     service.removeAdsPurchaseStarted();
     service.removeAdsPurchased();
@@ -54,6 +55,7 @@ void main() {
       'parent_dashboard_opened',
       'review_prompted',
       'share_tapped',
+      'more_apps_tapped',
       'remove_ads_offer_shown',
       'remove_ads_purchase_started',
       'remove_ads_purchased',

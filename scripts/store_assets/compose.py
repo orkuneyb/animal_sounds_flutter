@@ -4,6 +4,7 @@ Usage (from the project root, after capture_test.dart has run for a locale):
     python scripts/store_assets/compose.py            all locales with captures
     python scripts/store_assets/compose.py tr-TR      just these
     python scripts/store_assets/compose.py --shot 2   just this picture, in every locale
+    python scripts/store_assets/compose.py --feature  just the feature graphic, in every locale
 
 Reads  build/store_assets/raw/<locale>/*.png and scripts/store_assets/copy.json
 Writes docs/store-assets/<locale>/phone_NN.png          (1080x1920)
@@ -109,6 +110,9 @@ def feature_html(locale: str, copy: dict) -> str:
         for name, left, top, height in PARADE)
     longest = max(len(word) for word in copy["title"].split())
     size = 50 if longest > 9 else 72 if len(copy["title"]) <= 14 else 58
+    # The ribbon goes next to the badge, on the side the text leaves free, so
+    # that it covers neither an animal nor a word.
+    ribbon = "left:92px;top:316px" if direction(locale) == "rtl" else "left:372px;top:332px"
     return f"""<!doctype html><html dir="{direction(locale)}"><head><meta charset="utf-8"><style>
 {font_css()}
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -126,7 +130,7 @@ body{{font-family:{FAMILY};background:linear-gradient(120deg,#FF7A45 0%,#FFA64D 
 .badge{{font-weight:900;font-size:30px;margin-top:18px;color:#fff;background:#E8463C;padding:8px 24px;
   border-radius:999px;box-shadow:0 7px 0 rgba(0,0,0,.14);white-space:nowrap}}
 .a{{position:absolute;filter:drop-shadow(0 14px 14px rgba(90,42,12,.28))}}
-.new{{position:absolute;right:26px;top:22px;width:150px;height:150px;border-radius:50%;background:#7B5CFA;
+.new{{position:absolute;{ribbon};width:150px;height:150px;border-radius:50%;background:#7B5CFA;
   color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;
   font-size:{30 if len(copy['ribbon']) <= 9 else 24}px;line-height:1.05;transform:rotate(10deg);
   box-shadow:0 10px 0 rgba(0,0,0,.14);border:6px solid #fff;padding:10px}}
@@ -175,6 +179,9 @@ def main() -> int:
         print("Chrome or Edge not found", file=sys.stderr)
         return 1
     args = sys.argv[1:]
+    feature_only = "--feature" in args
+    if feature_only:
+        args.remove("--feature")
     only = None
     if "--shot" in args:
         at = args.index("--shot")
@@ -187,7 +194,7 @@ def main() -> int:
             print("skip", locale, "(no captures)")
             continue
         for i, (shot, lines) in enumerate(zip(SHOTS, copy["shots"]), start=1):
-            if only not in (None, i):
+            if feature_only or only not in (None, i):
                 continue
             name, top, bottom, accent, stickers = shot
             # The sound screen keeps its play button at the bottom, so that

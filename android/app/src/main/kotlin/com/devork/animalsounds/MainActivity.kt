@@ -1,8 +1,11 @@
 package com.devork.animalsounds
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaRecorder
+import android.net.Uri
 import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -12,12 +15,20 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.devork.animalsounds/recorder"
+    private val LINKS_CHANNEL = "com.devork.animalsounds/links"
     private val PERMISSION_REQUEST_CODE = 200
     private var mediaRecorder: MediaRecorder? = null
     private var pendingResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LINKS_CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "open" -> result.success(openLink(call.argument<String>("url")))
+                else -> result.notImplemented()
+            }
+        }
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
@@ -92,6 +103,23 @@ class MainActivity : FlutterActivity() {
                 }
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    /**
+     * Opens a web or store address in another app. False if there is none, as
+     * on a device without a browser.
+     */
+    private fun openLink(url: String?): Boolean {
+        val uri = Uri.parse(url ?: return false)
+        if (uri.scheme != "https" && uri.scheme != "market") return false
+        return try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+            true
+        } catch (e: ActivityNotFoundException) {
+            false
+        } catch (e: SecurityException) {
+            false
         }
     }
 

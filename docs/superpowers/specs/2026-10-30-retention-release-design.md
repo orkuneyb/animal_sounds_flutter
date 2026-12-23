@@ -68,6 +68,7 @@ no-op. Events and parameters:
 | `parent_dashboard_opened` | — | after the parent gate passes |
 | `review_prompted` | `automatic` (bool) | `ReviewService` |
 | `share_tapped` | — | parent dashboard |
+| `more_apps_tapped` | `app` | parent dashboard, since 1.7.1 |
 
 Firebase's automatic `first_open`, `app_remove` and `session_start` events
 give the funnel without extra code.

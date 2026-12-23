@@ -8,7 +8,7 @@ English (en-US)
 ================================================================================
 
 TITLE:
-Animal Sounds
+Animal Sounds for Kids: Learn
 
 SHORT DESCRIPTION:
 153 animals in 3D: animal sounds, fun facts, quizzes, games and colouring!
@@ -54,7 +54,7 @@ Türkçe (tr-TR)
 ================================================================================
 
 TITLE:
-Hayvan Sesleri
+Hayvan Sesleri: Çocuk Oyunu
 
 SHORT DESCRIPTION:
 3D çizimli 153 hayvan: hayvan sesleri, bilgiler, quiz, oyun ve boyama!
@@ -100,7 +100,7 @@ Hayvan Sesleri'ni indirin, çocuğunuz hayvanları sevsin!
 ================================================================================
 
 TITLE:
-Звуки животных
+Звуки животных для малышей
 
 SHORT DESCRIPTION:
 153 животных в 3D: голоса зверей, факты, викторины, игры и раскраски!
@@ -146,7 +146,7 @@ Português – Brasil (pt-BR)
 ================================================================================
 
 TITLE:
-Sons de Animais
+Sons de Animais para Crianças
 
 SHORT DESCRIPTION:
 153 animais em 3D: sons de animais, curiosidades, quizzes, jogos e pintura!
@@ -192,7 +192,7 @@ Baixe Sons de Animais e veja seu filho se apaixonar pelos animais!
 ================================================================================
 
 TITLE:
-जानवरों की आवाज़ें
+जानवरों की आवाज़ें: क्विज़
 
 SHORT DESCRIPTION:
 3D में 153 जानवर: जानवरों की आवाज़ें, रोचक बातें, क्विज़, खेल और रंग भरना!
@@ -238,7 +238,7 @@ Español (es-ES)
 ================================================================================
 
 TITLE:
-Sonidos de Animales
+Sonidos de Animales para Niños
 
 SHORT DESCRIPTION:
 153 animales en 3D: sonidos de animales, curiosidades, quizzes, juegos y pintura
@@ -284,7 +284,7 @@ PARA LOS PADRES
 ================================================================================
 
 TITLE:
-أصوات الحيوانات
+أصوات الحيوانات للأطفال
 
 SHORT DESCRIPTION:
 153 حيوانًا ثلاثي الأبعاد: أصوات الحيوانات، معلومات، مسابقات، ألعاب وتلوين!
@@ -330,7 +330,7 @@ Deutsch (de-DE)
 ================================================================================
 
 TITLE:
-Tiergeräusche
+Tiergeräusche für Kinder
 
 SHORT DESCRIPTION:
 153 Tiere in 3D: Tierstimmen, Fakten, Quiz, Spiele und Ausmalen!

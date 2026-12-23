@@ -1,7 +1,7 @@
 {
     "app_name": "Sons de Animais",
     "parent_alert_title": "Informação Importante para os Pais",
-    "parent_alert_content": "Queridos Pais,\n\nEste aplicativo foi feito para crianças pequenas. Por favor, acompanhe o uso do seu filho.\n\nO aplicativo:\n- Pode conter anúncios adequados para crianças\n- Contém sons e imagens\n- Funciona offline; a internet é usada apenas para carregar anúncios\n\nUm breve lembrete diário ajuda a criar o hábito; você pode mudar o horário em Configurações.\n\nDesejamos um uso seguro e divertido!",
+    "parent_alert_content": "Queridos Pais,\n\nEste aplicativo foi feito para crianças pequenas. Por favor, acompanhe o uso do seu filho.\n\nO aplicativo:\n- Pode conter anúncios adequados para crianças\n- Contém sons e imagens\n- Funciona offline; a internet é usada para carregar anúncios, fazer a compra opcional e enviar estatísticas de uso e relatórios de falhas\n\nUm breve lembrete diário ajuda a criar o hábito; você pode mudar o horário em Configurações.\n\nDesejamos um uso seguro e divertido!",
     "parent_alert_button": "Eu Entendo",
     "reminder_offer_accept": "Ativar lembrete diário",
     "reminder_offer_decline": "Agora não",
@@ -111,6 +111,8 @@
     "app_info": "Informações do Aplicativo",
     "version": "Versão",
     "developer": "Desenvolvedor",
+    "privacy_policy": "Política de Privacidade",
+    "link_open_failed": "Não foi possível abrir a página. Endereço: {url}",
     "quiz": "Quiz",
     "quiz_result": {
         "completed": "Quiz Concluído!",
@@ -733,6 +735,9 @@
     "painting_save_error": "Não foi possível salvar a pintura",
     "clear_canvas_title": "Limpar Tela",
     "clear_canvas_message": "Tem certeza que quer apagar seu desenho?",
+    "leave_painting_title": "A pintura não foi salva!",
+    "keep_painting": "Continuar pintando",
+    "leave_painting": "Sair sem salvar",
     "back": "Voltar",
     "painting": "Pintura",
     "delete": "Apagar",
@@ -777,6 +782,10 @@
     "rate_app": "Avaliar o App",
     "share_app": "Compartilhar com Amigos",
     "share_text": "Meu filho adora aprender sons de animais com este app. Experimente: {url}",
+    "more_apps_title": "Nossos Outros Jogos",
+    "animal_match_name": "Pares de Bichos",
+    "animal_match_desc": "Jogo da memória com os mesmos animais 3D",
+    "more_apps_note": "Feito pela DevOrk, como este app. Abre o Google Play.",
     "dashboard_reset_confirm_title": "Redefinir Estatísticas",
     "dashboard_reset_confirm_message": "Todas as estatísticas de uso serão apagadas. Tem certeza?",
 

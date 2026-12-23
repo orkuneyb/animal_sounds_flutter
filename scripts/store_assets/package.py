@@ -3,8 +3,8 @@
 Usage (from the project root):
     python scripts/store_assets/package.py
 
-Reads scripts/store_assets/listing.json (short and full description per
-language), copy.json (app title), docs/release-notes/<version>.md,
+Reads scripts/store_assets/listing.json (title, short and full description
+per language), docs/release-notes/<version>.md,
 docs/store-assets/<locale>/, docs/icon/play_store_icon_512.png and the built
 bundle. Writes docs/play-store/<version>/ with one folder per language and
 rewrites store_listings.txt. Texts longer than Play allows stop the script.
@@ -26,7 +26,6 @@ LIMITS = {"title": 30, "short": 80, "full": 4000}
 
 def main() -> int:
     listing = json.loads((HERE / "listing.json").read_text(encoding="utf-8"))
-    copy = json.loads((HERE / "copy.json").read_text(encoding="utf-8"))
     version = re.search(r"^version:\s*([\d.]+)\+(\d+)", (ROOT / "pubspec.yaml").read_text(encoding="utf-8"), re.M)
     name, code = version.group(1), version.group(2)
     out = ROOT / "docs" / "play-store" / name
@@ -37,7 +36,8 @@ def main() -> int:
     problems, summary = [], []
     plain = ["=" * 80, "GOOGLE PLAY STORE LISTINGS", "=" * 80, ""]
     for locale, texts in listing.items():
-        title = copy[locale]["title"]
+        title = texts["title"]
+        print(f"{locale} title: {len(title)}/{LIMITS['title']}")
         for kind, text in (("title", title), ("short", texts["short"]), ("full", texts["full"])):
             if len(text) > LIMITS[kind]:
                 problems.append(f"{locale} {kind}: {len(text)} characters, limit {LIMITS[kind]}")
@@ -55,7 +55,7 @@ def main() -> int:
             shutil.copyfile(video, folder / "6-tanitim-videosu.mp4")
         else:
             problems.append(f"{locale}: promo video missing")
-        summary.append(f"| {NAMES[locale]} | {title} | {len(texts['short'])}/80 | {len(texts['full'])}/4000 |")
+        summary.append(f"| {NAMES[locale]} | {title} ({len(title)}/30) | {len(texts['short'])}/80 | {len(texts['full'])}/4000 |")
         plain += ["", "=" * 80, NAMES[locale], "=" * 80, "", "TITLE:", title, "", "SHORT DESCRIPTION:",
                   texts["short"], "", "FULL DESCRIPTION:", texts["full"], ""]
     if problems:

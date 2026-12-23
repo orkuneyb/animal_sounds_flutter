@@ -1,7 +1,7 @@
 {
     "app_name": "Animal Sounds",
     "parent_alert_title": "Important Information for Parents",
-    "parent_alert_content": "Dear Parents,\n\nThis application is designed for young children. Please supervise your child's usage.\n\nThe app:\n- May contain child-friendly ads\n- Contains sounds and images\n- Works offline; internet is only used to load ads\n\nA short daily reminder helps build the habit; you can change the time in Settings.\n\nWe wish you safe and fun usage!",
+    "parent_alert_content": "Dear Parents,\n\nThis application is designed for young children. Please supervise your child's usage.\n\nThe app:\n- May contain child-friendly ads\n- Contains sounds and images\n- Works offline; the internet is used to load ads, to make the optional purchase, and to send usage statistics and crash reports\n\nA short daily reminder helps build the habit; you can change the time in Settings.\n\nWe wish you safe and fun usage!",
     "parent_alert_button": "I Understand",
     "reminder_offer_accept": "Turn on daily reminder",
     "reminder_offer_decline": "Not now",
@@ -111,6 +111,8 @@
     "app_info": "App Information",
     "version": "Version",
     "developer": "Developer",
+    "privacy_policy": "Privacy Policy",
+    "link_open_failed": "The page could not be opened. Address: {url}",
     "quiz": "Quiz",
     "quiz_result": {
         "completed": "Quiz Completed!",
@@ -733,6 +735,9 @@
     "painting_save_error": "Could not save painting",
     "clear_canvas_title": "Clear Canvas",
     "clear_canvas_message": "Are you sure you want to clear your drawing?",
+    "leave_painting_title": "The painting is not saved!",
+    "keep_painting": "Keep painting",
+    "leave_painting": "Leave without saving",
     "back": "Back",
     "painting": "Painting",
     "delete": "Delete",
@@ -777,6 +782,10 @@
     "rate_app": "Rate the App",
     "share_app": "Share with Friends",
     "share_text": "My child loves learning animal sounds with this app. Try it: {url}",
+    "more_apps_title": "Our Other Games",
+    "animal_match_name": "Animal Match",
+    "animal_match_desc": "A memory game with the same 3D animals",
+    "more_apps_note": "Made by DevOrk, like this app. Opens Google Play.",
     "dashboard_reset_confirm_title": "Reset Statistics",
     "dashboard_reset_confirm_message": "All usage statistics will be deleted. Are you sure?",
 
