@@ -40,6 +40,18 @@ void main() {
       expect(adIdPermission!.group(0), contains('tools:node="remove"'));
     });
 
+    for (final name in ['AD_ID', 'ATTRIBUTION', 'TOPICS']) {
+      test('does not request the ad services permission for $name', () {
+        final permission = RegExp(
+          '<uses-permission[^>]*android\\.permission\\.ACCESS_ADSERVICES_$name"[^>]*>',
+        ).firstMatch(manifest);
+
+        // The Mobile Ads SDK adds it, so leaving it out here is not enough.
+        expect(permission, isNotNull);
+        expect(permission!.group(0), contains('tools:node="remove"'));
+      });
+    }
+
     test('disables advertising-ID collection and ad personalization for Analytics', () {
       expect(
         manifest,
