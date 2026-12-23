@@ -3825,35 +3825,35 @@
  {
   "animal": "mandrill",
   "file": "assets/animal_sounds/mandrill.mp3",
-  "seconds": 3.0,
+  "seconds": 3.98,
   "references": 5,
-  "ref_rank": 17,
-  "ref_similarity": 0.374,
+  "ref_rank": 13,
+  "ref_similarity": 0.387,
   "ref_nearest": [
-   "monkey",
    "dog",
+   "monkey",
    "baboon"
   ],
-  "text_rank": 33,
+  "text_rank": 11,
   "text_best": [
    "dog",
    "gibbon",
-   "dingo"
+   "wolf"
   ],
-  "clap_rank": 149,
+  "clap_rank": 151,
   "clap_best": [
    "dingo",
    "dog",
    "african_wild_dog"
   ],
   "heard": [
-   "Animal 0.61",
-   "Dog 0.47",
-   "Domestic animals, pets 0.47",
-   "Bark 0.37"
+   "Animal 0.72",
+   "Dog 0.53",
+   "Domestic animals, pets 0.51",
+   "Bow-wow 0.37"
   ],
-  "speech": 0.13,
-  "music": 0.01,
+  "speech": 0.1,
+  "music": 0.0,
   "baseline_ref_rank": [
    1,
    1,

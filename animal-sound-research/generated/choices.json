@@ -162,8 +162,8 @@
   "kind": "voice",
   "check": "place among 153: real recordings 9, name 9, second model 151; heard as Animal 0.74; Dog 0.55; Domestic animals, pets 0.52",
   "segment": [
-   0.9,
-   3.0
+   0.5,
+   3.98
   ]
  },
  "buffalo": {

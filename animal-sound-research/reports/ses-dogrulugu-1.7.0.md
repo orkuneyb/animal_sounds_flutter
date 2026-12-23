@@ -66,10 +66,21 @@ Bunların bir kısmı gerçek kayıttır; yeni adaylar açıkça daha iyi çıkm
 Önce dinlenmesi gerekenler:
 
 - **Lama:** alarm sesi insan gülüşüne benzeyebilir.
-- **Emu, ren geyiği:** homurtu; türe özgü olduğu doğrulanamadı.
+- **Emu:** önceki davul sesi ada göre daha iyi eşleşiyordu (4. sıra) ama telefon hoparlöründe duyulmuyordu. Yerine homurtu kondu: duyuluyor, eşleşmesi zayıf (68/51/86).
+- **Ren geyiği:** homurtu; türe özgü olduğu doğrulanamadı.
 - **Uğur böceği:** kanat vızıltısı fışırtı gibi duyulabilir.
 - **Su samuru:** modeller kuş sesine yakın buldu.
 - **Deniz kaplumbağası:** nefes sesi patlama gibi duyulabilir.
+
+## Hâlâ kısık olanlar
+
+Telefon hoparlöründe ortanca sesten 5–7 dB kısık kalanlar: Denizatı, Doğan, Kelebek, Yusufçuk, Jaguar, Çita, Su aygırı, Serçe.
+Tepe noktaları zaten sınırda. Daha fazla yükseltmek sesi bozar.
+
+## Lisansı veya türü doğrulanmamış kayıtlar
+
+Mors, Sığın, Opossum, Kutup ayısı, Kızıl panda, Pelikan ve Toy kuşu Kasım ayında bu bilinerek onaylandı.
+Kaynak sayfaları ve yazarları kayıtlı, ama lisans veya tür kaynağında doğrulanamadı.
 
 ## Kaynağı bilinmeyen eski sesler
 
@@ -78,7 +89,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 
 ## Denetim
 
-- Ayrı bir denetçi 153 sesin hepsini teknik olarak ölçtü ve genel ses sınıflandırıcısından geçirdi. Bulduğu kusurlar düzeltildi.
+- Ayrı bir denetçi 153 sesin hepsini teknik olarak ölçtü ve genel ses sınıflandırıcısından geçirdi. Emu, uğur böceği ve ren geyiği yeniden üretildi; boşluk, uğultu, patlama ve ani başlangıç kusurları giderildi. Lama, denizatı ve kısık kayıtlar olduğu gibi kaldı.
 - Yapılmayanlar: insan kulağıyla dinleme, kuşlar için BirdNET, tür uzmanı görüşü.
 
 ## Bütün sesler
@@ -170,7 +181,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Lemur | 2 | 77 | 126 | kayıt |
 | Leopar | 7 | 12 | 14 | üretildi |
 | Leylek | 1 | 1 | 25 | kayıt |
-| Mandril | 17 | 33 | 149 | üretildi |
+| Mandril | 13 | 11 | 151 | üretildi |
 | Martı | 1 | 1 | 3 | kayıt |
 | Maymun | 2 | 20 | 24 | üretildi |
 | Mirket | – | 7 | 27 | kayıt |
