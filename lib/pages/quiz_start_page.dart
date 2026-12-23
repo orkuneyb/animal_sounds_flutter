@@ -1,14 +1,12 @@
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
-import 'package:animal_sounds_flutter/services/ad_service.dart';
-import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
-import 'package:provider/provider.dart';
+import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
+import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 enum GameMode { quiz, soundGuess }
 
@@ -23,9 +21,6 @@ class _QuizStartPageState extends State<QuizStartPage>
     with SingleTickerProviderStateMixin {
   final FlutterTts flutterTts = FlutterTts();
   bool _isTtsInitialized = false;
-  final AdService _adService = AdService();
-  BannerAd? _bannerAd;
-  bool _isBannerAdReady = false;
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
@@ -34,7 +29,7 @@ class _QuizStartPageState extends State<QuizStartPage>
   @override
   void initState() {
     super.initState();
-    _loadBannerAd();
+    SoundStopper.add(_silence);
 
     _pulseController = AnimationController(
       vsync: this,
@@ -62,30 +57,18 @@ class _QuizStartPageState extends State<QuizStartPage>
     await flutterTts.setPitch(1.0);
   }
 
+  /// Stops reading when the app is left.
+  void _silence() => flutterTts.stop();
+
   Future<void> _speak(String text) async {
     await flutterTts.stop();
     await flutterTts.speak(text);
   }
 
-  Future<void> _loadBannerAd() async {
-    if (context.read<PurchaseProvider>().adsRemoved) return;
-    if (!await _adService.ensureAdsEnabled()) return;
-    await _adService.initialize();
-    if (!mounted) return;
-    final ad = _adService.createBannerAd();
-    _bannerAd = ad;
-    await ad.load();
-    if (mounted) {
-      setState(() {
-        _isBannerAdReady = true;
-      });
-    }
-  }
-
   @override
   void dispose() {
     _pulseController.dispose();
-    _bannerAd?.dispose();
+    SoundStopper.remove(_silence);
     flutterTts.stop();
     super.dispose();
   }
@@ -323,14 +306,7 @@ class _QuizStartPageState extends State<QuizStartPage>
               ),
             ),
           ),
-          if (_isBannerAdReady &&
-              _bannerAd != null &&
-              !context.watch<PurchaseProvider>().adsRemoved)
-            SizedBox(
-              width: _bannerAd!.size.width.toDouble(),
-              height: _bannerAd!.size.height.toDouble(),
-              child: AdWidget(ad: _bannerAd!),
-            ),
+          const BannerAdWidget(),
         ],
       ),
     );

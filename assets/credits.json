@@ -1,10 +1,38 @@
 [
  {
+  "animal": "african_wild_dog",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "alpaca",
   "kind": "sound",
   "author": "mayanespirit (Freesound)",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "ant",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "arctic_fox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "armadillo",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "baboon",
@@ -19,6 +47,13 @@
   "author": "TEDAgame (Freesound)",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "bearded_dragon",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "beaver",
@@ -42,6 +77,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "buffalo",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "bustard",
   "kind": "sound",
   "author": "rockeso3 (Freesound)",
@@ -58,9 +100,9 @@
  {
   "animal": "canary",
   "kind": "sound",
-  "author": "Markowitz J, Ivie E, Kligler L, Gardner T (Wikimedia Commons)",
-  "license": "CC BY",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "capuchin",
@@ -77,11 +119,25 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "centipede",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "chaffinch",
   "kind": "sound",
   "author": "reinsamba (Freesound)",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "animal": "chameleon",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "chicken",
@@ -98,11 +154,32 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "chinchilla",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "cicada",
   "kind": "sound",
   "author": "DavidDelon (Wikimedia Commons)",
   "license": "Public domain",
   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ {
+  "animal": "clownfish",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "coati",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "cockatoo",
@@ -154,6 +231,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "dolphin",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "donkey",
   "kind": "sound",
   "author": "felix-blume (Freesound)",
@@ -175,6 +259,13 @@
   "license_url": ""
  },
  {
+  "animal": "emu",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "fennec_fox",
   "kind": "sound",
   "author": "Eosin-Y (Wikimedia Commons)",
@@ -189,11 +280,25 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "fox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "frog",
   "kind": "sound",
   "author": "NPS / Theresa Thom",
   "license": "Public domain",
   "license_url": "https://www.nps.gov/aboutus/disclaimer.htm"
+ },
+ {
+  "animal": "gazelle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "gibbon",
@@ -231,6 +336,13 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "hamster",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "hedgehog",
   "kind": "sound",
   "author": "Commons yükleyicisi (Wikimedia Commons)",
@@ -247,9 +359,9 @@
  {
   "animal": "hoopoe",
   "kind": "sound",
-  "author": "dobroide (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "horse",
@@ -266,6 +378,20 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "ibex",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "iguana",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "jaguar",
   "kind": "sound",
   "author": "About Zoos (Wikimedia Commons)",
@@ -275,9 +401,9 @@
  {
   "animal": "japanese_macaque",
   "kind": "sound",
-  "author": "Furuyama T, Kobayasi K, Riquimaroux H (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "katydid",
@@ -301,6 +427,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "ladybug",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "lemur",
   "kind": "sound",
   "author": "CHRISFOPFILMS (Freesound)",
@@ -308,11 +441,25 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "leopard",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "lion",
   "kind": "sound",
-  "author": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "llama",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "lynx",
@@ -322,11 +469,32 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "magpie",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "mandrill",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "meerkat",
   "kind": "sound",
   "author": "jimipoo32 (Freesound)",
   "license": "CC BY 3.0",
   "license_url": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ {
+  "animal": "monkey",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "moose",
@@ -338,9 +506,16 @@
  {
   "animal": "mouse",
   "kind": "sound",
-  "author": "Holy T, Guo Z. PLOS Biology, 2005",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "musk_ox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "nightingale",
@@ -357,11 +532,39 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "okapi",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "opossum",
   "kind": "sound",
   "author": "olliehahn12 (Freesound)",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "orangutan",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "ostrich",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "otter",
+  "kind": "sound",
+  "author": "Motion_S (Freesound)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
   "animal": "owl",
@@ -383,6 +586,13 @@
   "author": "Richard Ranft / The British Library Board",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "animal": "partridge",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "peacock",
@@ -420,6 +630,13 @@
   "license_url": ""
  },
  {
+  "animal": "poison_dart_frog",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "polar_bear",
   "kind": "sound",
   "author": "Zagzav12 (Wikimedia Commons)",
@@ -434,11 +651,18 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "praying_mantis",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "puma",
   "kind": "sound",
-  "author": "MPooman (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "quail",
@@ -469,6 +693,13 @@
   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
  },
  {
+  "animal": "reindeer",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "rhinoceros",
   "kind": "sound",
   "author": "Breviceps (Freesound)",
@@ -476,10 +707,45 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "rhinoceros_beetle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "salamander",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "sand_cat",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "sea_turtle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "seagull",
   "kind": "sound",
   "author": "U.S. National Park Service",
   "license": "Public domain",
+  "license_url": ""
+ },
+ {
+  "animal": "seahorse",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
   "license_url": ""
  },
  {
@@ -490,11 +756,46 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "serval",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "shark",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "sheep",
   "kind": "sound",
   "author": "earthcalling (PDSounds.org)",
   "license": "Public domain",
   "license_url": "https://commons.wikimedia.org/wiki/Template:PD-pdsounds.org"
+ },
+ {
+  "animal": "skunk",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "snow_leopard",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "song_thrush",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "sparrow",
@@ -508,6 +809,27 @@
   "kind": "sound",
   "author": "U.S. National Park Service",
   "license": "Public domain",
+  "license_url": ""
+ },
+ {
+  "animal": "squirrel_monkey",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "stag_beetle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "starfish",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
   "license_url": ""
  },
  {
@@ -532,11 +854,39 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "tapir",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "tarantula",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
+  "animal": "tarsier",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "tiger",
   "kind": "sound",
   "author": "schots (Freesound)",
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "tortoise",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "toucan",
@@ -569,9 +919,9 @@
  {
   "animal": "wild_boar",
   "kind": "sound",
-  "author": "Garuda1982 (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "woodpecker",

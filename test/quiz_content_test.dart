@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
+import 'package:animal_sounds_flutter/services/sound_traits.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const languages = [
@@ -46,6 +47,26 @@ void main() {
       }
     });
   }
+
+  test('a sound question has one answer a child can hear', () {
+    String animal(String key) => key.split('.').last;
+    final asked = QuizRepository.allQuestions()
+        .where((q) => q.question == 'quiz_questions.which_animal_sound');
+    expect(asked, isNotEmpty);
+    for (final question in asked) {
+      final answer = animal(question.correctAnswer);
+      expect(question.soundPath, 'assets/animal_sounds/$answer.mp3');
+      expect(question.imagePath, isNull, reason: 'it would show the answer');
+      expect(notGuessable, isNot(contains(answer)));
+      for (final option in question.options.map(animal)) {
+        if (option == answer) continue;
+        expect(soundAlike(answer, option), isFalse,
+            reason: 'question ${question.id}: $answer and $option');
+        // A rooster is a bird, too.
+        expect([answer, option], isNot(['rooster', 'bird']));
+      }
+    }
+  });
 
   test('question ids are unique', () {
     expect(optionKeys(), hasLength(QuizRepository.allQuestions().length));

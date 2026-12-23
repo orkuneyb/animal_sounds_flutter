@@ -1,0 +1,8562 @@
+[
+ {
+  "animal": "african_wild_dog",
+  "file": "build/gen/african_wild_dog/01.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 32,
+  "ref_similarity": 0.252,
+  "ref_nearest": [
+   "lemur",
+   "gibbon",
+   "dog"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "african_wild_dog",
+   "dingo",
+   "dog"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "dog",
+   "koala",
+   "donkey"
+  ],
+  "heard": [
+   "Squeak 0.27",
+   "Animal 0.17",
+   "Domestic animals, pets 0.13",
+   "Dog 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   3,
+   4,
+   125
+  ],
+  "baseline_text_rank": [
+   4,
+   26,
+   42
+  ]
+ },
+ {
+  "animal": "african_wild_dog",
+  "file": "build/gen/african_wild_dog/02.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 102,
+  "ref_similarity": 0.159,
+  "ref_nearest": [
+   "porcupine",
+   "stork",
+   "capuchin"
+  ],
+  "text_rank": 84,
+  "text_best": [
+   "iguana",
+   "seal",
+   "mandrill"
+  ],
+  "clap_rank": 109,
+  "clap_best": [
+   "canary",
+   "coati",
+   "budgerigar"
+  ],
+  "heard": [
+   "Chirp, tweet 0.55",
+   "Bird 0.42",
+   "Bird vocalization, bird call, bird song 0.41",
+   "Bird flight, flapping wings 0.24"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   3,
+   4,
+   125
+  ],
+  "baseline_text_rank": [
+   4,
+   26,
+   42
+  ]
+ },
+ {
+  "animal": "ant",
+  "file": "build/gen/ant/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 18,
+  "ref_similarity": 0.314,
+  "ref_nearest": [
+   "armadillo",
+   "seahorse",
+   "praying_mantis"
+  ],
+  "text_rank": 12,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "gorilla"
+  ],
+  "clap_rank": 25,
+  "clap_best": [
+   "llama",
+   "salamander",
+   "ladybug"
+  ],
+  "heard": [
+   "Inside, small room 0.08",
+   "Scissors 0.08",
+   "Tearing 0.05",
+   "Crumpling, crinkling 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   4,
+   11,
+   13,
+   23,
+   77,
+   88
+  ],
+  "baseline_text_rank": [
+   13,
+   28,
+   48,
+   52,
+   85,
+   124
+  ]
+ },
+ {
+  "animal": "ant",
+  "file": "build/gen/ant/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 17,
+  "ref_similarity": 0.388,
+  "ref_nearest": [
+   "armadillo",
+   "cow",
+   "praying_mantis"
+  ],
+  "text_rank": 31,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "rabbit"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "llama",
+   "ant",
+   "rabbit"
+  ],
+  "heard": [
+   "Crumpling, crinkling 0.13",
+   "Crunch 0.12",
+   "Tearing 0.12",
+   "Inside, small room 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   4,
+   11,
+   13,
+   23,
+   77,
+   88
+  ],
+  "baseline_text_rank": [
+   13,
+   28,
+   48,
+   52,
+   85,
+   124
+  ]
+ },
+ {
+  "animal": "arctic_fox",
+  "file": "build/gen/arctic_fox/01.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 6,
+  "ref_similarity": 0.409,
+  "ref_nearest": [
+   "lemur",
+   "dog",
+   "fox"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "dingo",
+   "arctic_fox",
+   "dog"
+  ],
+  "clap_rank": 29,
+  "clap_best": [
+   "dog",
+   "dingo",
+   "koala"
+  ],
+  "heard": [
+   "Animal 0.69",
+   "Domestic animals, pets 0.58",
+   "Dog 0.56",
+   "Bark 0.34"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   3,
+   9,
+   10,
+   16,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   8,
+   28,
+   66
+  ]
+ },
+ {
+  "animal": "arctic_fox",
+  "file": "build/gen/arctic_fox/02.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 69,
+  "ref_similarity": 0.142,
+  "ref_nearest": [
+   "monkey",
+   "baboon",
+   "badger"
+  ],
+  "text_rank": 18,
+  "text_best": [
+   "dog",
+   "african_wild_dog",
+   "fennec_fox"
+  ],
+  "clap_rank": 36,
+  "clap_best": [
+   "dog",
+   "dingo",
+   "puma"
+  ],
+  "heard": [
+   "Animal 0.60",
+   "Dog 0.56",
+   "Domestic animals, pets 0.55",
+   "Bow-wow 0.45"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   3,
+   9,
+   10,
+   16,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   8,
+   28,
+   66
+  ]
+ },
+ {
+  "animal": "armadillo",
+  "file": "build/gen/armadillo/01.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 4,
+  "ref_similarity": 0.433,
+  "ref_nearest": [
+   "praying_mantis",
+   "rhinoceros_beetle",
+   "badger"
+  ],
+  "text_rank": 6,
+  "text_best": [
+   "snake",
+   "hedgehog",
+   "gorilla"
+  ],
+  "clap_rank": 113,
+  "clap_best": [
+   "pig",
+   "musk_ox",
+   "salamander"
+  ],
+  "heard": [
+   "Gasp 0.28",
+   "Snort 0.13",
+   "Animal 0.04",
+   "Sound effect 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "baseline_text_rank": [
+   11,
+   11,
+   22,
+   22
+  ]
+ },
+ {
+  "animal": "armadillo",
+  "file": "build/gen/armadillo/02.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 48,
+  "ref_similarity": 0.243,
+  "ref_nearest": [
+   "gazelle",
+   "tiger",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 14,
+  "text_best": [
+   "snow_leopard",
+   "hedgehog",
+   "snake"
+  ],
+  "clap_rank": 119,
+  "clap_best": [
+   "musk_ox",
+   "camel",
+   "seahorse"
+  ],
+  "heard": [
+   "Snort 0.42",
+   "Sniff 0.08",
+   "Sawing 0.05",
+   "Rub 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "baseline_text_rank": [
+   11,
+   11,
+   22,
+   22
+  ]
+ },
+ {
+  "animal": "bearded_dragon",
+  "file": "build/gen/bearded_dragon/01.mp3",
+  "seconds": 3.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "snake",
+   "rhinoceros_beetle",
+   "opossum"
+  ],
+  "text_rank": 110,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "poison_dart_frog"
+  ],
+  "clap_rank": 75,
+  "clap_best": [
+   "seal",
+   "elephant",
+   "owl"
+  ],
+  "heard": [
+   "Snake 0.48",
+   "Hiss 0.41",
+   "Animal 0.16",
+   "Steam 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "bearded_dragon",
+  "file": "build/gen/bearded_dragon/02.mp3",
+  "seconds": 3.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "fox",
+   "orangutan",
+   "gazelle"
+  ],
+  "text_rank": 85,
+  "text_best": [
+   "serval",
+   "rhinoceros_beetle",
+   "puma"
+  ],
+  "clap_rank": 56,
+  "clap_best": [
+   "elephant",
+   "fennec_fox",
+   "emu"
+  ],
+  "heard": [
+   "Breathing 0.30",
+   "Hiss 0.16",
+   "Snort 0.13",
+   "Sound effect 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "buffalo",
+  "file": "build/gen/buffalo/01.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 8,
+  "ref_similarity": 0.437,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 4,
+  "text_best": [
+   "cow",
+   "bison",
+   "camel"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "cow",
+   "buffalo",
+   "musk_ox"
+  ],
+  "heard": [
+   "Livestock, farm animals, working animals 0.95",
+   "Cattle, bovinae 0.94",
+   "Moo 0.94",
+   "Cowbell 0.00"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   44,
+   48,
+   80
+  ],
+  "baseline_text_rank": [
+   1,
+   6,
+   49
+  ]
+ },
+ {
+  "animal": "buffalo",
+  "file": "build/gen/buffalo/02.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 46,
+  "ref_similarity": 0.264,
+  "ref_nearest": [
+   "bison",
+   "tiger",
+   "wild_boar"
+  ],
+  "text_rank": 18,
+  "text_best": [
+   "serval",
+   "snow_leopard",
+   "koala"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "musk_ox",
+   "buffalo",
+   "cow"
+  ],
+  "heard": [
+   "Livestock, farm animals, working animals 0.63",
+   "Cattle, bovinae 0.59",
+   "Moo 0.55",
+   "Snoring 0.03"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   44,
+   48,
+   80
+  ],
+  "baseline_text_rank": [
+   1,
+   6,
+   49
+  ]
+ },
+ {
+  "animal": "bustard",
+  "file": "build/gen/bustard/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 4,
+  "ref_similarity": 0.314,
+  "ref_nearest": [
+   "deer",
+   "ant",
+   "turkey"
+  ],
+  "text_rank": 8,
+  "text_best": [
+   "bee",
+   "buffalo",
+   "pig"
+  ],
+  "clap_rank": 133,
+  "clap_best": [
+   "pig",
+   "kiwi",
+   "hippopotamus"
+  ],
+  "heard": [
+   "Bird 0.44",
+   "Chirp, tweet 0.42",
+   "Bird vocalization, bird call, bird song 0.39",
+   "Animal 0.27"
+  ],
+  "speech": 0.22,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   62
+  ],
+  "baseline_text_rank": [
+   25,
+   36,
+   51,
+   64,
+   70,
+   95
+  ]
+ },
+ {
+  "animal": "bustard",
+  "file": "build/gen/bustard/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 38,
+  "ref_similarity": 0.218,
+  "ref_nearest": [
+   "dog",
+   "fox",
+   "dingo"
+  ],
+  "text_rank": 53,
+  "text_best": [
+   "dog",
+   "dingo",
+   "wolf"
+  ],
+  "clap_rank": 106,
+  "clap_best": [
+   "dog",
+   "dingo",
+   "koala"
+  ],
+  "heard": [
+   "Bark 0.67",
+   "Animal 0.66",
+   "Dog 0.64",
+   "Bow-wow 0.59"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   62
+  ],
+  "baseline_text_rank": [
+   25,
+   36,
+   51,
+   64,
+   70,
+   95
+  ]
+ },
+ {
+  "animal": "bustard",
+  "file": "build/gen/bustard/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 69,
+  "ref_similarity": 0.257,
+  "ref_nearest": [
+   "hippopotamus",
+   "leopard",
+   "lion"
+  ],
+  "text_rank": 18,
+  "text_best": [
+   "pig",
+   "buffalo",
+   "wild_boar"
+  ],
+  "clap_rank": 116,
+  "clap_best": [
+   "wild_boar",
+   "pig",
+   "musk_ox"
+  ],
+  "heard": [
+   "Grunt 0.16",
+   "Honk 0.08",
+   "Quack 0.08",
+   "Goose 0.07"
+  ],
+  "speech": 0.06,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   62
+  ],
+  "baseline_text_rank": [
+   25,
+   36,
+   51,
+   64,
+   70,
+   95
+  ]
+ },
+ {
+  "animal": "bustard",
+  "file": "build/gen/bustard/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 104,
+  "ref_similarity": 0.167,
+  "ref_nearest": [
+   "porcupine",
+   "penguin",
+   "horse"
+  ],
+  "text_rank": 67,
+  "text_best": [
+   "goat",
+   "fennec_fox",
+   "penguin"
+  ],
+  "clap_rank": 151,
+  "clap_best": [
+   "goose",
+   "moose",
+   "arctic_fox"
+  ],
+  "heard": [
+   "Bleat 0.08",
+   "Animal 0.04",
+   "Bird 0.03",
+   "Quack 0.03"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   62
+  ],
+  "baseline_text_rank": [
+   25,
+   36,
+   51,
+   64,
+   70,
+   95
+  ]
+ },
+ {
+  "animal": "canary",
+  "file": "build/gen/canary/01.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.471,
+  "ref_nearest": [
+   "canary",
+   "deer",
+   "penguin"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "canary",
+   "ostrich",
+   "whale"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "canary",
+   "coati",
+   "nightingale"
+  ],
+  "heard": [
+   "Bird 0.40",
+   "Chirp, tweet 0.26",
+   "Bird vocalization, bird call, bird song 0.15",
+   "Whistle 0.13"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "animal": "canary",
+  "file": "build/gen/canary/02.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 17,
+  "ref_similarity": 0.308,
+  "ref_nearest": [
+   "nightingale",
+   "crow",
+   "squirrel"
+  ],
+  "text_rank": 11,
+  "text_best": [
+   "squirrel",
+   "nightingale",
+   "eagle"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "canary",
+   "tarantula",
+   "coati"
+  ],
+  "heard": [
+   "Bird 0.61",
+   "Chirp, tweet 0.26",
+   "Bird vocalization, bird call, bird song 0.22",
+   "Domestic animals, pets 0.09"
+  ],
+  "speech": 0.05,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "animal": "centipede",
+  "file": "build/gen/centipede/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "armadillo",
+   "praying_mantis",
+   "butterfly"
+  ],
+  "text_rank": 53,
+  "text_best": [
+   "snake",
+   "rabbit",
+   "stag_beetle"
+  ],
+  "clap_rank": 61,
+  "clap_best": [
+   "llama",
+   "ladybug",
+   "stag_beetle"
+  ],
+  "heard": [
+   "Rattle (instrument) 0.76",
+   "Rattle 0.36",
+   "Maraca 0.22",
+   "Music 0.08"
+  ],
+  "speech": 0.01,
+  "music": 0.08,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "centipede",
+  "file": "build/gen/centipede/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "armadillo",
+   "elephant",
+   "praying_mantis"
+  ],
+  "text_rank": 64,
+  "text_best": [
+   "gorilla",
+   "snake",
+   "stag_beetle"
+  ],
+  "clap_rank": 113,
+  "clap_best": [
+   "llama",
+   "horse",
+   "rabbit"
+  ],
+  "heard": [
+   "Crackle 0.11",
+   "Walk, footsteps 0.07",
+   "Sound effect 0.06",
+   "Scrape 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "chameleon",
+  "file": "build/gen/chameleon/01.mp3",
+  "seconds": 3.48,
+  "references": 3,
+  "ref_rank": 124,
+  "ref_similarity": 0.089,
+  "ref_nearest": [
+   "snake",
+   "rhinoceros_beetle",
+   "stag_beetle"
+  ],
+  "text_rank": 86,
+  "text_best": [
+   "snake",
+   "serval",
+   "skunk"
+  ],
+  "clap_rank": 89,
+  "clap_best": [
+   "seal",
+   "snake",
+   "serval"
+  ],
+  "heard": [
+   "Hiss 0.41",
+   "Snake 0.38",
+   "Steam 0.23",
+   "Spray 0.13"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   53,
+   113,
+   118
+  ],
+  "baseline_text_rank": [
+   30,
+   61,
+   82
+  ]
+ },
+ {
+  "animal": "chameleon",
+  "file": "build/gen/chameleon/02.mp3",
+  "seconds": 3.48,
+  "references": 3,
+  "ref_rank": 114,
+  "ref_similarity": 0.094,
+  "ref_nearest": [
+   "rhinoceros_beetle",
+   "puma",
+   "fox"
+  ],
+  "text_rank": 60,
+  "text_best": [
+   "serval",
+   "opossum",
+   "snake"
+  ],
+  "clap_rank": 110,
+  "clap_best": [
+   "seal",
+   "snake",
+   "elephant"
+  ],
+  "heard": [
+   "Hiss 0.40",
+   "Steam 0.18",
+   "Whoosh, swoosh, swish 0.10",
+   "Snake 0.10"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   53,
+   113,
+   118
+  ],
+  "baseline_text_rank": [
+   30,
+   61,
+   82
+  ]
+ },
+ {
+  "animal": "chinchilla",
+  "file": "build/gen/chinchilla/01.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 53,
+  "ref_similarity": 0.177,
+  "ref_nearest": [
+   "dog",
+   "dingo",
+   "gibbon"
+  ],
+  "text_rank": 95,
+  "text_best": [
+   "dog",
+   "dingo",
+   "arctic_fox"
+  ],
+  "clap_rank": 19,
+  "clap_best": [
+   "dog",
+   "dingo",
+   "koala"
+  ],
+  "heard": [
+   "Domestic animals, pets 0.16",
+   "Animal 0.13",
+   "Bark 0.12",
+   "Whistle 0.12"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   87
+  ]
+ },
+ {
+  "animal": "chinchilla",
+  "file": "build/gen/chinchilla/02.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 15,
+  "ref_similarity": 0.303,
+  "ref_nearest": [
+   "bear",
+   "porcupine",
+   "cat"
+  ],
+  "text_rank": 149,
+  "text_best": [
+   "gazelle",
+   "sea_turtle",
+   "butterfly"
+  ],
+  "clap_rank": 90,
+  "clap_best": [
+   "duck",
+   "hamster",
+   "squirrel"
+  ],
+  "heard": [
+   "Quack 0.48",
+   "Duck 0.28",
+   "Speech 0.23",
+   "Shuffling cards 0.19"
+  ],
+  "speech": 0.23,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   87
+  ]
+ },
+ {
+  "animal": "chinchilla",
+  "file": "build/gen/chinchilla/03.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 77,
+  "ref_similarity": 0.204,
+  "ref_nearest": [
+   "lemur",
+   "dolphin",
+   "tarsier"
+  ],
+  "text_rank": 129,
+  "text_best": [
+   "iguana",
+   "seahorse",
+   "hyena"
+  ],
+  "clap_rank": 29,
+  "clap_best": [
+   "tortoise",
+   "chimpanzee",
+   "clownfish"
+  ],
+  "heard": [
+   "Squeak 0.65",
+   "Sound effect 0.05",
+   "Speech 0.03",
+   "Squawk 0.01"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   87
+  ]
+ },
+ {
+  "animal": "chinchilla",
+  "file": "build/gen/chinchilla/04.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 47,
+  "ref_similarity": 0.247,
+  "ref_nearest": [
+   "lemur",
+   "dolphin",
+   "fox"
+  ],
+  "text_rank": 139,
+  "text_best": [
+   "arctic_fox",
+   "seahorse",
+   "zebra"
+  ],
+  "clap_rank": 59,
+  "clap_best": [
+   "cheetah",
+   "meerkat",
+   "walrus"
+  ],
+  "heard": [
+   "Honk 0.32",
+   "Goose 0.18",
+   "Squeak 0.10",
+   "Fowl 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   87
+  ]
+ },
+ {
+  "animal": "chinchilla",
+  "file": "build/gen/chinchilla/05.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 22,
+  "ref_similarity": 0.272,
+  "ref_nearest": [
+   "bustard",
+   "lemur",
+   "cheetah"
+  ],
+  "text_rank": 41,
+  "text_best": [
+   "iguana",
+   "coati",
+   "tapir"
+  ],
+  "clap_rank": 25,
+  "clap_best": [
+   "budgerigar",
+   "peregrine_falcon",
+   "coati"
+  ],
+  "heard": [
+   "Mouse 0.28",
+   "Bird 0.27",
+   "Chirp, tweet 0.22",
+   "Squeak 0.13"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   87
+  ]
+ },
+ {
+  "animal": "clownfish",
+  "file": "build/gen/clownfish/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "seahorse",
+   "badger",
+   "elephant"
+  ],
+  "text_rank": 29,
+  "text_best": [
+   "quail",
+   "frog",
+   "nightjar"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "starfish",
+   "clownfish",
+   "dolphin"
+  ],
+  "heard": [
+   "Plop 0.67",
+   "Drip 0.13",
+   "Sound effect 0.11",
+   "Stomach rumble 0.06"
+  ],
+  "speech": 0.03,
+  "music": 0.02,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "clownfish",
+  "file": "build/gen/clownfish/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "stork",
+   "beaver",
+   "turkey"
+  ],
+  "text_rank": 22,
+  "text_best": [
+   "stag_beetle",
+   "rabbit",
+   "crocodile"
+  ],
+  "clap_rank": 23,
+  "clap_best": [
+   "starfish",
+   "stork",
+   "ibex"
+  ],
+  "heard": [
+   "Plop 0.66",
+   "Sound effect 0.17",
+   "Drip 0.06",
+   "Gurgling 0.06"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 71,
+  "ref_similarity": 0.189,
+  "ref_nearest": [
+   "lemur",
+   "fox",
+   "seagull"
+  ],
+  "text_rank": 89,
+  "text_best": [
+   "porcupine",
+   "bearded_dragon",
+   "zebra"
+  ],
+  "clap_rank": 14,
+  "clap_best": [
+   "donkey",
+   "tortoise",
+   "cheetah"
+  ],
+  "heard": [
+   "Animal 0.16",
+   "Fowl 0.16",
+   "Honk 0.13",
+   "Goose 0.10"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 51,
+  "ref_similarity": 0.171,
+  "ref_nearest": [
+   "porcupine",
+   "seagull",
+   "peregrine_falcon"
+  ],
+  "text_rank": 101,
+  "text_best": [
+   "bearded_dragon",
+   "magpie",
+   "japanese_macaque"
+  ],
+  "clap_rank": 3,
+  "clap_best": [
+   "clownfish",
+   "flamingo",
+   "coati"
+  ],
+  "heard": [
+   "Speech 0.46",
+   "Animal 0.08",
+   "Hiccup 0.06",
+   "Domestic animals, pets 0.06"
+  ],
+  "speech": 0.46,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 80,
+  "ref_similarity": 0.157,
+  "ref_nearest": [
+   "lemur",
+   "dolphin",
+   "fox"
+  ],
+  "text_rank": 97,
+  "text_best": [
+   "zebra",
+   "african_wild_dog",
+   "bearded_dragon"
+  ],
+  "clap_rank": 32,
+  "clap_best": [
+   "flamingo",
+   "seagull",
+   "tortoise"
+  ],
+  "heard": [
+   "Animal 0.10",
+   "Domestic animals, pets 0.06",
+   "Squeak 0.05",
+   "Dog 0.05"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 79,
+  "ref_similarity": 0.162,
+  "ref_nearest": [
+   "arctic_fox",
+   "seagull",
+   "lemur"
+  ],
+  "text_rank": 128,
+  "text_best": [
+   "arctic_fox",
+   "turkey",
+   "fox"
+  ],
+  "clap_rank": 48,
+  "clap_best": [
+   "flamingo",
+   "walrus",
+   "koala"
+  ],
+  "heard": [
+   "Fowl 0.79",
+   "Gobble 0.38",
+   "Turkey 0.31",
+   "Honk 0.15"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/05.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 27,
+  "ref_similarity": 0.237,
+  "ref_nearest": [
+   "poison_dart_frog",
+   "canary",
+   "skunk"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "okapi",
+   "coati",
+   "kingfisher"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "peregrine_falcon",
+   "coati",
+   "canary"
+  ],
+  "heard": [
+   "Bird 0.57",
+   "Chirp, tweet 0.39",
+   "Bird vocalization, bird call, bird song 0.26",
+   "Whistle 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "coati",
+  "file": "build/gen/coati/06.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 83,
+  "ref_similarity": 0.223,
+  "ref_nearest": [
+   "ibex",
+   "stork",
+   "crocodile"
+  ],
+  "text_rank": 95,
+  "text_best": [
+   "rabbit",
+   "mouse",
+   "ostrich"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "coati",
+   "canary",
+   "peregrine_falcon"
+  ],
+  "heard": [
+   "Squeak 0.23",
+   "Bird 0.19",
+   "Owl 0.12",
+   "Mouse 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   2,
+   3,
+   6,
+   24,
+   35,
+   124
+  ],
+  "baseline_text_rank": [
+   2,
+   2,
+   3,
+   4,
+   7,
+   31
+  ]
+ },
+ {
+  "animal": "dolphin",
+  "file": "build/gen/dolphin/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.347,
+  "ref_nearest": [
+   "seahorse",
+   "whale",
+   "stork"
+  ],
+  "text_rank": 128,
+  "text_best": [
+   "nightjar",
+   "hedgehog",
+   "stag_beetle"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "clownfish",
+   "chameleon",
+   "penguin"
+  ],
+  "heard": [
+   "Sound effect 0.24",
+   "Fowl 0.15",
+   "Turkey 0.11",
+   "Gobble 0.10"
+  ],
+  "speech": 0.02,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   2,
+   7,
+   9,
+   9,
+   59,
+   108
+  ],
+  "baseline_text_rank": [
+   14,
+   100,
+   104,
+   105,
+   111,
+   114
+  ]
+ },
+ {
+  "animal": "dolphin",
+  "file": "build/gen/dolphin/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 3,
+  "ref_similarity": 0.415,
+  "ref_nearest": [
+   "deer",
+   "lemur",
+   "dolphin"
+  ],
+  "text_rank": 66,
+  "text_best": [
+   "otter",
+   "seahorse",
+   "red_panda"
+  ],
+  "clap_rank": 24,
+  "clap_best": [
+   "tortoise",
+   "clownfish",
+   "toucan"
+  ],
+  "heard": [
+   "Squeak 0.16",
+   "Squawk 0.09",
+   "Squeal 0.06",
+   "Sound effect 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   2,
+   7,
+   9,
+   9,
+   59,
+   108
+  ],
+  "baseline_text_rank": [
+   14,
+   100,
+   104,
+   105,
+   111,
+   114
+  ]
+ },
+ {
+  "animal": "elephant",
+  "file": "build/gen/elephant/01.mp3",
+  "seconds": 4.48,
+  "references": 8,
+  "ref_rank": 43,
+  "ref_similarity": 0.281,
+  "ref_nearest": [
+   "deer",
+   "lemur",
+   "whale"
+  ],
+  "text_rank": 90,
+  "text_best": [
+   "hyena",
+   "deer",
+   "dingo"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "elephant",
+   "whale",
+   "donkey"
+  ],
+  "heard": [
+   "Wind instrument, woodwind instrument 0.32",
+   "Shofar 0.19",
+   "Music 0.06",
+   "Screaming 0.05"
+  ],
+  "speech": 0.0,
+  "music": 0.06,
+  "baseline_ref_rank": [
+   1,
+   3,
+   3,
+   4,
+   4,
+   27,
+   63,
+   126
+  ],
+  "baseline_text_rank": [
+   4,
+   6,
+   11,
+   14,
+   38,
+   44,
+   84,
+   99
+  ]
+ },
+ {
+  "animal": "elephant",
+  "file": "build/gen/elephant/02.mp3",
+  "seconds": 4.0,
+  "references": 8,
+  "ref_rank": 13,
+  "ref_similarity": 0.391,
+  "ref_nearest": [
+   "monkey",
+   "deer",
+   "lemur"
+  ],
+  "text_rank": 53,
+  "text_best": [
+   "hyena",
+   "cheetah",
+   "llama"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "elephant",
+   "donkey",
+   "lynx"
+  ],
+  "heard": [
+   "Sound effect 0.20",
+   "Vehicle 0.10",
+   "Skidding 0.07",
+   "Car 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   3,
+   3,
+   4,
+   4,
+   27,
+   63,
+   126
+  ],
+  "baseline_text_rank": [
+   4,
+   6,
+   11,
+   14,
+   38,
+   44,
+   84,
+   99
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/01.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 77,
+  "ref_similarity": 0.193,
+  "ref_nearest": [
+   "stag_beetle",
+   "lion",
+   "shark"
+  ],
+  "text_rank": 4,
+  "text_best": [
+   "bustard",
+   "seal",
+   "ant"
+  ],
+  "clap_rank": 82,
+  "clap_best": [
+   "bison",
+   "skunk",
+   "bustard"
+  ],
+  "heard": [
+   "Heart sounds, heartbeat 0.91",
+   "Heart murmur 0.39",
+   "Throbbing 0.30",
+   "Hum 0.26"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/02.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 117,
+  "ref_similarity": 0.199,
+  "ref_nearest": [
+   "lion",
+   "tiger",
+   "shark"
+  ],
+  "text_rank": 5,
+  "text_best": [
+   "lemur",
+   "ant",
+   "seal"
+  ],
+  "clap_rank": 24,
+  "clap_best": [
+   "kiwi",
+   "bison",
+   "zebra"
+  ],
+  "heard": [
+   "Heart sounds, heartbeat 0.89",
+   "Throbbing 0.38",
+   "Heart murmur 0.35",
+   "Hum 0.21"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/03.mp3",
+  "seconds": 5.0,
+  "references": 4,
+  "ref_rank": 67,
+  "ref_similarity": 0.245,
+  "ref_nearest": [
+   "lion",
+   "tiger",
+   "crocodile"
+  ],
+  "text_rank": 5,
+  "text_best": [
+   "bustard",
+   "seal",
+   "iguana"
+  ],
+  "clap_rank": 126,
+  "clap_best": [
+   "tapir",
+   "ostrich",
+   "musk_ox"
+  ],
+  "heard": [
+   "Music 0.26",
+   "Musical instrument 0.11",
+   "Heart murmur 0.07",
+   "Heart sounds, heartbeat 0.06"
+  ],
+  "speech": 0.04,
+  "music": 0.26,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/04.mp3",
+  "seconds": 5.0,
+  "references": 4,
+  "ref_rank": 108,
+  "ref_similarity": 0.195,
+  "ref_nearest": [
+   "lion",
+   "leopard",
+   "tiger"
+  ],
+  "text_rank": 4,
+  "text_best": [
+   "lemur",
+   "bustard",
+   "seal"
+  ],
+  "clap_rank": 100,
+  "clap_best": [
+   "skunk",
+   "bison",
+   "armadillo"
+  ],
+  "heard": [
+   "Heart sounds, heartbeat 0.24",
+   "Hum 0.12",
+   "Throbbing 0.10",
+   "Sound effect 0.08"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/05.mp3",
+  "seconds": 4.0,
+  "references": 4,
+  "ref_rank": 62,
+  "ref_similarity": 0.277,
+  "ref_nearest": [
+   "bison",
+   "hippopotamus",
+   "lion"
+  ],
+  "text_rank": 50,
+  "text_best": [
+   "pig",
+   "wild_boar",
+   "buffalo"
+  ],
+  "clap_rank": 64,
+  "clap_best": [
+   "wild_boar",
+   "deer",
+   "lion"
+  ],
+  "heard": [
+   "Grunt 0.44",
+   "Animal 0.23",
+   "Roar 0.17",
+   "Roaring cats (lions, tigers) 0.11"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/06.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 83,
+  "ref_similarity": 0.218,
+  "ref_nearest": [
+   "lion",
+   "ostrich",
+   "wasp"
+  ],
+  "text_rank": 8,
+  "text_best": [
+   "wasp",
+   "ladybug",
+   "bustard"
+  ],
+  "clap_rank": 8,
+  "clap_best": [
+   "bison",
+   "bustard",
+   "katydid"
+  ],
+  "heard": [
+   "Sound effect 0.15",
+   "Sonar 0.12",
+   "Music 0.05",
+   "Electronic music 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.05,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/07.mp3",
+  "seconds": 4.0,
+  "references": 4,
+  "ref_rank": 127,
+  "ref_similarity": 0.045,
+  "ref_nearest": [
+   "puma",
+   "deer",
+   "fox"
+  ],
+  "text_rank": 84,
+  "text_best": [
+   "arctic_fox",
+   "fox",
+   "dog"
+  ],
+  "clap_rank": 64,
+  "clap_best": [
+   "african_wild_dog",
+   "dog",
+   "koala"
+  ],
+  "heard": [
+   "Quack 0.53",
+   "Animal 0.23",
+   "Duck 0.14",
+   "Speech 0.06"
+  ],
+  "speech": 0.06,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "emu",
+  "file": "build/gen/emu/08.mp3",
+  "seconds": 4.0,
+  "references": 4,
+  "ref_rank": 57,
+  "ref_similarity": 0.239,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 50,
+  "text_best": [
+   "snow_leopard",
+   "leopard",
+   "raccoon"
+  ],
+  "clap_rank": 46,
+  "clap_best": [
+   "wild_boar",
+   "lion",
+   "musk_ox"
+  ],
+  "heard": [
+   "Roar 0.41",
+   "Sound effect 0.22",
+   "Grunt 0.09",
+   "Animal 0.06"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   41,
+   46,
+   88,
+   120
+  ],
+  "baseline_text_rank": [
+   6,
+   18,
+   53,
+   53
+  ]
+ },
+ {
+  "animal": "fox",
+  "file": "build/gen/fox/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.501,
+  "ref_nearest": [
+   "fox",
+   "wolf",
+   "baboon"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "deer",
+   "arctic_fox",
+   "fox"
+  ],
+  "clap_rank": 49,
+  "clap_best": [
+   "dingo",
+   "koala",
+   "raccoon"
+  ],
+  "heard": [
+   "Animal 0.51",
+   "Dog 0.49",
+   "Bow-wow 0.44",
+   "Domestic animals, pets 0.33"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   6,
+   22,
+   23,
+   36
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   9,
+   11,
+   26,
+   30
+  ]
+ },
+ {
+  "animal": "fox",
+  "file": "build/gen/fox/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.552,
+  "ref_nearest": [
+   "fox",
+   "puma",
+   "deer"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "fox",
+   "fennec_fox",
+   "arctic_fox"
+  ],
+  "clap_rank": 5,
+  "clap_best": [
+   "monkey",
+   "elephant",
+   "arctic_fox"
+  ],
+  "heard": [
+   "Caw 0.35",
+   "Crow 0.24",
+   "Animal 0.13",
+   "Sigh 0.09"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   6,
+   22,
+   23,
+   36
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   9,
+   11,
+   26,
+   30
+  ]
+ },
+ {
+  "animal": "gazelle",
+  "file": "build/gen/gazelle/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 22,
+  "ref_similarity": 0.354,
+  "ref_nearest": [
+   "crocodile",
+   "pig",
+   "wild_boar"
+  ],
+  "text_rank": 95,
+  "text_best": [
+   "raccoon",
+   "hedgehog",
+   "snow_leopard"
+  ],
+  "clap_rank": 69,
+  "clap_best": [
+   "lion",
+   "bearded_dragon",
+   "orangutan"
+  ],
+  "heard": [
+   "Grunt 0.13",
+   "Sound effect 0.12",
+   "Groan 0.04",
+   "Roar 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   5,
+   23,
+   25,
+   56,
+   83
+  ],
+  "baseline_text_rank": [
+   11,
+   20,
+   31,
+   44,
+   48,
+   50
+  ]
+ },
+ {
+  "animal": "gazelle",
+  "file": "build/gen/gazelle/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 10,
+  "ref_similarity": 0.424,
+  "ref_nearest": [
+   "fox",
+   "pig",
+   "wild_boar"
+  ],
+  "text_rank": 73,
+  "text_best": [
+   "serval",
+   "snow_leopard",
+   "leopard"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "elephant",
+   "gazelle",
+   "fennec_fox"
+  ],
+  "heard": [
+   "Snort 0.09",
+   "Sound effect 0.04",
+   "Breathing 0.03",
+   "Sneeze 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   5,
+   23,
+   25,
+   56,
+   83
+  ],
+  "baseline_text_rank": [
+   11,
+   20,
+   31,
+   44,
+   48,
+   50
+  ]
+ },
+ {
+  "animal": "gazelle",
+  "file": "build/gen/gazelle/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 19,
+  "ref_similarity": 0.375,
+  "ref_nearest": [
+   "bison",
+   "leopard",
+   "hippopotamus"
+  ],
+  "text_rank": 10,
+  "text_best": [
+   "wild_boar",
+   "pig",
+   "sheep"
+  ],
+  "clap_rank": 58,
+  "clap_best": [
+   "musk_ox",
+   "wild_boar",
+   "hippopotamus"
+  ],
+  "heard": [
+   "Animal 0.64",
+   "Neigh, whinny 0.19",
+   "Horse 0.17",
+   "Livestock, farm animals, working animals 0.09"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   5,
+   23,
+   25,
+   56,
+   83
+  ],
+  "baseline_text_rank": [
+   11,
+   20,
+   31,
+   44,
+   48,
+   50
+  ]
+ },
+ {
+  "animal": "gazelle",
+  "file": "build/gen/gazelle/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 28,
+  "ref_similarity": 0.241,
+  "ref_nearest": [
+   "goat",
+   "penguin",
+   "cat"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "goat",
+   "sheep",
+   "gazelle"
+  ],
+  "clap_rank": 22,
+  "clap_best": [
+   "sheep",
+   "goat",
+   "meerkat"
+  ],
+  "heard": [
+   "Bleat 0.78",
+   "Sheep 0.68",
+   "Goat 0.21",
+   "Animal 0.17"
+  ],
+  "speech": 0.04,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   1,
+   5,
+   23,
+   25,
+   56,
+   83
+  ],
+  "baseline_text_rank": [
+   11,
+   20,
+   31,
+   44,
+   48,
+   50
+  ]
+ },
+ {
+  "animal": "giraffe",
+  "file": "build/gen/giraffe/01.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lion",
+   "crocodile",
+   "bison"
+  ],
+  "text_rank": 110,
+  "text_best": [
+   "bison",
+   "snow_leopard",
+   "wasp"
+  ],
+  "clap_rank": 33,
+  "clap_best": [
+   "lion",
+   "elephant",
+   "wild_boar"
+  ],
+  "heard": [
+   "Snoring 0.37",
+   "Snort 0.25",
+   "Roar 0.06",
+   "Breathing 0.06"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "hamster",
+  "file": "build/gen/hamster/01.mp3",
+  "seconds": 3.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "owl",
+   "tarsier",
+   "squirrel_monkey"
+  ],
+  "text_rank": 53,
+  "text_best": [
+   "tapir",
+   "squirrel",
+   "hedgehog"
+  ],
+  "clap_rank": 66,
+  "clap_best": [
+   "coati",
+   "peregrine_falcon",
+   "budgerigar"
+  ],
+  "heard": [
+   "Whistle 0.14",
+   "Squeak 0.12",
+   "Bird 0.12",
+   "Mouse 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "hamster",
+  "file": "build/gen/hamster/02.mp3",
+  "seconds": 3.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "rhinoceros_beetle",
+   "gazelle",
+   "puma"
+  ],
+  "text_rank": 74,
+  "text_best": [
+   "serval",
+   "stag_beetle",
+   "mouse"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "hedgehog",
+   "seal",
+   "fennec_fox"
+  ],
+  "heard": [
+   "Snort 0.17",
+   "Sneeze 0.12",
+   "Snake 0.07",
+   "Hiss 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "hamster",
+  "file": "build/gen/hamster/03.mp3",
+  "seconds": 3.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "mouse",
+   "capuchin",
+   "porcupine"
+  ],
+  "text_rank": 125,
+  "text_best": [
+   "mandrill",
+   "giraffe",
+   "iguana"
+  ],
+  "clap_rank": 114,
+  "clap_best": [
+   "hoopoe",
+   "tortoise",
+   "chimpanzee"
+  ],
+  "heard": [
+   "Squeak 0.64",
+   "Sound effect 0.06",
+   "Owl 0.05",
+   "Domestic animals, pets 0.02"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "hamster",
+  "file": "build/gen/hamster/04.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lemur",
+   "whale",
+   "dolphin"
+  ],
+  "text_rank": 83,
+  "text_best": [
+   "whale",
+   "dingo",
+   "african_wild_dog"
+  ],
+  "clap_rank": 133,
+  "clap_best": [
+   "hoopoe",
+   "tortoise",
+   "skunk"
+  ],
+  "heard": [
+   "Sound effect 0.14",
+   "Squeak 0.09",
+   "Boing 0.03",
+   "Animal 0.03"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "hoopoe",
+  "file": "build/gen/hoopoe/01.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 19,
+  "ref_similarity": 0.237,
+  "ref_nearest": [
+   "gibbon",
+   "cuckoo",
+   "zebra"
+  ],
+  "text_rank": 13,
+  "text_best": [
+   "gibbon",
+   "ant",
+   "cuckoo"
+  ],
+  "clap_rank": 16,
+  "clap_best": [
+   "cuckoo",
+   "koala",
+   "peregrine_falcon"
+  ],
+  "heard": [
+   "Owl 0.82",
+   "Hoot 0.33",
+   "Bird 0.17",
+   "Bird vocalization, bird call, bird song 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   10,
+   24,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   3,
+   4,
+   89,
+   150
+  ]
+ },
+ {
+  "animal": "hoopoe",
+  "file": "build/gen/hoopoe/02.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.453,
+  "ref_nearest": [
+   "hoopoe",
+   "cuckoo",
+   "fox"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "cuckoo",
+   "hoopoe",
+   "swan"
+  ],
+  "clap_rank": 21,
+  "clap_best": [
+   "flamingo",
+   "walrus",
+   "owl"
+  ],
+  "heard": [
+   "Owl 0.87",
+   "Hoot 0.50",
+   "Bird 0.01",
+   "Animal 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   10,
+   24,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   3,
+   4,
+   89,
+   150
+  ]
+ },
+ {
+  "animal": "ibex",
+  "file": "build/gen/ibex/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.37,
+  "ref_nearest": [
+   "goat",
+   "penguin",
+   "horse"
+  ],
+  "text_rank": 11,
+  "text_best": [
+   "sheep",
+   "goat",
+   "buffalo"
+  ],
+  "clap_rank": 123,
+  "clap_best": [
+   "goat",
+   "sheep",
+   "meerkat"
+  ],
+  "heard": [
+   "Bleat 0.49",
+   "Sheep 0.32",
+   "Goat 0.26",
+   "Animal 0.24"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   4,
+   6,
+   49
+  ],
+  "baseline_text_rank": [
+   8,
+   9,
+   25,
+   45,
+   49,
+   113
+  ]
+ },
+ {
+  "animal": "ibex",
+  "file": "build/gen/ibex/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 29,
+  "ref_similarity": 0.287,
+  "ref_nearest": [
+   "penguin",
+   "goat",
+   "duck"
+  ],
+  "text_rank": 6,
+  "text_best": [
+   "sheep",
+   "goat",
+   "penguin"
+  ],
+  "clap_rank": 123,
+  "clap_best": [
+   "sheep",
+   "goat",
+   "meerkat"
+  ],
+  "heard": [
+   "Sheep 0.33",
+   "Animal 0.25",
+   "Bleat 0.21",
+   "Goat 0.12"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   4,
+   6,
+   49
+  ],
+  "baseline_text_rank": [
+   8,
+   9,
+   25,
+   45,
+   49,
+   113
+  ]
+ },
+ {
+  "animal": "iguana",
+  "file": "build/gen/iguana/01.mp3",
+  "seconds": 3.48,
+  "references": 4,
+  "ref_rank": 57,
+  "ref_similarity": 0.213,
+  "ref_nearest": [
+   "sea_turtle",
+   "opossum",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 39,
+  "text_best": [
+   "serval",
+   "snake",
+   "hedgehog"
+  ],
+  "clap_rank": 103,
+  "clap_best": [
+   "sand_cat",
+   "moose",
+   "seal"
+  ],
+  "heard": [
+   "Hiss 0.30",
+   "Snort 0.19",
+   "Snake 0.15",
+   "Breathing 0.11"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   101
+  ],
+  "baseline_text_rank": [
+   1,
+   29,
+   32,
+   34
+  ]
+ },
+ {
+  "animal": "iguana",
+  "file": "build/gen/iguana/02.mp3",
+  "seconds": 3.48,
+  "references": 4,
+  "ref_rank": 74,
+  "ref_similarity": 0.184,
+  "ref_nearest": [
+   "puma",
+   "porcupine",
+   "orangutan"
+  ],
+  "text_rank": 5,
+  "text_best": [
+   "serval",
+   "opossum",
+   "seal"
+  ],
+  "clap_rank": 137,
+  "clap_best": [
+   "gazelle",
+   "peacock",
+   "arctic_fox"
+  ],
+  "heard": [
+   "Sneeze 0.47",
+   "Breathing 0.06",
+   "Gasp 0.05",
+   "Throat clearing 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   101
+  ],
+  "baseline_text_rank": [
+   1,
+   29,
+   32,
+   34
+  ]
+ },
+ {
+  "animal": "japanese_macaque",
+  "file": "build/gen/japanese_macaque/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 60,
+  "ref_similarity": 0.176,
+  "ref_nearest": [
+   "guineafowl",
+   "duck",
+   "rooster"
+  ],
+  "text_rank": 42,
+  "text_best": [
+   "eagle",
+   "guineafowl",
+   "giraffe"
+  ],
+  "clap_rank": 153,
+  "clap_best": [
+   "goose",
+   "koala",
+   "guineafowl"
+  ],
+  "heard": [
+   "Honk 0.41",
+   "Animal 0.32",
+   "Goose 0.32",
+   "Fowl 0.22"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   103,
+   126
+  ],
+  "baseline_text_rank": [
+   8,
+   8,
+   8,
+   8,
+   25,
+   87
+  ]
+ },
+ {
+  "animal": "japanese_macaque",
+  "file": "build/gen/japanese_macaque/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 39,
+  "ref_similarity": 0.253,
+  "ref_nearest": [
+   "lemur",
+   "fox",
+   "chimpanzee"
+  ],
+  "text_rank": 20,
+  "text_best": [
+   "mandrill",
+   "african_wild_dog",
+   "iguana"
+  ],
+  "clap_rank": 152,
+  "clap_best": [
+   "dingo",
+   "raccoon",
+   "flamingo"
+  ],
+  "heard": [
+   "Animal 0.35",
+   "Domestic animals, pets 0.33",
+   "Dog 0.31",
+   "Bark 0.26"
+  ],
+  "speech": 0.01,
+  "music": 0.08,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   103,
+   126
+  ],
+  "baseline_text_rank": [
+   8,
+   8,
+   8,
+   8,
+   25,
+   87
+  ]
+ },
+ {
+  "animal": "japanese_macaque",
+  "file": "build/gen/japanese_macaque/03.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 30,
+  "ref_similarity": 0.269,
+  "ref_nearest": [
+   "wolf",
+   "owl",
+   "porcupine"
+  ],
+  "text_rank": 142,
+  "text_best": [
+   "lynx",
+   "opossum",
+   "serval"
+  ],
+  "clap_rank": 109,
+  "clap_best": [
+   "opossum",
+   "pigeon",
+   "cuckoo"
+  ],
+  "heard": [
+   "Owl 0.86",
+   "Hoot 0.85",
+   "Howl 0.05",
+   "Animal 0.05"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   103,
+   126
+  ],
+  "baseline_text_rank": [
+   8,
+   8,
+   8,
+   8,
+   25,
+   87
+  ]
+ },
+ {
+  "animal": "japanese_macaque",
+  "file": "build/gen/japanese_macaque/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 21,
+  "ref_similarity": 0.327,
+  "ref_nearest": [
+   "kiwi",
+   "chimpanzee",
+   "guineafowl"
+  ],
+  "text_rank": 6,
+  "text_best": [
+   "capuchin",
+   "giraffe",
+   "kiwi"
+  ],
+  "clap_rank": 153,
+  "clap_best": [
+   "elephant",
+   "giraffe",
+   "monkey"
+  ],
+  "heard": [
+   "Speech 0.15",
+   "Oink 0.13",
+   "Screaming 0.12",
+   "Squawk 0.04"
+  ],
+  "speech": 0.15,
+  "music": 0.03,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   103,
+   126
+  ],
+  "baseline_text_rank": [
+   8,
+   8,
+   8,
+   8,
+   25,
+   87
+  ]
+ },
+ {
+  "animal": "kangaroo",
+  "file": "build/gen/kangaroo/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 57,
+  "ref_similarity": 0.223,
+  "ref_nearest": [
+   "whale",
+   "badger",
+   "porcupine"
+  ],
+  "text_rank": 20,
+  "text_best": [
+   "dog",
+   "dingo",
+   "hyena"
+  ],
+  "clap_rank": 9,
+  "clap_best": [
+   "dingo",
+   "dog",
+   "african_wild_dog"
+  ],
+  "heard": [
+   "Animal 0.28",
+   "Bark 0.20",
+   "Dog 0.20",
+   "Domestic animals, pets 0.17"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   2,
+   5,
+   31,
+   34,
+   50
+  ],
+  "baseline_text_rank": [
+   4,
+   5,
+   7,
+   75,
+   81,
+   82
+  ]
+ },
+ {
+  "animal": "kangaroo",
+  "file": "build/gen/kangaroo/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 81,
+  "ref_similarity": 0.165,
+  "ref_nearest": [
+   "beaver",
+   "bustard",
+   "turkey"
+  ],
+  "text_rank": 60,
+  "text_best": [
+   "nightjar",
+   "armadillo",
+   "emu"
+  ],
+  "clap_rank": 11,
+  "clap_best": [
+   "kiwi",
+   "poison_dart_frog",
+   "centipede"
+  ],
+  "heard": [
+   "Sound effect 0.19",
+   "Plop 0.15",
+   "Tick 0.06",
+   "Wood block 0.03"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   2,
+   5,
+   31,
+   34,
+   50
+  ],
+  "baseline_text_rank": [
+   4,
+   5,
+   7,
+   75,
+   81,
+   82
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 27,
+  "ref_similarity": 0.308,
+  "ref_nearest": [
+   "seahorse",
+   "butterfly",
+   "stork"
+  ],
+  "text_rank": 6,
+  "text_best": [
+   "stag_beetle",
+   "rabbit",
+   "snake"
+  ],
+  "clap_rank": 6,
+  "clap_best": [
+   "mouse",
+   "armadillo",
+   "stork"
+  ],
+  "heard": [
+   "Chink, clink 0.13",
+   "Rattle 0.09",
+   "Coin (dropping) 0.05",
+   "Keys jangling 0.05"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 64,
+  "ref_similarity": 0.15,
+  "ref_nearest": [
+   "armadillo",
+   "butterfly",
+   "beaver"
+  ],
+  "text_rank": 75,
+  "text_best": [
+   "wasp",
+   "snake",
+   "tarantula"
+  ],
+  "clap_rank": 13,
+  "clap_best": [
+   "coati",
+   "hedgehog",
+   "dragonfly"
+  ],
+  "heard": [
+   "Rattle 0.14",
+   "Sound effect 0.06",
+   "Helicopter 0.05",
+   "Maraca 0.05"
+  ],
+  "speech": 0.03,
+  "music": 0.04,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 18,
+  "ref_similarity": 0.341,
+  "ref_nearest": [
+   "armadillo",
+   "rhinoceros_beetle",
+   "snake"
+  ],
+  "text_rank": 12,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "grasshopper"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "snake",
+   "katydid",
+   "grasshopper"
+  ],
+  "heard": [
+   "Rattle 0.44",
+   "Ratchet, pawl 0.23",
+   "Mechanisms 0.21",
+   "Rattle (instrument) 0.21"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/04.mp3",
+  "seconds": 3.48,
+  "references": 6,
+  "ref_rank": 23,
+  "ref_similarity": 0.31,
+  "ref_nearest": [
+   "seahorse",
+   "snake",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 8,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "grasshopper"
+  ],
+  "clap_rank": 3,
+  "clap_best": [
+   "katydid",
+   "llama",
+   "ladybug"
+  ],
+  "heard": [
+   "Rattle (instrument) 0.30",
+   "Rattle 0.29",
+   "Coin (dropping) 0.12",
+   "Mechanisms 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/05.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 5,
+  "ref_similarity": 0.447,
+  "ref_nearest": [
+   "butterfly",
+   "stag_beetle",
+   "snake"
+  ],
+  "text_rank": 24,
+  "text_best": [
+   "grasshopper",
+   "katydid",
+   "skunk"
+  ],
+  "clap_rank": 6,
+  "clap_best": [
+   "seal",
+   "snake",
+   "katydid"
+  ],
+  "heard": [
+   "Spray 0.36",
+   "Hiss 0.26",
+   "Snake 0.13",
+   "Steam 0.12"
+  ],
+  "speech": 0.04,
+  "music": 0.06,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "ladybug",
+  "file": "build/gen/ladybug/06.mp3",
+  "seconds": 3.48,
+  "references": 6,
+  "ref_rank": 50,
+  "ref_similarity": 0.168,
+  "ref_nearest": [
+   "grasshopper",
+   "snake",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 14,
+  "text_best": [
+   "grasshopper",
+   "snake",
+   "stag_beetle"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "snake",
+   "katydid",
+   "bee"
+  ],
+  "heard": [
+   "Snake 0.34",
+   "Sanding 0.13",
+   "Rub 0.06",
+   "Hiss 0.05"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   28,
+   31,
+   39,
+   46,
+   55,
+   69
+  ],
+  "baseline_text_rank": [
+   15,
+   19,
+   20,
+   29,
+   32,
+   67
+  ]
+ },
+ {
+  "animal": "leopard",
+  "file": "build/gen/leopard/01.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 8,
+  "ref_similarity": 0.443,
+  "ref_nearest": [
+   "monkey",
+   "hippopotamus",
+   "rhinoceros"
+  ],
+  "text_rank": 13,
+  "text_best": [
+   "jaguar",
+   "penguin",
+   "monkey"
+  ],
+  "clap_rank": 16,
+  "clap_best": [
+   "skunk",
+   "bearded_dragon",
+   "musk_ox"
+  ],
+  "heard": [
+   "Gasp 0.37",
+   "Sound effect 0.06",
+   "Grunt 0.05",
+   "Snort 0.03"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   5,
+   11,
+   13,
+   21,
+   23,
+   46
+  ],
+  "baseline_text_rank": [
+   31,
+   31,
+   36,
+   41,
+   51,
+   68
+  ]
+ },
+ {
+  "animal": "leopard",
+  "file": "build/gen/leopard/02.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 11,
+  "ref_similarity": 0.396,
+  "ref_nearest": [
+   "tiger",
+   "lion",
+   "gazelle"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "lion",
+   "tiger",
+   "leopard"
+  ],
+  "clap_rank": 44,
+  "clap_best": [
+   "musk_ox",
+   "salamander",
+   "alpaca"
+  ],
+  "heard": [
+   "Roar 0.48",
+   "Animal 0.13",
+   "Snort 0.05",
+   "Sound effect 0.03"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   5,
+   11,
+   13,
+   21,
+   23,
+   46
+  ],
+  "baseline_text_rank": [
+   31,
+   31,
+   36,
+   41,
+   51,
+   68
+  ]
+ },
+ {
+  "animal": "lion",
+  "file": "build/gen/lion/01.mp3",
+  "seconds": 5.0,
+  "references": 8,
+  "ref_rank": 1,
+  "ref_similarity": 0.772,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "tiger"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "lion",
+   "snow_leopard",
+   "leopard"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "lion",
+   "wild_boar",
+   "tiger"
+  ],
+  "heard": [
+   "Roar 0.76",
+   "Animal 0.19",
+   "Sound effect 0.11",
+   "Roaring cats (lions, tigers) 0.11"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   35
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   5,
+   10,
+   38,
+   39,
+   46
+  ]
+ },
+ {
+  "animal": "lion",
+  "file": "build/gen/lion/02.mp3",
+  "seconds": 4.48,
+  "references": 8,
+  "ref_rank": 1,
+  "ref_similarity": 0.815,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "tiger"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "lion",
+   "leopard",
+   "snow_leopard"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "lion",
+   "wild_boar",
+   "tiger"
+  ],
+  "heard": [
+   "Roar 0.75",
+   "Animal 0.27",
+   "Roaring cats (lions, tigers) 0.23",
+   "Wild animals 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   35
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   5,
+   10,
+   38,
+   39,
+   46
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 39,
+  "ref_similarity": 0.282,
+  "ref_nearest": [
+   "swan",
+   "porcupine",
+   "donkey"
+  ],
+  "text_rank": 101,
+  "text_best": [
+   "emu",
+   "ant",
+   "bee"
+  ],
+  "clap_rank": 11,
+  "clap_best": [
+   "moose",
+   "panda",
+   "emu"
+  ],
+  "heard": [
+   "Humming 0.81",
+   "Yodeling 0.26",
+   "Music 0.05",
+   "Vocal music 0.04"
+  ],
+  "speech": 0.02,
+  "music": 0.05,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 125,
+  "ref_similarity": 0.133,
+  "ref_nearest": [
+   "wasp",
+   "bison",
+   "hippopotamus"
+  ],
+  "text_rank": 57,
+  "text_best": [
+   "bustard",
+   "cow",
+   "hippopotamus"
+  ],
+  "clap_rank": 102,
+  "clap_best": [
+   "buffalo",
+   "elephant",
+   "musk_ox"
+  ],
+  "heard": [
+   "Livestock, farm animals, working animals 0.34",
+   "Snoring 0.33",
+   "Cattle, bovinae 0.28",
+   "Moo 0.18"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/03.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 30,
+  "ref_similarity": 0.236,
+  "ref_nearest": [
+   "lemur",
+   "deer",
+   "peregrine_falcon"
+  ],
+  "text_rank": 35,
+  "text_best": [
+   "arctic_fox",
+   "fox",
+   "zebra"
+  ],
+  "clap_rank": 126,
+  "clap_best": [
+   "flamingo",
+   "gibbon",
+   "opossum"
+  ],
+  "heard": [
+   "Fowl 0.80",
+   "Honk 0.50",
+   "Goose 0.38",
+   "Turkey 0.31"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 111,
+  "ref_similarity": 0.221,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "tiger"
+  ],
+  "text_rank": 9,
+  "text_best": [
+   "bison",
+   "cow",
+   "hyena"
+  ],
+  "clap_rank": 94,
+  "clap_best": [
+   "moose",
+   "gibbon",
+   "wild_boar"
+  ],
+  "heard": [
+   "Humming 0.23",
+   "Groan 0.17",
+   "Sound effect 0.08",
+   "Grunt 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/05.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 11,
+  "ref_similarity": 0.406,
+  "ref_nearest": [
+   "lemur",
+   "lynx",
+   "dog"
+  ],
+  "text_rank": 21,
+  "text_best": [
+   "arctic_fox",
+   "dingo",
+   "fox"
+  ],
+  "clap_rank": 94,
+  "clap_best": [
+   "koala",
+   "donkey",
+   "reindeer"
+  ],
+  "heard": [
+   "Animal 0.11",
+   "Wail, moan 0.11",
+   "Snicker 0.05",
+   "Domestic animals, pets 0.04"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/06.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 14,
+  "ref_similarity": 0.312,
+  "ref_nearest": [
+   "lemur",
+   "peregrine_falcon",
+   "porcupine"
+  ],
+  "text_rank": 23,
+  "text_best": [
+   "arctic_fox",
+   "fox",
+   "peregrine_falcon"
+  ],
+  "clap_rank": 117,
+  "clap_best": [
+   "koala",
+   "gibbon",
+   "flamingo"
+  ],
+  "heard": [
+   "Owl 0.54",
+   "Animal 0.12",
+   "Bird 0.09",
+   "Sound effect 0.06"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/07.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 4,
+  "ref_similarity": 0.365,
+  "ref_nearest": [
+   "cicada",
+   "penguin",
+   "frog"
+  ],
+  "text_rank": 42,
+  "text_best": [
+   "meerkat",
+   "salamander",
+   "kangaroo"
+  ],
+  "clap_rank": 44,
+  "clap_best": [
+   "donkey",
+   "chimpanzee",
+   "reindeer"
+  ],
+  "heard": [
+   "Snicker 0.38",
+   "Giggle 0.20",
+   "Laughter 0.17",
+   "Chuckle, chortle 0.10"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/08.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 38,
+  "ref_similarity": 0.292,
+  "ref_nearest": [
+   "penguin",
+   "lemur",
+   "arctic_fox"
+  ],
+  "text_rank": 61,
+  "text_best": [
+   "penguin",
+   "rooster",
+   "arctic_fox"
+  ],
+  "clap_rank": 55,
+  "clap_best": [
+   "turkey",
+   "guineafowl",
+   "pheasant"
+  ],
+  "heard": [
+   "Fowl 0.92",
+   "Turkey 0.86",
+   "Gobble 0.82",
+   "Honk 0.12"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/09.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 20,
+  "ref_similarity": 0.309,
+  "ref_nearest": [
+   "horse",
+   "turkey",
+   "deer"
+  ],
+  "text_rank": 31,
+  "text_best": [
+   "eagle",
+   "seagull",
+   "penguin"
+  ],
+  "clap_rank": 75,
+  "clap_best": [
+   "koala",
+   "reindeer",
+   "meerkat"
+  ],
+  "heard": [
+   "Neigh, whinny 0.15",
+   "Snicker 0.08",
+   "Giggle 0.08",
+   "Fowl 0.08"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "llama",
+  "file": "build/gen/llama/10.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 78,
+  "ref_similarity": 0.179,
+  "ref_nearest": [
+   "lemur",
+   "koala",
+   "fox"
+  ],
+  "text_rank": 51,
+  "text_best": [
+   "arctic_fox",
+   "fox",
+   "whale"
+  ],
+  "clap_rank": 122,
+  "clap_best": [
+   "donkey",
+   "elephant",
+   "rhinoceros"
+  ],
+  "heard": [
+   "Honk 0.75",
+   "Goose 0.69",
+   "Fowl 0.55",
+   "Speech 0.08"
+  ],
+  "speech": 0.08,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   4
+  ],
+  "baseline_text_rank": [
+   6,
+   7,
+   37,
+   41,
+   45,
+   74
+  ]
+ },
+ {
+  "animal": "magpie",
+  "file": "build/gen/magpie/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.325,
+  "ref_nearest": [
+   "guineafowl",
+   "stork",
+   "skunk"
+  ],
+  "text_rank": 41,
+  "text_best": [
+   "poison_dart_frog",
+   "giraffe",
+   "stork"
+  ],
+  "clap_rank": 35,
+  "clap_best": [
+   "kangaroo",
+   "penguin",
+   "nightjar"
+  ],
+  "heard": [
+   "Frog 0.29",
+   "Bird 0.25",
+   "Sound effect 0.07",
+   "Chirp, tweet 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   5,
+   6
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   10,
+   12
+  ]
+ },
+ {
+  "animal": "magpie",
+  "file": "build/gen/magpie/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 94,
+  "ref_similarity": 0.123,
+  "ref_nearest": [
+   "deer",
+   "puma",
+   "seal"
+  ],
+  "text_rank": 105,
+  "text_best": [
+   "deer",
+   "lemur",
+   "wasp"
+  ],
+  "clap_rank": 130,
+  "clap_best": [
+   "zebra",
+   "gorilla",
+   "jaguar"
+  ],
+  "heard": [
+   "Machine gun 0.67",
+   "Gunshot, gunfire 0.28",
+   "Sound effect 0.02",
+   "Fusillade 0.02"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   5,
+   6
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   10,
+   12
+  ]
+ },
+ {
+  "animal": "magpie",
+  "file": "build/gen/magpie/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.554,
+  "ref_nearest": [
+   "magpie",
+   "frog",
+   "guineafowl"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "frog",
+   "poison_dart_frog",
+   "magpie"
+  ],
+  "clap_rank": 13,
+  "clap_best": [
+   "kangaroo",
+   "quail",
+   "toucan"
+  ],
+  "heard": [
+   "Sound effect 0.15",
+   "Quack 0.14",
+   "Animal 0.12",
+   "Frog 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   5,
+   6
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   10,
+   12
+  ]
+ },
+ {
+  "animal": "magpie",
+  "file": "build/gen/magpie/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 3,
+  "ref_similarity": 0.424,
+  "ref_nearest": [
+   "guineafowl",
+   "frog",
+   "magpie"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "frog",
+   "poison_dart_frog",
+   "magpie"
+  ],
+  "clap_rank": 52,
+  "clap_best": [
+   "poison_dart_frog",
+   "kangaroo",
+   "frog"
+  ],
+  "heard": [
+   "Quack 0.16",
+   "Sound effect 0.15",
+   "Rattle 0.06",
+   "Animal 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   5,
+   6
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   10,
+   12
+  ]
+ },
+ {
+  "animal": "mandrill",
+  "file": "build/gen/mandrill/01.mp3",
+  "seconds": 4.48,
+  "references": 5,
+  "ref_rank": 108,
+  "ref_similarity": 0.068,
+  "ref_nearest": [
+   "puma",
+   "arctic_fox",
+   "peacock"
+  ],
+  "text_rank": 45,
+  "text_best": [
+   "fox",
+   "crow",
+   "tortoise"
+  ],
+  "clap_rank": 127,
+  "clap_best": [
+   "leopard",
+   "quail",
+   "pheasant"
+  ],
+  "heard": [
+   "Caw 0.48",
+   "Crow 0.37",
+   "Quack 0.28",
+   "Animal 0.21"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   10,
+   33,
+   58
+  ],
+  "baseline_text_rank": [
+   3,
+   6,
+   6,
+   12,
+   75
+  ]
+ },
+ {
+  "animal": "mandrill",
+  "file": "build/gen/mandrill/02.mp3",
+  "seconds": 4.48,
+  "references": 5,
+  "ref_rank": 15,
+  "ref_similarity": 0.353,
+  "ref_nearest": [
+   "rhinoceros",
+   "crocodile",
+   "hippopotamus"
+  ],
+  "text_rank": 65,
+  "text_best": [
+   "crocodile",
+   "bustard",
+   "jaguar"
+  ],
+  "clap_rank": 144,
+  "clap_best": [
+   "african_wild_dog",
+   "gorilla",
+   "dog"
+  ],
+  "heard": [
+   "Dog 0.56",
+   "Animal 0.47",
+   "Domestic animals, pets 0.40",
+   "Bow-wow 0.38"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   10,
+   33,
+   58
+  ],
+  "baseline_text_rank": [
+   3,
+   6,
+   6,
+   12,
+   75
+  ]
+ },
+ {
+  "animal": "mandrill",
+  "file": "build/gen/mandrill/03.mp3",
+  "seconds": 4.48,
+  "references": 5,
+  "ref_rank": 9,
+  "ref_similarity": 0.385,
+  "ref_nearest": [
+   "monkey",
+   "dog",
+   "rhinoceros"
+  ],
+  "text_rank": 9,
+  "text_best": [
+   "gibbon",
+   "dog",
+   "dingo"
+  ],
+  "clap_rank": 151,
+  "clap_best": [
+   "dingo",
+   "dog",
+   "gorilla"
+  ],
+  "heard": [
+   "Animal 0.74",
+   "Dog 0.55",
+   "Domestic animals, pets 0.52",
+   "Bark 0.41"
+  ],
+  "speech": 0.14,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   10,
+   33,
+   58
+  ],
+  "baseline_text_rank": [
+   3,
+   6,
+   6,
+   12,
+   75
+  ]
+ },
+ {
+  "animal": "monkey",
+  "file": "build/gen/monkey/01.mp3",
+  "seconds": 5.0,
+  "references": 7,
+  "ref_rank": 2,
+  "ref_similarity": 0.472,
+  "ref_nearest": [
+   "dog",
+   "monkey",
+   "rhinoceros"
+  ],
+  "text_rank": 16,
+  "text_best": [
+   "gibbon",
+   "dog",
+   "ant"
+  ],
+  "clap_rank": 17,
+  "clap_best": [
+   "african_wild_dog",
+   "dingo",
+   "gorilla"
+  ],
+  "heard": [
+   "Bow-wow 0.11",
+   "Sound effect 0.06",
+   "Animal 0.04",
+   "Yip 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   47
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   3,
+   7,
+   12,
+   14,
+   30
+  ]
+ },
+ {
+  "animal": "monkey",
+  "file": "build/gen/monkey/02.mp3",
+  "seconds": 4.48,
+  "references": 7,
+  "ref_rank": 31,
+  "ref_similarity": 0.276,
+  "ref_nearest": [
+   "lemur",
+   "gibbon",
+   "chimpanzee"
+  ],
+  "text_rank": 29,
+  "text_best": [
+   "dingo",
+   "mandrill",
+   "african_wild_dog"
+  ],
+  "clap_rank": 5,
+  "clap_best": [
+   "koala",
+   "chimpanzee",
+   "dog"
+  ],
+  "heard": [
+   "Squawk 0.56",
+   "Squeak 0.19",
+   "Speech 0.07",
+   "Domestic animals, pets 0.03"
+  ],
+  "speech": 0.07,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   47
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   3,
+   7,
+   12,
+   14,
+   30
+  ]
+ },
+ {
+  "animal": "moose",
+  "file": "build/gen/moose/01.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 87,
+  "ref_similarity": 0.172,
+  "ref_nearest": [
+   "deer",
+   "penguin",
+   "whale"
+  ],
+  "text_rank": 8,
+  "text_best": [
+   "cow",
+   "buffalo",
+   "sheep"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "musk_ox",
+   "buffalo",
+   "wild_boar"
+  ],
+  "heard": [
+   "Cattle, bovinae 0.97",
+   "Moo 0.97",
+   "Livestock, farm animals, working animals 0.96",
+   "Animal 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   19,
+   57,
+   67,
+   71,
+   76
+  ],
+  "baseline_text_rank": [
+   1,
+   11,
+   12,
+   15,
+   23,
+   39
+  ]
+ },
+ {
+  "animal": "moose",
+  "file": "build/gen/moose/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 73,
+  "ref_similarity": 0.238,
+  "ref_nearest": [
+   "hippopotamus",
+   "penguin",
+   "leopard"
+  ],
+  "text_rank": 26,
+  "text_best": [
+   "sea_turtle",
+   "penguin",
+   "walrus"
+  ],
+  "clap_rank": 5,
+  "clap_best": [
+   "reindeer",
+   "leopard",
+   "donkey"
+  ],
+  "heard": [
+   "Grunt 0.55",
+   "Sound effect 0.20",
+   "Oink 0.09",
+   "Animal 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   1,
+   19,
+   57,
+   67,
+   71,
+   76
+  ],
+  "baseline_text_rank": [
+   1,
+   11,
+   12,
+   15,
+   23,
+   39
+  ]
+ },
+ {
+  "animal": "mouse",
+  "file": "build/gen/mouse/01.mp3",
+  "seconds": 3.0,
+  "references": 2,
+  "ref_rank": 38,
+  "ref_similarity": 0.242,
+  "ref_nearest": [
+   "tarsier",
+   "hedgehog",
+   "coati"
+  ],
+  "text_rank": 36,
+  "text_best": [
+   "iguana",
+   "rabbit",
+   "hedgehog"
+  ],
+  "clap_rank": 8,
+  "clap_best": [
+   "kangaroo",
+   "beaver",
+   "katydid"
+  ],
+  "heard": [
+   "Sound effect 0.38",
+   "Toothbrush 0.09",
+   "Rub 0.05",
+   "Scratch 0.03"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   83,
+   113
+  ],
+  "baseline_text_rank": [
+   82,
+   118
+  ]
+ },
+ {
+  "animal": "mouse",
+  "file": "build/gen/mouse/02.mp3",
+  "seconds": 3.0,
+  "references": 2,
+  "ref_rank": 27,
+  "ref_similarity": 0.245,
+  "ref_nearest": [
+   "tarsier",
+   "coati",
+   "hedgehog"
+  ],
+  "text_rank": 82,
+  "text_best": [
+   "coati",
+   "iguana",
+   "rabbit"
+  ],
+  "clap_rank": 6,
+  "clap_best": [
+   "otter",
+   "tortoise",
+   "armadillo"
+  ],
+  "heard": [
+   "Coin (dropping) 0.17",
+   "Inside, small room 0.12",
+   "Scissors 0.09",
+   "Speech 0.06"
+  ],
+  "speech": 0.06,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   83,
+   113
+  ],
+  "baseline_text_rank": [
+   82,
+   118
+  ]
+ },
+ {
+  "animal": "mouse",
+  "file": "build/gen/mouse/03.mp3",
+  "seconds": 3.0,
+  "references": 2,
+  "ref_rank": 41,
+  "ref_similarity": 0.233,
+  "ref_nearest": [
+   "tarsier",
+   "stork",
+   "wild_boar"
+  ],
+  "text_rank": 24,
+  "text_best": [
+   "iguana",
+   "mandrill",
+   "tapir"
+  ],
+  "clap_rank": 76,
+  "clap_best": [
+   "goat",
+   "toucan",
+   "donkey"
+  ],
+  "heard": [
+   "Music 0.09",
+   "Sound effect 0.08",
+   "Scratch 0.07",
+   "Scissors 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.09,
+  "baseline_ref_rank": [
+   83,
+   113
+  ],
+  "baseline_text_rank": [
+   82,
+   118
+  ]
+ },
+ {
+  "animal": "mouse",
+  "file": "build/gen/mouse/04.mp3",
+  "seconds": 3.48,
+  "references": 2,
+  "ref_rank": 31,
+  "ref_similarity": 0.27,
+  "ref_nearest": [
+   "budgerigar",
+   "skunk",
+   "badger"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "squirrel",
+   "mouse",
+   "stag_beetle"
+  ],
+  "clap_rank": 11,
+  "clap_best": [
+   "mandrill",
+   "clownfish",
+   "stork"
+  ],
+  "heard": [
+   "Sound effect 0.26",
+   "Mouse 0.10",
+   "Owl 0.09",
+   "Squeak 0.08"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   83,
+   113
+  ],
+  "baseline_text_rank": [
+   82,
+   118
+  ]
+ },
+ {
+  "animal": "musk_ox",
+  "file": "build/gen/musk_ox/01.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "tiger"
+  ],
+  "text_rank": 12,
+  "text_best": [
+   "cow",
+   "bison",
+   "deer"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "buffalo",
+   "musk_ox",
+   "wild_boar"
+  ],
+  "heard": [
+   "Cattle, bovinae 0.95",
+   "Livestock, farm animals, working animals 0.93",
+   "Moo 0.92",
+   "Sound effect 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "musk_ox",
+  "file": "build/gen/musk_ox/02.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 21,
+  "text_best": [
+   "cow",
+   "lion",
+   "bison"
+  ],
+  "clap_rank": 2,
+  "clap_best": [
+   "buffalo",
+   "musk_ox",
+   "elephant"
+  ],
+  "heard": [
+   "Cattle, bovinae 0.86",
+   "Livestock, farm animals, working animals 0.80",
+   "Moo 0.76",
+   "Roar 0.04"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "turkey",
+   "frog",
+   "beaver"
+  ],
+  "text_rank": 97,
+  "text_best": [
+   "frog",
+   "sea_turtle",
+   "clownfish"
+  ],
+  "clap_rank": 116,
+  "clap_best": [
+   "frog",
+   "stork",
+   "poison_dart_frog"
+  ],
+  "heard": [
+   "Sound effect 0.15",
+   "Music 0.05",
+   "Sonar 0.04",
+   "Television 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.05,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "ibex",
+   "porcupine",
+   "kangaroo"
+  ],
+  "text_rank": 34,
+  "text_best": [
+   "mandrill",
+   "stag_beetle",
+   "rabbit"
+  ],
+  "clap_rank": 7,
+  "clap_best": [
+   "puma",
+   "kingfisher",
+   "stork"
+  ],
+  "heard": [
+   "Throat clearing 0.76",
+   "Cough 0.18",
+   "Sneeze 0.12",
+   "Speech 0.03"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/03.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "arctic_fox",
+   "frog",
+   "penguin"
+  ],
+  "text_rank": 19,
+  "text_best": [
+   "rooster",
+   "chicken",
+   "frog"
+  ],
+  "clap_rank": 120,
+  "clap_best": [
+   "flamingo",
+   "hoopoe",
+   "chicken"
+  ],
+  "heard": [
+   "Animal 0.22",
+   "Speech 0.12",
+   "Pant 0.12",
+   "Bleat 0.11"
+  ],
+  "speech": 0.12,
+  "music": 0.02,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/04.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "tiger",
+   "crocodile"
+  ],
+  "text_rank": 111,
+  "text_best": [
+   "snow_leopard",
+   "pig",
+   "bison"
+  ],
+  "clap_rank": 128,
+  "clap_best": [
+   "musk_ox",
+   "tiger",
+   "african_wild_dog"
+  ],
+  "heard": [
+   "Roar 0.20",
+   "Animal 0.08",
+   "Snort 0.06",
+   "Sound effect 0.04"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/05.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "porcupine",
+   "crocodile",
+   "badger"
+  ],
+  "text_rank": 75,
+  "text_best": [
+   "stag_beetle",
+   "rabbit",
+   "hedgehog"
+  ],
+  "clap_rank": 30,
+  "clap_best": [
+   "moose",
+   "lemur",
+   "cow"
+  ],
+  "heard": [
+   "Throat clearing 0.53",
+   "Cough 0.12",
+   "Speech 0.01",
+   "Whimper 0.01"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/06.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "puma",
+   "crocodile",
+   "pig"
+  ],
+  "text_rank": 128,
+  "text_best": [
+   "crocodile",
+   "raccoon",
+   "pig"
+  ],
+  "clap_rank": 76,
+  "clap_best": [
+   "goat",
+   "fox",
+   "rabbit"
+  ],
+  "heard": [
+   "Gasp 0.24",
+   "Snort 0.19",
+   "Sound effect 0.07",
+   "Breathing 0.05"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "okapi",
+  "file": "build/gen/okapi/07.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "goat",
+   "penguin",
+   "horse"
+  ],
+  "text_rank": 49,
+  "text_best": [
+   "sheep",
+   "goat",
+   "cow"
+  ],
+  "clap_rank": 80,
+  "clap_best": [
+   "sheep",
+   "goat",
+   "meerkat"
+  ],
+  "heard": [
+   "Bleat 0.79",
+   "Sheep 0.69",
+   "Goat 0.16",
+   "Animal 0.12"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "opossum",
+  "file": "build/gen/opossum/01.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 67,
+  "ref_similarity": 0.25,
+  "ref_nearest": [
+   "skunk",
+   "stag_beetle",
+   "katydid"
+  ],
+  "text_rank": 40,
+  "text_best": [
+   "stag_beetle",
+   "nightjar",
+   "poison_dart_frog"
+  ],
+  "clap_rank": 128,
+  "clap_best": [
+   "ladybug",
+   "ibex",
+   "praying_mantis"
+  ],
+  "heard": [
+   "Scissors 0.56",
+   "Tick 0.05",
+   "Sound effect 0.05",
+   "Tick-tock 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   2,
+   3,
+   17,
+   18,
+   51
+  ],
+  "baseline_text_rank": [
+   16,
+   17,
+   37,
+   60,
+   145
+  ]
+ },
+ {
+  "animal": "opossum",
+  "file": "build/gen/opossum/02.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 58,
+  "ref_similarity": 0.183,
+  "ref_nearest": [
+   "bustard",
+   "partridge",
+   "peregrine_falcon"
+  ],
+  "text_rank": 106,
+  "text_best": [
+   "peregrine_falcon",
+   "tapir",
+   "squirrel"
+  ],
+  "clap_rank": 93,
+  "clap_best": [
+   "kiwi",
+   "stork",
+   "ant"
+  ],
+  "heard": [
+   "Owl 0.20",
+   "Cricket 0.13",
+   "Chirp, tweet 0.12",
+   "Frog 0.10"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   2,
+   3,
+   17,
+   18,
+   51
+  ],
+  "baseline_text_rank": [
+   16,
+   17,
+   37,
+   60,
+   145
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/01.mp3",
+  "seconds": 6.0,
+  "references": 5,
+  "ref_rank": 70,
+  "ref_similarity": 0.224,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 35,
+  "text_best": [
+   "snow_leopard",
+   "crocodile",
+   "musk_ox"
+  ],
+  "clap_rank": 7,
+  "clap_best": [
+   "lion",
+   "wild_boar",
+   "musk_ox"
+  ],
+  "heard": [
+   "Animal 0.50",
+   "Roar 0.40",
+   "Purr 0.29",
+   "Roaring cats (lions, tigers) 0.25"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/02.mp3",
+  "seconds": 6.0,
+  "references": 5,
+  "ref_rank": 31,
+  "ref_similarity": 0.354,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "monkey"
+  ],
+  "text_rank": 41,
+  "text_best": [
+   "jaguar",
+   "ant",
+   "lemur"
+  ],
+  "clap_rank": 33,
+  "clap_best": [
+   "polar_bear",
+   "whale",
+   "bear"
+  ],
+  "heard": [
+   "Animal 0.44",
+   "Roar 0.23",
+   "Whale vocalization 0.12",
+   "Roaring cats (lions, tigers) 0.05"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/03.mp3",
+  "seconds": 6.0,
+  "references": 5,
+  "ref_rank": 40,
+  "ref_similarity": 0.276,
+  "ref_nearest": [
+   "bison",
+   "tiger",
+   "lion"
+  ],
+  "text_rank": 41,
+  "text_best": [
+   "hippopotamus",
+   "lynx",
+   "snow_leopard"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "wild_boar",
+   "buffalo",
+   "rhinoceros"
+  ],
+  "heard": [
+   "Animal 0.28",
+   "Roar 0.11",
+   "Roaring cats (lions, tigers) 0.08",
+   "Whale vocalization 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/04.mp3",
+  "seconds": 5.0,
+  "references": 5,
+  "ref_rank": 121,
+  "ref_similarity": 0.126,
+  "ref_nearest": [
+   "porcupine",
+   "baboon",
+   "stork"
+  ],
+  "text_rank": 69,
+  "text_best": [
+   "mandrill",
+   "iguana",
+   "porcupine"
+  ],
+  "clap_rank": 65,
+  "clap_best": [
+   "chimpanzee",
+   "tortoise",
+   "squirrel"
+  ],
+  "heard": [
+   "Animal 0.11",
+   "Domestic animals, pets 0.06",
+   "Rodents, rats, mice 0.06",
+   "Cat 0.05"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/05.mp3",
+  "seconds": 5.0,
+  "references": 5,
+  "ref_rank": 24,
+  "ref_similarity": 0.308,
+  "ref_nearest": [
+   "wild_boar",
+   "pig",
+   "mandrill"
+  ],
+  "text_rank": 46,
+  "text_best": [
+   "stag_beetle",
+   "ladybug",
+   "praying_mantis"
+  ],
+  "clap_rank": 7,
+  "clap_best": [
+   "musk_ox",
+   "hippopotamus",
+   "crocodile"
+  ],
+  "heard": [
+   "Squeak 0.13",
+   "Outside, rural or natural 0.04",
+   "Animal 0.03",
+   "Speech 0.03"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/06.mp3",
+  "seconds": 6.0,
+  "references": 5,
+  "ref_rank": 17,
+  "ref_similarity": 0.351,
+  "ref_nearest": [
+   "dingo",
+   "hyena",
+   "gibbon"
+  ],
+  "text_rank": 11,
+  "text_best": [
+   "gibbon",
+   "praying_mantis",
+   "lemur"
+  ],
+  "clap_rank": 52,
+  "clap_best": [
+   "wolf",
+   "koala",
+   "hyena"
+  ],
+  "heard": [
+   "Animal 0.65",
+   "Howl 0.48",
+   "Canidae, dogs, wolves 0.27",
+   "Dog 0.22"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/07.mp3",
+  "seconds": 6.0,
+  "references": 5,
+  "ref_rank": 32,
+  "ref_similarity": 0.308,
+  "ref_nearest": [
+   "monkey",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 39,
+  "text_best": [
+   "hyena",
+   "seal",
+   "bustard"
+  ],
+  "clap_rank": 49,
+  "clap_best": [
+   "hyena",
+   "elephant",
+   "iguana"
+  ],
+  "heard": [
+   "Animal 0.79",
+   "Domestic animals, pets 0.11",
+   "Howl 0.08",
+   "Dog 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "orangutan",
+  "file": "build/gen/orangutan/08.mp3",
+  "seconds": 5.0,
+  "references": 5,
+  "ref_rank": 16,
+  "ref_similarity": 0.373,
+  "ref_nearest": [
+   "hippopotamus",
+   "tiger",
+   "monkey"
+  ],
+  "text_rank": 22,
+  "text_best": [
+   "gorilla",
+   "penguin",
+   "polar_bear"
+  ],
+  "clap_rank": 36,
+  "clap_best": [
+   "donkey",
+   "musk_ox",
+   "gorilla"
+  ],
+  "heard": [
+   "Hoot 0.07",
+   "Sound effect 0.06",
+   "Owl 0.06",
+   "Snicker 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   8,
+   9
+  ],
+  "baseline_text_rank": [
+   6,
+   14,
+   32,
+   37,
+   41
+  ]
+ },
+ {
+  "animal": "ostrich",
+  "file": "build/gen/ostrich/01.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 14,
+  "ref_similarity": 0.381,
+  "ref_nearest": [
+   "bison",
+   "crocodile",
+   "bear"
+  ],
+  "text_rank": 48,
+  "text_best": [
+   "dolphin",
+   "seal",
+   "bison"
+  ],
+  "clap_rank": 43,
+  "clap_best": [
+   "bustard",
+   "bison",
+   "jaguar"
+  ],
+  "heard": [
+   "Explosion 0.51",
+   "Burst, pop 0.24",
+   "Rumble 0.19",
+   "Bang 0.11"
+  ],
+  "speech": 0.01,
+  "music": 0.05,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   9
+  ]
+ },
+ {
+  "animal": "ostrich",
+  "file": "build/gen/ostrich/02.mp3",
+  "seconds": 5.0,
+  "references": 1,
+  "ref_rank": 4,
+  "ref_similarity": 0.488,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "crocodile"
+  ],
+  "text_rank": 44,
+  "text_best": [
+   "bustard",
+   "seal",
+   "ladybug"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "bustard",
+   "skunk",
+   "bison"
+  ],
+  "heard": [
+   "Sound effect 0.12",
+   "Explosion 0.09",
+   "Rumble 0.06",
+   "Burst, pop 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.02,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   9
+  ]
+ },
+ {
+  "animal": "ostrich",
+  "file": "build/gen/ostrich/03.mp3",
+  "seconds": 5.0,
+  "references": 1,
+  "ref_rank": 27,
+  "ref_similarity": 0.234,
+  "ref_nearest": [
+   "whale",
+   "hyena",
+   "puma"
+  ],
+  "text_rank": 32,
+  "text_best": [
+   "cat",
+   "lynx",
+   "sand_cat"
+  ],
+  "clap_rank": 35,
+  "clap_best": [
+   "wolf",
+   "alpaca",
+   "lion"
+  ],
+  "heard": [
+   "Animal 0.72",
+   "Domestic animals, pets 0.52",
+   "Cat 0.36",
+   "Dog 0.15"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   9
+  ]
+ },
+ {
+  "animal": "ostrich",
+  "file": "build/gen/ostrich/04.mp3",
+  "seconds": 5.0,
+  "references": 1,
+  "ref_rank": 1,
+  "ref_similarity": 0.44,
+  "ref_nearest": [
+   "ostrich",
+   "fox",
+   "ibex"
+  ],
+  "text_rank": 18,
+  "text_best": [
+   "hippopotamus",
+   "praying_mantis",
+   "polar_bear"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "dingo",
+   "koala",
+   "gibbon"
+  ],
+  "heard": [
+   "Owl 0.95",
+   "Hoot 0.94",
+   "Sound effect 0.00",
+   "Speech 0.00"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   9
+  ]
+ },
+ {
+  "animal": "otter",
+  "file": "build/gen/otter/real.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 28,
+  "ref_similarity": 0.238,
+  "ref_nearest": [
+   "magpie",
+   "starling",
+   "sparrow"
+  ],
+  "text_rank": 85,
+  "text_best": [
+   "seal",
+   "tapir",
+   "seahorse"
+  ],
+  "clap_rank": 20,
+  "clap_best": [
+   "canary",
+   "peregrine_falcon",
+   "cockatoo"
+  ],
+  "heard": [
+   "Squawk 0.40",
+   "Speech 0.24",
+   "Squeak 0.10",
+   "Owl 0.08"
+  ],
+  "speech": 0.24,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   9,
+   20,
+   24,
+   32,
+   65,
+   98
+  ],
+  "baseline_text_rank": [
+   3,
+   17,
+   19,
+   20,
+   57,
+   111
+  ]
+ },
+ {
+  "animal": "partridge",
+  "file": "build/gen/partridge/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 9,
+  "ref_similarity": 0.36,
+  "ref_nearest": [
+   "porcupine",
+   "turkey",
+   "arctic_fox"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "partridge",
+   "sea_turtle",
+   "pheasant"
+  ],
+  "clap_rank": 54,
+  "clap_best": [
+   "flamingo",
+   "kangaroo",
+   "kingfisher"
+  ],
+  "heard": [
+   "Fowl 0.15",
+   "Sound effect 0.09",
+   "Owl 0.08",
+   "Cluck 0.06"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   3,
+   6,
+   7,
+   14,
+   18,
+   22
+  ],
+  "baseline_text_rank": [
+   1,
+   3,
+   3,
+   5,
+   8,
+   31
+  ]
+ },
+ {
+  "animal": "partridge",
+  "file": "build/gen/partridge/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.398,
+  "ref_nearest": [
+   "partridge",
+   "puma",
+   "pheasant"
+  ],
+  "text_rank": 11,
+  "text_best": [
+   "squirrel",
+   "mouse",
+   "peregrine_falcon"
+  ],
+  "clap_rank": 84,
+  "clap_best": [
+   "coati",
+   "peregrine_falcon",
+   "canary"
+  ],
+  "heard": [
+   "Owl 0.19",
+   "Squawk 0.18",
+   "Squeak 0.02",
+   "Bird 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   3,
+   6,
+   7,
+   14,
+   18,
+   22
+  ],
+  "baseline_text_rank": [
+   1,
+   3,
+   3,
+   5,
+   8,
+   31
+  ]
+ },
+ {
+  "animal": "pelican",
+  "file": "build/gen/pelican/01.mp3",
+  "seconds": 4.48,
+  "references": 4,
+  "ref_rank": 17,
+  "ref_similarity": 0.305,
+  "ref_nearest": [
+   "flamingo",
+   "hippopotamus",
+   "leopard"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "pelican",
+   "donkey",
+   "penguin"
+  ],
+  "clap_rank": 120,
+  "clap_best": [
+   "hippopotamus",
+   "musk_ox",
+   "flamingo"
+  ],
+  "heard": [
+   "Animal 0.48",
+   "Oink 0.24",
+   "Pig 0.09",
+   "Speech 0.07"
+  ],
+  "speech": 0.07,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   49,
+   52,
+   111,
+   123
+  ],
+  "baseline_text_rank": [
+   1,
+   8,
+   62,
+   91
+  ]
+ },
+ {
+  "animal": "poison_dart_frog",
+  "file": "build/gen/poison_dart_frog/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 4,
+  "ref_similarity": 0.325,
+  "ref_nearest": [
+   "raccoon",
+   "frog",
+   "hedgehog"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "poison_dart_frog",
+   "frog",
+   "ant"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "beaver",
+   "stork",
+   "centipede"
+  ],
+  "heard": [
+   "Frog 0.98",
+   "Croak 0.67",
+   "Animal 0.01",
+   "Sound effect 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   2,
+   2,
+   9,
+   10,
+   21
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   2,
+   7,
+   14
+  ]
+ },
+ {
+  "animal": "poison_dart_frog",
+  "file": "build/gen/poison_dart_frog/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 57,
+  "ref_similarity": 0.31,
+  "ref_nearest": [
+   "porcupine",
+   "penguin",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 11,
+  "text_best": [
+   "gibbon",
+   "stag_beetle",
+   "cicada"
+  ],
+  "clap_rank": 91,
+  "clap_best": [
+   "zebra",
+   "dolphin",
+   "seal"
+  ],
+  "heard": [
+   "Sound effect 0.42",
+   "Rattle 0.22",
+   "Music 0.13",
+   "Vehicle 0.05"
+  ],
+  "speech": 0.03,
+  "music": 0.13,
+  "baseline_ref_rank": [
+   1,
+   2,
+   2,
+   9,
+   10,
+   21
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   2,
+   7,
+   14
+  ]
+ },
+ {
+  "animal": "polar_bear",
+  "file": "build/gen/polar_bear/01.mp3",
+  "seconds": 4.48,
+  "references": 2,
+  "ref_rank": 110,
+  "ref_similarity": 0.147,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 28,
+  "text_best": [
+   "leopard",
+   "snow_leopard",
+   "lion"
+  ],
+  "clap_rank": 8,
+  "clap_best": [
+   "lion",
+   "tiger",
+   "wild_boar"
+  ],
+  "heard": [
+   "Roar 0.55",
+   "Sound effect 0.25",
+   "Animal 0.04",
+   "Grunt 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   6,
+   29
+  ],
+  "baseline_text_rank": [
+   48,
+   110
+  ]
+ },
+ {
+  "animal": "praying_mantis",
+  "file": "build/gen/praying_mantis/01.mp3",
+  "seconds": 3.48,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.464,
+  "ref_nearest": [
+   "butterfly",
+   "rhinoceros_beetle",
+   "stork"
+  ],
+  "text_rank": 20,
+  "text_best": [
+   "stag_beetle",
+   "snake",
+   "rabbit"
+  ],
+  "clap_rank": 17,
+  "clap_best": [
+   "ladybug",
+   "mouse",
+   "rabbit"
+  ],
+  "heard": [
+   "Sound effect 0.10",
+   "Scratch 0.07",
+   "Rattle 0.07",
+   "Computer keyboard 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   37,
+   39,
+   44,
+   52,
+   68,
+   106
+  ],
+  "baseline_text_rank": [
+   2,
+   13,
+   15,
+   41,
+   69,
+   76
+  ]
+ },
+ {
+  "animal": "praying_mantis",
+  "file": "build/gen/praying_mantis/02.mp3",
+  "seconds": 3.48,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.427,
+  "ref_nearest": [
+   "snake",
+   "butterfly",
+   "stag_beetle"
+  ],
+  "text_rank": 13,
+  "text_best": [
+   "stag_beetle",
+   "snake",
+   "rabbit"
+  ],
+  "clap_rank": 48,
+  "clap_best": [
+   "otter",
+   "tortoise",
+   "fennec_fox"
+  ],
+  "heard": [
+   "Hiss 0.21",
+   "Snake 0.14",
+   "Owl 0.06",
+   "Breathing 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   37,
+   39,
+   44,
+   52,
+   68,
+   106
+  ],
+  "baseline_text_rank": [
+   2,
+   13,
+   15,
+   41,
+   69,
+   76
+  ]
+ },
+ {
+  "animal": "puma",
+  "file": "build/gen/puma/01.mp3",
+  "seconds": 5.0,
+  "references": 6,
+  "ref_rank": 13,
+  "ref_similarity": 0.385,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "tiger"
+  ],
+  "text_rank": 62,
+  "text_best": [
+   "crocodile",
+   "leopard",
+   "elephant"
+  ],
+  "clap_rank": 10,
+  "clap_best": [
+   "cat",
+   "sand_cat",
+   "musk_ox"
+  ],
+  "heard": [
+   "Stomach rumble 0.36",
+   "Animal 0.08",
+   "Roar 0.06",
+   "Purr 0.06"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   4,
+   66,
+   78
+  ],
+  "baseline_text_rank": [
+   1,
+   3,
+   25,
+   28,
+   80,
+   109
+  ]
+ },
+ {
+  "animal": "puma",
+  "file": "build/gen/puma/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 13,
+  "ref_similarity": 0.42,
+  "ref_nearest": [
+   "whale",
+   "deer",
+   "lynx"
+  ],
+  "text_rank": 63,
+  "text_best": [
+   "pig",
+   "wild_boar",
+   "sand_cat"
+  ],
+  "clap_rank": 38,
+  "clap_best": [
+   "tiger",
+   "cat",
+   "musk_ox"
+  ],
+  "heard": [
+   "Animal 0.60",
+   "Cat 0.35",
+   "Meow 0.30",
+   "Domestic animals, pets 0.23"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   4,
+   66,
+   78
+  ],
+  "baseline_text_rank": [
+   1,
+   3,
+   25,
+   28,
+   80,
+   109
+  ]
+ },
+ {
+  "animal": "red_panda",
+  "file": "build/gen/red_panda/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "canary",
+   "nightingale",
+   "horse"
+  ],
+  "text_rank": 31,
+  "text_best": [
+   "canary",
+   "chinchilla",
+   "poison_dart_frog"
+  ],
+  "clap_rank": 28,
+  "clap_best": [
+   "canary",
+   "coati",
+   "peregrine_falcon"
+  ],
+  "heard": [
+   "Chirp, tweet 0.49",
+   "Bird 0.44",
+   "Bird vocalization, bird call, bird song 0.38",
+   "Owl 0.16"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "red_panda",
+  "file": "build/gen/red_panda/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "dolphin",
+   "porcupine",
+   "seagull"
+  ],
+  "text_rank": 19,
+  "text_best": [
+   "bearded_dragon",
+   "porcupine",
+   "duck"
+  ],
+  "clap_rank": 61,
+  "clap_best": [
+   "flamingo",
+   "duck",
+   "goose"
+  ],
+  "heard": [
+   "Quack 0.60",
+   "Duck 0.37",
+   "Animal 0.15",
+   "Fowl 0.06"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "hippopotamus",
+   "lion",
+   "whale"
+  ],
+  "text_rank": 86,
+  "text_best": [
+   "pig",
+   "wild_boar",
+   "buffalo"
+  ],
+  "clap_rank": 4,
+  "clap_best": [
+   "moose",
+   "wild_boar",
+   "musk_ox"
+  ],
+  "heard": [
+   "Groan 0.55",
+   "Grunt 0.16",
+   "Wail, moan 0.07",
+   "Sound effect 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "deer"
+  ],
+  "text_rank": 96,
+  "text_best": [
+   "deer",
+   "cow",
+   "buffalo"
+  ],
+  "clap_rank": 11,
+  "clap_best": [
+   "deer",
+   "rhinoceros",
+   "buffalo"
+  ],
+  "heard": [
+   "Groan 0.19",
+   "Grunt 0.12",
+   "Sigh 0.12",
+   "Gasp 0.11"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/03.mp3",
+  "seconds": 5.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 89,
+  "text_best": [
+   "cow",
+   "bison",
+   "buffalo"
+  ],
+  "clap_rank": 8,
+  "clap_best": [
+   "musk_ox",
+   "buffalo",
+   "cow"
+  ],
+  "heard": [
+   "Cattle, bovinae 0.97",
+   "Moo 0.97",
+   "Livestock, farm animals, working animals 0.96",
+   "Cowbell 0.00"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/04.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "hippopotamus",
+   "lion"
+  ],
+  "text_rank": 54,
+  "text_best": [
+   "pig",
+   "buffalo",
+   "wild_boar"
+  ],
+  "clap_rank": 11,
+  "clap_best": [
+   "wild_boar",
+   "musk_ox",
+   "tiger"
+  ],
+  "heard": [
+   "Speech 0.48",
+   "Grunt 0.41",
+   "Roar 0.09",
+   "Animal 0.06"
+  ],
+  "speech": 0.48,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/05.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lion",
+   "hippopotamus",
+   "bison"
+  ],
+  "text_rank": 78,
+  "text_best": [
+   "buffalo",
+   "pig",
+   "penguin"
+  ],
+  "clap_rank": 7,
+  "clap_best": [
+   "wild_boar",
+   "buffalo",
+   "musk_ox"
+  ],
+  "heard": [
+   "Grunt 0.32",
+   "Groan 0.31",
+   "Animal 0.10",
+   "Sound effect 0.08"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/06.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lion",
+   "bison",
+   "hippopotamus"
+  ],
+  "text_rank": 61,
+  "text_best": [
+   "hippopotamus",
+   "jaguar",
+   "elephant"
+  ],
+  "clap_rank": 16,
+  "clap_best": [
+   "musk_ox",
+   "wild_boar",
+   "lion"
+  ],
+  "heard": [
+   "Roar 0.40",
+   "Animal 0.36",
+   "Neigh, whinny 0.07",
+   "Horse 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/07.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "hippopotamus",
+   "leopard",
+   "lion"
+  ],
+  "text_rank": 44,
+  "text_best": [
+   "pig",
+   "wild_boar",
+   "buffalo"
+  ],
+  "clap_rank": 7,
+  "clap_best": [
+   "pig",
+   "pheasant",
+   "frog"
+  ],
+  "heard": [
+   "Grunt 0.56",
+   "Oink 0.29",
+   "Pig 0.10",
+   "Animal 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "reindeer",
+  "file": "build/gen/reindeer/08.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "tiger"
+  ],
+  "text_rank": 84,
+  "text_best": [
+   "bison",
+   "cow",
+   "buffalo"
+  ],
+  "clap_rank": 16,
+  "clap_best": [
+   "buffalo",
+   "wild_boar",
+   "musk_ox"
+  ],
+  "heard": [
+   "Cattle, bovinae 0.95",
+   "Livestock, farm animals, working animals 0.93",
+   "Moo 0.92",
+   "Sound effect 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "rhinoceros_beetle",
+  "file": "build/gen/rhinoceros_beetle/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 11,
+  "ref_similarity": 0.262,
+  "ref_nearest": [
+   "tarsier",
+   "skunk",
+   "wild_boar"
+  ],
+  "text_rank": 33,
+  "text_best": [
+   "tapir",
+   "squirrel",
+   "hedgehog"
+  ],
+  "clap_rank": 92,
+  "clap_best": [
+   "tortoise",
+   "rabbit",
+   "cheetah"
+  ],
+  "heard": [
+   "Sound effect 0.29",
+   "Owl 0.10",
+   "Mouse 0.06",
+   "Scratch 0.03"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   6,
+   8,
+   9,
+   27,
+   67,
+   72
+  ],
+  "baseline_text_rank": [
+   12,
+   20,
+   20,
+   34,
+   40,
+   87
+  ]
+ },
+ {
+  "animal": "rhinoceros_beetle",
+  "file": "build/gen/rhinoceros_beetle/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.495,
+  "ref_nearest": [
+   "rhinoceros_beetle",
+   "snake",
+   "stag_beetle"
+  ],
+  "text_rank": 13,
+  "text_best": [
+   "snake",
+   "grasshopper",
+   "dragonfly"
+  ],
+  "clap_rank": 18,
+  "clap_best": [
+   "seal",
+   "crane",
+   "salamander"
+  ],
+  "heard": [
+   "Hiss 0.17",
+   "Water 0.07",
+   "Steam 0.06",
+   "Snake 0.05"
+  ],
+  "speech": 0.05,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   6,
+   8,
+   9,
+   27,
+   67,
+   72
+  ],
+  "baseline_text_rank": [
+   12,
+   20,
+   20,
+   34,
+   40,
+   87
+  ]
+ },
+ {
+  "animal": "salamander",
+  "file": "build/gen/salamander/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 87,
+  "ref_similarity": 0.133,
+  "ref_nearest": [
+   "seahorse",
+   "armadillo",
+   "praying_mantis"
+  ],
+  "text_rank": 29,
+  "text_best": [
+   "rabbit",
+   "snake",
+   "hedgehog"
+  ],
+  "clap_rank": 86,
+  "clap_best": [
+   "cheetah",
+   "clownfish",
+   "pelican"
+  ],
+  "heard": [
+   "Chewing, mastication 0.59",
+   "Crunch 0.27",
+   "Biting 0.17",
+   "Sound effect 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   6,
+   8,
+   11,
+   16,
+   19,
+   61
+  ],
+  "baseline_text_rank": [
+   33,
+   51,
+   54,
+   105,
+   125,
+   143
+  ]
+ },
+ {
+  "animal": "salamander",
+  "file": "build/gen/salamander/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 82,
+  "ref_similarity": 0.118,
+  "ref_nearest": [
+   "seahorse",
+   "badger",
+   "beaver"
+  ],
+  "text_rank": 8,
+  "text_best": [
+   "clownfish",
+   "emu",
+   "crocodile"
+  ],
+  "clap_rank": 126,
+  "clap_best": [
+   "starfish",
+   "stork",
+   "okapi"
+  ],
+  "heard": [
+   "Liquid 0.22",
+   "Water 0.12",
+   "Trickle, dribble 0.09",
+   "Raindrop 0.09"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   6,
+   8,
+   11,
+   16,
+   19,
+   61
+  ],
+  "baseline_text_rank": [
+   33,
+   51,
+   54,
+   105,
+   125,
+   143
+  ]
+ },
+ {
+  "animal": "sand_cat",
+  "file": "build/gen/sand_cat/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lemur",
+   "deer",
+   "dolphin"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "sand_cat",
+   "cat",
+   "seagull"
+  ],
+  "clap_rank": 30,
+  "clap_best": [
+   "puma",
+   "dog",
+   "cat"
+  ],
+  "heard": [
+   "Meow 0.86",
+   "Cat 0.82",
+   "Domestic animals, pets 0.69",
+   "Animal 0.65"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "sand_cat",
+  "file": "build/gen/sand_cat/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "lemur",
+   "cat",
+   "dog"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "cat",
+   "sand_cat",
+   "fox"
+  ],
+  "clap_rank": 13,
+  "clap_best": [
+   "cat",
+   "puma",
+   "porcupine"
+  ],
+  "heard": [
+   "Cat 0.95",
+   "Animal 0.92",
+   "Domestic animals, pets 0.90",
+   "Meow 0.65"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "sea_turtle",
+  "file": "build/gen/sea_turtle/01.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 3,
+  "ref_similarity": 0.459,
+  "ref_nearest": [
+   "whale",
+   "bison",
+   "sea_turtle"
+  ],
+  "text_rank": 24,
+  "text_best": [
+   "seal",
+   "whale",
+   "penguin"
+  ],
+  "clap_rank": 61,
+  "clap_best": [
+   "whale",
+   "seahorse",
+   "starfish"
+  ],
+  "heard": [
+   "Ocean 0.49",
+   "Waves, surf 0.43",
+   "Pink noise 0.05",
+   "Sound effect 0.05"
+  ],
+  "speech": 0.04,
+  "music": 0.03,
+  "baseline_ref_rank": [
+   39,
+   74,
+   76
+  ],
+  "baseline_text_rank": [
+   10,
+   36,
+   70
+  ]
+ },
+ {
+  "animal": "sea_turtle",
+  "file": "build/gen/sea_turtle/02.mp3",
+  "seconds": 4.48,
+  "references": 3,
+  "ref_rank": 4,
+  "ref_similarity": 0.325,
+  "ref_nearest": [
+   "beaver",
+   "bison",
+   "crocodile"
+  ],
+  "text_rank": 30,
+  "text_best": [
+   "penguin",
+   "bustard",
+   "gazelle"
+  ],
+  "clap_rank": 41,
+  "clap_best": [
+   "seal",
+   "skunk",
+   "seahorse"
+  ],
+  "heard": [
+   "Slosh 0.48",
+   "Water 0.23",
+   "Gurgling 0.10",
+   "Liquid 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   39,
+   74,
+   76
+  ],
+  "baseline_text_rank": [
+   10,
+   36,
+   70
+  ]
+ },
+ {
+  "animal": "seahorse",
+  "file": "build/gen/seahorse/01.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 1,
+  "ref_similarity": 0.582,
+  "ref_nearest": [
+   "seahorse",
+   "badger",
+   "elephant"
+  ],
+  "text_rank": 36,
+  "text_best": [
+   "nightjar",
+   "frog",
+   "stag_beetle"
+  ],
+  "clap_rank": 6,
+  "clap_best": [
+   "starfish",
+   "clownfish",
+   "sea_turtle"
+  ],
+  "heard": [
+   "Gurgling 0.09",
+   "Plop 0.08",
+   "Drip 0.08",
+   "Chewing, mastication 0.04"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   24
+  ]
+ },
+ {
+  "animal": "seahorse",
+  "file": "build/gen/seahorse/02.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 7,
+  "ref_similarity": 0.382,
+  "ref_nearest": [
+   "beaver",
+   "stag_beetle",
+   "zebra"
+  ],
+  "text_rank": 76,
+  "text_best": [
+   "stag_beetle",
+   "crocodile",
+   "rabbit"
+  ],
+  "clap_rank": 5,
+  "clap_best": [
+   "stork",
+   "sea_turtle",
+   "woodpecker"
+  ],
+  "heard": [
+   "Frog 0.03",
+   "Stomach rumble 0.02",
+   "Animal 0.02",
+   "Oink 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   24
+  ]
+ },
+ {
+  "animal": "serval",
+  "file": "build/gen/serval/01.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "cat",
+   "whale",
+   "lynx"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "cat",
+   "sand_cat",
+   "serval"
+  ],
+  "clap_rank": 64,
+  "clap_best": [
+   "cat",
+   "cheetah",
+   "sand_cat"
+  ],
+  "heard": [
+   "Cat 0.84",
+   "Meow 0.84",
+   "Domestic animals, pets 0.78",
+   "Animal 0.68"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "serval",
+  "file": "build/gen/serval/02.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "cat",
+   "peacock",
+   "ibex"
+  ],
+  "text_rank": 3,
+  "text_best": [
+   "sand_cat",
+   "cat",
+   "serval"
+  ],
+  "clap_rank": 69,
+  "clap_best": [
+   "cat",
+   "cheetah",
+   "porcupine"
+  ],
+  "heard": [
+   "Cat 0.89",
+   "Animal 0.85",
+   "Domestic animals, pets 0.84",
+   "Meow 0.79"
+  ],
+  "speech": 0.04,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "shark",
+  "file": "build/gen/shark/01.mp3",
+  "seconds": 4.0,
+  "references": 3,
+  "ref_rank": 21,
+  "ref_similarity": 0.37,
+  "ref_nearest": [
+   "bison",
+   "lion",
+   "crocodile"
+  ],
+  "text_rank": 43,
+  "text_best": [
+   "wasp",
+   "dolphin",
+   "seal"
+  ],
+  "clap_rank": 17,
+  "clap_best": [
+   "bison",
+   "llama",
+   "jaguar"
+  ],
+  "heard": [
+   "Rumble 0.16",
+   "Heart murmur 0.09",
+   "Sound effect 0.04",
+   "Music 0.02"
+  ],
+  "speech": 0.0,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   6,
+   16,
+   19
+  ],
+  "baseline_text_rank": [
+   19,
+   59,
+   70
+  ]
+ },
+ {
+  "animal": "shark",
+  "file": "build/gen/shark/02.mp3",
+  "seconds": 4.0,
+  "references": 3,
+  "ref_rank": 47,
+  "ref_similarity": 0.241,
+  "ref_nearest": [
+   "bison",
+   "crocodile",
+   "whale"
+  ],
+  "text_rank": 52,
+  "text_best": [
+   "lynx",
+   "seal",
+   "bustard"
+  ],
+  "clap_rank": 13,
+  "clap_best": [
+   "seal",
+   "skunk",
+   "bustard"
+  ],
+  "heard": [
+   "Sound effect 0.32",
+   "Whoosh, swoosh, swish 0.12",
+   "Explosion 0.08",
+   "Burst, pop 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   6,
+   16,
+   19
+  ],
+  "baseline_text_rank": [
+   19,
+   59,
+   70
+  ]
+ },
+ {
+  "animal": "skunk",
+  "file": "build/gen/skunk/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 9,
+  "ref_similarity": 0.359,
+  "ref_nearest": [
+   "crocodile",
+   "rhinoceros_beetle",
+   "porcupine"
+  ],
+  "text_rank": 43,
+  "text_best": [
+   "iguana",
+   "stag_beetle",
+   "hedgehog"
+  ],
+  "clap_rank": 30,
+  "clap_best": [
+   "kangaroo",
+   "moose",
+   "koala"
+  ],
+  "heard": [
+   "Sneeze 0.04",
+   "Zipper (clothing) 0.04",
+   "Owl 0.03",
+   "Speech 0.03"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   15,
+   16,
+   23,
+   26,
+   32,
+   89
+  ],
+  "baseline_text_rank": [
+   6,
+   17,
+   21,
+   32,
+   46,
+   95
+  ]
+ },
+ {
+  "animal": "skunk",
+  "file": "build/gen/skunk/02.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 13,
+  "ref_similarity": 0.34,
+  "ref_nearest": [
+   "rhinoceros_beetle",
+   "grasshopper",
+   "butterfly"
+  ],
+  "text_rank": 5,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "rabbit"
+  ],
+  "clap_rank": 65,
+  "clap_best": [
+   "bison",
+   "armadillo",
+   "panda"
+  ],
+  "heard": [
+   "Hiss 0.08",
+   "Rub 0.04",
+   "Snake 0.04",
+   "Wood 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   15,
+   16,
+   23,
+   26,
+   32,
+   89
+  ],
+  "baseline_text_rank": [
+   6,
+   17,
+   21,
+   32,
+   46,
+   95
+  ]
+ },
+ {
+  "animal": "skunk",
+  "file": "build/gen/skunk/03.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 3,
+  "ref_similarity": 0.413,
+  "ref_nearest": [
+   "beaver",
+   "porcupine",
+   "skunk"
+  ],
+  "text_rank": 62,
+  "text_best": [
+   "crocodile",
+   "hedgehog",
+   "hyena"
+  ],
+  "clap_rank": 71,
+  "clap_best": [
+   "pig",
+   "wild_boar",
+   "hippopotamus"
+  ],
+  "heard": [
+   "Bird 0.44",
+   "Stomach rumble 0.33",
+   "Frog 0.12",
+   "Coo 0.06"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   15,
+   16,
+   23,
+   26,
+   32,
+   89
+  ],
+  "baseline_text_rank": [
+   6,
+   17,
+   21,
+   32,
+   46,
+   95
+  ]
+ },
+ {
+  "animal": "skunk",
+  "file": "build/gen/skunk/04.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 3,
+  "ref_similarity": 0.439,
+  "ref_nearest": [
+   "porcupine",
+   "dolphin",
+   "skunk"
+  ],
+  "text_rank": 54,
+  "text_best": [
+   "bearded_dragon",
+   "iguana",
+   "seahorse"
+  ],
+  "clap_rank": 30,
+  "clap_best": [
+   "tortoise",
+   "chimpanzee",
+   "clownfish"
+  ],
+  "heard": [
+   "Squeak 0.33",
+   "Owl 0.12",
+   "Bird 0.11",
+   "Fowl 0.06"
+  ],
+  "speech": 0.04,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   15,
+   16,
+   23,
+   26,
+   32,
+   89
+  ],
+  "baseline_text_rank": [
+   6,
+   17,
+   21,
+   32,
+   46,
+   95
+  ]
+ },
+ {
+  "animal": "snow_leopard",
+  "file": "build/gen/snow_leopard/01.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "hyena",
+   "dog",
+   "dingo"
+  ],
+  "text_rank": 86,
+  "text_best": [
+   "wolf",
+   "dingo",
+   "dog"
+  ],
+  "clap_rank": 57,
+  "clap_best": [
+   "wolf",
+   "african_wild_dog",
+   "puma"
+  ],
+  "heard": [
+   "Animal 0.89",
+   "Howl 0.82",
+   "Domestic animals, pets 0.82",
+   "Canidae, dogs, wolves 0.68"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "snow_leopard",
+  "file": "build/gen/snow_leopard/02.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "puma",
+   "whale",
+   "lynx"
+  ],
+  "text_rank": 72,
+  "text_best": [
+   "cat",
+   "sand_cat",
+   "serval"
+  ],
+  "clap_rank": 55,
+  "clap_best": [
+   "cat",
+   "cheetah",
+   "puma"
+  ],
+  "heard": [
+   "Cat 0.93",
+   "Animal 0.89",
+   "Domestic animals, pets 0.84",
+   "Meow 0.76"
+  ],
+  "speech": 0.02,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "song_thrush",
+  "file": "build/gen/song_thrush/01.mp3",
+  "seconds": 5.48,
+  "references": 6,
+  "ref_rank": 3,
+  "ref_similarity": 0.315,
+  "ref_nearest": [
+   "deer",
+   "stork",
+   "song_thrush"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "ostrich",
+   "song_thrush",
+   "serval"
+  ],
+  "clap_rank": 20,
+  "clap_best": [
+   "coati",
+   "eagle",
+   "canary"
+  ],
+  "heard": [
+   "Whistling 0.85",
+   "Whistle 0.07",
+   "Domestic animals, pets 0.02",
+   "Bird 0.01"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   4,
+   12
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "animal": "song_thrush",
+  "file": "build/gen/song_thrush/02.mp3",
+  "seconds": 5.48,
+  "references": 6,
+  "ref_rank": 1,
+  "ref_similarity": 0.417,
+  "ref_nearest": [
+   "song_thrush",
+   "hedgehog",
+   "cuckoo"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "song_thrush",
+   "ostrich",
+   "opossum"
+  ],
+  "clap_rank": 5,
+  "clap_best": [
+   "canary",
+   "coati",
+   "red_panda"
+  ],
+  "heard": [
+   "Whistling 0.55",
+   "Whistle 0.37",
+   "Bird 0.08",
+   "Domestic animals, pets 0.05"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   4,
+   12
+  ],
+  "baseline_text_rank": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "animal": "squirrel_monkey",
+  "file": "build/gen/squirrel_monkey/01.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 7,
+  "ref_similarity": 0.296,
+  "ref_nearest": [
+   "gibbon",
+   "tarsier",
+   "japanese_macaque"
+  ],
+  "text_rank": 17,
+  "text_best": [
+   "coati",
+   "okapi",
+   "mandrill"
+  ],
+  "clap_rank": 29,
+  "clap_best": [
+   "sparrow",
+   "budgerigar",
+   "coati"
+  ],
+  "heard": [
+   "Chirp, tweet 0.57",
+   "Bird 0.54",
+   "Bird vocalization, bird call, bird song 0.41",
+   "Domestic animals, pets 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   3
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   6
+  ]
+ },
+ {
+  "animal": "squirrel_monkey",
+  "file": "build/gen/squirrel_monkey/02.mp3",
+  "seconds": 4.0,
+  "references": 6,
+  "ref_rank": 11,
+  "ref_similarity": 0.265,
+  "ref_nearest": [
+   "butterfly",
+   "dolphin",
+   "crocodile"
+  ],
+  "text_rank": 25,
+  "text_best": [
+   "iguana",
+   "seahorse",
+   "capuchin"
+  ],
+  "clap_rank": 38,
+  "clap_best": [
+   "coati",
+   "starling",
+   "budgerigar"
+  ],
+  "heard": [
+   "Bird 0.18",
+   "Domestic animals, pets 0.07",
+   "Chirp, tweet 0.06",
+   "Bird vocalization, bird call, bird song 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   3
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   6
+  ]
+ },
+ {
+  "animal": "stag_beetle",
+  "file": "build/gen/stag_beetle/01.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 40,
+  "ref_similarity": 0.305,
+  "ref_nearest": [
+   "bison",
+   "crocodile",
+   "lion"
+  ],
+  "text_rank": 35,
+  "text_best": [
+   "lion",
+   "snow_leopard",
+   "camel"
+  ],
+  "clap_rank": 52,
+  "clap_best": [
+   "dragonfly",
+   "horse",
+   "zebra"
+  ],
+  "heard": [
+   "Motorcycle 0.34",
+   "Vehicle 0.25",
+   "Sound effect 0.13",
+   "Clatter 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   1
+  ]
+ },
+ {
+  "animal": "stag_beetle",
+  "file": "build/gen/stag_beetle/02.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 1,
+  "ref_similarity": 0.685,
+  "ref_nearest": [
+   "stag_beetle",
+   "wasp",
+   "zebra"
+  ],
+  "text_rank": 4,
+  "text_best": [
+   "owl",
+   "bison",
+   "serval"
+  ],
+  "clap_rank": 29,
+  "clap_best": [
+   "gazelle",
+   "serval",
+   "tarsier"
+  ],
+  "heard": [
+   "Pink noise 0.32",
+   "Waves, surf 0.23",
+   "Ocean 0.20",
+   "Rustling leaves 0.06"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   1
+  ]
+ },
+ {
+  "animal": "stag_beetle",
+  "file": "build/gen/stag_beetle/03.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 35,
+  "ref_similarity": 0.251,
+  "ref_nearest": [
+   "seahorse",
+   "snake",
+   "rhinoceros_beetle"
+  ],
+  "text_rank": 2,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "grasshopper"
+  ],
+  "clap_rank": 30,
+  "clap_best": [
+   "llama",
+   "armadillo",
+   "zebra"
+  ],
+  "heard": [
+   "Rattle 0.16",
+   "Sound effect 0.15",
+   "Rattle (instrument) 0.07",
+   "Mechanisms 0.07"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   1
+  ]
+ },
+ {
+  "animal": "stag_beetle",
+  "file": "build/gen/stag_beetle/04.mp3",
+  "seconds": 4.0,
+  "references": 1,
+  "ref_rank": 6,
+  "ref_similarity": 0.413,
+  "ref_nearest": [
+   "bee",
+   "wasp",
+   "shark"
+  ],
+  "text_rank": 4,
+  "text_best": [
+   "bee",
+   "snake",
+   "tarantula"
+  ],
+  "clap_rank": 14,
+  "clap_best": [
+   "bee",
+   "llama",
+   "zebra"
+  ],
+  "heard": [
+   "Buzz 0.08",
+   "Mosquito 0.05",
+   "Fly, housefly 0.05",
+   "Insect 0.05"
+  ],
+  "speech": 0.03,
+  "music": 0.02,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": [
+   1
+  ]
+ },
+ {
+  "animal": "starfish",
+  "file": "build/gen/starfish/01.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "badger",
+   "whale",
+   "hedgehog"
+  ],
+  "text_rank": 75,
+  "text_best": [
+   "hedgehog",
+   "clownfish",
+   "walrus"
+  ],
+  "clap_rank": 1,
+  "clap_best": [
+   "starfish",
+   "seal",
+   "clownfish"
+  ],
+  "heard": [
+   "Drip 0.17",
+   "Water 0.12",
+   "Gurgling 0.11",
+   "Slosh 0.09"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "starfish",
+  "file": "build/gen/starfish/02.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "armadillo",
+   "elephant",
+   "tarantula"
+  ],
+  "text_rank": 40,
+  "text_best": [
+   "beaver",
+   "goat",
+   "gazelle"
+  ],
+  "clap_rank": 8,
+  "clap_best": [
+   "seal",
+   "clownfish",
+   "skunk"
+  ],
+  "heard": [
+   "Liquid 0.45",
+   "Slosh 0.31",
+   "Water 0.27",
+   "Gurgling 0.15"
+  ],
+  "speech": 0.04,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "tapir",
+  "file": "build/gen/tapir/01.mp3",
+  "seconds": 4.0,
+  "references": 4,
+  "ref_rank": 52,
+  "ref_similarity": 0.226,
+  "ref_nearest": [
+   "deer",
+   "whale",
+   "dolphin"
+  ],
+  "text_rank": 73,
+  "text_best": [
+   "seal",
+   "whale",
+   "rabbit"
+  ],
+  "clap_rank": 153,
+  "clap_best": [
+   "hyena",
+   "emu",
+   "wolf"
+  ],
+  "heard": [
+   "Whistle 0.58",
+   "Screaming 0.39",
+   "Whistling 0.06",
+   "Sound effect 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.02,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   4,
+   7
+  ]
+ },
+ {
+  "animal": "tapir",
+  "file": "build/gen/tapir/02.mp3",
+  "seconds": 4.0,
+  "references": 4,
+  "ref_rank": 3,
+  "ref_similarity": 0.433,
+  "ref_nearest": [
+   "starling",
+   "deer",
+   "tapir"
+  ],
+  "text_rank": 17,
+  "text_best": [
+   "capuchin",
+   "red_panda",
+   "lemur"
+  ],
+  "clap_rank": 152,
+  "clap_best": [
+   "eagle",
+   "coati",
+   "zebra"
+  ],
+  "heard": [
+   "Whistle 0.55",
+   "Whistling 0.41",
+   "Inside, small room 0.01",
+   "Music 0.01"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   2,
+   24
+  ],
+  "baseline_text_rank": [
+   1,
+   2,
+   4,
+   7
+  ]
+ },
+ {
+  "animal": "tarantula",
+  "file": "build/gen/tarantula/01.mp3",
+  "seconds": 3.48,
+  "references": 4,
+  "ref_rank": 45,
+  "ref_similarity": 0.277,
+  "ref_nearest": [
+   "rhinoceros_beetle",
+   "praying_mantis",
+   "seahorse"
+  ],
+  "text_rank": 9,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "rabbit"
+  ],
+  "clap_rank": 58,
+  "clap_best": [
+   "tortoise",
+   "cheetah",
+   "armadillo"
+  ],
+  "heard": [
+   "Tearing 0.06",
+   "Scissors 0.04",
+   "Scrape 0.03",
+   "Inside, small room 0.02"
+  ],
+  "speech": 0.02,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   63,
+   96,
+   103,
+   128
+  ],
+  "baseline_text_rank": [
+   20,
+   27,
+   40,
+   80
+  ]
+ },
+ {
+  "animal": "tarantula",
+  "file": "build/gen/tarantula/02.mp3",
+  "seconds": 3.48,
+  "references": 4,
+  "ref_rank": 49,
+  "ref_similarity": 0.252,
+  "ref_nearest": [
+   "praying_mantis",
+   "rhinoceros_beetle",
+   "grasshopper"
+  ],
+  "text_rank": 6,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "rabbit"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "llama",
+   "zebra",
+   "salamander"
+  ],
+  "heard": [
+   "Tearing 0.25",
+   "Scissors 0.07",
+   "Inside, small room 0.06",
+   "Scrape 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   63,
+   96,
+   103,
+   128
+  ],
+  "baseline_text_rank": [
+   20,
+   27,
+   40,
+   80
+  ]
+ },
+ {
+  "animal": "tarsier",
+  "file": "build/gen/tarsier/01.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 32,
+  "ref_similarity": 0.286,
+  "ref_nearest": [
+   "deer",
+   "whale",
+   "dolphin"
+  ],
+  "text_rank": 100,
+  "text_best": [
+   "seal",
+   "red_panda",
+   "rabbit"
+  ],
+  "clap_rank": 140,
+  "clap_best": [
+   "fennec_fox",
+   "emu",
+   "eagle"
+  ],
+  "heard": [
+   "Whistle 0.66",
+   "Whistling 0.19",
+   "Fireworks 0.01",
+   "Squeal 0.01"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   28
+  ],
+  "baseline_text_rank": [
+   12,
+   15,
+   57,
+   63,
+   76
+  ]
+ },
+ {
+  "animal": "tarsier",
+  "file": "build/gen/tarsier/02.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 18,
+  "ref_similarity": 0.336,
+  "ref_nearest": [
+   "tapir",
+   "stag_beetle",
+   "otter"
+  ],
+  "text_rank": 112,
+  "text_best": [
+   "iguana",
+   "otter",
+   "red_panda"
+  ],
+  "clap_rank": 147,
+  "clap_best": [
+   "eagle",
+   "emu",
+   "coati"
+  ],
+  "heard": [
+   "Whistle 0.45",
+   "Whistling 0.04",
+   "Squeal 0.02",
+   "Fireworks 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   28
+  ],
+  "baseline_text_rank": [
+   12,
+   15,
+   57,
+   63,
+   76
+  ]
+ },
+ {
+  "animal": "tarsier",
+  "file": "build/gen/tarsier/03.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 10,
+  "ref_similarity": 0.294,
+  "ref_nearest": [
+   "ibex",
+   "lynx",
+   "rabbit"
+  ],
+  "text_rank": 104,
+  "text_best": [
+   "iguana",
+   "okapi",
+   "rabbit"
+  ],
+  "clap_rank": 149,
+  "clap_best": [
+   "kangaroo",
+   "peregrine_falcon",
+   "meerkat"
+  ],
+  "heard": [
+   "Owl 0.29",
+   "Bird vocalization, bird call, bird song 0.27",
+   "Bird 0.23",
+   "Chirp, tweet 0.23"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   28
+  ],
+  "baseline_text_rank": [
+   12,
+   15,
+   57,
+   63,
+   76
+  ]
+ },
+ {
+  "animal": "tarsier",
+  "file": "build/gen/tarsier/04.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 35,
+  "ref_similarity": 0.272,
+  "ref_nearest": [
+   "whale",
+   "deer",
+   "lemur"
+  ],
+  "text_rank": 100,
+  "text_best": [
+   "whale",
+   "dog",
+   "arctic_fox"
+  ],
+  "clap_rank": 151,
+  "clap_best": [
+   "coati",
+   "chimpanzee",
+   "meerkat"
+  ],
+  "heard": [
+   "Whistling 0.50",
+   "Whistle 0.22",
+   "Owl 0.04",
+   "Squeak 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   28
+  ],
+  "baseline_text_rank": [
+   12,
+   15,
+   57,
+   63,
+   76
+  ]
+ },
+ {
+  "animal": "tarsier",
+  "file": "build/gen/tarsier/05.mp3",
+  "seconds": 4.0,
+  "references": 5,
+  "ref_rank": 19,
+  "ref_similarity": 0.27,
+  "ref_nearest": [
+   "capuchin",
+   "skunk",
+   "otter"
+  ],
+  "text_rank": 61,
+  "text_best": [
+   "poison_dart_frog",
+   "giraffe",
+   "tapir"
+  ],
+  "clap_rank": 149,
+  "clap_best": [
+   "hoopoe",
+   "zebra",
+   "emu"
+  ],
+  "heard": [
+   "Whistle 0.23",
+   "Squawk 0.16",
+   "Bird 0.12",
+   "Sound effect 0.07"
+  ],
+  "speech": 0.0,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   1,
+   1,
+   1,
+   1,
+   28
+  ],
+  "baseline_text_rank": [
+   12,
+   15,
+   57,
+   63,
+   76
+  ]
+ },
+ {
+  "animal": "tortoise",
+  "file": "build/gen/tortoise/01.mp3",
+  "seconds": 4.48,
+  "references": 5,
+  "ref_rank": 117,
+  "ref_similarity": 0.105,
+  "ref_nearest": [
+   "armadillo",
+   "wolf",
+   "elephant"
+  ],
+  "text_rank": 108,
+  "text_best": [
+   "snake",
+   "rabbit",
+   "hedgehog"
+  ],
+  "clap_rank": 12,
+  "clap_best": [
+   "skunk",
+   "ibex",
+   "alpaca"
+  ],
+  "heard": [
+   "Crunch 0.55",
+   "Chewing, mastication 0.07",
+   "Biting 0.05",
+   "Inside, small room 0.02"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   24,
+   33,
+   46,
+   57,
+   110
+  ],
+  "baseline_text_rank": [
+   3,
+   14,
+   18,
+   22,
+   23
+  ]
+ },
+ {
+  "animal": "tortoise",
+  "file": "build/gen/tortoise/02.mp3",
+  "seconds": 4.48,
+  "references": 5,
+  "ref_rank": 101,
+  "ref_similarity": 0.169,
+  "ref_nearest": [
+   "armadillo",
+   "cow",
+   "praying_mantis"
+  ],
+  "text_rank": 124,
+  "text_best": [
+   "snake",
+   "stag_beetle",
+   "gorilla"
+  ],
+  "clap_rank": 9,
+  "clap_best": [
+   "tarsier",
+   "llama",
+   "gazelle"
+  ],
+  "heard": [
+   "Tearing 0.14",
+   "Scissors 0.11",
+   "Crunch 0.06",
+   "Inside, small room 0.04"
+  ],
+  "speech": 0.01,
+  "music": 0.0,
+  "baseline_ref_rank": [
+   24,
+   33,
+   46,
+   57,
+   110
+  ],
+  "baseline_text_rank": [
+   3,
+   14,
+   18,
+   22,
+   23
+  ]
+ },
+ {
+  "animal": "walrus",
+  "file": "build/gen/walrus/01.mp3",
+  "seconds": 4.48,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "badger",
+   "dog",
+   "baboon"
+  ],
+  "text_rank": 13,
+  "text_best": [
+   "dog",
+   "african_wild_dog",
+   "wolf"
+  ],
+  "clap_rank": 70,
+  "clap_best": [
+   "dingo",
+   "dog",
+   "puma"
+  ],
+  "heard": [
+   "Animal 0.68",
+   "Dog 0.68",
+   "Domestic animals, pets 0.61",
+   "Bark 0.40"
+  ],
+  "speech": 0.03,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "walrus",
+  "file": "build/gen/walrus/02.mp3",
+  "seconds": 5.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "rhinoceros",
+   "bison",
+   "crocodile"
+  ],
+  "text_rank": 24,
+  "text_best": [
+   "pig",
+   "crocodile",
+   "bison"
+  ],
+  "clap_rank": 47,
+  "clap_best": [
+   "wild_boar",
+   "buffalo",
+   "gorilla"
+  ],
+  "heard": [
+   "Burping, eructation 0.36",
+   "Roar 0.36",
+   "Sound effect 0.11",
+   "Speech 0.09"
+  ],
+  "speech": 0.09,
+  "music": 0.0,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "walrus",
+  "file": "build/gen/walrus/03.mp3",
+  "seconds": 4.0,
+  "references": 0,
+  "ref_rank": null,
+  "ref_similarity": null,
+  "ref_nearest": [
+   "bison",
+   "rhinoceros",
+   "crocodile"
+  ],
+  "text_rank": 12,
+  "text_best": [
+   "crocodile",
+   "snow_leopard",
+   "monkey"
+  ],
+  "clap_rank": 63,
+  "clap_best": [
+   "wild_boar",
+   "lion",
+   "orangutan"
+  ],
+  "heard": [
+   "Roar 0.30",
+   "Sound effect 0.26",
+   "Grunt 0.16",
+   "Music 0.13"
+  ],
+  "speech": 0.1,
+  "music": 0.13,
+  "baseline_ref_rank": [],
+  "baseline_text_rank": []
+ },
+ {
+  "animal": "wild_boar",
+  "file": "build/gen/wild_boar/01.mp3",
+  "seconds": 4.48,
+  "references": 6,
+  "ref_rank": 5,
+  "ref_similarity": 0.437,
+  "ref_nearest": [
+   "hippopotamus",
+   "gazelle",
+   "tiger"
+  ],
+  "text_rank": 1,
+  "text_best": [
+   "wild_boar",
+   "pig",
+   "african_wild_dog"
+  ],
+  "clap_rank": 6,
+  "clap_best": [
+   "musk_ox",
+   "african_wild_dog",
+   "tiger"
+  ],
+  "heard": [
+   "Animal 0.46",
+   "Dog 0.37",
+   "Domestic animals, pets 0.22",
+   "Canidae, dogs, wolves 0.06"
+  ],
+  "speech": 0.03,
+  "music": 0.01,
+  "baseline_ref_rank": [
+   7,
+   13,
+   33,
+   49,
+   59,
+   64
+  ],
+  "baseline_text_rank": [
+   1,
+   7,
+   8,
+   17,
+   53,
+   131
+  ]
+ }
+]

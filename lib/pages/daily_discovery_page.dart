@@ -95,11 +95,14 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
   /// Reads the fact aloud, or stops reading; the animal's sound stops first.
   Future<void> _speakFact(String text) async {
     if (_isSpeaking) return _stopSpeech();
+    final language = Localizations.localeOf(context).languageCode;
     setState(() => _isSpeaking = true);
     await _sound.stop();
     // Left, sent to the background or tapped again in the meantime.
     if (!mounted || !_isSpeaking) return;
     try {
+      await _tts.setLanguage(language);
+      if (!mounted || !_isSpeaking) return;
       await _tts.speak(text.tr());
     } catch (_) {
       // No speech engine on this device.

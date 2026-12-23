@@ -1,4 +1,3 @@
-
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -136,21 +135,10 @@ class AdService {
     );
     // Nothing may be heard under the ad.
     SoundStopper.stopAll();
-    ad.show();
-  }
-
-  BannerAd createBannerAd() {
-    return BannerAd(
-      size: AdSize.banner,
-      adUnitId: bannerAdUnitId,
-      listener: BannerAdListener(
-        onAdLoaded: (_) {},
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-        },
-      ),
-      request: const AdRequest(),
-    );
+    ad.show().catchError((Object error) {
+      debugPrint('Interstitial ad was gone: $error');
+      finish(ad);
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -209,6 +197,12 @@ class AdService {
       onAdNotReady?.call();
       return;
     }
+    void notShown(RewardedAd ad) {
+      ad.dispose();
+      loadRewardedAd();
+      onAdNotReady?.call();
+    }
+
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
@@ -218,9 +212,7 @@ class AdService {
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         debugPrint('Rewarded ad failed to show: ${error.message}');
-        ad.dispose();
-        loadRewardedAd();
-        onAdNotReady?.call();
+        notShown(ad);
       },
     );
     // Nothing may be heard under the ad.
@@ -232,7 +224,10 @@ class AdService {
         );
         onReward(reward.amount.toInt());
       },
-    );
+    ).catchError((Object error) {
+      debugPrint('Rewarded ad was gone: $error');
+      notShown(ad);
+    });
   }
 }
 

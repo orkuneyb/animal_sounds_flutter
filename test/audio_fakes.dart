@@ -22,6 +22,10 @@ class FakeAudio {
   final List<String> spoken = [];
   int speechStops = 0;
 
+  /// The language each spoken text was read in.
+  final List<String?> spokenIn = [];
+  String? _language;
+
   final Map<String, _FakePlayer> _players = {};
 
   /// When set, sounds take until this completes to load.
@@ -63,7 +67,11 @@ class FakeAudio {
     _messenger.setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
       (call) async {
+        if (call.method == 'setLanguage') {
+          audio._language = call.arguments as String;
+        }
         if (call.method == 'speak') {
+          audio.spokenIn.add(audio._language);
           final arguments = call.arguments;
           audio.spoken.add(arguments is Map
               ? arguments['text'] as String

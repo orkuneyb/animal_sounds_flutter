@@ -1,15 +1,13 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
-import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
-import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/transitions/page_transitions.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
+import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 
 class FavoritesPage extends StatefulWidget {
@@ -20,36 +18,6 @@ class FavoritesPage extends StatefulWidget {
 }
 
 class _FavoritesPageState extends State<FavoritesPage> {
-  BannerAd? _bannerAd;
-  bool _isBannerAdReady = false;
-  final AdService _adService = AdService();
-
-  @override
-  void initState() {
-    super.initState();
-    _loadBannerAd();
-  }
-
-  Future<void> _loadBannerAd() async {
-    if (context.read<PurchaseProvider>().adsRemoved) return;
-    if (!await _adService.ensureAdsEnabled()) return;
-    if (!mounted) return;
-    final ad = _adService.createBannerAd();
-    _bannerAd = ad;
-    await ad.load();
-    if (mounted) {
-      setState(() {
-        _isBannerAdReady = true;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _bannerAd?.dispose();
-    super.dispose();
-  }
-
   void _showClearDialog(
       BuildContext context, FavoritesProvider favoritesProvider) {
     showDialog(
@@ -174,17 +142,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
               },
             ),
           ),
-          if (_isBannerAdReady &&
-              _bannerAd != null &&
-              !context.watch<PurchaseProvider>().adsRemoved)
-            Container(
-              color: AppColors.surface,
-              child: SizedBox(
-                width: _bannerAd!.size.width.toDouble(),
-                height: _bannerAd!.size.height.toDouble(),
-                child: AdWidget(ad: _bannerAd!),
-              ),
-            ),
+          const BannerAdWidget(),
         ],
       ),
     );

@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../providers/purchase_provider.dart';
 import '../services/ad_service.dart';
 
-/// The shared banner used on the home and explore tabs.
+/// The banner of every page that shows one.
 ///
 /// Collapses to nothing while no ad is loaded (unless [reserveSpace] is set),
 /// and never requests an ad when

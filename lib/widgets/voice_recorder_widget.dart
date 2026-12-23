@@ -165,13 +165,15 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
       _pulseController.reset();
 
       final path = await _recorder.stopRecording();
+      // Nothing usable was recorded: back to the start, without a play button.
+      if (path == null) _deleteRecording();
 
       if (mounted) {
         setState(() {
-          _state = RecorderState.recorded;
-          if (path != null) {
-            _recordedFilePath = path;
-          }
+          _state =
+              path == null ? RecorderState.idle : RecorderState.recorded;
+          _recordedFilePath = path;
+          if (path == null) _recordingSeconds = 0;
         });
       }
     } catch (e) {

@@ -90,6 +90,45 @@ void main() {
     expect(sdk.interstitials, hasLength(2));
   });
 
+  test('an ad that is gone when it is shown still lets the app go on',
+      () async {
+    final ads = AdService();
+    await ads.createInterstitialAd();
+    await sdk.loaded(sdk.interstitials.last);
+    await ads.loadRewardedAd();
+    await sdk.loaded(sdk.rewarded.last);
+    sdk.gone = true;
+
+    var closed = 0;
+    ads.showInterstitialAd(onAdClosed: () => closed++);
+    await pumpEventQueue();
+    expect(closed, 1);
+
+    var notReady = 0;
+    ads.showRewardedAd(
+      onReward: (_) => fail('nothing was watched'),
+      onAdNotReady: () => notReady++,
+    );
+    await pumpEventQueue();
+    expect(notReady, 1);
+    expect(sdk.interstitials, hasLength(2));
+    expect(sdk.rewarded, hasLength(2));
+  });
+
+  for (final (name, load) in [
+    ('interstitial', () => AdService().createInterstitialAd()),
+    ('rewarded', () => AdService().loadRewardedAd()),
+  ]) {
+    test('the first $name waits until ads are set up for children', () async {
+      await load();
+      final setUp = sdk.requests
+          .indexWhere((call) => call.contains('updateRequestConfiguration'));
+      final asked = sdk.requests.indexWhere((call) => call.startsWith('load'));
+      expect(setUp, isNonNegative, reason: '${sdk.requests}');
+      expect(asked, greaterThan(setUp), reason: '${sdk.requests}');
+    });
+  }
+
   test('an ad kept for over an hour is replaced, not shown', () async {
     var now = DateTime(2026, 1, 1, 12);
     final ads = AdService()..clock = () => now;

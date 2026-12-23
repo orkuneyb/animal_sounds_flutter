@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'layout_harness.dart';
 
-const generatedAuthor = 'AI-generated (OpenSpeaker, ElevenLabs sound effects)';
+const generatedAuthor = 'OpenSpeaker (ElevenLabs sound effects)';
 
 Credit credit({
   String author = 'Ana (Freesound)',
@@ -26,7 +26,7 @@ void main() {
   test('a credit line has no doubled, empty or missing parts', () {
     expect(
       credit(author: generatedAuthor, license: 'AI-generated').line,
-      generatedAuthor,
+      '$generatedAuthor · AI-generated',
     );
     expect(credit(author: '', license: 'AI-generated').line, 'AI-generated');
     expect(credit(license: '').line, 'Ana (Freesound)');

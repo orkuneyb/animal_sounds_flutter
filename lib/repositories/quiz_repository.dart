@@ -56,7 +56,6 @@ class QuizRepository {
             "animal_names.pig".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/cow.png",
         soundPath: "assets/animal_sounds/cow.mp3",
       ),
       QuizQuestion(
@@ -396,8 +395,8 @@ class QuizRepository {
         options: _shuffleOptions(
           [
             "animal_names.dog".tr(),
-            "animal_names.wolf".tr(),
-            "animal_names.fox".tr(),
+            "animal_names.cow".tr(),
+            "animal_names.duck".tr(),
             "animal_names.cat".tr(),
           ],
         ),
@@ -438,7 +437,7 @@ class QuizRepository {
         options: _shuffleOptions(
           [
             "animal_names.monkey".tr(),
-            "animal_names.gorilla".tr(),
+            "animal_names.cat".tr(),
             "animal_names.bird".tr(),
             "animal_names.owl".tr(),
           ],
@@ -454,7 +453,7 @@ class QuizRepository {
             "animal_names.rooster".tr(),
             "animal_names.duck".tr(),
             "animal_names.owl".tr(),
-            "animal_names.bird".tr(),
+            "animal_names.cow".tr(),
           ],
         ),
         soundPath: "assets/animal_sounds/rooster.mp3",
@@ -466,8 +465,8 @@ class QuizRepository {
         options: _shuffleOptions(
           [
             "animal_names.wolf".tr(),
-            "animal_names.dog".tr(),
-            "animal_names.fox".tr(),
+            "animal_names.lion".tr(),
+            "animal_names.horse".tr(),
             "animal_names.bear".tr(),
           ],
         ),

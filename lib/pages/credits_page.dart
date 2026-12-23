@@ -37,7 +37,7 @@ class Credit {
 
   /// Author, licence and, for attribution licences, the licence address.
   /// The licence is left out when the author already says it, as in
-  /// "AI-generated (OpenSpeaker, ...)".
+  /// "AI-generated (Tool)".
   String get line {
     final url = licenseUrl
         .replaceFirst(RegExp(r'^https?://'), '')

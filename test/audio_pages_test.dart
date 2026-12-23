@@ -19,12 +19,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_fake_ads.dart';
 import 'audio_fakes.dart';
+import 'layout_harness.dart' show loadAppFonts;
 
 /// Sounds on the animal, compare and daily pages: when they start, how loud
 /// they are, and that they end with the page.
 void main() {
   late FakeAudio audio;
   late FakeAds ads;
+
+  // Without them the pages overflow, unless another test loaded them first.
+  setUpAll(loadAppFonts);
 
   Animal animal(String name) =>
       AnimalRepository.animals.firstWhere((animal) => animal.name == name);
@@ -235,6 +239,7 @@ void main() {
       await tester.pump();
       expect(audio.playing, isEmpty);
       expect(audio.spoken, hasLength(1));
+      expect(audio.spokenIn, ['en'], reason: 'the language of the app');
       expect(find.byIcon(Icons.stop_circle_rounded), findsOneWidget);
 
       final stops = audio.speechStops;

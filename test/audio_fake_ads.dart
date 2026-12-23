@@ -20,8 +20,14 @@ class FakeAds {
   final List<int> shown = [];
   final List<int> disposed = [];
 
+  /// Every call that asks for an ad or sets the SDK up, in order.
+  final List<String> requests = [];
+
   /// Makes every load call throw.
   bool broken = false;
+
+  /// Makes every show call throw, as when the native ad is gone.
+  bool gone = false;
 
   static TestDefaultBinaryMessenger get _messenger =>
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -36,6 +42,9 @@ class FakeAds {
 
   Future<Object?> _onCall(MethodCall call) async {
     int id() => (call.arguments as Map)['adId'] as int;
+    if (call.method.startsWith('load') || call.method.startsWith('MobileAds#')) {
+      requests.add(call.method);
+    }
     switch (call.method) {
       case 'MobileAds#initialize':
         return InitializationStatus({});
@@ -46,6 +55,7 @@ class FakeAds {
         if (broken) throw PlatformException(code: 'broken');
         rewarded.add(id());
       case 'showAdWithoutView':
+        if (gone) throw PlatformException(code: 'AdShowError');
         shown.add(id());
       case 'disposeAd':
         disposed.add(id());

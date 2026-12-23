@@ -20,6 +20,9 @@ void main() {
   /// When set, the microphone takes until this completes to open.
   Completer<void>? slowStart;
 
+  /// When set, there is nothing usable to stop, as right after the start.
+  late bool stopFails;
+
   /// When set, the permission dialog stays open until this completes.
   Completer<bool>? permission;
 
@@ -30,6 +33,7 @@ void main() {
     starts = 0;
     microphoneOn = false;
     slowStart = null;
+    stopFails = false;
     permission = null;
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -46,6 +50,7 @@ void main() {
           microphoneOn = true;
         case 'stopRecording':
           microphoneOn = false;
+          if (stopFails) throw PlatformException(code: 'STOP_ERROR');
       }
       return true;
     });
@@ -163,6 +168,26 @@ void main() {
     await tester.pump();
     expect(microphoneOn, isFalse);
     changeAppState(tester, AppLifecycleState.resumed);
+    await tester.pump();
+    expect(find.text('compare_sounds'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('a recording that failed offers nothing to play', (tester) async {
+    await open(tester);
+    await record(tester);
+    stopFails = true;
+    await tester.tap(find.text('stop_recording'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('compare_sounds'), findsNothing);
+    expect(find.text('start_recording'), findsOneWidget);
+
+    // The child can try again at once.
+    stopFails = false;
+    await record(tester);
+    await tester.tap(find.text('stop_recording'));
+    await tester.pump();
     await tester.pump();
     expect(find.text('compare_sounds'), findsOneWidget);
     await close(tester);

@@ -12,7 +12,7 @@
  "6": [["chameleon", "Bukalemun", ""], ["snake", "Yılan", ""], ["iguana", "İguana", ""], ["tortoise", "Kara kaplumbağası", ""], ["crocodile", "Timsah", ""],
        ["tree_frog", "Ağaç kurbağası", "yaprağın sağ ucu komşu kurbağayla üst üste, hafif kesik"], ["poison_dart_frog", "Ok zehri kurbağası", "OK: komşudan temiz ayrıldı"], ["salamander", "Semender", ""], ["bearded_dragon", "Sakallı ejder", ""], ["sea_turtle", "Deniz kaplumbağası", ""]],
  "7": [["bee", "Arı", ""], ["ladybug", "Uğur böceği", ""], ["butterfly", "Kelebek", ""], ["grasshopper", "Çekirge", ""], ["ant", "Karınca", "OK: ince bacaklar, kesim temiz"],
-       ["dragonfly", "Yusufçuk", ""], ["tarantula", "Tarantula", ""], ["rhinoceros_beetle", "Gergedan böceği", ""], ["praying_mantis", "Peygamberdevesi", ""], ["centipede", "Kırkayak", ""]],
+       ["dragonfly", "Yusufçuk", ""], ["tarantula", "Tarantula", ""], ["rhinoceros_beetle", "Gergedan böceği", ""], ["praying_mantis", "Peygamberdevesi", ""], ["centipede", "Çıyan", ""]],
  "8": [["kangaroo", "Kanguru", ""], ["camel", "Deve", ""], ["llama", "Lama", ""], ["alpaca", "Alpaka", ""], ["bison", "Bizon", ""],
        ["buffalo", "Manda", ""], ["antelope", "Antilop", ""], ["wild_boar", "Yaban domuzu", "OK: kirpiden temiz ayrıldı"], ["hedgehog", "Kirpi", "OK: yaban domuzundan temiz ayrıldı"], ["raccoon", "Rakun", ""]],
  "9": [["cow", "İnek", ""], ["sheep", "Koyun", ""], ["donkey", "Eşek", ""], ["horse", "At", ""], ["wolf", "Kurt", ""],
