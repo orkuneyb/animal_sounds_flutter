@@ -87,10 +87,15 @@
   "check": "place among 153: real recordings 49, name 6, second model 12; heard as Tearing 0.25; Scissors 0.07; Inside, small room 0.06"
  },
  "rhinoceros_beetle": {
-  "candidate": "rhinoceros_beetle/02.mp3",
+  "candidate": "rhinoceros_beetle/09.mp3",
+  "segment": [
+   0.3,
+   3.0
+  ],
+  "highpass": 100,
+  "squeeze": 12,
   "kind": "voice",
-  "check": "place among 153: real recordings 1, name 13, second model 18; heard as Hiss 0.17; Water 0.07; Steam 0.06",
-  "fade_in": 0.25
+  "check": "place among 153: real recordings 5, name 38, second model 105; heard as Scissors 0.11; Squeak 0.07; Sound effect 0.06. The owner listened to rhinoceros_beetle/02.mp3 on 2026-12-23 and asked for another sound"
  },
  "praying_mantis": {
   "candidate": "praying_mantis/02.mp3",
@@ -102,13 +107,11 @@
   "check": "place among 153: real recordings 7, name 13, second model 48; heard as Hiss 0.21; Snake 0.14; Owl 0.06"
  },
  "centipede": {
-  "candidate": "centipede/02.mp3",
+  "candidate": "centipede/08.mp3",
+  "highpass": 60,
+  "squeeze": 12,
   "kind": "movement",
-  "segment": [
-   0.2,
-   3.8
-  ],
-  "check": "place among 153: real recordings none to compare, name 64, second model 113; heard as Crackle 0.11; Walk, footsteps 0.07; Sound effect 0.06"
+  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner listened to centipede/02.mp3 on 2026-12-23 and asked for another sound"
  },
  "llama": {
   "candidate": "llama/07.mp3",
@@ -116,13 +119,15 @@
   "check": "place among 153: real recordings 4, name 42, second model 44; heard as Snicker 0.38; Giggle 0.20; Laughter 0.17"
  },
  "gazelle": {
-  "candidate": "gazelle/02.mp3",
-  "kind": "voice",
+  "candidate": "gazelle/10.mp3",
   "segment": [
-   0.85,
-   1.3
+   0.1,
+   3.9
   ],
-  "check": "place among 153: real recordings 10, name 73, second model 2; heard as Snort 0.09; Sound effect 0.04; Breathing 0.03"
+  "highpass": 60,
+  "squeeze": 8,
+  "kind": "voice",
+  "check": "place among 153: real recordings 1, name 25, second model 33; heard as Snort 0.26; Gasp 0.16; Sneeze 0.05. The owner listened to gazelle/02.mp3 on 2026-12-23 and asked for another sound"
  },
  "skunk": {
   "candidate": "skunk/04.mp3",
@@ -144,9 +149,15 @@
   "check": "place among 153: real recordings 1, name 3, second model 13; heard as Sound effect 0.15; Quack 0.14; Animal 0.12"
  },
  "leopard": {
-  "candidate": "leopard/01.mp3",
+  "candidate": "leopard/05.mp3",
+  "segment": [
+   0.3,
+   4.0
+  ],
+  "highpass": 80,
+  "squeeze": 10,
   "kind": "voice",
-  "check": "place among 153: real recordings 8, name 13, second model 16; heard as Gasp 0.37; Sound effect 0.06; Grunt 0.05"
+  "check": "place among 153: real recordings 11, name 2, second model 4; heard as Roar 0.82; Roaring cats (lions, tigers) 0.12; Sound effect 0.07. The owner listened to leopard/01.mp3 on 2026-12-23 and asked for another sound"
  },
  "snow_leopard": {
   "candidate": "snow_leopard/02.mp3",
@@ -158,13 +169,15 @@
   "check": "place among 153: real recordings none to compare, name 72, second model 55; heard as Cat 0.93; Animal 0.89; Domestic animals, pets 0.84"
  },
  "mandrill": {
-  "candidate": "mandrill/03.mp3",
-  "kind": "voice",
-  "check": "place among 153: real recordings 9, name 9, second model 151; heard as Animal 0.74; Dog 0.55; Domestic animals, pets 0.52",
+  "candidate": "mandrill/10.mp3",
   "segment": [
-   0.5,
-   3.98
-  ]
+   0,
+   3.8
+  ],
+  "highpass": 250,
+  "squeeze": 8,
+  "kind": "voice",
+  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner listened to mandrill/03.mp3 on 2026-12-23 and asked for another sound"
  },
  "buffalo": {
   "candidate": "buffalo/01.mp3",
@@ -172,18 +185,22 @@
   "check": "place among 153: real recordings 8, name 4, second model 2; heard as Livestock, farm animals, working animals 0.95; Cattle, bovinae 0.94; Moo 0.94"
  },
  "orangutan": {
-  "candidate": "orangutan/05.mp3",
+  "candidate": "orangutan/15.mp3",
+  "highpass": 80,
+  "squeeze": 6,
   "kind": "voice",
-  "segment": [
-   0,
-   3.6
-  ],
-  "check": "place among 153: real recordings 24, name 46, second model 7; heard as Squeak 0.13; Outside, rural or natural 0.04; Animal 0.03"
+  "check": "place among 153: real recordings 41, name 18, second model 71; heard as Groan 0.35; Grunt 0.26; Sound effect 0.10. The owner listened to orangutan/05.mp3 on 2026-12-23 and asked for another sound"
  },
  "tapir": {
-  "candidate": "tapir/02.mp3",
+  "candidate": "tapir/09.mp3",
+  "segment": [
+   0.3,
+   2.7
+  ],
+  "highpass": 30,
+  "squeeze": 6,
   "kind": "voice",
-  "check": "place among 153: real recordings 3, name 17, second model 152; heard as Whistle 0.55; Whistling 0.41; Inside, small room 0.01"
+  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner listened to tapir/02.mp3 on 2026-12-23 and asked for another sound"
  },
  "ibex": {
   "candidate": "ibex/01.mp3",
@@ -223,18 +240,22 @@
   "check": "place among 153: real recordings 7, name 17, second model 29; heard as Chirp, tweet 0.57; Bird 0.54; Bird vocalization, bird call, bird song 0.41"
  },
  "tarsier": {
-  "candidate": "tarsier/05.mp3",
+  "candidate": "tarsier/08.mp3",
+  "highpass": 30,
+  "squeeze": 8,
   "kind": "voice",
-  "check": "place among 153: real recordings 19, name 61, second model 149; heard as Whistle 0.23; Squawk 0.16; Bird 0.12"
+  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner listened to tarsier/05.mp3 on 2026-12-23 and asked for another sound"
  },
  "coati": {
-  "candidate": "coati/05.mp3",
-  "kind": "voice",
+  "candidate": "coati/12.mp3",
   "segment": [
-   0.1,
-   3.7
+   0,
+   3.8
   ],
-  "check": "place among 153: real recordings 27, name 2, second model 2; heard as Bird 0.57; Chirp, tweet 0.39; Bird vocalization, bird call, bird song 0.26"
+  "highpass": 30,
+  "squeeze": 10,
+  "kind": "voice",
+  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner listened to coati/05.mp3 on 2026-12-23 and asked for another sound"
  },
  "african_wild_dog": {
   "candidate": "african_wild_dog/01.mp3",

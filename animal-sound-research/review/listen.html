@@ -32,6 +32,9 @@
   .decide { display:flex; gap:8px; margin-top:auto; }
   .decide button { flex:1; border-radius:9px; padding:9px 6px; }
   .decide .sel.good { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .pick { padding:6px 10px; border-radius:9px; }
+  .pick.sel { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .play.three { grid-template-columns:auto 1fr auto; }
   .decide .sel.change { background:var(--no); color:#fff; border-color:var(--no); }
   input { width:100%; border:1px solid var(--line); border-radius:8px; padding:7px 9px; font:inherit; font-size:13px; color:var(--ink); }
   .error { color:var(--no); font-size:13px; }
@@ -46,6 +49,7 @@
 <main id="list"></main>
 <script>
 const FILTERS = [
+  ["options", "Yeni üretilenler", r => r.options.length],
   ["check", "Önce bunlar", r => r.first || r.weak],
   ["quiet", "Sesi duyulmayan hayvanlar", r => r.quiet],
   ["replaced", "Eskisi değişenler", r => r.replaced],
@@ -55,7 +59,7 @@ const FILTERS = [
   ["open", "Karar vermediklerim", r => !status(r)],
   ["change", "Değişsin dediklerim", r => status(r) === "change"],
 ];
-let rows = [], saved = {}, filter = "check", inOrder = false;
+let rows = [], saved = {}, filter = "options", inOrder = false;
 const status = r => { const s = (saved[r.id] || {}).status; return s === "none" ? "" : s || ""; };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -80,19 +84,31 @@ function card(r) {
   const p = el("div", "play"), main = player(r.replaced ? "Yeni" : "Ses", "/sound/" + r.id, r.name);
   main[1].dataset.main = "1";
   main[1].addEventListener("ended", () => { if (inOrder) next(c); });
-  p.append(...main); if (r.replaced) p.append(...player("Eski", "/old/" + r.id, r.name)); c.append(p);
+  if (r.options.length) { p.classList.add("three"); c.append(el("div", "what", "Beğendiğini seç. A şu an uygulamada.")); }
+  else p.append(...main);
+  if (r.replaced && !r.options.length) p.append(...player("Eski", "/old/" + r.id, r.name)); c.append(p);
 
   const note = el("input"), bar = el("div", "decide"), error = el("div", "error");
   note.placeholder = "Not (isteğe bağlı)"; note.setAttribute("aria-label", r.name + " için not"); note.maxLength = 500; note.value = (saved[r.id] || {}).note || "";
-  const buttons = [["good", "Güzel"], ["change", "Değişsin"]].map(([key, text]) => {
+  const picked = () => status(r) === "good" ? (saved[r.id] || {}).pick : null;
+  const picks = r.options.map((o, i) => {
+    const letter = "ABCDE"[i], line = player(letter, "/option/" + o, r.name), b = el("button", "pick", "Bunu seç");
+    if (!i) line[1].dataset.main = "1";
+    line[1].addEventListener("ended", () => { if (!inOrder) return; const more = c.querySelectorAll("audio")[i + 1]; if (more) more.play(); else next(c); });
+    b.setAttribute("aria-label", r.name + " için " + letter + " sesini seç");
+    b.onclick = () => picked() === o ? send("none") : send("good", o);
+    p.append(...line, b); return [o, b]; });
+  const buttons = (r.options.length ? [["change", "Hiçbiri olmadı"]] : [["good", "Güzel"], ["change", "Değişsin"]]).map(([key, text]) => {
     const b = el("button", key, text); b.onclick = () => send(status(r) === key ? "none" : key); bar.append(b); return [key, b]; });
   const paint = () => { c.classList.remove("good", "change"); if (status(r)) c.classList.add(status(r));
+    picks.forEach(([o, b]) => { const on = picked() === o; b.classList.toggle("sel", on); b.textContent = on ? "Seçildi" : "Bunu seç"; b.setAttribute("aria-pressed", on); });
     buttons.forEach(([key, b]) => { b.classList.toggle("sel", status(r) === key); b.setAttribute("aria-pressed", status(r) === key); }); };
-  const send = async s => {
+  const send = async (s, chosen = picked()) => {
+    const pick = s === "good" ? chosen : null;
     try {
-      const res = await fetch("/decide", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:r.id, status:s, note:note.value})});
+      const res = await fetch("/decide", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id:r.id, status:s, note:note.value, pick})});
       if (!res.ok) throw 0;
-      saved[r.id] = {status:s, note:note.value}; error.textContent = ""; paint(); count();
+      saved[r.id] = {status:s, note:note.value, pick}; error.textContent = ""; paint(); count();
     } catch { error.textContent = "Kaydedilemedi. Sunucu kapanmış olabilir."; }
   };
   note.onchange = () => send(status(r) || "none");

@@ -5,7 +5,8 @@
 - 153 hayvanın hepsinde ses var. Öncesinde 106 hayvanda vardı.
 - 97 ses gerçek kayıt, 56 ses OpenSpeaker (ElevenLabs) ile üretildi.
 - Üretilenlerin 46 tanesi yeni, 10 tanesi yanlış, anlaşılmaz veya telefonda duyulmayan eski kaydın yerine geçti.
-- **Hiçbir sesi bir insan dinlemedi.** Aşağıdaki sayılar ölçümdür, kanıt değildir.
+- Uygulama sahibi 56 yapay sesin hepsini ve 15 kaydı dinledi: 62'si beğenildi, 9 yapay ses yeniden üretildi. **Bu 9 yeni sesi henüz kimse dinlemedi.**
+- Aşağıdaki sayılar ölçümdür, kanıt değildir.
 
 ## Nasıl ölçüldü
 
@@ -21,9 +22,9 @@ Modeller yaygın hayvanları iyi, nadir hayvanları kötü tanır. Gerçek kayı
 |---|---|---|---|
 | Değiştirilen 10 ses, önce | 57 | 48 | 22 |
 | Değiştirilen 10 ses, sonra | 2,5 | 2 | 9,5 |
-| Yeni eklenen 47 ses | 7,5 | 34 | 22 |
+| Yeni eklenen 47 ses | 7 | 31 | 33 |
 | Bütün uygulama, önce (106) | 2 | 3,5 | 6,5 |
-| Bütün uygulama, sonra (153) | 4 | 6 | 13 |
+| Bütün uygulama, sonra (153) | 4 | 6 | 14 |
 
 En az bir ölçümde ilk 10'a giren ses: 126 / 153.
 Bütün uygulamanın ortancası, eklenen 47 hayvan çoğunlukla zor tanınan türler olduğu için yükseldi.
@@ -53,6 +54,25 @@ Su samuru (Motion_S, Freesound 221761, CC BY 4.0) gerçek kayıttır. Kasım ay�
 
 Şu 9 hayvanın bilinen bir sesi yok ya da çok zayıf. Hareket veya ortam sesi kondu ve hayvan sayfasında öyle yazıyor: Deniz kaplumbağası, Denizyıldızı, Geyik böceği, Kara kaplumbağası, Karınca, Köpekbalığı, Semender, Uğur böceği, Çıyan.
 
+## Dinlendikten sonra yeniden üretilenler
+
+Uygulama sahibi 23.12.2026'da bu 9 sesi beğenmedi. Mandril için notu: "bu köpek sesi".
+Her biri için 4–9, toplam 62 yeni aday üretildi. En iyi 3 (orangutanda 4) aday dinleme sayfasında duruyor.
+
+| Hayvan | Beğenilmeyen (kayıt/ad/ikinci) | Yeni |
+|---|---|---|
+| Çıyan | –/52/122 | –/29/42 |
+| Koati | 34/6/1 | 31/17/7 |
+| Ceylan | 33/101/8 | 1/25/33 |
+| Leopar | 7/12/14 | 11/2/4 |
+| Mandril | 13/11/151 | 8/62/124 |
+| Orangutan | 70/47/4 | 41/18/71 |
+| Gergedan böceği | 7/34/22 | 5/38/105 |
+| Tapir | 6/16/152 | 14/82/152 |
+| Tarsiyer | 39/51/150 | 1/48/148 |
+
+Tapir, Koati ve Orangutan ölçümde açıkça daha iyi değil; yalnızca farklı.
+
 ## Aynı kalan, düzeltilen kayıtlar
 
 - Telefonda duyulsun diye yükseltilenler: Doğan, Eşek arısı, Jaguar, Kelebek, Kirpi, Kunduz, Leylek, Opossum, Porsuk, Yusufçuk, Çita.
@@ -60,10 +80,10 @@ Su samuru (Motion_S, Freesound 221761, CC BY 4.0) gerçek kayıttır. Kasım ay�
 
 ## Hâlâ zayıf olanlar
 
-Üç ölçümün hiçbirinde ilk 10'a girmeyenler: Bukalemun, Emu, Fok, Hamster, Jaguar, Kanguru, Kar leoparı, Kara kaplumbağası, Kirpi, Koala, Kızıl panda, Mandril, Okapi, Oklu kirpi, Opossum, Panda, Puma, Sakallı ejder, Su samuru, Sığın, Tarsiyer, Toy kuşu, Yusufçuk, Zebra, Zürafa, Çıyan, Şinşilla.
+Üç ölçümün hiçbirinde ilk 10'a girmeyenler: Bukalemun, Emu, Fok, Hamster, Jaguar, Kanguru, Kar leoparı, Kara kaplumbağası, Kirpi, Koala, Kızıl panda, Okapi, Oklu kirpi, Opossum, Orangutan, Panda, Puma, Sakallı ejder, Su samuru, Sığın, Tapir, Toy kuşu, Yusufçuk, Zebra, Zürafa, Çıyan, Şinşilla.
 Bunların bir kısmı gerçek kayıttır; yeni adaylar açıkça daha iyi çıkmadığı için değiştirilmedi.
 
-Önce dinlenmesi gerekenler:
+Ses kontrolünün şüpheli bulduğu, uygulama sahibinin dinleyip beğendikleri:
 
 - **Lama:** alarm sesi insan gülüşüne benzeyebilir.
 - **Emu:** önceki davul sesi ada göre daha iyi eşleşiyordu (4. sıra) ama telefon hoparlöründe duyulmuyordu. Yerine homurtu kondu: duyuluyor, eşleşmesi zayıf (68/51/86).
@@ -115,7 +135,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Bukalemun | 124 | 92 | 97 | üretildi |
 | Bülbül | 1 | 1 | 1 | kayıt |
 | Bıldırcın | 1 | 1 | 52 | kayıt |
-| Ceylan | 33 | 101 | 8 | üretildi |
+| Ceylan | 1 | 25 | 33 | üretildi |
 | Cırcır Böceği | 1 | 1 | 1 | kayıt |
 | Dağ keçisi | 5 | 6 | 129 | üretildi |
 | Deniz kaplumbağası | 4 | 38 | 40 | üretildi (hareket) |
@@ -134,7 +154,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Flamingo | 11 | 2 | 5 | kayıt |
 | Fok | 21 | 18 | 57 | kayıt |
 | Gergedan | 100 | 3 | 1 | kayıt |
-| Gergedan böceği | 7 | 34 | 22 | üretildi |
+| Gergedan böceği | 5 | 38 | 105 | üretildi |
 | Geyik | 1 | 1 | 27 | kayıt |
 | Geyik böceği | 6 | 4 | 15 | üretildi (hareket) |
 | Gibon | 5 | 11 | 46 | kayıt |
@@ -164,7 +184,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Kirpi | 15 | 15 | 39 | kayıt |
 | Kivi | 1 | 1 | 13 | kayıt |
 | Koala | 26 | 40 | 57 | kayıt |
-| Koati | 34 | 6 | 1 | üretildi |
+| Koati | 31 | 17 | 7 | üretildi |
 | Kokarca | 5 | 76 | 106 | üretildi |
 | Koyun | 12 | 1 | 1 | kayıt |
 | Kum kedisi | – | 1 | 26 | üretildi |
@@ -179,9 +199,9 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Kızıl panda | – | 47 | 34 | kayıt |
 | Lama | 4 | 38 | 54 | üretildi |
 | Lemur | 2 | 77 | 126 | kayıt |
-| Leopar | 7 | 12 | 14 | üretildi |
+| Leopar | 11 | 2 | 4 | üretildi |
 | Leylek | 1 | 1 | 25 | kayıt |
-| Mandril | 13 | 11 | 151 | üretildi |
+| Mandril | 8 | 62 | 124 | üretildi |
 | Martı | 1 | 1 | 3 | kayıt |
 | Maymun | 2 | 20 | 24 | üretildi |
 | Mirket | – | 7 | 27 | kayıt |
@@ -192,7 +212,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Okapi | – | 128 | 105 | üretildi |
 | Oklu kirpi | 85 | 103 | 131 | kayıt |
 | Opossum | 26 | 14 | 106 | kayıt |
-| Orangutan | 70 | 47 | 4 | üretildi |
+| Orangutan | 41 | 18 | 71 | üretildi |
 | Palyaço balığı | – | 31 | 2 | üretildi |
 | Panda | – | 20 | 44 | kayıt |
 | Papağan | 1 | 1 | 7 | kayıt |
@@ -216,9 +236,9 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Sırtlan | 1 | 16 | 5 | kayıt |
 | Sığın | 67 | 11 | 49 | kayıt |
 | Sığırcık | 1 | 1 | 1 | kayıt |
-| Tapir | 6 | 16 | 152 | üretildi |
+| Tapir | 14 | 82 | 152 | üretildi |
 | Tarantula | 56 | 7 | 10 | üretildi |
-| Tarsiyer | 39 | 51 | 150 | üretildi |
+| Tarsiyer | 1 | 48 | 148 | üretildi |
 | Tavuk | 10 | 1 | 1 | kayıt |
 | Tavus Kuşu | 1 | 1 | 1 | kayıt |
 | Tavşan | 133 | 10 | 3 | kayıt |
@@ -241,7 +261,7 @@ Bu yüzden uygulamadaki kaynaklar sayfasında da görünmüyorlar.
 | Çita | 106 | 85 | 3 | kayıt |
 | Çobanaldatan | 1 | 1 | 5 | kayıt |
 | Çöl tilkisi | – | 5 | 73 | kayıt |
-| Çıyan | – | 52 | 122 | üretildi (hareket) |
+| Çıyan | – | 29 | 42 | üretildi (hareket) |
 | Ördek | 1 | 1 | 1 | kayıt |
 | İbibik | 1 | 1 | 12 | üretildi |
 | İguana | 87 | 6 | 114 | üretildi |

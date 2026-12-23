@@ -105,20 +105,17 @@
  },
  "centipede": {
   "kind": "movement",
-  "prompt": "Centipede scurries over dry leaves: very fast light pattering of dozens of tiny feet, run, stop, run again, close and clear",
+  "prompt": "Foley: many insect legs skittering fast on dry wood, run, stop, run, loud, close, crisp",
   "model": "eleven_text_to_sound_v3",
-  "task": "8e2afba3-974d-4a2d-9396-cbee55067134",
-  "segment": [
-   0.2,
-   3.8
-  ],
-  "highpass": 30,
+  "task": "b318f0b5-1df7-49d5-a717-d54f65012b81",
+  "segment": null,
+  "highpass": 60,
   "replaces": null,
-  "check": "place among 153: real recordings none to compare, name 64, second model 113; heard as Crackle 0.11; Walk, footsteps 0.07; Sound effect 0.06",
-  "seconds": 3.8,
-  "gain_db": 22.0,
-  "lufs": -19.9,
-  "peak_db": -1.5
+  "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner listened to centipede/02.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 4.0,
+  "gain_db": 15.4,
+  "lufs": -17.8,
+  "peak_db": -0.8
  },
  "chameleon": {
   "kind": "voice",
@@ -164,20 +161,20 @@
  },
  "coati": {
   "kind": "voice",
-  "prompt": "very high-pitched short thin chirps, tsip, tsip-tsip, tsip, like a tiny bird, repeated irregularly, quiet forest floor with soft leaf rustle, coati contact call",
+  "prompt": "Young ring-tailed coatis squeaking: high chirping squeals in quick series, curious and playful, sniffing between the squeaks, clean close-up, small mammal, no bird, no speech, no music",
   "model": "eleven_text_to_sound_v2",
-  "task": "cf92cb01-e93e-4dd5-9836-f0581e33318b",
+  "task": "a2876d19-2da4-456b-9d28-93fe0af593de",
   "segment": [
-   0.1,
-   3.7
+   0,
+   3.8
   ],
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 27, name 2, second model 2; heard as Bird 0.57; Chirp, tweet 0.39; Bird vocalization, bird call, bird song 0.26",
-  "seconds": 3.7,
-  "gain_db": 10.7,
-  "lufs": -17.0,
-  "peak_db": -1.2
+  "check": "place among 153: real recordings 31, name 17, second model 7; heard as Owl 0.43; Squeak 0.08; Mouse 0.03. The owner listened to coati/05.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 3.8,
+  "gain_db": 1.7,
+  "lufs": -17.2,
+  "peak_db": -0.8
  },
  "dolphin": {
   "kind": "voice",
@@ -229,20 +226,20 @@
  },
  "gazelle": {
   "kind": "voice",
-  "prompt": "Gazelle warning snorts: a slender antelope blows short sharp nasal snorts, pfft, pfft, pfft, close and clear, quiet savanna",
+  "prompt": "Antelope ram snorting: rhythmic nasal snorts and short grunts of an impala, close, clean wildlife recording",
   "model": "eleven_text_to_sound_v3",
-  "task": "8f662af8-f17c-4edf-94dc-eaa8d7613f79",
+  "task": "11a21c46-2811-4310-9e78-100a32bff36b",
   "segment": [
-   0.85,
-   1.3
+   0.1,
+   3.9
   ],
-  "highpass": 30,
+  "highpass": 60,
   "replaces": null,
-  "check": "place among 153: real recordings 10, name 73, second model 2; heard as Snort 0.09; Sound effect 0.04; Breathing 0.03",
-  "seconds": 1.3,
-  "gain_db": 10.8,
-  "lufs": -17.0,
-  "peak_db": -1.4
+  "check": "place among 153: real recordings 1, name 25, second model 33; heard as Snort 0.26; Gasp 0.16; Sneeze 0.05. The owner listened to gazelle/02.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 3.9,
+  "gain_db": 17.3,
+  "lufs": -17.6,
+  "peak_db": -1.3
  },
  "hamster": {
   "kind": "voice",
@@ -342,17 +339,20 @@
  },
  "leopard": {
   "kind": "voice",
-  "prompt": "Leopard sawing call: deep rough rasping cough-like grunts repeated in and out like a handsaw cutting wood, single big cat at a distance of a few meters, night savanna, no music, no voices",
-  "model": "eleven_text_to_sound_v2",
-  "task": "7ac4d7e1-38b5-41b7-a04d-4ce1efa3e06c",
-  "segment": null,
-  "highpass": 30,
+  "prompt": "Leopard roar: rough rasping saw-like roars of a leopard, close, clean wildlife recording",
+  "model": "eleven_text_to_sound_v3",
+  "task": "6bb1a9bd-4b13-4751-8b3e-249556584bac",
+  "segment": [
+   0.3,
+   4.0
+  ],
+  "highpass": 80,
   "replaces": null,
-  "check": "place among 153: real recordings 8, name 13, second model 16; heard as Gasp 0.37; Sound effect 0.06; Grunt 0.05",
-  "seconds": 5.0,
-  "gain_db": -4.7,
-  "lufs": -16.9,
-  "peak_db": -1.5
+  "check": "place among 153: real recordings 11, name 2, second model 4; heard as Roar 0.82; Roaring cats (lions, tigers) 0.12; Sound effect 0.07. The owner listened to leopard/01.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 4.0,
+  "gain_db": 3.7,
+  "lufs": -17.3,
+  "peak_db": -1.4
  },
  "lion": {
   "kind": "voice",
@@ -401,20 +401,20 @@
  },
  "mandrill": {
   "kind": "voice",
-  "prompt": "mandrill monkey, low rhythmic grunts of a large primate then a sharp two-syllable bark ka-kow, rainforest, natural recording",
+  "prompt": "Big monkey grunting fast and rhythmically, short hoarse grunts, uh-uh-uh-uh-uh-uh, about three per second, mandrill or baboon troop, loud and close, zoo recording, no dog, no people, no music",
   "model": "eleven_text_to_sound_v2",
-  "task": "481d5f0d-d451-402b-a256-69921357d20e",
+  "task": "cf9e658a-977b-4e49-aba9-acb7eb4f3f45",
   "segment": [
-   0.5,
-   3.98
+   0,
+   3.8
   ],
-  "highpass": 30,
+  "highpass": 250,
   "replaces": null,
-  "check": "place among 153: real recordings 9, name 9, second model 151; heard as Animal 0.74; Dog 0.55; Domestic animals, pets 0.52",
-  "seconds": 3.98,
-  "gain_db": -4.8,
+  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner listened to mandrill/03.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 3.8,
+  "gain_db": -3.7,
   "lufs": -17.0,
-  "peak_db": -1.5
+  "peak_db": -2.3
  },
  "monkey": {
   "kind": "voice",
@@ -480,20 +480,17 @@
  },
  "orangutan": {
   "kind": "voice",
-  "prompt": "orangutan kiss-squeak alarm: wet smacking lip squeaks followed by a low throaty grumble, rainforest insects in the background",
+  "prompt": "Big friendly ape voice: ooh-ooh-ooh, aah, ooh-ooh, deep orangutan calls with short grunts between them, close, clean, rainforest, no lion, no cow, no people",
   "model": "eleven_text_to_sound_v2",
-  "task": "fb8f8d33-208e-46c1-8466-dc4a31c6a9d0",
-  "segment": [
-   0,
-   3.6
-  ],
-  "highpass": 30,
+  "task": "fc1fa727-72fc-4848-b856-2cbdc302f669",
+  "segment": null,
+  "highpass": 80,
   "replaces": null,
-  "check": "place among 153: real recordings 24, name 46, second model 7; heard as Squeak 0.13; Outside, rural or natural 0.04; Animal 0.03",
-  "seconds": 3.6,
-  "gain_db": -2.8,
-  "lufs": -17.2,
-  "peak_db": -1.0
+  "check": "place among 153: real recordings 41, name 18, second model 71; heard as Groan 0.35; Grunt 0.26; Sound effect 0.10. The owner listened to orangutan/05.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 4.48,
+  "gain_db": -5.6,
+  "lufs": -16.9,
+  "peak_db": -3.1
  },
  "ostrich": {
   "kind": "voice",
@@ -590,17 +587,20 @@
  },
  "rhinoceros_beetle": {
   "kind": "voice",
-  "prompt": "Rhinoceros beetle squeaking: rhythmic squeaky raspy hisses made by rubbing its shell, squeak-hiss, squeak-hiss, squeak-hiss, close and clear",
+  "prompt": "Beetle stridulation: raspy chirping squeaks in rhythmic groups, loud, close, clean",
   "model": "eleven_text_to_sound_v3",
-  "task": "033e1e2c-6fc9-4f17-9ad3-6cb24df08d70",
-  "segment": null,
-  "highpass": 30,
+  "task": "d238c142-79f6-40df-921b-0701ab6ec32a",
+  "segment": [
+   0.3,
+   3.0
+  ],
+  "highpass": 100,
   "replaces": null,
-  "check": "place among 153: real recordings 1, name 13, second model 18; heard as Hiss 0.17; Water 0.07; Steam 0.06",
-  "seconds": 4.0,
-  "gain_db": 19.3,
-  "lufs": -17.0,
-  "peak_db": -2.0
+  "check": "place among 153: real recordings 5, name 38, second model 105; heard as Scissors 0.11; Squeak 0.07; Sound effect 0.06. The owner listened to rhinoceros_beetle/02.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 3.0,
+  "gain_db": 6.5,
+  "lufs": -19.1,
+  "peak_db": -0.6
  },
  "salamander": {
   "kind": "movement",
@@ -784,17 +784,20 @@
  },
  "tapir": {
   "kind": "voice",
-  "prompt": "Tapir whistle: a high thin squeaky sliding whistle like a creaking squeal, wheeeek, pause, wheeek, made by a big animal, close and clear, quiet",
+  "prompt": "Tapir whistle squeal: high, thin, falling in pitch, twice, loud, close, clean",
   "model": "eleven_text_to_sound_v3",
-  "task": "3e1a1d6a-8b3f-4f1b-a73f-5182fe3ebd8a",
-  "segment": null,
+  "task": "54f75760-c7df-4094-ac91-73a9a5d19458",
+  "segment": [
+   0.3,
+   2.7
+  ],
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 3, name 17, second model 152; heard as Whistle 0.55; Whistling 0.41; Inside, small room 0.01",
-  "seconds": 4.0,
-  "gain_db": 7.9,
-  "lufs": -16.9,
-  "peak_db": -5.3
+  "check": "place among 153: real recordings 14, name 82, second model 152; heard as Whistle 0.08; Squeal 0.07; Whistling 0.06. The owner listened to tapir/02.mp3 on 2026-12-23 and asked for another sound",
+  "seconds": 2.7,
+  "gain_db": -9.4,
+  "lufs": -17.0,
+  "peak_db": -8.6
  },
  "tarantula": {
   "kind": "voice",
@@ -812,17 +815,17 @@
  },
  "tarsier": {
   "kind": "voice",
-  "prompt": "Spectral tarsier calling at dusk, thin piercing bird-like whistles repeated fast, tseee-tseee-tseee, jungle insects, natural field recording",
+  "prompt": "Cute thin high-pitched squeaks of a very small furry animal, eek, eek, eek, eek, each squeak short and falling in pitch, regular rhythm, silent night, close microphone",
   "model": "eleven_text_to_sound_v2",
-  "task": "dee69c6e-1e9f-4d92-8329-4ea3f3d33044",
+  "task": "4a382a8d-5b37-469c-bf5d-f7beb9456474",
   "segment": null,
   "highpass": 30,
   "replaces": null,
-  "check": "place among 153: real recordings 19, name 61, second model 149; heard as Whistle 0.23; Squawk 0.16; Bird 0.12",
+  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner listened to tarsier/05.mp3 on 2026-12-23 and asked for another sound",
   "seconds": 4.0,
-  "gain_db": -0.9,
-  "lufs": -17.0,
-  "peak_db": -4.8
+  "gain_db": 1.3,
+  "lufs": -17.1,
+  "peak_db": -0.9
  },
  "tortoise": {
   "kind": "movement",

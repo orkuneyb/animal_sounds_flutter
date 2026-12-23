@@ -940,35 +940,35 @@
  {
   "animal": "centipede",
   "file": "assets/animal_sounds/centipede.mp3",
-  "seconds": 3.8,
+  "seconds": 4.0,
   "references": 0,
   "ref_rank": null,
   "ref_similarity": null,
   "ref_nearest": [
    "armadillo",
-   "stag_beetle",
+   "praying_mantis",
    "beaver"
   ],
-  "text_rank": 52,
+  "text_rank": 29,
   "text_best": [
    "snake",
    "stag_beetle",
-   "gorilla"
+   "tarantula"
   ],
-  "clap_rank": 122,
+  "clap_rank": 42,
   "clap_best": [
    "llama",
-   "horse",
-   "camel"
+   "ladybug",
+   "grasshopper"
   ],
   "heard": [
-   "Crackle 0.13",
-   "Sound effect 0.11",
-   "Scrape 0.06",
-   "Breaking 0.05"
+   "Sound effect 0.29",
+   "Rattle 0.09",
+   "Maraca 0.09",
+   "Rattle (instrument) 0.05"
   ],
-  "speech": 0.01,
-  "music": 0.0,
+  "speech": 0.02,
+  "music": 0.04,
   "baseline_ref_rank": [],
   "baseline_text_rank": []
  },
@@ -1327,34 +1327,34 @@
  {
   "animal": "coati",
   "file": "assets/animal_sounds/coati.mp3",
-  "seconds": 3.7,
+  "seconds": 3.8,
   "references": 6,
-  "ref_rank": 34,
-  "ref_similarity": 0.216,
+  "ref_rank": 31,
+  "ref_similarity": 0.274,
   "ref_nearest": [
-   "poison_dart_frog",
-   "snake",
-   "canary"
-  ],
-  "text_rank": 6,
-  "text_best": [
-   "kingfisher",
-   "okapi",
-   "poison_dart_frog"
-  ],
-  "clap_rank": 1,
-  "clap_best": [
-   "coati",
-   "canary",
+   "porcupine",
+   "otter",
    "peregrine_falcon"
   ],
-  "heard": [
-   "Bird 0.50",
-   "Chirp, tweet 0.30",
-   "Bird vocalization, bird call, bird song 0.20",
-   "Whistle 0.08"
+  "text_rank": 17,
+  "text_best": [
+   "seahorse",
+   "tapir",
+   "iguana"
   ],
-  "speech": 0.01,
+  "clap_rank": 7,
+  "clap_best": [
+   "tortoise",
+   "chimpanzee",
+   "rabbit"
+  ],
+  "heard": [
+   "Owl 0.43",
+   "Squeak 0.08",
+   "Mouse 0.03",
+   "Sound effect 0.02"
+  ],
+  "speech": 0.0,
   "music": 0.01,
   "baseline_ref_rank": [
    2,
@@ -2397,34 +2397,34 @@
  {
   "animal": "gazelle",
   "file": "assets/animal_sounds/gazelle.mp3",
-  "seconds": 1.3,
+  "seconds": 3.9,
   "references": 6,
-  "ref_rank": 33,
-  "ref_similarity": 0.277,
+  "ref_rank": 1,
+  "ref_similarity": 0.518,
   "ref_nearest": [
-   "sea_turtle",
-   "stag_beetle",
+   "gazelle",
+   "fox",
    "puma"
   ],
-  "text_rank": 101,
+  "text_rank": 25,
   "text_best": [
-   "deer",
-   "serval",
-   "bison"
+   "snow_leopard",
+   "opossum",
+   "leopard"
   ],
-  "clap_rank": 8,
+  "clap_rank": 33,
   "clap_best": [
+   "musk_ox",
    "elephant",
-   "tiger",
-   "snow_leopard"
+   "polar_bear"
   ],
   "heard": [
-   "Sound effect 0.09",
-   "Snort 0.07",
-   "Breathing 0.02",
-   "Gasp 0.02"
+   "Snort 0.26",
+   "Gasp 0.16",
+   "Sneeze 0.05",
+   "Breathing 0.05"
   ],
-  "speech": 0.02,
+  "speech": 0.01,
   "music": 0.0,
   "baseline_ref_rank": [
    1,
@@ -3576,35 +3576,35 @@
  {
   "animal": "leopard",
   "file": "assets/animal_sounds/leopard.mp3",
-  "seconds": 5.0,
+  "seconds": 4.0,
   "references": 6,
-  "ref_rank": 7,
-  "ref_similarity": 0.429,
+  "ref_rank": 11,
+  "ref_similarity": 0.516,
   "ref_nearest": [
-   "monkey",
-   "hippopotamus",
-   "rhinoceros"
+   "bison",
+   "lion",
+   "tiger"
   ],
-  "text_rank": 12,
+  "text_rank": 2,
   "text_best": [
-   "jaguar",
-   "penguin",
-   "monkey"
+   "lion",
+   "leopard",
+   "snow_leopard"
   ],
-  "clap_rank": 14,
+  "clap_rank": 4,
   "clap_best": [
-   "skunk",
-   "bearded_dragon",
-   "musk_ox"
+   "lion",
+   "tiger",
+   "wild_boar"
   ],
   "heard": [
-   "Gasp 0.39",
-   "Sound effect 0.06",
-   "Grunt 0.04",
-   "Snort 0.03"
+   "Roar 0.82",
+   "Roaring cats (lions, tigers) 0.12",
+   "Sound effect 0.07",
+   "Animal 0.06"
   ],
-  "speech": 0.0,
-  "music": 0.0,
+  "speech": 0.01,
+  "music": 0.01,
   "baseline_ref_rank": [
    5,
    11,
@@ -3825,34 +3825,34 @@
  {
   "animal": "mandrill",
   "file": "assets/animal_sounds/mandrill.mp3",
-  "seconds": 3.98,
+  "seconds": 3.8,
   "references": 5,
-  "ref_rank": 13,
-  "ref_similarity": 0.387,
+  "ref_rank": 8,
+  "ref_similarity": 0.451,
   "ref_nearest": [
-   "dog",
    "monkey",
-   "baboon"
+   "tiger",
+   "hippopotamus"
   ],
-  "text_rank": 11,
+  "text_rank": 62,
   "text_best": [
-   "dog",
+   "jaguar",
    "gibbon",
-   "wolf"
+   "monkey"
   ],
-  "clap_rank": 151,
+  "clap_rank": 124,
   "clap_best": [
-   "dingo",
    "dog",
-   "african_wild_dog"
+   "donkey",
+   "koala"
   ],
   "heard": [
-   "Animal 0.72",
-   "Dog 0.53",
-   "Domestic animals, pets 0.51",
-   "Bow-wow 0.37"
+   "Owl 0.08",
+   "Hoot 0.07",
+   "Sound effect 0.05",
+   "Snicker 0.04"
   ],
-  "speech": 0.1,
+  "speech": 0.0,
   "music": 0.0,
   "baseline_ref_rank": [
    1,
@@ -4263,35 +4263,35 @@
  {
   "animal": "orangutan",
   "file": "assets/animal_sounds/orangutan.mp3",
-  "seconds": 3.6,
+  "seconds": 4.48,
   "references": 5,
-  "ref_rank": 70,
-  "ref_similarity": 0.222,
+  "ref_rank": 41,
+  "ref_similarity": 0.239,
   "ref_nearest": [
-   "crocodile",
-   "skunk",
-   "hippopotamus"
+   "whale",
+   "hyena",
+   "penguin"
   ],
-  "text_rank": 47,
+  "text_rank": 18,
   "text_best": [
-   "stag_beetle",
-   "ladybug",
-   "rabbit"
+   "whale",
+   "sand_cat",
+   "cat"
   ],
-  "clap_rank": 4,
+  "clap_rank": 71,
   "clap_best": [
-   "giraffe",
-   "toucan",
-   "kiwi"
+   "donkey",
+   "wolf",
+   "musk_ox"
   ],
   "heard": [
-   "Squeak 0.06",
-   "Animal 0.06",
-   "Grunt 0.04",
-   "Speech 0.03"
+   "Groan 0.35",
+   "Grunt 0.26",
+   "Sound effect 0.10",
+   "Roar 0.10"
   ],
-  "speech": 0.03,
-  "music": 0.01,
+  "speech": 0.01,
+  "music": 0.0,
   "baseline_ref_rank": [
    1,
    1,
@@ -5400,35 +5400,35 @@
  {
   "animal": "rhinoceros_beetle",
   "file": "assets/animal_sounds/rhinoceros_beetle.mp3",
-  "seconds": 4.0,
+  "seconds": 3.0,
   "references": 6,
-  "ref_rank": 7,
-  "ref_similarity": 0.473,
+  "ref_rank": 5,
+  "ref_similarity": 0.398,
   "ref_nearest": [
-   "stag_beetle",
-   "praying_mantis",
-   "elephant"
+   "opossum",
+   "cicada",
+   "baboon"
   ],
-  "text_rank": 34,
+  "text_rank": 38,
   "text_best": [
-   "snake",
-   "grasshopper",
-   "dragonfly"
+   "squirrel",
+   "cicada",
+   "coati"
   ],
-  "clap_rank": 22,
+  "clap_rank": 105,
   "clap_best": [
-   "seal",
-   "serval",
-   "crane"
+   "armadillo",
+   "otter",
+   "tortoise"
   ],
   "heard": [
-   "Hiss 0.21",
-   "Snake 0.14",
-   "Spray 0.07",
-   "Water 0.06"
+   "Scissors 0.11",
+   "Squeak 0.07",
+   "Sound effect 0.06",
+   "Rattle 0.03"
   ],
-  "speech": 0.05,
-  "music": 0.01,
+  "speech": 0.01,
+  "music": 0.02,
   "baseline_ref_rank": [
    6,
    8,
@@ -6433,35 +6433,35 @@
  {
   "animal": "tapir",
   "file": "assets/animal_sounds/tapir.mp3",
-  "seconds": 4.0,
+  "seconds": 2.7,
   "references": 4,
-  "ref_rank": 6,
-  "ref_similarity": 0.404,
+  "ref_rank": 14,
+  "ref_similarity": 0.354,
   "ref_nearest": [
-   "starling",
    "deer",
-   "dolphin"
-  ],
-  "text_rank": 16,
-  "text_best": [
-   "red_panda",
-   "capuchin",
+   "puma",
    "lemur"
+  ],
+  "text_rank": 82,
+  "text_best": [
+   "deer",
+   "seal",
+   "kiwi"
   ],
   "clap_rank": 152,
   "clap_best": [
    "eagle",
-   "coati",
-   "zebra"
+   "hyena",
+   "crane"
   ],
   "heard": [
-   "Whistle 0.56",
-   "Whistling 0.42",
-   "Inside, small room 0.01",
-   "Music 0.01"
+   "Whistle 0.08",
+   "Squeal 0.07",
+   "Whistling 0.06",
+   "Fireworks 0.06"
   ],
   "speech": 0.01,
-  "music": 0.01,
+  "music": 0.0,
   "baseline_ref_rank": [
    1,
    1,
@@ -6525,32 +6525,32 @@
   "file": "assets/animal_sounds/tarsier.mp3",
   "seconds": 4.0,
   "references": 5,
-  "ref_rank": 39,
-  "ref_similarity": 0.245,
+  "ref_rank": 1,
+  "ref_similarity": 0.445,
   "ref_nearest": [
-   "skunk",
-   "raccoon",
-   "capuchin"
+   "tarsier",
+   "wild_boar",
+   "pig"
   ],
-  "text_rank": 51,
+  "text_rank": 48,
   "text_best": [
-   "poison_dart_frog",
-   "giraffe",
-   "canary"
+   "tapir",
+   "hedgehog",
+   "squirrel"
   ],
-  "clap_rank": 150,
+  "clap_rank": 148,
   "clap_best": [
-   "hoopoe",
-   "hyena",
-   "toucan"
+   "chimpanzee",
+   "tortoise",
+   "kangaroo"
   ],
   "heard": [
-   "Whistle 0.23",
-   "Squawk 0.16",
-   "Bird 0.12",
-   "Sound effect 0.07"
+   "Sound effect 0.20",
+   "Scissors 0.14",
+   "Tick-tock 0.14",
+   "Tick 0.07"
   ],
-  "speech": 0.0,
+  "speech": 0.02,
   "music": 0.01,
   "baseline_ref_rank": [
    1,

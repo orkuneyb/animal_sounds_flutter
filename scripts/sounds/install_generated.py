@@ -3,6 +3,7 @@
 Usage (from the project root):
     python scripts/sounds/install_generated.py            make the files and install them
     python scripts/sounds/install_generated.py --dry      make them in build/generated_ready/ only
+    python scripts/sounds/install_generated.py --options  make the sounds the owner can choose from
 
 Reads animal-sound-research/generated/choices.json:
 {animal id: {"candidate": "tapir/02.mp3", "segment": [start, length], "kind": "voice" or "movement",
@@ -10,6 +11,10 @@ Reads animal-sound-research/generated/choices.json:
 "squeeze": dB the highest peaks may lose (default 6, optional),
 "fade_in": seconds, for a sound that starts in the middle (default 0.02, optional),
 "replaces": why an existing sound is replaced (left out for a new one), "check": how it was judged}}.
+--options reads options.json beside it, {animal id: [choice, ...]} with the one
+in the app first, and writes build/generated_ready/options/<candidate> for the
+page of listen_server.py.
+
 The candidates and the texts they were made from are in build/gen/ with
 candidates.json. For every choice the untouched candidate is kept in
 animal-sound-research/generated/<id>.mp3, the app file is written to
@@ -91,7 +96,23 @@ def save(path: pathlib.Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def make_options() -> int:
+    """Finishes every sound of options.json exactly as it would be in the app."""
+    ready = ROOT / "build" / "generated_ready" / "options"
+    options = [o for choices in load(BASE / "generated" / "options.json", {}).values() for o in choices]
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        results = pool.map(lambda o: finish(GEN / o["candidate"], ready / o["candidate"], o.get("segment"), 0.2,
+                                            o.get("highpass", 30), o.get("squeeze", SQUEEZE),
+                                            o.get("fade_in", 0.02)), options)
+        for option, result in zip(options, results):
+            print(f"{option['candidate']:28} {result['seconds']:4.1f}s {result['lufs']:6.1f} LUFS "
+                  f"peak {result['peak_db']:5.1f}")
+    return 0
+
+
 def main() -> int:
+    if "--options" in sys.argv:
+        return make_options()
     dry = "--dry" in sys.argv
     choices = load(BASE / "generated" / "choices.json", {})
     made = {c["candidate"]: c for c in load(GEN / "candidates.json", [])}

@@ -5,8 +5,10 @@ Usage (from the project root):
 
 The page (animal-sound-research/review/listen.html) lists all animals with
 the exact mp3 of the app, says whether it is a recording or AI-made, and
-plays the old recording beside it where one was replaced. A decision made on
-the page (good / change, with an optional note) is saved in
+plays the old recording beside it where one was replaced. For the animals of
+generated/options.json it offers several new sounds to choose from; run
+install_generated.py --options first. A decision made on the page (good /
+change, the chosen sound, an optional note) is saved in
 animal-sound-research/listening.json; nothing else is written. The server
 listens on 127.0.0.1 only.
 
@@ -24,6 +26,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = ROOT / "animal-sound-research"
 SAVED = BASE / "listening.json"
+OPTIONS = BASE / "generated" / "options.json"
+READY = ROOT / "build" / "generated_ready" / "options"
 PORT = 8766
 STATUSES = {"good", "change", "none"}
 BEFORE = "470f52e"  # the last commit with the old recordings
@@ -72,6 +76,7 @@ def animals() -> list:
     credits = {r["animal"]: r for r in load(ROOT / "docs" / "credits" / "credits.json") if r["kind"] == "sound"}
     traits = (ROOT / "lib" / "services" / "sound_traits.dart").read_text(encoding="utf-8")
     labelled = set(re.findall(r"'(\w+)'", re.search(r"movementSounds = \{(.*?)\};", traits, re.S)[1]))
+    options = load(OPTIONS) if OPTIONS.exists() else {}
     rows = []
     for name, rank in ranks.items():
         best = min(r for r in (rank["ref_rank"], rank["text_rank"], rank["clap_rank"]) if r)
@@ -84,6 +89,7 @@ def animals() -> list:
             "weak": best > 10, "first": name in FIRST,
             "author": credit["author"] if credit and name not in generated else None,
             "unknown_source": credit is None,
+            "options": [o["candidate"] for o in options.get(name, [])],
         })
     return sorted(rows, key=lambda r: (not r["first"], not r["weak"], not r["quiet"], not r["made"], r["name"]))
 
@@ -116,8 +122,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(200, (ROOT / "assets" / "animal_images" / f"{row['id']}.png").read_bytes(), "image/png")
         if row and asked[1] == "sound":
             return self.send(200, (ROOT / "assets" / "animal_sounds" / f"{row['id']}.mp3").read_bytes(), "audio/mpeg")
-        if row and row["replaced"]:
+        if row and asked[1] == "old" and row["replaced"]:
             return self.send(200, old_sound(row["id"]), "audio/mpeg")
+        candidate = path.removeprefix("/option/")
+        if any(candidate in r["options"] for r in animals()):
+            return self.send(200, (READY / candidate).read_bytes(), "audio/mpeg")
         self.send(404, b"not found", "text/plain")
 
     def do_POST(self) -> None:
@@ -128,15 +137,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             body = json.loads(self.rfile.read(min(length, 4000)).decode("utf-8"))
             animal, status, note = body["id"], body["status"], str(body.get("note", ""))[:500]
+            pick = body.get("pick")
         except (ValueError, KeyError, TypeError):
             return self.send(400, b"bad request", "text/plain")
-        if status not in STATUSES or animal not in {r["id"] for r in animals()}:
+        if status not in STATUSES or animal not in {r["id"] for r in animals()} or (
+                pick is not None and pick not in next(r["options"] for r in animals() if r["id"] == animal)):
             return self.send(400, b"unknown animal or status", "text/plain")
         decisions = saved()
         if status == "none" and not note:
             decisions.pop(animal, None)
         else:
-            decisions[animal] = {"status": status, "note": note,
+            decisions[animal] = {"status": status, "note": note, **({"pick": pick} if pick else {}),
                                  "decided": datetime.datetime.now().isoformat(timespec="seconds")}
         SAVED.write_text(json.dumps(decisions, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         self.send(200, b'{"ok":true}', "application/json")
