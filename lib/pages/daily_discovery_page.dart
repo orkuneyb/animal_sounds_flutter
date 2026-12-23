@@ -164,14 +164,15 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                           icon: const Icon(Icons.arrow_back_rounded),
                           color: AppColors.onSurface,
                         ),
-                        const Spacer(),
-                        Text(
-                          'daily_discovery'.tr(),
-                          style: AppTextStyles.headingSmall.copyWith(
-                            color: AppColors.onSurface,
+                        Expanded(
+                          child: Text(
+                            'daily_discovery'.tr(),
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.headingSmall.copyWith(
+                              color: AppColors.onSurface,
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         const SizedBox(width: 48), // Balance the back button
                       ],
                     ),
@@ -298,15 +299,16 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                                         size: 22,
                                       ),
                                       const SizedBox(width: 8),
-                                      Text(
-                                        'todays_fun_fact'.tr(),
-                                        style:
-                                            AppTextStyles.bodyLarge.copyWith(
-                                          color: AppColors.onSurface,
-                                          fontWeight: FontWeight.w700,
+                                      Expanded(
+                                        child: Text(
+                                          'todays_fun_fact'.tr(),
+                                          style:
+                                              AppTextStyles.bodyLarge.copyWith(
+                                            color: AppColors.onSurface,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                       ),
-                                      const Spacer(),
                                       // TTS button
                                       IconButton(
                                         onPressed: () =>

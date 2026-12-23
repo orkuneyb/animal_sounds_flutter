@@ -21,6 +21,7 @@ import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -374,6 +375,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => "app_name".tr(),
       theme: MyApp._buildTheme(),
+      builder: withDarkStatusBar,
       initialRoute: "/homePage",
       routes: {
         '/homePage': (context) {

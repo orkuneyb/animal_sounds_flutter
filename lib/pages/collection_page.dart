@@ -3,6 +3,7 @@ import 'package:animal_sounds_flutter/models/discovery.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -40,6 +41,7 @@ class _CollectionPageState extends State<CollectionPage> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: darkStatusBar,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.onSurface,

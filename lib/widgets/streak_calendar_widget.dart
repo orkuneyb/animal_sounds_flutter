@@ -50,11 +50,13 @@ class StreakCalendarWidget extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    'streak_days'.tr(),
-                    style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                      fontWeight: FontWeight.w600,
+                  Flexible(
+                    child: Text(
+                      'streak_days'.tr(),
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -64,16 +66,20 @@ class StreakCalendarWidget extends StatelessWidget {
 
               // Day indicators row
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: calendar.map((day) {
                   final date = day['date'] as DateTime;
                   final completed = day['completed'] as bool;
                   final isToday = day['isToday'] as bool;
 
-                  return _DayIndicator(
-                    date: date,
-                    completed: completed,
-                    isToday: isToday,
+                  return Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: _DayIndicator(
+                        date: date,
+                        completed: completed,
+                        isToday: isToday,
+                      ),
+                    ),
                   );
                 }).toList(),
               ),

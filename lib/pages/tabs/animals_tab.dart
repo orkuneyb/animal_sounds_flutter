@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
@@ -66,10 +67,10 @@ class _AnimalsTabState extends State<AnimalsTab>
 
   List<Animal> get _visibleAnimals {
     final animals = AnimalRepository.inGroup(_group);
-    if (_query.isEmpty) return animals;
-    final query = _query.toLowerCase();
+    final query = searchText(_query);
+    if (query.isEmpty) return animals;
     return animals
-        .where((animal) => animal.name.tr().toLowerCase().contains(query))
+        .where((animal) => searchText(animal.name.tr()).contains(query))
         .toList();
   }
 

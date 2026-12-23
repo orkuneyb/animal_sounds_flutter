@@ -3,6 +3,7 @@ import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -170,6 +171,7 @@ class _SettingsPageState extends State<SettingsPage> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: darkStatusBar,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.onSurface,
@@ -263,14 +265,16 @@ class _SettingsPageState extends State<SettingsPage> {
                       children: [
                         Row(
                           children: [
-                            Text(
-                              'app_sound_level'.tr(),
-                              style: AppTextStyles.bodyLarge.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.onSurface,
+                            Expanded(
+                              child: Text(
+                                'app_sound_level'.tr(),
+                                style: AppTextStyles.bodyLarge.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.onSurface,
+                                ),
                               ),
                             ),
-                            const Spacer(),
+                            const SizedBox(width: 8),
                             Text(
                               '${(soundLevel * 100).round()}%',
                               style: AppTextStyles.bodyMedium.copyWith(
@@ -610,9 +614,13 @@ class _SettingsCard extends StatelessWidget {
         ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: children,
+      // So that the rows can show that they are touched.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: children,
+        ),
       ),
     );
   }
@@ -645,13 +653,15 @@ class _InfoRow extends StatelessWidget {
             child: Icon(icon, size: 18, color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(width: 14),
-          Text(
-            title,
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
+          Expanded(
+            child: Text(
+              title,
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
             ),
           ),
-          const Spacer(),
+          const SizedBox(width: 8),
           Text(
             value,
             style: AppTextStyles.bodyMedium.copyWith(

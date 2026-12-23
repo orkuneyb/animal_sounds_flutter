@@ -3,6 +3,7 @@ import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/search_page.dart';
+import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
@@ -28,6 +29,7 @@ void main() {
     'search history': () => const SearchPage(),
     'search results': () => const SearchPage(),
     'credits': () => const CreditsPage(),
+    'settings': () => const SettingsPage(),
   };
 
   testWidgets('texts are measured with the real font', (tester) async {
@@ -56,30 +58,12 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: page) in pages.entries) {
-    for (final language in languages) {
-      testWidgets('$name fits in $language', (tester) async {
-        final problems = <String>[];
-        for (final width in phoneWidths) {
-          for (final scale in textScales) {
-            final previous = FlutterError.onError;
-            FlutterError.onError = (details) {
-              final text = details.exceptionAsString();
-              if (!text.contains('overflowed')) return previous?.call(details);
-              problems.add('$width px, ${scale}x: ${text.split('\n').first}');
-            };
-            await pumpPage(tester, page(),
-                language: language, width: width, textScale: scale);
-            if (name == 'search results') {
-              // The English key finds the animal in every language.
-              await tester.enterText(find.byType(TextField), 'wild');
-              await tester.pump(const Duration(seconds: 2));
-            }
-            await scrollThrough(tester);
-            FlutterError.onError = previous;
-          }
-        }
-        expect(problems.toSet(), isEmpty);
-      });
-    }
+    testFits(name, page, prepare: name != 'search results'
+        ? null
+        // The English key finds the animal in every language.
+        : (tester) async {
+            await tester.enterText(find.byType(TextField), 'wild');
+            await tester.pump(const Duration(seconds: 2));
+          });
   }
 }

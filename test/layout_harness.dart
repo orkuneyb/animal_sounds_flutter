@@ -9,6 +9,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/search_provider.dart';
+import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -138,6 +139,7 @@ Future<void> pumpPage(
         providers: [
           ChangeNotifierProvider(create: (_) => FavoritesProvider()),
           ChangeNotifierProvider(create: (_) => SearchProvider()),
+          ChangeNotifierProvider(create: (_) => SettingsProvider()),
           ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
           ChangeNotifierProvider(create: (_) => AchievementProvider()),
           ChangeNotifierProvider(create: (_) => ChallengeProvider()),
@@ -181,5 +183,37 @@ Future<void> scrollThrough(WidgetTester tester) async {
   for (var i = 0; i < 4; i++) {
     await tester.drag(page.first, const Offset(0, -400), warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 500));
+  }
+}
+
+/// Tests that nothing on [page] runs out of its box, in any language, on
+/// phones of 320 to 411 px, with normal and with large text.
+void testFits(
+  String name,
+  Widget Function() page, {
+  Future<void> Function(WidgetTester tester)? prepare,
+}) {
+  for (final language in languages) {
+    testWidgets('$name fits in $language', (tester) async {
+      final problems = <String>{};
+      for (final width in phoneWidths) {
+        for (final scale in textScales) {
+          final previous = FlutterError.onError;
+          FlutterError.onError = (details) {
+            final text = details.exceptionAsString();
+            if (!text.contains('overflowed')) return previous?.call(details);
+            problems.add('$width px, ${scale}x: ${text.split('\n').first}');
+          };
+          await pumpPage(tester, page(),
+              language: language, width: width, textScale: scale);
+          await prepare?.call(tester);
+          await scrollThrough(tester);
+          FlutterError.onError = previous;
+        }
+      }
+      expect(problems, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
+    });
   }
 }
