@@ -57,6 +57,20 @@ void main() {
     expect(find.text('page'), findsOneWidget);
   });
 
+  testWidgets('its texts have no lines under them', (tester) async {
+    final context = await pumpPage(tester);
+    showAchievementUnlockDialog(context, achievements.first);
+    await tester.pump(const Duration(milliseconds: 500));
+    final texts = tester.widgetList<RichText>(find.byType(RichText));
+    expect(texts.length, greaterThan(3));
+    for (final text in texts) {
+      expect(text.text.style?.decoration ?? TextDecoration.none,
+          TextDecoration.none,
+          reason: text.text.toPlainText());
+    }
+    await tester.pump(const Duration(seconds: 4));
+  });
+
   testWidgets('two celebrations opened together both close on their own',
       (tester) async {
     final context = await pumpPage(tester);

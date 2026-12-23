@@ -20,7 +20,11 @@ void showAchievementUnlockDialog(
     barrierColor: Colors.black54,
     transitionDuration: const Duration(milliseconds: 400),
     pageBuilder: (context, animation, secondaryAnimation) {
-      return _AchievementUnlockDialog(achievement: achievement);
+      // Without a Material the texts get the yellow lines of a missing style.
+      return Material(
+        type: MaterialType.transparency,
+        child: _AchievementUnlockDialog(achievement: achievement),
+      );
     },
     transitionBuilder: (context, animation, secondaryAnimation, child) {
       final curved = CurvedAnimation(
