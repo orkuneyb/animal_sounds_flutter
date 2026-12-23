@@ -1,31 +1,24 @@
-import 'dart:math';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:animal_sounds_flutter/models/quiz_question.dart';
 import 'package:flutter/material.dart';
 
 class QuizRepository {
-  static List<String> _shuffleOptions(
-      String correctAnswer, List<String> allOptions) {
-    final shuffledOptions = List<String>.from(allOptions)..shuffle();
-    final correctIndex = shuffledOptions.indexOf(correctAnswer);
-    if (correctIndex == 0) {
-      final newIndex = 1 + Random().nextInt(shuffledOptions.length - 1);
-      final temp = shuffledOptions[0];
-      shuffledOptions[0] = shuffledOptions[newIndex];
-      shuffledOptions[newIndex] = temp;
-    }
-    return shuffledOptions;
-  }
+  static List<String> _shuffleOptions(List<String> options) =>
+      List<String>.from(options)..shuffle();
 
-  static List<QuizQuestion> getQuestions(BuildContext context) {
-    List<QuizQuestion> questions = [
+  /// Five random questions for one quiz.
+  static List<QuizQuestion> getQuestions(BuildContext context) =>
+      (allQuestions()..shuffle()).take(5).toList();
+
+  /// Every question of the quiz, with its options in a new random order.
+  @visibleForTesting
+  static List<QuizQuestion> allQuestions() {
+    return [
       QuizQuestion(
         id: 1,
         question: "quiz_questions.what_is_animal".tr(),
         correctAnswer: "animal_names.lion".tr(),
         options: _shuffleOptions(
-          "animal_names.lion".tr(),
           [
             "animal_names.lion".tr(),
             "animal_names.tiger".tr(),
@@ -41,7 +34,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_shown".tr(),
         correctAnswer: "animal_names.elephant".tr(),
         options: _shuffleOptions(
-          "animal_names.elephant".tr(),
           [
             "animal_names.elephant".tr(),
             "animal_names.giraffe".tr(),
@@ -57,7 +49,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.cow".tr(),
         options: _shuffleOptions(
-          "animal_names.cow".tr(),
           [
             "animal_names.cow".tr(),
             "animal_names.horse".tr(),
@@ -65,7 +56,6 @@ class QuizRepository {
             "animal_names.pig".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/cow.png",
         soundPath: "assets/animal_sounds/cow.mp3",
       ),
       QuizQuestion(
@@ -73,7 +63,6 @@ class QuizRepository {
         question: "quiz_questions.what_is_animal".tr(),
         correctAnswer: "animal_names.rooster".tr(),
         options: _shuffleOptions(
-          "animal_names.rooster".tr(),
           [
             "animal_names.rooster".tr(),
             "animal_names.duck".tr(),
@@ -89,7 +78,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_shown".tr(),
         correctAnswer: "animal_names.dog".tr(),
         options: _shuffleOptions(
-          "animal_names.dog".tr(),
           [
             "animal_names.dog".tr(),
             "animal_names.cat".tr(),
@@ -105,7 +93,6 @@ class QuizRepository {
         question: "quiz_questions.what_is_animal".tr(),
         correctAnswer: "animal_names.monkey".tr(),
         options: _shuffleOptions(
-          "animal_names.monkey".tr(),
           [
             "animal_names.monkey".tr(),
             "animal_names.gorilla".tr(),
@@ -121,7 +108,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_shown".tr(),
         correctAnswer: "animal_names.crocodile".tr(),
         options: _shuffleOptions(
-          "animal_names.crocodile".tr(),
           [
             "animal_names.crocodile".tr(),
             "animal_names.snake".tr(),
@@ -137,7 +123,6 @@ class QuizRepository {
         question: "quiz_questions.what_is_animal".tr(),
         correctAnswer: "animal_names.dolphin".tr(),
         options: _shuffleOptions(
-          "animal_names.dolphin".tr(),
           [
             "animal_names.dolphin".tr(),
             "animal_names.whale".tr(),
@@ -153,7 +138,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_shown".tr(),
         correctAnswer: "animal_names.giraffe".tr(),
         options: _shuffleOptions(
-          "animal_names.giraffe".tr(),
           [
             "animal_names.giraffe".tr(),
             "animal_names.zebra".tr(),
@@ -169,7 +153,6 @@ class QuizRepository {
         question: "quiz_questions.what_is_animal".tr(),
         correctAnswer: "animal_names.bee".tr(),
         options: _shuffleOptions(
-          "animal_names.bee".tr(),
           [
             "animal_names.bee".tr(),
             "animal_names.owl".tr(),
@@ -185,7 +168,6 @@ class QuizRepository {
         question: "quiz_questions.what_does_eat".tr(),
         correctAnswer: "animal_facts.lion_diet".tr(),
         options: _shuffleOptions(
-          "animal_facts.lion_diet".tr(),
           [
             "animal_facts.lion_diet".tr(),
             "animal_facts.elephant_diet".tr(),
@@ -201,12 +183,11 @@ class QuizRepository {
         question: "quiz_questions.which_fact_true".tr(),
         correctAnswer: "animal_facts.elephant_fact".tr(),
         options: _shuffleOptions(
-          "animal_facts.elephant_fact".tr(),
           [
             "animal_facts.elephant_fact".tr(),
             "animal_facts.giraffe_fact".tr(),
-            "animal_facts.dolphin_fact".tr(),
-            "animal_facts.penguin_fact".tr(),
+            "animal_facts.bee_fact".tr(),
+            "animal_facts.snake_fact".tr(),
           ],
         ),
         imagePath: "assets/animal_images/elephant.png",
@@ -216,7 +197,6 @@ class QuizRepository {
         question: "quiz_questions.where_lives".tr(),
         correctAnswer: "animal_facts.giraffe_habitat".tr(),
         options: _shuffleOptions(
-          "animal_facts.giraffe_habitat".tr(),
           [
             "animal_facts.giraffe_habitat".tr(),
             "animal_facts.penguin_habitat".tr(),
@@ -231,7 +211,6 @@ class QuizRepository {
         question: "quiz_questions.which_fact_true".tr(),
         correctAnswer: "animal_facts.dolphin_fact".tr(),
         options: _shuffleOptions(
-          "animal_facts.dolphin_fact".tr(),
           [
             "animal_facts.dolphin_fact".tr(),
             "animal_facts.crocodile_fact".tr(),
@@ -246,7 +225,6 @@ class QuizRepository {
         question: "quiz_questions.what_does_eat".tr(),
         correctAnswer: "animal_facts.monkey_diet".tr(),
         options: _shuffleOptions(
-          "animal_facts.monkey_diet".tr(),
           [
             "animal_facts.monkey_diet".tr(),
             "animal_facts.lion_diet".tr(),
@@ -261,7 +239,6 @@ class QuizRepository {
         question: "quiz_questions.which_fact_true".tr(),
         correctAnswer: "animal_facts.crocodile_fact2".tr(),
         options: _shuffleOptions(
-          "animal_facts.crocodile_fact2".tr(),
           [
             "animal_facts.crocodile_fact2".tr(),
             "animal_facts.snake_fact2".tr(),
@@ -276,7 +253,6 @@ class QuizRepository {
         question: "quiz_questions.why_pattern".tr(),
         correctAnswer: "animal_facts.zebra_pattern".tr(),
         options: _shuffleOptions(
-          "animal_facts.zebra_pattern".tr(),
           [
             "animal_facts.zebra_pattern".tr(),
             "animal_facts.giraffe_pattern".tr(),
@@ -291,7 +267,6 @@ class QuizRepository {
         question: "quiz_questions.what_does_eat".tr(),
         correctAnswer: "animal_facts.koala_diet".tr(),
         options: _shuffleOptions(
-          "animal_facts.koala_diet".tr(),
           [
             "animal_facts.koala_diet".tr(),
             "animal_facts.kangaroo_diet".tr(),
@@ -306,7 +281,6 @@ class QuizRepository {
         question: "quiz_questions.special_ability".tr(),
         correctAnswer: "animal_facts.kangaroo_ability".tr(),
         options: _shuffleOptions(
-          "animal_facts.kangaroo_ability".tr(),
           [
             "animal_facts.kangaroo_ability".tr(),
             "animal_facts.elephant_ability".tr(),
@@ -321,7 +295,6 @@ class QuizRepository {
         question: "quiz_questions.adaptation".tr(),
         correctAnswer: "animal_facts.camel_adaptation".tr(),
         options: _shuffleOptions(
-          "animal_facts.camel_adaptation".tr(),
           [
             "animal_facts.camel_adaptation".tr(),
             "animal_facts.penguin_adaptation".tr(),
@@ -336,7 +309,6 @@ class QuizRepository {
         question: "quiz_questions.when_active".tr(),
         correctAnswer: "animal_facts.owl_activity".tr(),
         options: _shuffleOptions(
-          "animal_facts.owl_activity".tr(),
           [
             "animal_facts.owl_activity".tr(),
             "animal_facts.lion_activity".tr(),
@@ -351,10 +323,9 @@ class QuizRepository {
         question: "quiz_questions.which_fact_true".tr(),
         correctAnswer: "animal_facts.bee_fact2".tr(),
         options: _shuffleOptions(
-          "animal_facts.bee_fact2".tr(),
           [
             "animal_facts.bee_fact2".tr(),
-            "animal_facts.butterfly_fact".tr(),
+            "animal_facts.crocodile_fact2".tr(),
             "animal_facts.bird_fact".tr(),
             "animal_facts.frog_fact".tr(),
           ],
@@ -366,7 +337,6 @@ class QuizRepository {
         question: "quiz_questions.special_ability".tr(),
         correctAnswer: "animal_facts.horse_ability".tr(),
         options: _shuffleOptions(
-          "animal_facts.horse_ability".tr(),
           [
             "animal_facts.horse_ability".tr(),
             "animal_facts.cow_ability".tr(),
@@ -381,7 +351,6 @@ class QuizRepository {
         question: "quiz_questions.special_feature".tr(),
         correctAnswer: "animal_facts.cheetah_feature".tr(),
         options: _shuffleOptions(
-          "animal_facts.cheetah_feature".tr(),
           [
             "animal_facts.cheetah_feature".tr(),
             "animal_facts.lion_feature".tr(),
@@ -396,7 +365,6 @@ class QuizRepository {
         question: "quiz_questions.size_comparison".tr(),
         correctAnswer: "animal_facts.whale_size".tr(),
         options: _shuffleOptions(
-          "animal_facts.whale_size".tr(),
           [
             "animal_facts.whale_size".tr(),
             "animal_facts.elephant_size".tr(),
@@ -411,7 +379,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.lion".tr(),
         options: _shuffleOptions(
-          "animal_names.lion".tr(),
           [
             "animal_names.lion".tr(),
             "animal_names.cow".tr(),
@@ -426,11 +393,10 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.dog".tr(),
         options: _shuffleOptions(
-          "animal_names.dog".tr(),
           [
             "animal_names.dog".tr(),
-            "animal_names.wolf".tr(),
-            "animal_names.fox".tr(),
+            "animal_names.cow".tr(),
+            "animal_names.duck".tr(),
             "animal_names.cat".tr(),
           ],
         ),
@@ -441,7 +407,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.cat".tr(),
         options: _shuffleOptions(
-          "animal_names.cat".tr(),
           [
             "animal_names.cat".tr(),
             "animal_names.tiger".tr(),
@@ -456,7 +421,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.elephant".tr(),
         options: _shuffleOptions(
-          "animal_names.elephant".tr(),
           [
             "animal_names.elephant".tr(),
             "animal_names.horse".tr(),
@@ -471,10 +435,9 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.monkey".tr(),
         options: _shuffleOptions(
-          "animal_names.monkey".tr(),
           [
             "animal_names.monkey".tr(),
-            "animal_names.gorilla".tr(),
+            "animal_names.cat".tr(),
             "animal_names.bird".tr(),
             "animal_names.owl".tr(),
           ],
@@ -486,12 +449,11 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.rooster".tr(),
         options: _shuffleOptions(
-          "animal_names.rooster".tr(),
           [
             "animal_names.rooster".tr(),
             "animal_names.duck".tr(),
             "animal_names.owl".tr(),
-            "animal_names.bird".tr(),
+            "animal_names.cow".tr(),
           ],
         ),
         soundPath: "assets/animal_sounds/rooster.mp3",
@@ -501,11 +463,10 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.wolf".tr(),
         options: _shuffleOptions(
-          "animal_names.wolf".tr(),
           [
             "animal_names.wolf".tr(),
-            "animal_names.dog".tr(),
-            "animal_names.fox".tr(),
+            "animal_names.lion".tr(),
+            "animal_names.horse".tr(),
             "animal_names.bear".tr(),
           ],
         ),
@@ -516,7 +477,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.snake".tr(),
         options: _shuffleOptions(
-          "animal_names.snake".tr(),
           [
             "animal_names.snake".tr(),
             "animal_names.bee".tr(),
@@ -531,7 +491,6 @@ class QuizRepository {
         question: "quiz_questions.which_animal_sound".tr(),
         correctAnswer: "animal_names.frog".tr(),
         options: _shuffleOptions(
-          "animal_names.frog".tr(),
           [
             "animal_names.frog".tr(),
             "animal_names.snake".tr(),
@@ -542,8 +501,5 @@ class QuizRepository {
         soundPath: "assets/animal_sounds/frog.mp3",
       ),
     ];
-
-    questions.shuffle();
-    return questions.take(5).toList();
   }
 }

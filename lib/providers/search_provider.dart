@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -75,16 +76,16 @@ class SearchProvider extends ChangeNotifier {
   }
 
   void search(String query) {
-    _searchQuery = query.toLowerCase();
+    _searchQuery = searchText(query);
 
     if (_searchQuery.isEmpty) {
       _searchResults = [];
     } else {
       _searchResults = AnimalRepository.animals.where((animal) {
-        final name = animal.name.tr().toLowerCase();
-        final originalName = animal.name.toLowerCase();
-        final description = animal.description.tr().toLowerCase();
-        final originalDescription = animal.description.toLowerCase();
+        final name = searchText(animal.name.tr());
+        final originalName = searchText(animal.name);
+        final description = searchText(animal.description.tr());
+        final originalDescription = searchText(animal.description);
 
         return name.contains(_searchQuery) ||
             originalName.contains(_searchQuery) ||

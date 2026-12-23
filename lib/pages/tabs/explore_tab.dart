@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -136,11 +137,13 @@ class _ExploreTabState extends State<ExploreTab>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'daily_animal'.tr(),
-                        style: AppTextStyles.label.copyWith(
-                          color: const Color(0xFFAA8800),
-                          letterSpacing: 1,
+                      Flexible(
+                        child: Text(
+                          'daily_animal'.tr(),
+                          style: AppTextStyles.label.copyWith(
+                            color: const Color(0xFFAA8800),
+                            letterSpacing: 1,
+                          ),
                         ),
                       ),
                       if (streak > 0)
@@ -187,9 +190,9 @@ class _ExploreTabState extends State<ExploreTab>
                           height: 90,
                           color: Colors.white.withValues(alpha: 0.6),
                           padding: const EdgeInsets.all(8),
-                          child: Image.asset(
+                          child: AnimalPicture(
                             dailyAnimal.imagePath,
-                            fit: BoxFit.contain,
+                            shownWidth: 74,
                           ),
                         ),
                       ),
@@ -363,11 +366,13 @@ class _ExploreTabState extends State<ExploreTab>
                             color: AppColors.primary,
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            'collection_title'.tr(),
-                            style: AppTextStyles.bodyLarge.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.onSurface,
+                          Expanded(
+                            child: Text(
+                              'collection_title'.tr(),
+                              style: AppTextStyles.bodyLarge.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.onSurface,
+                              ),
                             ),
                           ),
                         ],
@@ -407,9 +412,9 @@ class _ExploreTabState extends State<ExploreTab>
                                           color: AppColors.primaryContainer
                                               .withValues(alpha: 0.3),
                                           padding: const EdgeInsets.all(4),
-                                          child: Image.asset(
+                                          child: AnimalPicture(
                                             animal.imagePath,
-                                            fit: BoxFit.contain,
+                                            shownWidth: tile - 8,
                                           ),
                                         ),
                                       ),
@@ -527,14 +532,16 @@ class _ExploreTabState extends State<ExploreTab>
                       size: 24,
                     ),
                     const SizedBox(width: 10),
-                    Text(
-                      'achievements_title'.tr(),
-                      style: AppTextStyles.bodyLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.onSurface,
+                    Expanded(
+                      child: Text(
+                        'achievements_title'.tr(),
+                        style: AppTextStyles.bodyLarge.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.onSurface,
+                        ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,

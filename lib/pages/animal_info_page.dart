@@ -5,6 +5,7 @@ import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
@@ -37,6 +38,12 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   Animal get _animal => widget.animal;
 
   @override
+  void initState() {
+    super.initState();
+    SoundStopper.add(_silence);
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_ttsReady) {
@@ -53,6 +60,7 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
 
   @override
   void dispose() {
+    SoundStopper.remove(_silence);
     _tts.stop();
     _speaking.dispose();
     super.dispose();
@@ -64,10 +72,19 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
       await _tts.setSpeechRate(0.45);
       await _tts.setVolume(1.0);
       await _tts.setPitch(1.05);
-      _tts.setCompletionHandler(() => _speaking.value = null);
+      _tts.setCompletionHandler(() {
+        if (mounted) _speaking.value = null;
+      });
     } catch (_) {
       // No speech engine on this device; the page still works silently.
     }
+  }
+
+  /// Stops reading when the app is left.
+  void _silence() {
+    if (_speaking.value == null) return;
+    _speaking.value = null;
+    _tts.stop();
   }
 
   /// Reads [text] aloud; a second tap on the same text stops it.
@@ -78,10 +95,12 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
         _speaking.value = null;
         return;
       }
+      // Left while the last text was being stopped.
+      if (!mounted || !SoundStopper.appOnScreen) return;
       _speaking.value = text;
       await _tts.speak(text);
     } catch (_) {
-      _speaking.value = null;
+      if (mounted) _speaking.value = null;
     }
   }
 
@@ -225,12 +244,11 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
       ('habitat', _animal.habitat),
       ('diet', _animal.diet),
     ];
-    return Container(
+    return Card(
       margin: const EdgeInsets.only(top: 4),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      color: Colors.white,
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       clipBehavior: Clip.antiAlias,
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),

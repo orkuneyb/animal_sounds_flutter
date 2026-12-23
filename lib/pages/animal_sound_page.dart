@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -9,17 +8,17 @@ import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
-import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
+import 'package:animal_sounds_flutter/services/sound_player.dart';
+import 'package:animal_sounds_flutter/services/sound_traits.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_manager.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/voice_recorder_widget.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -41,17 +40,20 @@ class AnimalSoundPage extends StatefulWidget {
 }
 
 class _AnimalSoundPageState extends State<AnimalSoundPage>
-    with TickerProviderStateMixin {
-  final AudioPlayer _player = AudioPlayer();
+    with TickerProviderStateMixin, WidgetsBindingObserver {
+  late final SoundPlayer _player =
+      SoundPlayer(onPlayingChanged: _showPlaying);
   final AdService _adService = AdService();
-  StreamSubscription<void>? _completeSubscription;
 
   late final List<Animal> _animals =
       widget.animals ?? AnimalRepository.animals;
   late Animal _animal = widget.animal;
 
   bool _isPlaying = false;
-  bool _hasAutoPlayed = false;
+
+  /// True from asking for the full-screen ad until it is gone; no sound may
+  /// start in between.
+  bool _adOpen = false;
 
   late final AnimationController _bounce = AnimationController(
     vsync: this,
@@ -65,50 +67,55 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
   @override
   void initState() {
     super.initState();
-    _completeSubscription = _player.onPlayerComplete.listen((_) {
-      if (mounted) _setPlaying(false);
-    });
+    WidgetsBinding.instance.addObserver(this);
     _adService.createInterstitialAd();
-    _countVisitForInterstitial();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_hasAutoPlayed) {
-      _hasAutoPlayed = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _play();
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startVisit());
   }
 
   @override
   void dispose() {
-    _completeSubscription?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     _player.dispose();
     _bounce.dispose();
     _wave.dispose();
     super.dispose();
   }
 
-  /// A full-screen ad after every 15 times this page is opened from a list.
-  Future<void> _countVisitForInterstitial() async {
-    var count = await SPManager.getSoundPlayCount() + 1;
-    if (count >= 15) {
-      if (_adService.isInterstitialAdReady) _adService.showInterstitialAd();
-      count = 0;
-    }
-    await SPManager.setSoundPlayCount(count);
+  /// Plays the animal's sound, after a full-screen ad every 15th time this
+  /// page is opened from a list.
+  Future<void> _startVisit() async {
+    final count = await SPManager.getSoundPlayCount() + 1;
+    final adDue = count >= 15;
+    await SPManager.setSoundPlayCount(adDue ? 0 : count);
+    if (!mounted) return;
+    if (!adDue) return _play();
+    _adOpen = true;
+    _adService.showInterstitialAd(onAdClosed: () {
+      // The ad may say it closed just before the app is in front again; the
+      // resumed state below then goes on.
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state == null || state == AppLifecycleState.resumed) _playAfterAd();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _playAfterAd();
+  }
+
+  void _playAfterAd() {
+    if (!_adOpen || !mounted) return;
+    _adOpen = false;
+    _play();
   }
 
   /// Tracks a play across discovery, usage stats, badges and challenges.
-  void _trackPlay() {
+  void _trackPlay(Animal animal) {
     final discovery = context.read<DiscoveryProvider>();
     final achievements = context.read<AchievementProvider>();
 
-    discovery.markSoundListened(_animal.index);
-    context.read<UsageStatsProvider>().incrementSoundsListened(_animal.index);
+    discovery.markSoundListened(animal.index);
+    context.read<UsageStatsProvider>().incrementSoundsListened(animal.index);
     achievements.incrementProgress('first_sound', 1);
     achievements.incrementProgress('sound_explorer', 1);
     // "Listen to every animal" counts distinct animals, not plays.
@@ -117,10 +124,11 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
     achievements.incrementProgress('sound_marathon', 1);
     context
         .read<ChallengeProvider>()
-        .recordEvent('listen', animalId: _animal.index);
+        .recordEvent('listen', animalId: animal.index);
   }
 
-  void _setPlaying(bool playing) {
+  void _showPlaying(bool playing) {
+    if (!mounted) return;
     setState(() => _isPlaying = playing);
     if (playing) {
       _bounce.repeat(reverse: true);
@@ -132,36 +140,16 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
   }
 
   Future<void> _play() async {
-    if (!_animal.hasSound) {
-      // Nothing to play yet: stay silent rather than play another animal.
-      await _player.stop();
-      if (mounted) _setPlaying(false);
-      return;
-    }
-    final volume = context.read<SettingsProvider>().getAnimalSoundLevel;
-    try {
-      await _player.stop();
-      await _player.setVolume(volume);
-      await _player.play(
-        AssetSource(_animal.soundPath.replaceFirst('assets/', '')),
-      );
-      if (!mounted) return;
-      AnalyticsService().soundPlayed(_animal.name);
-      _setPlaying(true);
-      _trackPlay();
-    } catch (_) {
-      if (mounted) _setPlaying(false);
-    }
+    // Nothing to play yet: stay silent rather than play another animal.
+    if (!_animal.hasSound) return _player.stop();
+    if (_adOpen) return;
+    final animal = _animal;
+    if (!await _player.play(animal.soundPath) || !mounted) return;
+    AnalyticsService().soundPlayed(animal.name);
+    _trackPlay(animal);
   }
 
-  Future<void> _togglePlay() async {
-    if (_isPlaying) {
-      await _player.stop();
-      if (mounted) _setPlaying(false);
-    } else {
-      await _play();
-    }
-  }
+  Future<void> _togglePlay() => _isPlaying ? _player.stop() : _play();
 
   void _step(int delta) {
     final position = _animals.indexWhere((a) => a.index == _animal.index);
@@ -175,7 +163,6 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
   Future<void> _openRecorder() async {
     await _player.stop();
     if (!mounted) return;
-    _setPlaying(false);
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -203,7 +190,6 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
 
   void _open(Widget page) {
     _player.stop();
-    _setPlaying(false);
     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
   }
 
@@ -311,11 +297,13 @@ class _AnimalSoundPageState extends State<AnimalSoundPage>
                 ),
               ),
             ),
-            if (!_animal.hasSound)
+            if (!_animal.hasSound || movementSounds.contains(_animal.name))
               Padding(
-                padding: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: Text(
-                  'sound_coming_soon'.tr(),
+                  (_animal.hasSound ? 'movement_sound' : 'sound_coming_soon')
+                      .tr(),
+                  textAlign: TextAlign.center,
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppColors.inkSoft,
                     fontWeight: FontWeight.w700,

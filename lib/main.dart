@@ -1,4 +1,4 @@
-import 'dart:ui' show PlatformDispatcher;
+import 'dart:ui' show Display, PlatformDispatcher;
 
 import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
@@ -21,6 +21,7 @@ import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -29,6 +30,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -60,7 +62,7 @@ void main() async {
       Locale('de', 'DE'),
     ],
     path: 'assets/translations',
-    child: MyApp(purchaseProvider: purchases),
+    child: PhonePortraitLock(child: MyApp(purchaseProvider: purchases)),
   ));
 }
 
@@ -332,6 +334,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       discovery: Provider.of<DiscoveryProvider>(context, listen: false),
       quiz: quizProvider,
       game: Provider.of<GameProvider>(context, listen: false),
+      usageStats: usageStatsProvider,
     );
 
     // Register achievement unlock listener to show celebration dialog
@@ -372,6 +375,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => "app_name".tr(),
       theme: MyApp._buildTheme(),
+      builder: withDarkStatusBar,
       initialRoute: "/homePage",
       routes: {
         '/homePage': (context) {
@@ -385,4 +389,65 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       },
     );
   }
+}
+
+/// Keeps phones upright; tablets and unfolded foldables may turn freely.
+///
+/// It looks at the whole display, not at the app's window: a window in split
+/// screen is narrow on a tablet too.
+class PhonePortraitLock extends StatefulWidget {
+  const PhonePortraitLock({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<PhonePortraitLock> createState() => _PhonePortraitLockState();
+}
+
+class _PhonePortraitLockState extends State<PhonePortraitLock>
+    with WidgetsBindingObserver {
+  /// Displays with a shorter side below this many logical pixels are phones.
+  static const double _tabletWidth = 600;
+
+  Display? _display;
+  bool? _locked;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _display = View.of(context).display;
+    _update();
+  }
+
+  /// Also called when a foldable is opened or closed.
+  @override
+  void didChangeMetrics() => _update();
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  void _update() {
+    final display = _display;
+    // The size may still be unknown right after the start.
+    if (display == null || display.size.isEmpty) return;
+    final locked =
+        display.size.shortestSide / display.devicePixelRatio < _tabletWidth;
+    if (locked == _locked) return;
+    _locked = locked;
+    SystemChrome.setPreferredOrientations(
+      locked ? const [DeviceOrientation.portraitUp] : const [],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

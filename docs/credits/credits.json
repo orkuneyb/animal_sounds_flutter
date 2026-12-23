@@ -1,5 +1,16 @@
 [
  {
+  "animal": "african_wild_dog",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "alpaca",
   "kind": "sound",
   "author": "mayanespirit (Freesound)",
@@ -8,6 +19,39 @@
   "source_page": "https://freesound.org/people/mayanespirit/sounds/201983/",
   "file_url": "https://cdn.freesound.org/previews/201/201983_2568677-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "ant",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
+  "animal": "arctic_fox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "armadillo",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "baboon",
@@ -29,6 +73,17 @@
   "file_url": "https://cdn.freesound.org/previews/527/527390_9311684-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "movement sound of the animal, not its call"
+ },
+ {
+  "animal": "bearded_dragon",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "beaver",
@@ -62,6 +117,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "buffalo",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "bustard",
   "kind": "sound",
   "author": "rockeso3 (Freesound)",
@@ -86,12 +152,13 @@
  {
   "animal": "canary",
   "kind": "sound",
-  "author": "Markowitz J, Ivie E, Kligler L, Gardner T (Wikimedia Commons)",
-  "license": "CC BY",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Long-range-Order-in-Canary-Song-pcbi.1003052.s001.oga",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Long-range-Order-in-Canary-Song-pcbi.1003052.s001.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "capuchin",
@@ -114,6 +181,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "centipede",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
   "animal": "chaffinch",
   "kind": "sound",
   "author": "reinsamba (Freesound)",
@@ -122,6 +200,17 @@
   "source_page": "https://freesound.org/people/reinsamba/sounds/53973/",
   "file_url": "https://cdn.freesound.org/previews/53/53973_18799-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "chameleon",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "chicken",
@@ -144,6 +233,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "chinchilla",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "cicada",
   "kind": "sound",
   "author": "DavidDelon (Wikimedia Commons)",
@@ -152,6 +252,28 @@
   "source_page": "https://commons.wikimedia.org/wiki/File:Cicada_orni.ogg",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Cicada_orni.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "clownfish",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "coati",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "cockatoo",
@@ -224,6 +346,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "dolphin",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "donkey",
   "kind": "sound",
   "author": "felix-blume (Freesound)",
@@ -255,6 +388,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "emu",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "fennec_fox",
   "kind": "sound",
   "author": "Eosin-Y (Wikimedia Commons)",
@@ -275,6 +419,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "fox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "frog",
   "kind": "sound",
   "author": "NPS / Theresa Thom",
@@ -283,6 +438,17 @@
   "source_page": "https://www.nps.gov/subjects/sound/sounds-green-treefrog.htm",
   "file_url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-GreenTreeFrogEvergladesNP.mp3",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "gazelle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "gibbon",
@@ -335,6 +501,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "hamster",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "hedgehog",
   "kind": "sound",
   "author": "Commons yükleyicisi (Wikimedia Commons)",
@@ -357,13 +534,13 @@
  {
   "animal": "hoopoe",
   "kind": "sound",
-  "author": "dobroide (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://freesound.org/people/dobroide/sounds/70958/",
-  "file_url": "https://cdn.freesound.org/previews/70/70958_8043-hq.ogg",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "horse",
@@ -386,6 +563,28 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "ibex",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "iguana",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "jaguar",
   "kind": "sound",
   "author": "About Zoos (Wikimedia Commons)",
@@ -398,13 +597,13 @@
  {
   "animal": "japanese_macaque",
   "kind": "sound",
-  "author": "Furuyama T, Kobayasi K, Riquimaroux H (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Role-of-vocal-tract-characteristics-in-individual-discrimination-by-Japanese-macaques-(Macaca-srep32042-s2.oga",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Role-of-vocal-tract-characteristics-in-individual-discrimination-by-Japanese-macaques-%28Macaca-srep32042-s2.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "katydid",
@@ -437,6 +636,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "ladybug",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
   "animal": "lemur",
   "kind": "sound",
   "author": "CHRISFOPFILMS (Freesound)",
@@ -447,14 +657,37 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "leopard",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "lion",
   "kind": "sound",
-  "author": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Lionroar.wav",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Lionroar.wav",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "llama",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "lynx",
@@ -467,6 +700,28 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "magpie",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "mandrill",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "meerkat",
   "kind": "sound",
   "author": "jimipoo32 (Freesound)",
@@ -475,6 +730,17 @@
   "source_page": "https://freesound.org/people/jimipoo32/sounds/489874/",
   "file_url": "https://cdn.freesound.org/previews/489/489874_10578054-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "monkey",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "moose",
@@ -490,12 +756,24 @@
  {
   "animal": "mouse",
   "kind": "sound",
-  "author": "Holy T, Guo Z. PLOS Biology, 2005",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/",
-  "source_page": "see docs/credits/sounds.md",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "musk_ox",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "nightingale",
@@ -518,6 +796,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "okapi",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "opossum",
   "kind": "sound",
   "author": "olliehahn12 (Freesound)",
@@ -527,6 +816,38 @@
   "file_url": "https://cdn.freesound.org/previews/262/262006_3820822-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "licence or species could not be verified at the source; approved by the owner"
+ },
+ {
+  "animal": "orangutan",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "ostrich",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "otter",
+  "kind": "sound",
+  "author": "Motion_S (Freesound)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_page": "https://freesound.org/people/Motion_S/sounds/221761/",
+  "file_url": "https://cdn.freesound.org/previews/221/221761_3299593-hq.ogg",
+  "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
   "animal": "owl",
@@ -557,6 +878,17 @@
   "source_page": "see docs/credits/sounds.md",
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "partridge",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "peacock",
@@ -610,6 +942,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "poison_dart_frog",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "polar_bear",
   "kind": "sound",
   "author": "Zagzav12 (Wikimedia Commons)",
@@ -631,15 +974,26 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "praying_mantis",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "puma",
   "kind": "sound",
-  "author": "MPooman (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://freesound.org/people/MPooman/sounds/648372/",
-  "file_url": "https://cdn.freesound.org/previews/648/648372_14220990-hq.ogg",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "quail",
@@ -683,6 +1037,17 @@
   "note": "licence or species could not be verified at the source; approved by the owner"
  },
  {
+  "animal": "reindeer",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "rhinoceros",
   "kind": "sound",
   "author": "Breviceps (Freesound)",
@@ -691,6 +1056,50 @@
   "source_page": "https://freesound.org/people/Breviceps/sounds/535810/",
   "file_url": "https://cdn.freesound.org/previews/535/535810_9159316-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "rhinoceros_beetle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "salamander",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
+  "animal": "sand_cat",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "sea_turtle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
   "animal": "seagull",
@@ -703,6 +1112,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "seahorse",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "seal",
   "kind": "sound",
   "author": "Department of Conservation (New Zealand)",
@@ -713,6 +1133,28 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "serval",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "shark",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
   "animal": "sheep",
   "kind": "sound",
   "author": "earthcalling (PDSounds.org)",
@@ -721,6 +1163,39 @@
   "source_page": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_bleating.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "skunk",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "snow_leopard",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "song_thrush",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "sparrow",
@@ -741,6 +1216,39 @@
   "source_page": "see docs/credits/sounds.md",
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "squirrel_monkey",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "stag_beetle",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
+ },
+ {
+  "animal": "starfish",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
   "animal": "starling",
@@ -773,6 +1281,39 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "tapir",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "tarantula",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "tarsier",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "tiger",
   "kind": "sound",
   "author": "schots (Freesound)",
@@ -781,6 +1322,17 @@
   "source_page": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/439280_schots_angry-tiger.wav",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "tortoise",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
   "animal": "toucan",
@@ -826,12 +1378,13 @@
  {
   "animal": "wild_boar",
   "kind": "sound",
-  "author": "Garuda1982 (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://freesound.org/people/Garuda1982/sounds/425241/",
-  "file_url": "https://cdn.freesound.org/previews/425/425241_2061858-hq.ogg",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "woodpecker",

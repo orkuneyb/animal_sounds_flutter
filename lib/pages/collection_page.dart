@@ -3,7 +3,9 @@ import 'package:animal_sounds_flutter/models/discovery.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,6 +41,7 @@ class _CollectionPageState extends State<CollectionPage> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: darkStatusBar,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.onSurface,
@@ -127,22 +130,32 @@ class _ProgressHeader extends StatelessWidget {
                   duration: const Duration(milliseconds: 1000),
                   curve: Curves.easeOutCubic,
                   builder: (context, value, _) {
-                    return CircularProgressIndicator(
-                      value: value,
-                      strokeWidth: 6,
-                      backgroundColor: Colors.white.withOpacity(0.3),
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                        Colors.white,
+                    // Fills the box; on its own the ring is only 36 wide and
+                    // runs through the percentage.
+                    return SizedBox.expand(
+                      child: CircularProgressIndicator(
+                        value: value,
+                        strokeWidth: 6,
+                        backgroundColor: Colors.white.withOpacity(0.3),
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                          Colors.white,
+                        ),
+                        strokeCap: StrokeCap.round,
                       ),
-                      strokeCap: StrokeCap.round,
                     );
                   },
                 ),
-                Text(
-                  '$percentage%',
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$percentage%',
+                      style: AppTextStyles.bodyLarge.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -262,6 +275,8 @@ class _AnimalGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Three cards with two gaps between them; each card is padded by 8.
+    final cardWidth = (MediaQuery.sizeOf(context).width - 2 * 20 - 2 * 14) / 3;
     return GridView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       physics: const BouncingScrollPhysics(),
@@ -280,6 +295,8 @@ class _AnimalGrid extends StatelessWidget {
         return _AnimalCard(
           name: animal.name.tr(),
           imagePath: animal.imagePath,
+          pictureWidth: cardWidth - 2 * 8,
+          hasSound: animal.hasSound,
           discovery: discovery,
           cardColor: AppColors.cardColors[animalIndex % AppColors.cardColors.length],
         );
@@ -295,12 +312,18 @@ class _AnimalGrid extends StatelessWidget {
 class _AnimalCard extends StatelessWidget {
   final String name;
   final String imagePath;
+  final double pictureWidth;
+
+  /// Without a sound there is nothing to hear, so that step is not shown.
+  final bool hasSound;
   final AnimalDiscovery discovery;
   final Color cardColor;
 
   const _AnimalCard({
     required this.name,
     required this.imagePath,
+    required this.pictureWidth,
+    required this.hasSound,
     required this.discovery,
     required this.cardColor,
   });
@@ -345,9 +368,9 @@ class _AnimalCard extends StatelessWidget {
                               0.2126, 0.7152, 0.0722, 0, 0, //
                               0, 0, 0, 1, 0, //
                             ]),
-                      child: Image.asset(
+                      child: AnimalPicture(
                         imagePath,
-                        fit: BoxFit.contain,
+                        shownWidth: pictureWidth,
                       ),
                     ),
                   ),
@@ -370,11 +393,13 @@ class _AnimalCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _StepDot(
-                      icon: Icons.hearing_rounded,
-                      done: discovery.soundListened,
-                    ),
-                    const SizedBox(width: 6),
+                    if (hasSound) ...[
+                      _StepDot(
+                        icon: Icons.hearing_rounded,
+                        done: discovery.soundListened,
+                      ),
+                      const SizedBox(width: 6),
+                    ],
                     _StepDot(
                       icon: Icons.menu_book_rounded,
                       done: discovery.infoVisited,

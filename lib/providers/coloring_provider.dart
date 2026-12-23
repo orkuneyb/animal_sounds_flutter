@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../models/coloring_data.dart';
+import '../repositories/animal_repository.dart';
 
 /// Provider that manages saved paintings for the gallery feature.
 class ColoringProvider extends ChangeNotifier {
@@ -42,7 +43,8 @@ class ColoringProvider extends ChangeNotifier {
 
         if (parts.length >= 3) {
           // Extract animal name (could be multi-word, join all middle parts).
-          animalName = parts.sublist(1, parts.length - 1).join('_');
+          animalName =
+              animalNameFrom(parts.sublist(1, parts.length - 1).join('_'));
           final timestamp = int.tryParse(parts.last);
           if (timestamp != null) {
             createdAt = DateTime.fromMillisecondsSinceEpoch(timestamp);
@@ -66,6 +68,21 @@ class ColoringProvider extends ChangeNotifier {
     }
   }
 
+  /// The animal behind the name part of a painting file.
+  ///
+  /// Versions up to 1.6.0 dropped the underscore when saving ("seaturtle" for
+  /// "sea_turtle"), which left the label without a translation.
+  @visibleForTesting
+  static String animalNameFrom(String fileNamePart) {
+    for (final animal in AnimalRepository.animals) {
+      if (animal.name == fileNamePart ||
+          animal.name.replaceAll('_', '') == fileNamePart) {
+        return animal.name;
+      }
+    }
+    return fileNamePart;
+  }
+
   /// Saves a painting image to the app storage directory.
   ///
   /// Returns the file path of the saved image.
@@ -73,7 +90,7 @@ class ColoringProvider extends ChangeNotifier {
     try {
       final dir = await _getPaintingsDirectory();
       final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final sanitizedName = animalName.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
+      final sanitizedName = animalName.replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '');
       final fileName = 'painting_${sanitizedName}_$timestamp.png';
       final file = File('${dir.path}/$fileName');
 

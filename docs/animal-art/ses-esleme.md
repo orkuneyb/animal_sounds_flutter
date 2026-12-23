@@ -113,7 +113,7 @@ Beklenen dosya adı her hayvan için `assets/animal_sounds/<id>.mp3` biçiminded
 | Kutup ayısı | `polar_bear` | var | YOK — eklenecek |
 | Kutup tilkisi | `arctic_fox` | var | YOK — eklenecek |
 | Köpekbalığı | `shark` | var | YOK — eklenecek |
-| Kırkayak | `centipede` | var | YOK — eklenecek |
+| Çıyan | `centipede` | var | YOK — eklenecek |
 | Kızıl panda | `red_panda` | var | YOK — eklenecek |
 | Lama | `llama` | var | YOK — eklenecek |
 | Lemur | `lemur` | var | YOK — eklenecek |

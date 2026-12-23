@@ -50,7 +50,8 @@ class AudioRecorderService {
     }
   }
 
-  /// Stop recording and return the file path.
+  /// Stop recording and return the file path, or null when nothing usable was
+  /// recorded, as when it is stopped in the moment it starts.
   Future<String?> stopRecording() async {
     try {
       await _channel.invokeMethod('stopRecording');
@@ -58,7 +59,7 @@ class AudioRecorderService {
       return _currentPath;
     } catch (e) {
       _isRecording = false;
-      return _currentPath;
+      return null;
     }
   }
 

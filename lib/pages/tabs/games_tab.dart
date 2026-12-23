@@ -188,10 +188,11 @@ class _GameCard extends StatelessWidget {
               ),
             ],
           ),
-          child: SizedBox(
-            height: 120,
+          // At least this high; long or large texts make the card grow.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 120),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               child: Row(
                 children: [
                   // Icon container

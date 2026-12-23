@@ -3,6 +3,7 @@
 Usage (from the project root, after capture_test.dart has run for a locale):
     python scripts/store_assets/compose.py            all locales with captures
     python scripts/store_assets/compose.py tr-TR      just these
+    python scripts/store_assets/compose.py --shot 2   just this picture, in every locale
 
 Reads  build/store_assets/raw/<locale>/*.png and scripts/store_assets/copy.json
 Writes docs/store-assets/<locale>/phone_NN.png          (1080x1920)
@@ -173,13 +174,21 @@ def main() -> int:
     if chrome is None:
         print("Chrome or Edge not found", file=sys.stderr)
         return 1
-    wanted = sys.argv[1:] or list(COPY)
+    args = sys.argv[1:]
+    only = None
+    if "--shot" in args:
+        at = args.index("--shot")
+        only = int(args[at + 1])
+        del args[at:at + 2]
+    wanted = args or list(COPY)
     for locale in wanted:
         copy, raw_dir = COPY[locale], RAW / locale
         if not raw_dir.exists():
             print("skip", locale, "(no captures)")
             continue
         for i, (shot, lines) in enumerate(zip(SHOTS, copy["shots"]), start=1):
+            if only not in (None, i):
+                continue
             name, top, bottom, accent, stickers = shot
             # The sound screen keeps its play button at the bottom, so that
             # shot shows the whole phone instead of cropping it.
@@ -188,8 +197,9 @@ def main() -> int:
                               stickers, lines[0], lines[1], width)
             render(chrome, html, f"{locale}_{i:02d}",
                    OUT / locale / f"phone_{i:02d}.png", 1080, 1920)
-        render(chrome, feature_html(locale, copy),
-               f"{locale}_feature", OUT / locale / "feature_graphic.png", 1024, 500)
+        if only is None:
+            render(chrome, feature_html(locale, copy),
+                   f"{locale}_feature", OUT / locale / "feature_graphic.png", 1024, 500)
         overview(locale)
     return 0
 

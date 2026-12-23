@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:animal_sounds_flutter/services/audio_recorder_service.dart';
+import 'package:animal_sounds_flutter/services/sound_player.dart';
+import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/widgets/sound_wave_animation.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -35,15 +35,28 @@ class VoiceRecorderWidget extends StatefulWidget {
 class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
     with TickerProviderStateMixin {
   final AudioRecorderService _recorder = AudioRecorderService();
-  final AudioPlayer _animalPlayer = AudioPlayer();
-  final AudioPlayer _recordedPlayer = AudioPlayer();
+
+  /// Plays both the animal and the child's voice, so starting one always
+  /// stops the other.
+  late final SoundPlayer _player = SoundPlayer(
+    onPlayingChanged: (playing) {
+      if (mounted) setState(() => _isPlaying = playing);
+    },
+  );
 
   RecorderState _state = RecorderState.idle;
   String? _recordedFilePath;
   int _recordingSeconds = 0;
   Timer? _recordingTimer;
-  bool _isPlayingAnimal = false;
-  bool _isPlayingRecorded = false;
+
+  /// True while the microphone is being opened or closed, so that a second
+  /// tap cannot open it twice.
+  bool _isBusy = false;
+
+  bool _isPlaying = false;
+  bool _playsRecording = false;
+  bool get _isPlayingAnimal => _isPlaying && !_playsRecording;
+  bool get _isPlayingRecorded => _isPlaying && _playsRecording;
 
   // Animation for the pulsing record indicator
   late AnimationController _pulseController;
@@ -62,21 +75,17 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
 
-    _animalPlayer.onPlayerComplete.listen((_) {
-      if (mounted) setState(() => _isPlayingAnimal = false);
-    });
-    _recordedPlayer.onPlayerComplete.listen((_) {
-      if (mounted) setState(() => _isPlayingRecorded = false);
-    });
+    // The microphone never stays on when the app leaves the screen.
+    SoundStopper.add(_stopRecording);
   }
 
   @override
   void dispose() {
+    SoundStopper.remove(_stopRecording);
     _recordingTimer?.cancel();
     _pulseController.dispose();
     _recorder.dispose();
-    _animalPlayer.dispose();
-    _recordedPlayer.dispose();
+    _player.dispose();
     _deleteRecording();
     super.dispose();
   }
@@ -86,13 +95,16 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
   // ---------------------------------------------------------------------------
 
   Future<void> _startRecording() async {
+    if (_isBusy || _state != RecorderState.idle) return;
+    _isBusy = true;
     try {
       var hasPermission = await _recorder.hasPermission();
       if (!hasPermission) {
         hasPermission = await _recorder.requestPermission();
       }
+      // The sheet may have been closed while the permission was asked for.
+      if (!mounted) return;
       if (!hasPermission) {
-        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('mic_permission_denied'.tr()),
@@ -111,6 +123,13 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
         debugPrint('Failed to start recording');
         return;
       }
+      if (!mounted || !SoundStopper.appOnScreen) {
+        // Closed or left while the microphone was opening: nobody else
+        // would turn it off again.
+        await _recorder.stopRecording();
+        _recorder.deleteFile(filePath);
+        return;
+      }
 
       setState(() {
         _state = RecorderState.recording;
@@ -120,7 +139,9 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
 
       _pulseController.repeat(reverse: true);
 
+      _recordingTimer?.cancel();
       _recordingTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (!mounted) return timer.cancel();
         setState(() {
           _recordingSeconds++;
         });
@@ -130,77 +151,54 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
       });
     } catch (e) {
       debugPrint('Error starting recording: $e');
+    } finally {
+      _isBusy = false;
     }
   }
 
   Future<void> _stopRecording() async {
+    if (_isBusy || _state != RecorderState.recording) return;
+    _isBusy = true;
     try {
       _recordingTimer?.cancel();
       _pulseController.stop();
       _pulseController.reset();
 
       final path = await _recorder.stopRecording();
+      // Nothing usable was recorded: back to the start, without a play button.
+      if (path == null) _deleteRecording();
 
       if (mounted) {
         setState(() {
-          _state = RecorderState.recorded;
-          if (path != null) {
-            _recordedFilePath = path;
-          }
+          _state =
+              path == null ? RecorderState.idle : RecorderState.recorded;
+          _recordedFilePath = path;
+          if (path == null) _recordingSeconds = 0;
         });
       }
     } catch (e) {
       debugPrint('Error stopping recording: $e');
+    } finally {
+      _isBusy = false;
     }
   }
 
   Future<void> _playAnimalSound() async {
-    try {
-      if (_isPlayingAnimal) {
-        await _animalPlayer.stop();
-        setState(() => _isPlayingAnimal = false);
-        return;
-      }
-      await _recordedPlayer.stop();
-      setState(() {
-        _isPlayingRecorded = false;
-        _isPlayingAnimal = true;
-      });
-
-      String cleanPath = widget.animalSoundPath;
-      if (cleanPath.startsWith('assets/')) {
-        cleanPath = cleanPath.substring(7);
-      }
-      await _animalPlayer.play(AssetSource(cleanPath));
-    } catch (e) {
-      debugPrint('Error playing animal sound: $e');
-      if (mounted) setState(() => _isPlayingAnimal = false);
-    }
+    if (_isPlayingAnimal) return _player.stop();
+    setState(() => _playsRecording = false);
+    await _player.play(widget.animalSoundPath);
   }
 
   Future<void> _playRecordedSound() async {
-    try {
-      if (_isPlayingRecorded) {
-        await _recordedPlayer.stop();
-        setState(() => _isPlayingRecorded = false);
-        return;
-      }
-      if (_recordedFilePath == null) return;
-
-      await _animalPlayer.stop();
-      setState(() {
-        _isPlayingAnimal = false;
-        _isPlayingRecorded = true;
-      });
-
-      await _recordedPlayer.play(DeviceFileSource(_recordedFilePath!));
-    } catch (e) {
-      debugPrint('Error playing recorded sound: $e');
-      if (mounted) setState(() => _isPlayingRecorded = false);
-    }
+    if (_isPlayingRecorded) return _player.stop();
+    final path = _recordedFilePath;
+    if (path == null) return;
+    setState(() => _playsRecording = true);
+    await _player.playFile(path);
   }
 
   void _recordAgain() {
+    _player.stop();
     _deleteRecording();
     setState(() {
       _state = RecorderState.idle;
@@ -451,13 +449,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
             ),
             const SizedBox(width: 16),
             TextButton.icon(
-              onPressed: () {
-                _deleteRecording();
-                setState(() {
-                  _state = RecorderState.idle;
-                  _recordedFilePath = null;
-                });
-              },
+              onPressed: _recordAgain,
               icon: const Icon(Icons.delete_outline_rounded, size: 20),
               label: Text('delete'.tr()),
               style: TextButton.styleFrom(

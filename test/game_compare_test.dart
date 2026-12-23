@@ -1,0 +1,117 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:animal_sounds_flutter/pages/compare_page.dart';
+import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/utils/animal_data_parser.dart';
+import 'package:animal_sounds_flutter/widgets/comparison_bar_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'audio_fakes.dart';
+import 'layout_harness.dart';
+
+/// Labels and bars on the compare page, above all for tiny animals.
+void main() {
+  Map<String, dynamic> texts(String language) => jsonDecode(
+        File('assets/translations/$language.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+
+  test('a weight is given in the unit that suits it', () {
+    expect(weightLabel(0), '-');
+    expect(weightLabel(0.000003), '3 mg');
+    expect(weightLabel(0.0001), '100 mg');
+    expect(weightLabel(0.001), '1 g');
+    expect(weightLabel(0.0125), '12.5 g');
+    expect(weightLabel(0.4), '400 g');
+    expect(weightLabel(1), '1 kg');
+    expect(weightLabel(3.5), '3.5 kg');
+    expect(weightLabel(5500), '5.5k kg');
+  });
+
+  test('no animal weighs nothing, in any language', () {
+    for (final language in languages) {
+      final text = texts(language);
+      for (final animal in AnimalRepository.animals) {
+        final label = weightLabel(
+          AnimalDataParser.parseWeight(text[animal.weight] as String),
+        );
+        expect(label, isNot(anyOf('-', startsWith('0 '))),
+            reason: '${animal.name} in $language');
+      }
+    }
+  });
+
+  setUpAll(loadAppFonts);
+
+  Future<void> compare(
+    WidgetTester tester,
+    String language,
+    String left,
+    String right,
+  ) async {
+    FakeAudio.install();
+    final text = texts(language);
+    await pumpPage(tester, const ComparePage(), language: language, width: 360);
+    for (final name in [left, right]) {
+      await tester.tap(find.text(text['compare_select'] as String).first);
+      await tester.pumpAndSettle();
+      final animal = find.descendant(
+        of: find.byType(GridView),
+        matching: find.text(text[name] as String),
+      );
+      await tester.scrollUntilVisible(
+        animal,
+        200,
+        scrollable: find.descendant(
+          of: find.byType(GridView),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      // The list is still moving; a tap would only stop it.
+      await tester.pumpAndSettle();
+      await tester.tap(animal);
+      await tester.pumpAndSettle();
+    }
+  }
+
+  /// Widths of the left and right bar of the [row]th comparison.
+  (double, double) bars(WidgetTester tester, int row) {
+    final found = find.descendant(
+      of: find.byType(ComparisonBarWidget, skipOffstage: false).at(row),
+      matching: find.byType(TweenAnimationBuilder<double>, skipOffstage: false),
+      skipOffstage: false,
+    );
+    return (
+      tester.getSize(found.at(0)).width,
+      tester.getSize(found.at(1)).width,
+    );
+  }
+
+  const size = 0, weight = 1;
+
+  for (final language in languages) {
+    testWidgets('ant and elephant in $language', (tester) async {
+      await compare(tester, language, 'ant', 'elephant');
+      expect(find.text('3 mg'), findsOneWidget);
+      expect(find.text('5.5k kg'), findsOneWidget);
+      final (ant, elephant) = bars(tester, weight);
+      expect(ant, greaterThan(3), reason: 'the bar can be seen');
+      expect(ant, lessThan(elephant / 10));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('mouse and cat in $language', (tester) async {
+      await compare(tester, language, 'mouse', 'cat');
+      expect(find.text('21 g'), findsOneWidget);
+      expect(find.text('3.5 kg'), findsOneWidget);
+      final (mouse, cat) = bars(tester, weight);
+      expect(mouse, greaterThan(3));
+      expect(mouse, lessThan(cat / 10));
+      // 8.5 cm next to 48.5 cm needs no help and stays exact.
+      final (short, long) = bars(tester, size);
+      expect(short / long, closeTo(8.5 / 48.5, 0.001));
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

@@ -1,0 +1,276 @@
+import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'quiz_harness.dart';
+
+const extraLife = 'Watch ad for another chance';
+const doubleScore = 'Watch ad to double score';
+
+void main() {
+  group('extra life', () {
+    testWidgets('watching the ad gives the question back', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.answer(right: false);
+      await h.tapText(extraLife);
+      expect(h.ads.shown, hasLength(1));
+
+      // The quiz waits for as long as the ad runs.
+      await tester.pump(const Duration(seconds: 30));
+      expect(h.index, 0);
+
+      await h.ads.earnReward();
+      await tester.pump();
+      await h.ads.close();
+      await tester.pump(const Duration(seconds: 10));
+      expect(h.index, 0);
+      expect(find.text(extraLife), findsNothing);
+
+      await h.answer(right: true);
+      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(h.index, 1);
+      expect(find.text('1'), findsOneWidget, reason: 'the score badge');
+      await h.close();
+    });
+
+    testWidgets('closing the ad early goes on with the quiz', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.answer(right: false);
+      await h.tapText(extraLife);
+      await tester.pump(const Duration(seconds: 30));
+      await h.ads.close();
+      await tester.pump();
+      expect(h.index, 0);
+
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump();
+      expect(h.index, 1);
+      await h.close();
+    });
+
+    testWidgets('an ad that cannot be shown goes on with the quiz',
+        (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.answer(right: false);
+      await h.tapText(extraLife);
+      await h.ads.failToShow();
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump();
+      expect(h.index, 1);
+      await h.close();
+    });
+
+    testWidgets('leaving it alone goes on with the quiz', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.answer(right: false);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump();
+      expect(h.index, 1);
+      await h.close();
+    });
+
+    testWidgets('is a gift without an ad once ads are removed', (tester) async {
+      final h = await QuizHarness.pump(tester, adsRemoved: true);
+      await h.answer(right: false);
+      await h.tapText('Get another chance');
+      await tester.pump(const Duration(seconds: 10));
+      expect(h.ads.shown, isEmpty);
+      expect(h.index, 0);
+      await h.answer(right: true);
+      await h.close();
+    });
+  });
+
+  group('double score', () {
+    testWidgets('doubles what is shown, saves what was earned', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.finishQuiz(right: 4);
+      expect(find.text('4/5'), findsOneWidget);
+      expect(find.text('80%'), findsOneWidget);
+
+      await h.tapText(doubleScore);
+      await h.ads.earnReward();
+      await tester.pump();
+      await h.ads.close();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('8'), findsOneWidget);
+      expect(find.text('16'), findsNothing);
+      expect(find.text('80%'), findsOneWidget, reason: 'never above 100%');
+
+      await h.tapText('Play Again');
+      await tester.pump(const Duration(seconds: 1));
+      expect(h.quiz.scores.single.correctAnswers, 4);
+      expect(h.quiz.scores.single.totalQuestions, 5);
+      expect(h.quiz.highestScore, 80);
+      await h.close();
+    });
+  });
+
+  group('speech and sounds', () {
+    testWidgets('the results are read out once, in order', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.finishQuiz(right: 5);
+      expect(h.audio.spoken, hasLength(1));
+      await finishSpeech();
+      await tester.pump(const Duration(seconds: 1));
+      await finishSpeech();
+      await tester.pump(const Duration(seconds: 1));
+      await finishSpeech();
+      await tester.pump(const Duration(seconds: 1));
+      expect(h.audio.spoken, hasLength(3));
+      await h.close();
+    });
+
+    testWidgets('Play again ends the results of the old quiz', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.finishQuiz(right: 5);
+      expect(h.audio.spoken, hasLength(1));
+
+      final stops = h.audio.speechStops;
+      await h.tapText('Play Again');
+      expect(h.audio.speechStops, greaterThan(stops));
+      // Some engines also report the end of a text that was stopped.
+      await finishSpeech();
+      await tester.pump(const Duration(seconds: 5));
+      expect(h.audio.spoken, hasLength(1));
+
+      // Speech in the new quiz must not wake the old results either.
+      await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(h.audio.spoken, hasLength(2));
+      await finishSpeech();
+      await finishSpeech();
+      await tester.pump(const Duration(seconds: 5));
+      expect(h.audio.spoken, hasLength(2));
+      await h.close();
+    });
+
+    testWidgets('results that were about to be read stay silent after leaving',
+        (tester) async {
+      final h = await QuizHarness.pump(tester);
+      for (var i = 0; i < 5; i++) {
+        await h.answer(right: true);
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(h.audio.spoken, isEmpty);
+      await h.tapText('Finish');
+      await tester.pump(const Duration(seconds: 5));
+      expect(h.audio.spoken, isEmpty);
+      await h.close();
+    });
+
+    testWidgets('the next question silences speech and sound', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
+      await tester.pump(const Duration(milliseconds: 100));
+      await h.answer(right: true);
+      final stops = h.audio.speechStops;
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(h.index, 1);
+      expect(h.audio.speechStops, greaterThan(stops));
+      expect(h.audio.playing, isEmpty);
+      await h.close();
+    });
+
+    testWidgets('speech and an animal sound never overlap', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.showSoundQuestion();
+      final sound = find.byIcon(Icons.graphic_eq_rounded);
+      final speech = find.byIcon(Icons.volume_up_rounded).first;
+
+      await tester.tap(sound);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(h.audio.playing, hasLength(1));
+
+      await tester.tap(speech);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(h.audio.spoken, hasLength(1));
+      expect(h.audio.playing, isEmpty);
+
+      final stops = h.audio.speechStops;
+      await tester.tap(sound);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(h.audio.playing, hasLength(1));
+      expect(h.audio.speechStops, greaterThan(stops));
+
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(h.audio.playing, isEmpty);
+      await h.close();
+    });
+  });
+
+  testWidgets('system back on the results saves the score and goes home',
+      (tester) async {
+    final h = await QuizHarness.pump(tester);
+    await h.finishQuiz(right: 3);
+    expect(h.audio.spoken, hasLength(1));
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await finishSpeech();
+    await tester.pump(const Duration(seconds: 2));
+
+    expect(find.text('home'), findsOneWidget);
+    expect(h.quiz.scores.single.correctAnswers, 3);
+    expect(h.audio.spoken, hasLength(1));
+    await h.close();
+  });
+
+  testWidgets('leaving after an answer does not start the next question',
+      (tester) async {
+    final h = await QuizHarness.pump(tester);
+    await h.answer(right: false);
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(seconds: 10));
+    expect(find.text('home'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await h.close();
+  });
+
+  testWidgets('a quiz can be played to the end in landscape', (tester) async {
+    final h = await QuizHarness.pump(tester, size: const Size(740, 360));
+    for (var i = 0; i < 5; i++) {
+      final wrong = h.question.options
+          .firstWhere((option) => option != h.question.correctAnswer);
+      await tester.ensureVisible(find.text(wrong));
+      await tester.pump(const Duration(milliseconds: 400));
+      await h.answer(right: false);
+      expect(find.text(extraLife).hitTestable(), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    await tester.pump(const Duration(seconds: 1));
+    await tester.ensureVisible(find.text('Finish'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await h.tapText('Finish');
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('home'), findsOneWidget);
+    await h.close();
+  });
+
+  group('start page', () {
+    for (final (name, size) in const [
+      ('landscape', Size(740, 360)),
+      ('portrait', Size(360, 740)),
+      ('small portrait', Size(320, 480)),
+    ]) {
+      testWidgets('the Start button can be reached in $name', (tester) async {
+        final h = await QuizHarness.pump(tester,
+            page: const QuizStartPage(), size: size, adsRemoved: true);
+        final start = find.text('Start Quiz');
+        await tester.ensureVisible(start);
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(start.hitTestable(), findsOneWidget);
+        await h.close();
+      });
+    }
+  });
+}

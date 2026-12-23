@@ -1,8 +1,72 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+/// Space between two answer cards.
+const double _cardGap = 14;
+
+/// Height of the name under an answer picture, for a card [cardHeight] high.
+double _nameHeight(double cardHeight) =>
+    math.min((cardHeight * 0.2).clamp(36.0, 64.0), cardHeight * 0.4);
+
+/// How to place the four answers in [space]: two or four next to each other,
+/// whichever gives the bigger pictures, and how high each card is.
+({int columns, double cardHeight}) _arrangeAnswers(Size space) {
+  ({double picture, int columns, double cardHeight}) tryColumns(int columns) {
+    final rows = 4 ~/ columns;
+    final width = (space.width - _cardGap * (columns - 1)) / columns;
+    final height = (space.height - _cardGap * (rows - 1)) / rows;
+    final name = _nameHeight(height);
+    final picture = math.min(width, height - name);
+    // A card is never much higher than its picture and name need.
+    return (
+      picture: picture,
+      columns: columns,
+      cardHeight: math.max(0, math.min(height, width + name)),
+    );
+  }
+
+  final two = tryColumns(2);
+  final four = tryColumns(4);
+  final best = four.picture > two.picture ? four : two;
+  return (columns: best.columns, cardHeight: best.cardHeight);
+}
+
+/// The biggest font size, at most [largest], at which [name] fits into
+/// [space] on one or two lines without breaking a word.
+@visibleForTesting
+double fitNameFontSize(
+  String name,
+  TextStyle style,
+  Size space, {
+  double largest = 15,
+  TextScaler textScaler = TextScaler.noScaling,
+}) {
+  final painter = TextPainter(
+    // Only the size is measured; it is the same in both directions.
+    textDirection: ui.TextDirection.ltr,
+    textScaler: textScaler,
+    maxLines: 2,
+  );
+  var size = largest;
+  for (; size > 6; size -= 0.5) {
+    painter
+      ..text = TextSpan(text: name, style: style.copyWith(fontSize: size))
+      ..layout(maxWidth: space.width);
+    if (!painter.didExceedMaxLines &&
+        painter.height <= space.height &&
+        painter.minIntrinsicWidth <= space.width) {
+      break;
+    }
+  }
+  painter.dispose();
+  return size;
+}
 
 class SoundGuessGamePage extends StatefulWidget {
   const SoundGuessGamePage({Key? key}) : super(key: key);
@@ -13,6 +77,9 @@ class SoundGuessGamePage extends StatefulWidget {
 
 class _SoundGuessGamePageState extends State<SoundGuessGamePage>
     with TickerProviderStateMixin {
+  // Kept because dispose may not look anything up in the context.
+  late final GameProvider _game;
+
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
   late AnimationController _scoreController;
@@ -29,6 +96,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   @override
   void initState() {
     super.initState();
+    _game = context.read<GameProvider>();
 
     _pulseController = AnimationController(
       vsync: this,
@@ -62,16 +130,17 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = context.read<GameProvider>();
-      provider.startGame();
+      if (!mounted) return;
+      _game.startGame();
       Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) provider.playSound();
+        if (mounted) _game.playSound();
       });
     });
   }
 
   @override
   void dispose() {
+    _game.stopSound();
     _pulseController.dispose();
     _scoreController.dispose();
     _gameOverController.dispose();
@@ -81,7 +150,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   void _onAnswerTap(int index) {
     if (_isProcessing) return;
 
-    final provider = context.read<GameProvider>();
+    final provider = _game;
     if (provider.isGameOver) return;
 
     setState(() {
@@ -122,7 +191,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   }
 
   void _restartGame() {
-    final provider = context.read<GameProvider>();
+    final provider = _game;
     _gameOverController.reset();
     setState(() {
       _isProcessing = false;
@@ -155,20 +224,32 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
               ),
             ),
             child: SafeArea(
-              child: Stack(
-                children: [
-                  Column(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final height = constraints.maxHeight;
+                  // On a low screen the answers need the room more than
+                  // the button and the gaps do.
+                  final isLow = height < 500;
+                  return Stack(
                     children: [
-                      _buildTopBar(provider),
-                      const SizedBox(height: 12),
-                      _buildSoundButton(provider),
-                      const SizedBox(height: 20),
-                      Expanded(child: _buildOptionsGrid(provider)),
-                      const SizedBox(height: 16),
+                      Column(
+                        children: [
+                          _buildTopBar(provider),
+                          SizedBox(height: isLow ? 0 : 12),
+                          _buildSoundButton(
+                            provider,
+                            size: (height * 0.17).clamp(56.0, 150.0),
+                            gap: isLow ? 6 : 12,
+                          ),
+                          SizedBox(height: isLow ? 12 : 20),
+                          Expanded(child: _buildOptionsGrid(provider)),
+                          SizedBox(height: isLow ? 8 : 16),
+                        ],
+                      ),
+                      if (provider.isGameOver) _buildGameOverOverlay(provider),
                     ],
-                  ),
-                  if (provider.isGameOver) _buildGameOverOverlay(provider),
-                ],
+                  );
+                },
               ),
             ),
           ),
@@ -276,7 +357,11 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
     );
   }
 
-  Widget _buildSoundButton(GameProvider provider) {
+  Widget _buildSoundButton(
+    GameProvider provider, {
+    required double size,
+    required double gap,
+  }) {
     return Column(
       children: [
         Text(
@@ -287,14 +372,14 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
             color: AppColors.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: gap),
         GestureDetector(
           onTap: () => provider.playSound(),
           child: ScaleTransition(
             scale: provider.isPlaying ? _pulseAnimation : kAlwaysCompleteAnimation,
             child: Container(
-              width: 120,
-              height: 120,
+              width: size,
+              height: size,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -317,7 +402,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
                 provider.isPlaying
                     ? Icons.graphic_eq_rounded
                     : Icons.volume_up_rounded,
-                size: 54,
+                size: size * 0.45,
                 color: Colors.white,
               ),
             ),
@@ -334,24 +419,47 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 14,
-          crossAxisSpacing: 14,
-          childAspectRatio: 0.85,
-        ),
-        itemCount: provider.currentOptions.length,
-        itemBuilder: (context, index) {
-          return _buildOptionCard(provider, index);
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final (:columns, :cardHeight) = _arrangeAnswers(constraints.biggest);
+          final count = provider.currentOptions.length;
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var first = 0; first < count; first += columns) ...[
+                if (first > 0) const SizedBox(height: _cardGap),
+                Flexible(
+                  child: SizedBox(
+                    height: cardHeight,
+                    child: Row(
+                      children: [
+                        for (var i = first; i < first + columns; i++) ...[
+                          if (i > first) const SizedBox(width: _cardGap),
+                          Expanded(
+                            child: _buildOptionCard(
+                              provider,
+                              i,
+                              nameHeight: _nameHeight(cardHeight),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
         },
       ),
     );
   }
 
-  Widget _buildOptionCard(GameProvider provider, int index) {
+  Widget _buildOptionCard(
+    GameProvider provider,
+    int index, {
+    required double nameHeight,
+  }) {
     final animal = provider.currentOptions[index];
     final isSelected = _selectedIndex == index;
     final isCorrectAnimal =
@@ -396,47 +504,47 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
             ),
           ],
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Stack(
           children: [
-            // Animal image
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: Image.asset(
-                    animal.imagePath,
-                    fit: BoxFit.contain,
+            Column(
+              children: [
+                // Animal image
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 2),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        animal.imagePath,
+                        fit: BoxFit.contain,
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            // Animal name
-            Padding(
-              padding:
-                  const EdgeInsets.only(bottom: 12, left: 8, right: 8),
-              child: Text(
-                animal.name.tr(),
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: (_answerResult == false && isCorrectAnimal)
-                      ? const Color(0xFF2E7D32)
-                      : (_answerResult == false && isSelected)
-                          ? const Color(0xFFC62828)
-                          : AppColors.onSurface,
+                // Animal name
+                Container(
+                  height: nameHeight,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.only(bottom: 4, left: 6, right: 6),
+                  child: _AnswerName(
+                    name: animal.name.tr(),
+                    color: (_answerResult == false && isCorrectAnimal)
+                        ? const Color(0xFF2E7D32)
+                        : (_answerResult == false && isSelected)
+                            ? const Color(0xFFC62828)
+                            : AppColors.onSurface,
+                  ),
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              ],
             ),
             // Correct/wrong indicator
             if (_answerResult != null &&
                 (isSelected || (_answerResult == false && isCorrectAnimal)))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+              PositionedDirectional(
+                top: 6,
+                end: 6,
                 child: Icon(
                   (_answerResult! && isSelected) ||
                           (_answerResult == false && isCorrectAnimal)
@@ -446,7 +554,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
                           (_answerResult == false && isCorrectAnimal)
                       ? AppColors.success
                       : AppColors.error,
-                  size: 24,
+                  size: 28,
                 ),
               ),
           ],
@@ -460,11 +568,15 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
       opacity: _gameOverFade,
       child: Container(
         color: Colors.black.withOpacity(0.5),
-        child: Center(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+        alignment: Alignment.center,
+        // Shrinks on a low screen, so that "Play again" is always in view.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
           child: SlideTransition(
             position: _gameOverSlide,
             child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 28),
+              width: 360,
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -647,6 +759,44 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The name on an answer card, as big as fits without being cut off.
+class _AnswerName extends StatelessWidget {
+  const _AnswerName({required this.name, required this.color});
+
+  final String name;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final style = DefaultTextStyle.of(context).style.merge(
+              TextStyle(
+                fontWeight: FontWeight.w700,
+                height: 1.15,
+                letterSpacing: 0,
+                color: color,
+              ),
+            );
+        return Text(
+          name,
+          style: style.copyWith(
+            fontSize: fitNameFontSize(
+              name,
+              style,
+              constraints.biggest,
+              largest: (constraints.maxHeight * 0.45).clamp(15.0, 24.0),
+              textScaler: MediaQuery.textScalerOf(context),
+            ),
+          ),
+          textAlign: TextAlign.center,
+          maxLines: 2,
+        );
+      },
     );
   }
 }

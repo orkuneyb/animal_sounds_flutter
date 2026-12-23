@@ -13,6 +13,7 @@ import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/icon_helper.dart';
 import 'package:animal_sounds_flutter/utils/app_version.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:animal_sounds_flutter/widgets/remove_ads_promo_card.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
@@ -426,9 +427,9 @@ class _ProfileTabState extends State<ProfileTab>
                                   color: AppColors.cardColors[
                                       animal.index % AppColors.cardColors.length],
                                   padding: const EdgeInsets.all(5),
-                                  child: Image.asset(
+                                  child: AnimalPicture(
                                     animal.imagePath,
-                                    fit: BoxFit.contain,
+                                    shownWidth: 38,
                                   ),
                                 ),
                               ),
@@ -614,7 +615,6 @@ class _ProfileTabState extends State<ProfileTab>
     final adsRemoved = context.watch<PurchaseProvider>().adsRemoved;
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -625,80 +625,88 @@ class _ProfileTabState extends State<ProfileTab>
         ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          if (adsRemoved)
-            _QuickLinkTile(
-              icon: Icons.check_circle_rounded,
-              iconColor: AppColors.success,
-              title: 'ads_removed_thanks'.tr(),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const RemoveAdsPage()),
-              ),
-            )
-          else
-            _QuickLinkTile(
-              icon: Icons.block_rounded,
-              iconColor: AppColors.secondary,
-              title: 'remove_ads'.tr(),
-              onTap: () => openRemoveAds(context, source: 'profile'),
-            ),
-          const Divider(height: 1, indent: 56),
+      // The colour sits on a Material so that the tiles show their ripple.
+      child: Material(
+        color: AppColors.surfaceContainerLowest,
+        child: _buildLinkTiles(context, adsRemoved: adsRemoved),
+      ),
+    );
+  }
+
+  Widget _buildLinkTiles(BuildContext context, {required bool adsRemoved}) {
+    return Column(
+      children: [
+        if (adsRemoved)
           _QuickLinkTile(
-            icon: Icons.shield_rounded,
-            iconColor: const Color(0xFF1565C0),
-            title: 'parent_dashboard'.tr(),
-            onTap: () async {
-              final passed = await ParentGateWidget.showAsDialog(context);
-              if (passed && context.mounted) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ParentDashboardPage(),
-                  ),
-                );
-              }
-            },
-          ),
-          const Divider(height: 1, indent: 56),
-          _QuickLinkTile(
-            icon: Icons.settings_rounded,
-            iconColor: AppColors.onSurfaceVariant,
-            title: 'settings'.tr(),
-            onTap: () => Navigator.pushNamed(context, '/settingsPage'),
-          ),
-          const Divider(height: 1, indent: 56),
-          _QuickLinkTile(
-            icon: Icons.graphic_eq_rounded,
-            iconColor: AppColors.onSurfaceVariant,
-            title: 'sound_credits'.tr(),
+            icon: Icons.check_circle_rounded,
+            iconColor: AppColors.success,
+            title: 'ads_removed_thanks'.tr(),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute<void>(builder: (_) => const CreditsPage()),
+              MaterialPageRoute(builder: (_) => const RemoveAdsPage()),
             ),
-          ),
-          const Divider(height: 1, indent: 56),
+          )
+        else
           _QuickLinkTile(
-            icon: Icons.info_outline_rounded,
-            iconColor: AppColors.onSurfaceVariant,
-            title: 'about_app'.tr(),
-            onTap: () async {
-              final version = await appVersionLabel();
-              if (!context.mounted) return;
-              showAboutDialog(
-                context: context,
-                applicationName: 'app_name'.tr(),
-                applicationVersion: version,
-                applicationIcon: const Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(Icons.pets, size: 40, color: AppColors.primary),
+            icon: Icons.block_rounded,
+            iconColor: AppColors.secondary,
+            title: 'remove_ads'.tr(),
+            onTap: () => openRemoveAds(context, source: 'profile'),
+          ),
+        const Divider(height: 1, indent: 56),
+        _QuickLinkTile(
+          icon: Icons.shield_rounded,
+          iconColor: const Color(0xFF1565C0),
+          title: 'parent_dashboard'.tr(),
+          onTap: () async {
+            final passed = await ParentGateWidget.showAsDialog(context);
+            if (passed && context.mounted) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ParentDashboardPage(),
                 ),
               );
-            },
+            }
+          },
+        ),
+        const Divider(height: 1, indent: 56),
+        _QuickLinkTile(
+          icon: Icons.settings_rounded,
+          iconColor: AppColors.onSurfaceVariant,
+          title: 'settings'.tr(),
+          onTap: () => Navigator.pushNamed(context, '/settingsPage'),
+        ),
+        const Divider(height: 1, indent: 56),
+        _QuickLinkTile(
+          icon: Icons.graphic_eq_rounded,
+          iconColor: AppColors.onSurfaceVariant,
+          title: 'sound_credits'.tr(),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => const CreditsPage()),
           ),
-        ],
-      ),
+        ),
+        const Divider(height: 1, indent: 56),
+        _QuickLinkTile(
+          icon: Icons.info_outline_rounded,
+          iconColor: AppColors.onSurfaceVariant,
+          title: 'about_app'.tr(),
+          onTap: () async {
+            final version = await appVersionLabel();
+            if (!context.mounted) return;
+            showAboutDialog(
+              context: context,
+              applicationName: 'app_name'.tr(),
+              applicationVersion: version,
+              applicationIcon: const Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(Icons.pets, size: 40, color: AppColors.primary),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

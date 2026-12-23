@@ -2,6 +2,7 @@ import 'package:animal_sounds_flutter/models/achievement.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -33,6 +34,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
       backgroundColor: AppColors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: darkStatusBar,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.onSurface,

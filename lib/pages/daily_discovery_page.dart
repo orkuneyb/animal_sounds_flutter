@@ -1,9 +1,10 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
+import 'package:animal_sounds_flutter/services/sound_player.dart';
+import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/streak_calendar_widget.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -36,7 +37,11 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
   late final Animation<double> _scaleAnimation;
   late final Animation<double> _fadeAnimation;
 
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  late final SoundPlayer _sound = SoundPlayer(
+    onPlayingChanged: (playing) {
+      if (mounted) setState(() => _isPlayingSound = playing);
+    },
+  );
   final FlutterTts _tts = FlutterTts();
   bool _isPlayingSound = false;
   bool _isSpeaking = false;
@@ -61,40 +66,62 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
     );
 
     _entranceController.forward();
+
+    // However the speech ends, the button goes back. Being stopped is not
+    // listed: _stopSpeech has then put it back already.
+    _tts.setCompletionHandler(_speechEnded);
+    _tts.setErrorHandler((_) => _speechEnded());
+    SoundStopper.add(_stopSpeech);
   }
 
   @override
   void dispose() {
     _entranceController.dispose();
-    _audioPlayer.dispose();
+    _sound.dispose();
+    SoundStopper.remove(_stopSpeech);
     _tts.stop();
     super.dispose();
   }
 
+  /// Plays the animal's sound; the fact being read aloud stops first.
   Future<void> _playSound(String soundPath) async {
     if (_isPlayingSound) return;
-    setState(() => _isPlayingSound = true);
+    await _stopSpeech();
+    // Reading was asked for again in the meantime.
+    if (_isSpeaking) return;
+    await _sound.play(soundPath);
+  }
+
+  /// Reads the fact aloud, or stops reading; the animal's sound stops first.
+  Future<void> _speakFact(String text) async {
+    if (_isSpeaking) return _stopSpeech();
+    final language = Localizations.localeOf(context).languageCode;
+    setState(() => _isSpeaking = true);
+    await _sound.stop();
+    // Left, sent to the background or tapped again in the meantime.
+    if (!mounted || !_isSpeaking) return;
     try {
-      await _audioPlayer.play(AssetSource(soundPath.replaceFirst('assets/', '')));
-      _audioPlayer.onPlayerComplete.listen((_) {
-        if (mounted) setState(() => _isPlayingSound = false);
-      });
+      await _tts.setLanguage(language);
+      if (!mounted || !_isSpeaking) return;
+      await _tts.speak(text.tr());
     } catch (_) {
-      if (mounted) setState(() => _isPlayingSound = false);
+      // No speech engine on this device.
+      _speechEnded();
     }
   }
 
-  Future<void> _speakFact(String text) async {
-    if (_isSpeaking) {
+  Future<void> _stopSpeech() async {
+    if (!_isSpeaking) return;
+    _speechEnded();
+    try {
       await _tts.stop();
-      setState(() => _isSpeaking = false);
-      return;
+    } catch (_) {
+      // Nothing was being said.
     }
-    setState(() => _isSpeaking = true);
-    await _tts.speak(text.tr());
-    _tts.setCompletionHandler(() {
-      if (mounted) setState(() => _isSpeaking = false);
-    });
+  }
+
+  void _speechEnded() {
+    if (mounted && _isSpeaking) setState(() => _isSpeaking = false);
   }
 
   @override
@@ -137,14 +164,15 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                           icon: const Icon(Icons.arrow_back_rounded),
                           color: AppColors.onSurface,
                         ),
-                        const Spacer(),
-                        Text(
-                          'daily_discovery'.tr(),
-                          style: AppTextStyles.headingSmall.copyWith(
-                            color: AppColors.onSurface,
+                        Expanded(
+                          child: Text(
+                            'daily_discovery'.tr(),
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.headingSmall.copyWith(
+                              color: AppColors.onSurface,
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         const SizedBox(width: 48), // Balance the back button
                       ],
                     ),
@@ -271,15 +299,16 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                                         size: 22,
                                       ),
                                       const SizedBox(width: 8),
-                                      Text(
-                                        'todays_fun_fact'.tr(),
-                                        style:
-                                            AppTextStyles.bodyLarge.copyWith(
-                                          color: AppColors.onSurface,
-                                          fontWeight: FontWeight.w700,
+                                      Expanded(
+                                        child: Text(
+                                          'todays_fun_fact'.tr(),
+                                          style:
+                                              AppTextStyles.bodyLarge.copyWith(
+                                            color: AppColors.onSurface,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                       ),
-                                      const Spacer(),
                                       // TTS button
                                       IconButton(
                                         onPressed: () =>

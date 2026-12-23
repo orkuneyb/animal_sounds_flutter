@@ -113,8 +113,8 @@ void _stubPlugins() {
         return <String, dynamic>{
           'appName': 'Animal Sounds',
           'packageName': 'com.devork.animalsounds',
-          'version': '1.6.0',
-          'buildNumber': '14',
+          'version': '1.7.0',
+          'buildNumber': '15',
         };
       }
       return null;
