@@ -11,18 +11,18 @@ TITLE:
 Animal Sounds
 
 SHORT DESCRIPTION:
-153 animals in 3D: real sounds, fun facts, quizzes, games and colouring!
+153 animals in 3D: animal sounds, fun facts, quizzes, games and colouring!
 
 FULL DESCRIPTION:
 Animal Sounds – 153 animals to meet, hear and learn!
 
-Turn screen time into learning time. Animal Sounds is a colourful, safe and fun learning app for toddlers and preschoolers (ages 2–6). Children tap an animal, hear its real sound, listen to fun facts read aloud and play simple games.
+Turn screen time into learning time. Animal Sounds is a colourful, safe and fun learning app for toddlers and preschoolers (ages 2–6). Children tap an animal, hear its sound, listen to fun facts read aloud and play simple games.
 
 153 ANIMALS IN 3D
 Every animal has a brand-new 3D cartoon picture: farm animals, wild animals, birds, sea animals, insects and more – from the lion and the elephant to the red panda, flamingo, toucan and snow leopard.
 
-REAL ANIMAL SOUNDS
-More than 100 animals have a real recording. Animals whose sound is still on the way are clearly marked.
+ANIMAL SOUNDS
+Every one of the 153 animals can be heard. Nearly 100 sounds are real recordings; where no suitable recording was found, the sound was made with AI. The credits page in the app says which is which.
 
 FUN FACTS, READ ALOUD
 Where does it live? What does it eat? Is it bigger than me? Every animal has a picture info page and a voice that reads it out, so children who cannot read yet can learn on their own.
@@ -57,18 +57,18 @@ TITLE:
 Hayvan Sesleri
 
 SHORT DESCRIPTION:
-3D çizimli 153 hayvan: gerçek sesler, bilgiler, quiz, oyun ve boyama!
+3D çizimli 153 hayvan: hayvan sesleri, bilgiler, quiz, oyun ve boyama!
 
 FULL DESCRIPTION:
 Hayvan Sesleri – tanışılacak, dinlenecek ve öğrenilecek 153 hayvan!
 
-Ekran süresini öğrenme süresine dönüştürün. Hayvan Sesleri, 2–6 yaş arası çocuklar için hazırlanmış renkli, güvenli ve eğlenceli bir öğrenme uygulamasıdır. Çocuklar hayvana dokunur, gerçek sesini dinler, sesli anlatılan bilgileri öğrenir ve basit oyunlar oynar.
+Ekran süresini öğrenme süresine dönüştürün. Hayvan Sesleri, 2–6 yaş arası çocuklar için hazırlanmış renkli, güvenli ve eğlenceli bir öğrenme uygulamasıdır. Çocuklar hayvana dokunur, sesini dinler, sesli anlatılan bilgileri öğrenir ve basit oyunlar oynar.
 
 3D ÇİZİMLİ 153 HAYVAN
 Her hayvanın yepyeni bir 3D çizgi film resmi var: çiftlik hayvanları, vahşi hayvanlar, kuşlar, deniz canlıları, böcekler ve daha fazlası – aslandan file, kızıl pandadan flamingoya, tukandan kar leoparına.
 
-GERÇEK HAYVAN SESLERİ
-100'den fazla hayvanın gerçek ses kaydı var. Sesi henüz eklenmemiş hayvanlar açıkça belirtilir.
+HAYVAN SESLERİ
+153 hayvanın hepsinin sesi var. 100'e yakını gerçek ses kaydı; uygun kayıt bulunamayan hayvanların sesi yapay zekâ ile üretildi. Hangisinin hangisi olduğu uygulamadaki kaynaklar sayfasında yazar.
 
 SESLİ ANLATIMLA EĞLENCELİ BİLGİLER
 Nerede yaşar? Ne yer? Benden büyük mü? Her hayvanın resimli bir bilgi sayfası ve onu sesli okuyan bir anlatıcısı var; okumayı bilmeyen çocuklar da kendi başına öğrenebilir.
@@ -103,18 +103,18 @@ TITLE:
 Звуки животных
 
 SHORT DESCRIPTION:
-153 животных в 3D: настоящие звуки, факты, викторины, игры и раскраски!
+153 животных в 3D: голоса зверей, факты, викторины, игры и раскраски!
 
 FULL DESCRIPTION:
 Звуки животных – 153 животных, которых можно увидеть, услышать и узнать!
 
-Превратите экранное время в время для обучения. «Звуки животных» – яркое, безопасное и весёлое обучающее приложение для малышей и дошкольников (2–6 лет). Ребёнок нажимает на животное, слышит его настоящий голос, слушает интересные факты и играет в простые игры.
+Превратите экранное время в время для обучения. «Звуки животных» – яркое, безопасное и весёлое обучающее приложение для малышей и дошкольников (2–6 лет). Ребёнок нажимает на животное, слышит его голос, слушает интересные факты и играет в простые игры.
 
 153 ЖИВОТНЫХ В 3D
 У каждого животного новая мультяшная 3D-картинка: домашние и дикие животные, птицы, морские обитатели, насекомые и другие – от льва и слона до красной панды, фламинго, тукана и снежного барса.
 
-НАСТОЯЩИЕ ГОЛОСА ЖИВОТНЫХ
-Более чем у 100 животных есть настоящая запись. Животные, голос которых ещё не добавлен, отмечены.
+ГОЛОСА ЖИВОТНЫХ
+Можно услышать всех 153 животных. Почти 100 звуков – настоящие записи; там, где подходящей записи не нашлось, звук создан с помощью ИИ. В приложении на странице источников указано, где какой.
 
 ИНТЕРЕСНЫЕ ФАКТЫ С ОЗВУЧКОЙ
 Где оно живёт? Что ест? Оно больше меня? У каждого животного есть страница с картинками и голос, который читает её вслух, – малыши, которые ещё не умеют читать, учатся сами.
@@ -149,18 +149,18 @@ TITLE:
 Sons de Animais
 
 SHORT DESCRIPTION:
-153 animais em 3D: sons reais, curiosidades, quizzes, jogos e pintura!
+153 animais em 3D: sons de animais, curiosidades, quizzes, jogos e pintura!
 
 FULL DESCRIPTION:
 Sons de Animais – 153 animais para conhecer, ouvir e aprender!
 
-Transforme o tempo de tela em tempo de aprendizado. Sons de Animais é um app educativo colorido, seguro e divertido para crianças pequenas e em idade pré-escolar (2 a 6 anos). A criança toca no animal, ouve seu som real, escuta curiosidades narradas e brinca com jogos simples.
+Transforme o tempo de tela em tempo de aprendizado. Sons de Animais é um app educativo colorido, seguro e divertido para crianças pequenas e em idade pré-escolar (2 a 6 anos). A criança toca no animal, ouve seu som, escuta curiosidades narradas e brinca com jogos simples.
 
 153 ANIMAIS EM 3D
 Cada animal tem uma imagem 3D novinha em estilo desenho animado: animais da fazenda, selvagens, aves, animais marinhos, insetos e muito mais – do leão e do elefante ao panda-vermelho, flamingo, tucano e leopardo-das-neves.
 
-SONS REAIS DE ANIMAIS
-Mais de 100 animais têm uma gravação real. Os animais cujo som ainda vai chegar aparecem claramente marcados.
+SONS DE ANIMAIS
+Todos os 153 animais têm som. Quase 100 são gravações reais; quando não havia uma gravação adequada, o som foi criado com IA. A página de créditos do app indica qual é qual.
 
 CURIOSIDADES COM NARRAÇÃO
 Onde ele vive? O que ele come? Ele é maior do que eu? Cada animal tem uma página com imagens e uma voz que lê tudo em voz alta, para que a criança que ainda não lê aprenda sozinha.
@@ -195,18 +195,18 @@ TITLE:
 जानवरों की आवाज़ें
 
 SHORT DESCRIPTION:
-3D में 153 जानवर: असली आवाज़ें, रोचक बातें, क्विज़, खेल और रंग भरना!
+3D में 153 जानवर: जानवरों की आवाज़ें, रोचक बातें, क्विज़, खेल और रंग भरना!
 
 FULL DESCRIPTION:
 जानवरों की आवाज़ें – मिलने, सुनने और सीखने के लिए 153 जानवर!
 
-स्क्रीन टाइम को सीखने के समय में बदलिए। जानवरों की आवाज़ें 2–6 साल के बच्चों के लिए बना एक रंगीन, सुरक्षित और मज़ेदार ऐप है। बच्चा जानवर को छूता है, उसकी असली आवाज़ सुनता है, बोलकर सुनाई गई रोचक बातें सीखता है और आसान खेल खेलता है।
+स्क्रीन टाइम को सीखने के समय में बदलिए। जानवरों की आवाज़ें 2–6 साल के बच्चों के लिए बना एक रंगीन, सुरक्षित और मज़ेदार ऐप है। बच्चा जानवर को छूता है, उसकी आवाज़ सुनता है, बोलकर सुनाई गई रोचक बातें सीखता है और आसान खेल खेलता है।
 
 3D में 153 जानवर
 हर जानवर की बिल्कुल नई 3D कार्टून तस्वीर है: खेत के जानवर, जंगली जानवर, पक्षी, समुद्री जीव, कीड़े और भी बहुत कुछ – शेर और हाथी से लेकर लाल पांडा, फ़्लेमिंगो, टूकन और हिम तेंदुए तक।
 
-जानवरों की असली आवाज़ें
-100 से ज़्यादा जानवरों की असली रिकॉर्डिंग है। जिन जानवरों की आवाज़ अभी आनी बाकी है, वे साफ़ बताए गए हैं।
+जानवरों की आवाज़ें
+सभी 153 जानवरों की आवाज़ सुनी जा सकती है। लगभग 100 आवाज़ें असली रिकॉर्डिंग हैं; जहाँ सही रिकॉर्डिंग नहीं मिली, वहाँ आवाज़ AI से बनाई गई है। कौन-सी आवाज़ कैसी है, यह ऐप के स्रोत पेज पर लिखा है।
 
 रोचक बातें, बोलकर सुनाई गईं
 यह कहाँ रहता है? क्या खाता है? क्या यह मुझसे बड़ा है? हर जानवर का तस्वीरों वाला पन्ना है और एक आवाज़ उसे पढ़कर सुनाती है, ताकि जो बच्चे अभी पढ़ नहीं सकते वे भी खुद सीख सकें।
@@ -241,18 +241,18 @@ TITLE:
 Sonidos de Animales
 
 SHORT DESCRIPTION:
-153 animales en 3D: sonidos reales, curiosidades, quizzes, juegos y pintura
+153 animales en 3D: sonidos de animales, curiosidades, quizzes, juegos y pintura
 
 FULL DESCRIPTION:
 Sonidos de Animales: ¡153 animales para conocer, escuchar y aprender!
 
-Convierte el tiempo de pantalla en tiempo de aprendizaje. Sonidos de Animales es una app educativa colorida, segura y divertida para niños pequeños y en edad preescolar (de 2 a 6 años). El niño toca un animal, escucha su sonido real, oye datos curiosos leídos en voz alta y juega a juegos sencillos.
+Convierte el tiempo de pantalla en tiempo de aprendizaje. Sonidos de Animales es una app educativa colorida, segura y divertida para niños pequeños y en edad preescolar (de 2 a 6 años). El niño toca un animal, escucha su sonido, oye datos curiosos leídos en voz alta y juega a juegos sencillos.
 
 153 ANIMALES EN 3D
 Cada animal tiene una imagen 3D totalmente nueva, estilo dibujo animado: animales de granja, salvajes, aves, animales marinos, insectos y más: del león y el elefante al panda rojo, el flamenco, el tucán y el leopardo de las nieves.
 
-SONIDOS REALES DE ANIMALES
-Más de 100 animales tienen una grabación real. Los animales cuyo sonido aún está por llegar aparecen claramente indicados.
+SONIDOS DE ANIMALES
+Los 153 animales tienen sonido. Casi 100 son grabaciones reales; cuando no había una grabación adecuada, el sonido se creó con IA. La página de créditos de la app indica cuál es cuál.
 
 DATOS CURIOSOS LEÍDOS EN VOZ ALTA
 ¿Dónde vive? ¿Qué come? ¿Es más grande que yo? Cada animal tiene una página con imágenes y una voz que la lee, para que los niños que todavía no leen aprendan solos.
@@ -287,18 +287,18 @@ TITLE:
 أصوات الحيوانات
 
 SHORT DESCRIPTION:
-153 حيوانًا ثلاثي الأبعاد: أصوات حقيقية، معلومات، مسابقات، ألعاب وتلوين!
+153 حيوانًا ثلاثي الأبعاد: أصوات الحيوانات، معلومات، مسابقات، ألعاب وتلوين!
 
 FULL DESCRIPTION:
 أصوات الحيوانات – 153 حيوانًا للتعرّف عليها وسماعها والتعلّم عنها!
 
-حوّل وقت الشاشة إلى وقت تعلّم. أصوات الحيوانات تطبيق تعليمي ملوّن وآمن وممتع للأطفال الصغار ومرحلة ما قبل المدرسة (من 2 إلى 6 سنوات). يلمس الطفل الحيوان فيسمع صوته الحقيقي، ويستمع إلى معلومات ممتعة تُقرأ بصوت مسموع، ويلعب ألعابًا بسيطة.
+حوّل وقت الشاشة إلى وقت تعلّم. أصوات الحيوانات تطبيق تعليمي ملوّن وآمن وممتع للأطفال الصغار ومرحلة ما قبل المدرسة (من 2 إلى 6 سنوات). يلمس الطفل الحيوان فيسمع صوته، ويستمع إلى معلومات ممتعة تُقرأ بصوت مسموع، ويلعب ألعابًا بسيطة.
 
 153 حيوانًا بتصميم ثلاثي الأبعاد
 لكل حيوان صورة كرتونية ثلاثية الأبعاد جديدة تمامًا: حيوانات المزرعة والحيوانات البرية والطيور وحيوانات البحر والحشرات وغيرها – من الأسد والفيل إلى الباندا الحمراء والفلامنغو والطوقان ونمر الثلوج.
 
-أصوات حقيقية للحيوانات
-أكثر من 100 حيوان له تسجيل حقيقي. والحيوانات التي لم يُضَف صوتها بعد مُشار إليها بوضوح.
+أصوات الحيوانات
+يمكن سماع أصوات جميع الحيوانات الـ153. نحو 100 صوت منها تسجيلات حقيقية، وحيث لم نجد تسجيلًا مناسبًا أُنشئ الصوت بالذكاء الاصطناعي. وتوضح صفحة المصادر في التطبيق نوع كل صوت.
 
 معلومات ممتعة بصوت مسموع
 أين يعيش؟ ماذا يأكل؟ هل هو أكبر مني؟ لكل حيوان صفحة مصوّرة وصوت يقرؤها، ليتعلّم الأطفال الذين لا يعرفون القراءة بعد بأنفسهم.
@@ -333,18 +333,18 @@ TITLE:
 Tiergeräusche
 
 SHORT DESCRIPTION:
-153 Tiere in 3D: echte Tierstimmen, Fakten, Quiz, Spiele und Ausmalen!
+153 Tiere in 3D: Tierstimmen, Fakten, Quiz, Spiele und Ausmalen!
 
 FULL DESCRIPTION:
 Tiergeräusche – 153 Tiere zum Kennenlernen, Hören und Lernen!
 
-Machen Sie aus Bildschirmzeit Lernzeit. Tiergeräusche ist eine farbenfrohe, sichere und unterhaltsame Lern-App für Kleinkinder und Vorschulkinder (2–6 Jahre). Kinder tippen ein Tier an, hören seine echte Stimme, lassen sich spannende Fakten vorlesen und spielen einfache Spiele.
+Machen Sie aus Bildschirmzeit Lernzeit. Tiergeräusche ist eine farbenfrohe, sichere und unterhaltsame Lern-App für Kleinkinder und Vorschulkinder (2–6 Jahre). Kinder tippen ein Tier an, hören seine Stimme, lassen sich spannende Fakten vorlesen und spielen einfache Spiele.
 
 153 TIERE IN 3D
 Jedes Tier hat ein brandneues 3D-Bild im Cartoon-Stil: Bauernhoftiere, Wildtiere, Vögel, Meerestiere, Insekten und mehr – vom Löwen und Elefanten bis zum Roten Panda, Flamingo, Tukan und Schneeleoparden.
 
-ECHTE TIERSTIMMEN
-Über 100 Tiere haben eine echte Aufnahme. Tiere, deren Ton noch folgt, sind deutlich gekennzeichnet.
+TIERSTIMMEN
+Alle 153 Tiere sind zu hören. Fast 100 Töne sind echte Aufnahmen; wo es keine passende Aufnahme gab, wurde der Ton mit KI erzeugt. Die Quellenseite in der App zeigt, welcher Ton was ist.
 
 SPANNENDE FAKTEN ZUM ANHÖREN
 Wo lebt es? Was frisst es? Ist es größer als ich? Jedes Tier hat eine Infoseite mit Bildern und eine Stimme, die sie vorliest – so lernen auch Kinder, die noch nicht lesen können, ganz allein.
