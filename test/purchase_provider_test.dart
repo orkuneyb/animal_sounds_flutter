@@ -189,6 +189,38 @@ void main() {
       expect(failed, hasLength(1));
       expect(failed.single.$2, {'code': 'BillingResponse.itemUnavailable'});
     });
+
+    // Google Play reports an attempt that came to nothing without naming the
+    // product.
+    for (final status in [PurchaseStatus.canceled, PurchaseStatus.error]) {
+      test('a nameless ${status.name} event ends the waiting', () async {
+        final p = await build({});
+        await p.initialize();
+        store.emit([ownedPurchase(status: PurchaseStatus.pending)]);
+        await Future<void>.delayed(Duration.zero);
+        expect(p.purchasePending, isTrue);
+
+        store.emit([ownedPurchase(id: '', status: status)]);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(p.purchasePending, isFalse);
+        expect(p.adsRemoved, isFalse);
+        expect((await prefs()).getBool('ads_removed'), isFalse);
+      });
+    }
+
+    for (final status in [PurchaseStatus.purchased, PurchaseStatus.restored]) {
+      test('a nameless ${status.name} event never grants', () async {
+        final p = await build({});
+        await p.initialize();
+
+        store.emit([ownedPurchase(id: '', status: status)]);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(p.adsRemoved, isFalse);
+        expect((await prefs()).getBool('ads_removed'), isFalse);
+      });
+    }
   });
 
   group('revocation', () {
