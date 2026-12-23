@@ -4,6 +4,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/coloring_data.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/widgets/leave_painting_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -30,6 +31,14 @@ class _ColoringPageState extends State<ColoringPage> {
   double _selectedWidth = 8.0;
   bool _isEraser = false;
 
+  // Counts the changes to the drawing; the saved picture shows [_savedVersion].
+  int _version = 0;
+  int _savedVersion = 0;
+
+  /// Whether leaving would lose paint. Eraser strokes alone leave a white page.
+  bool get _hasUnsavedPaint =>
+      _version != _savedVersion && _strokes.any((stroke) => !stroke.isEraser);
+
   // Available palette colors
   static const List<Color> _paletteColors = [
     Colors.red,
@@ -51,16 +60,22 @@ class _ColoringPageState extends State<ColoringPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[100],
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopToolBar(),
-            Expanded(child: _buildCanvas()),
-            _buildBrushSizeSelector(),
-            _buildColorPalette(),
-          ],
+    return PopScope(
+      canPop: !_hasUnsavedPaint,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: Scaffold(
+        backgroundColor: Colors.grey[100],
+        body: SafeArea(
+          child: Column(
+            children: [
+              _buildTopToolBar(),
+              Expanded(child: _buildCanvas()),
+              _buildBrushSizeSelector(),
+              _buildColorPalette(),
+            ],
+          ),
         ),
       ),
     );
@@ -89,7 +104,7 @@ class _ColoringPageState extends State<ColoringPage> {
           _ToolButton(
             icon: Icons.arrow_back_rounded,
             tooltip: 'back'.tr(),
-            onTap: () => Navigator.pop(context),
+            onTap: () => Navigator.maybePop(context),
           ),
           const SizedBox(width: 4),
           // Title
@@ -342,6 +357,7 @@ class _ColoringPageState extends State<ColoringPage> {
         isEraser: _isEraser,
       ));
       _currentPoints = [];
+      _version++;
     });
   }
 
@@ -353,6 +369,7 @@ class _ColoringPageState extends State<ColoringPage> {
     if (_strokes.isNotEmpty) {
       setState(() {
         _strokes.removeLast();
+        _version++;
       });
     }
   }
@@ -379,6 +396,7 @@ class _ColoringPageState extends State<ColoringPage> {
               Navigator.pop(ctx);
               setState(() {
                 _strokes.clear();
+                _version++;
               });
             },
             child: Text(
@@ -391,7 +409,14 @@ class _ColoringPageState extends State<ColoringPage> {
     );
   }
 
+  Future<void> _confirmLeave() async {
+    final leave = await LeavePaintingDialog.show(context);
+    if (leave && mounted) Navigator.pop(context);
+  }
+
   Future<void> _savePainting() async {
+    // Strokes painted while the file is written are not in the picture.
+    final version = _version;
     try {
       final boundary = _canvasKey.currentContext?.findRenderObject()
           as RenderRepaintBoundary?;
@@ -411,6 +436,7 @@ class _ColoringPageState extends State<ColoringPage> {
       if (!mounted) return;
 
       if (path != null) {
+        setState(() => _savedVersion = version);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('painting_saved'.tr()),
@@ -460,6 +486,10 @@ class _DrawingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // The strokes get a layer of their own, so that the eraser clears the
+    // paint and not the page below it.
+    canvas.saveLayer(Offset.zero & size, Paint());
+
     // Draw completed strokes
     for (final stroke in strokes) {
       _drawStroke(canvas, stroke.points, stroke.color, stroke.strokeWidth,
@@ -470,6 +500,8 @@ class _DrawingPainter extends CustomPainter {
     if (currentPoints.isNotEmpty) {
       _drawStroke(canvas, currentPoints, currentColor, currentWidth, isEraser);
     }
+
+    canvas.restore();
   }
 
   void _drawStroke(Canvas canvas, List<Offset> points, Color color,

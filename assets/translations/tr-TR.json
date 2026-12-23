@@ -1,7 +1,7 @@
 {
     "app_name": "Hayvan Sesleri",
     "parent_alert_title": "Ebeveynlere Önemli Bilgi",
-    "parent_alert_content": "Sevgili Ebeveynler,\n\nBu uygulama küçük çocuklar için tasarlanmıştır. Lütfen çocuğunuzun kullanımını gözetim altında tutunuz.\n\nUygulama:\n- Çocuk dostu reklamlar içerebilir\n- Ses ve görüntüler barındırır\n- İnternet olmadan çalışır; internet yalnızca reklamları yüklemek için kullanılır\n\nKısa bir günlük hatırlatma alışkanlık kazandırır; saatini Ayarlar'dan değiştirebilirsiniz.\n\nGüvenli ve eğlenceli kullanımlar dileriz!",
+    "parent_alert_content": "Sevgili Ebeveynler,\n\nBu uygulama küçük çocuklar için tasarlanmıştır. Lütfen çocuğunuzun kullanımını gözetim altında tutunuz.\n\nUygulama:\n- Çocuk dostu reklamlar içerebilir\n- Ses ve görüntüler barındırır\n- İnternet olmadan çalışır; internet reklam yüklemek, isteğe bağlı satın alma yapmak, kullanım istatistiği ve çökme raporu göndermek için kullanılır\n\nKısa bir günlük hatırlatma alışkanlık kazandırır; saatini Ayarlar'dan değiştirebilirsiniz.\n\nGüvenli ve eğlenceli kullanımlar dileriz!",
     "parent_alert_button": "Anladım",
     "reminder_offer_accept": "Günlük hatırlatmayı aç",
     "reminder_offer_decline": "Şimdi değil",
@@ -111,6 +111,8 @@
     "app_info": "Uygulama Bilgileri",
     "version": "Versiyon",
     "developer": "Geliştirici",
+    "privacy_policy": "Gizlilik Politikası",
+    "link_open_failed": "Sayfa açılamadı. Adres: {url}",
     "quiz": "Yarışma",
     "quiz_result": {
         "completed": "Yarışma Tamamlandı!",
@@ -734,6 +736,9 @@
     "painting_save_error": "Resim kaydedilemedi",
     "clear_canvas_title": "Tuvali Temizle",
     "clear_canvas_message": "Çiziminizi silmek istediğinizden emin misiniz?",
+    "leave_painting_title": "Resim kaydedilmedi!",
+    "keep_painting": "Boyamaya devam",
+    "leave_painting": "Kaydetmeden çık",
     "back": "Geri",
     "painting": "Resim",
     "delete": "Sil",
@@ -778,6 +783,10 @@
     "rate_app": "Uygulamayı Değerlendir",
     "share_app": "Arkadaşlarınızla Paylaşın",
     "share_text": "Çocuğum bu uygulamayla hayvan seslerini öğrenmeye bayılıyor. Siz de deneyin: {url}",
+    "more_apps_title": "Diğer Oyunlarımız",
+    "animal_match_name": "Hayvan Eşleştir",
+    "animal_match_desc": "Aynı 3D hayvanlarla hafıza oyunu",
+    "more_apps_note": "Bu uygulama gibi DevOrk yapımı. Google Play'de açılır.",
     "dashboard_reset_confirm_title": "İstatistikleri Sıfırla",
     "dashboard_reset_confirm_message": "Tüm kullanım istatistikleri silinecek. Emin misiniz?",
 

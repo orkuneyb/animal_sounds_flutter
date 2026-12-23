@@ -65,6 +65,9 @@ class AnalyticsService {
 
   void shareTapped() => logEvent('share_tapped');
 
+  /// The store page of another app of ours was opened, e.g. animal_match.
+  void moreAppsTapped(String app) => logEvent('more_apps_tapped', {'app': app});
+
   // --- Remove ads (one-time purchase) ---
 
   /// [source] is one of: profile, profile_card, home_banner, settings.

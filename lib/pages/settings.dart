@@ -1,10 +1,12 @@
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
+import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -161,6 +163,16 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
     );
   }
+
+  /// Parent-gated, because the page opens outside the app.
+  Future<void> _openPrivacyPolicy() async {
+    final passed = await ParentGateWidget.showAsDialog(context);
+    if (!passed) return;
+    const url = ExternalLinks.privacyPolicyUrl;
+    if (await ExternalLinks.open(url) || !mounted) return;
+    showLinkFailedMessage(context, url);
+  }
+
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
@@ -555,6 +567,19 @@ class _SettingsPageState extends State<SettingsPage> {
                     value: 'DevOrk',
                     icon: Icons.code_rounded,
                   ),
+                  Divider(
+                    height: 1,
+                    indent: 16,
+                    endIndent: 16,
+                    color: AppColors.outlineVariant.withValues(alpha: 0.4),
+                  ),
+                  InkWell(
+                    onTap: _openPrivacyPolicy,
+                    child: _InfoRow(
+                      title: 'privacy_policy'.tr(),
+                      icon: Icons.privacy_tip_outlined,
+                    ),
+                  ),
                 ],
               ),
 
@@ -628,12 +653,14 @@ class _SettingsCard extends StatelessWidget {
 
 class _InfoRow extends StatelessWidget {
   final String title;
-  final String value;
+
+  /// Null on a row that opens a page; it shows an arrow instead.
+  final String? value;
   final IconData icon;
 
   const _InfoRow({
     required this.title,
-    required this.value,
+    this.value,
     required this.icon,
   });
 
@@ -662,13 +689,20 @@ class _InfoRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            value,
-            style: AppTextStyles.bodyMedium.copyWith(
-              fontWeight: FontWeight.w700,
-              color: AppColors.onSurface,
+          if (value case final value?)
+            Text(
+              value,
+              style: AppTextStyles.bodyMedium.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.onSurface,
+              ),
+            )
+          else
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 16,
+              color: AppColors.outline.withValues(alpha: 0.5),
             ),
-          ),
         ],
       ),
     );

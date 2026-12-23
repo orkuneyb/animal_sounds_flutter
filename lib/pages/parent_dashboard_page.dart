@@ -9,6 +9,7 @@ import '../services/review_service.dart';
 import '../utils/colors/colors.dart';
 import '../utils/styles.dart';
 import '../widgets/animal_picture.dart';
+import '../widgets/more_apps_card.dart';
 
 /// A professional, data-focused dashboard for parents.
 ///
@@ -119,6 +120,12 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
                 _buildSectionTitle('dashboard_quick_actions'.tr()),
                 const SizedBox(height: 8),
                 _QuickActionsCard(stats: stats),
+                const SizedBox(height: 24),
+
+                // ---- Our Other Games ----
+                _buildSectionTitle('more_apps_title'.tr()),
+                const SizedBox(height: 8),
+                const MoreAppsCard(),
                 const SizedBox(height: 32),
               ],
             ),

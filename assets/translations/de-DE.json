@@ -1,7 +1,7 @@
 {
     "app_name": "Tiergeräusche",
     "parent_alert_title": "Wichtige Informationen für Eltern",
-    "parent_alert_content": "Liebe Eltern,\n\nDiese App ist für kleine Kinder gedacht. Bitte beaufsichtigen Sie die Nutzung durch Ihr Kind.\n\nDie App:\n- Kann kindgerechte Werbung enthalten\n- Enthält Geräusche und Bilder\n- Funktioniert offline; das Internet wird nur zum Laden von Werbung genutzt\n\nEine kurze tägliche Erinnerung hilft beim Aufbau der Gewohnheit; die Uhrzeit können Sie in den Einstellungen ändern.\n\nWir wünschen Ihnen viel Spaß und eine sichere Nutzung!",
+    "parent_alert_content": "Liebe Eltern,\n\nDiese App ist für kleine Kinder gedacht. Bitte beaufsichtigen Sie die Nutzung durch Ihr Kind.\n\nDie App:\n- Kann kindgerechte Werbung enthalten\n- Enthält Geräusche und Bilder\n- Funktioniert offline; das Internet wird genutzt, um Werbung zu laden, den optionalen Kauf abzuwickeln sowie Nutzungsstatistiken und Absturzberichte zu senden\n\nEine kurze tägliche Erinnerung hilft beim Aufbau der Gewohnheit; die Uhrzeit können Sie in den Einstellungen ändern.\n\nWir wünschen Ihnen viel Spaß und eine sichere Nutzung!",
     "parent_alert_button": "Ich verstehe",
     "reminder_offer_accept": "Tägliche Erinnerung einschalten",
     "reminder_offer_decline": "Jetzt nicht",
@@ -111,6 +111,8 @@
     "app_info": "App-Informationen",
     "version": "Version",
     "developer": "Entwickler",
+    "privacy_policy": "Datenschutzerklärung",
+    "link_open_failed": "Die Seite konnte nicht geöffnet werden. Adresse: {url}",
     "quiz": "Quiz",
     "quiz_result": {
         "completed": "Quiz beendet!",
@@ -733,6 +735,9 @@
     "painting_save_error": "Bild konnte nicht gespeichert werden",
     "clear_canvas_title": "Leinwand löschen",
     "clear_canvas_message": "Möchtest du deine Zeichnung wirklich löschen?",
+    "leave_painting_title": "Das Bild ist nicht gespeichert!",
+    "keep_painting": "Weitermalen",
+    "leave_painting": "Ohne Speichern verlassen",
     "back": "Zurück",
     "painting": "Gemälde",
     "delete": "Löschen",
@@ -777,6 +782,10 @@
     "rate_app": "App bewerten",
     "share_app": "Mit Freunden teilen",
     "share_text": "Mein Kind lernt mit dieser App begeistert Tiergeräusche. Probier sie aus: {url}",
+    "more_apps_title": "Unsere anderen Spiele",
+    "animal_match_name": "Tier-Paare",
+    "animal_match_desc": "Ein Gedächtnisspiel mit denselben 3D-Tieren",
+    "more_apps_note": "Von DevOrk, wie diese App. Öffnet Google Play.",
     "dashboard_reset_confirm_title": "Statistiken zurücksetzen",
     "dashboard_reset_confirm_message": "Alle Nutzungsstatistiken werden gelöscht. Bist du sicher?",
 
