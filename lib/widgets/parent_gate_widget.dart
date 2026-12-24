@@ -151,7 +151,9 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
           child: child,
         );
       },
-      child: Padding(
+      // Where it does not fit, the buttons are what is seen first.
+      child: SingleChildScrollView(
+        reverse: true,
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -192,13 +194,16 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                       : AppColors.outlineVariant,
                 ),
               ),
-              child: Text(
-                questionText,
-                style: AppTextStyles.headingLarge.copyWith(
-                  color: AppColors.onSurface,
-                  letterSpacing: 2,
+              // A question in two lines is hard to read.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  questionText,
+                  style: AppTextStyles.headingLarge.copyWith(
+                    color: AppColors.onSurface,
+                    letterSpacing: 2,
+                  ),
                 ),
-                textAlign: TextAlign.center,
               ),
             ),
             if (_wrongAnswer) ...[
@@ -208,18 +213,22 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                 style: AppTextStyles.bodySmall.copyWith(
                   color: AppColors.error,
                 ),
+                textAlign: TextAlign.center,
               ),
             ],
             const SizedBox(height: 20),
 
             // Answer buttons — 2x2 grid
-            GridView.count(
-              crossAxisCount: 2,
+            GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 2.5,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                // As high as a finger needs.
+                mainAxisExtent: 48,
+              ),
               children: _options.map((option) {
                 return OutlinedButton(
                   onPressed: () => _onOptionSelected(option),
@@ -230,9 +239,12 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: Text(
-                    '$option',
-                    style: AppTextStyles.headingSmall,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$option',
+                      style: AppTextStyles.headingSmall,
+                    ),
                   ),
                 );
               }).toList(),
