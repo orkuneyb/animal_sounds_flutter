@@ -4,7 +4,7 @@ import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
-import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -89,23 +89,23 @@ class _QuizStartPageState extends State<QuizStartPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFE8F5E9),
-                    Color(0xFFFFF8E1),
-                    Color(0xFFE3F2FD),
-                  ],
-                  stops: [0.0, 0.5, 1.0],
-                ),
-              ),
-              child: SafeArea(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFFE8F5E9),
+              Color(0xFFFFF8E1),
+              Color(0xFFE3F2FD),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
                 child: _FillOrScroll(
                   padding: const EdgeInsets.symmetric(horizontal: 28.0),
                   child: Column(
@@ -304,10 +304,10 @@ class _QuizStartPageState extends State<QuizStartPage>
                   ),
                 ),
               ),
-            ),
+              const PageBanner(),
+            ],
           ),
-          const BannerAdWidget(),
-        ],
+        ),
       ),
     );
   }

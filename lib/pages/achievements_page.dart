@@ -69,7 +69,8 @@ class _AchievementsPageState extends State<AchievementsPage> {
               // Achievement grid
               Expanded(
                 child: GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                  padding: EdgeInsets.fromLTRB(
+                      20, 4, 20, 24 + MediaQuery.paddingOf(context).bottom),
                   physics: const BouncingScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,

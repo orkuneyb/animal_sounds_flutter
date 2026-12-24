@@ -112,11 +112,14 @@ class _AppBundle extends CachingAssetBundle {
 /// [saved] replaces the progress of [usedApp], [credits] the credits file.
 /// [adsRemoved] is null as long as that is not known; [store] sells the removal.
 /// [clock] tells the cards that come now and then what time it is.
+/// [systemBar] is what the navigation bar of the system covers at the bottom.
 Future<void> pumpPage(
   WidgetTester tester,
   Widget page, {
   required String language,
   required double width,
+  double height = 720,
+  double systemBar = 0,
   double textScale = 1.0,
   double devicePixelRatio = 2.0,
   bool? adsRemoved = true,
@@ -126,7 +129,9 @@ Future<void> pumpPage(
   DateTime Function() clock = DateTime.now,
 }) async {
   tester.view.devicePixelRatio = devicePixelRatio;
-  tester.view.physicalSize = Size(width, 720) * devicePixelRatio;
+  tester.view.physicalSize = Size(width, height) * devicePixelRatio;
+  tester.view.padding = tester.view.viewPadding =
+      FakeViewPadding(bottom: systemBar * devicePixelRatio);
   addTearDown(tester.view.reset);
 
   SharedPreferences.setMockInitialValues(
