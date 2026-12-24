@@ -95,7 +95,6 @@ void _stubPlugins() {
     'dexterous.com/flutter/local_notifications',
     'plugins.flutter.io/path_provider',
     'dev.fluttercommunity.plus/package_info',
-    'dev.britannio.in_app_review',
     'com.devork.animalsounds/recorder',
     'plugins.flutter.io/firebase_analytics',
     'plugins.flutter.io/firebase_core',
