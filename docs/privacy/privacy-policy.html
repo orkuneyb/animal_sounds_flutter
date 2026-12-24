@@ -43,7 +43,7 @@
         <li><strong>Device Information:</strong> The type of device, the version of the operating system, the language, the version of the App, and how the App was installed.</li>
         <li><strong>Identifiers:</strong> Random numbers that stand for one installation of the App. AdMob also uses the Android app set ID, which apps of the same developer on one device can share. Google states that AdMob may, where applicable, collect other identifiers related to accounts signed in on the device. The random numbers do not contain your child's name, but the information is not fully anonymous: the same installation can be recognised again.</li>
         <li><strong>Internet Address and Approximate Location:</strong> The internet (IP) address of the device. Google uses it to estimate a general location, such as the country or the city.</li>
-        <li><strong>Usage Information:</strong> When and for how long the App is used, which animal sounds are played, quiz and game scores, the daily animal streak, the answers to the reminder and notification questions, which ads are seen and tapped, and which buttons are used in the parents' area.</li>
+        <li><strong>Usage Information:</strong> When and for how long the App is used, which animal sounds are played, quiz and game scores, the daily animal streak, the answers to the reminder and notification questions, which ads are seen and tapped, which buttons are used in the parents' area, how often the invitation to rate the App was shown, whether the card for our other app was shown, and which button was tapped on them.</li>
         <li><strong>Purchase Information:</strong> If you open or use the "Remove ads" purchase, the steps of the purchase, the product and its price.</li>
         <li><strong>Crash Reports:</strong> If something goes wrong in the App, a technical report about the error, the device, the state of the App, and the actions just before the error.</li>
         <li><strong>Diagnostics:</strong> Google states that AdMob also collects information about how the App and the ad software in it perform, such as crash logs, how long the App takes to start, how often it stops responding, and how much energy it uses.</li>
@@ -65,7 +65,8 @@
         <li>Google Analytics is set up in the App not to collect the advertising ID, and not to use its data to personalise ads.</li>
     </ul>
     <p>Other information from section 2, such as the IP address and the app set ID, is still used to show and measure ads. An ad can open a website or a store page outside the App, where other privacy policies apply.</p>
-    <p>From version 1.7.1 on, the parents' dashboard also shows a card for Animal Match, another app by DevOrk. The card opens the Google Play page of that app and tells Google Play that the visit came from this App.</p>
+    <p>Versions after 1.7.0 also show a card for Animal Match, another app by DevOrk, in the parents' dashboard. From version 1.7.2 on, a card for Animal Match can also appear on the Explore tab now and then. The card on the Explore tab is marked as an ad, can be closed, and does not appear after the "Remove ads" purchase.</p>
+    <p>Both cards are part of the App and are not loaded from the internet. They open the Google Play page of Animal Match and tell Google Play that the visit came from this App.</p>
 
     <h2>5. Remove-Ads Purchase</h2>
     <p>A parent can buy "Remove ads" once. The purchase can be started only after a simple maths question for parents. Google Play handles the payment. The App learns from Google Play that the product was bought, but it does not receive your card or bank details. We can see the order in our Google Play developer account, for example the order number, the product and the price.</p>
@@ -79,12 +80,15 @@
         <li><a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a></li>
     </ul>
     <p>The parents' dashboard has a button to recommend the App. It opens the share menu of the device with a short text and a link to the App. You choose whether to send it and to whom.</p>
+    <p>From version 1.7.2 on, the App now and then invites parents to rate it on Google Play. The invitation appears above the list of animals or in the parents' dashboard. It opens the Google Play page of the App and tells Google Play that the visit came from this App. The App does not learn whether you left a rating or a review.</p>
+    <p>Versions up to 1.7.1 could show Google Play's own rating window instead, only in the parents' dashboard. What you enter in that window goes to Google; the App does not see it.</p>
 
     <h2>7. Information That Stays on the Device</h2>
     <ul>
         <li><strong>Voice Recordings:</strong> Your child can record their own voice and compare it with an animal sound. The App records only after the record button is tapped and the microphone permission is given. The recording is a temporary file on the device. The App does not send it to us or to anyone else. It is deleted when the recording is deleted or made again, or when the recorder is closed. If the App is stopped before that, the file can stay in the temporary folder of the App until the cache is cleared or the App is uninstalled.</li>
         <li><strong>Paintings:</strong> Saved finger paintings are stored on the device. The App does not send them to us or to anyone else.</li>
         <li><strong>Progress and Settings:</strong> Favourites, recent searches, scores, achievements, the statistics in the parents' dashboard and the settings are stored on the device. Parts of the usage, as listed in section 2, are also sent to Google Analytics.</li>
+        <li><strong>Invitation and Card:</strong> From version 1.7.2 on, the App remembers when to show the invitation to rate it and the card on the Explore tab, so that they do not come too often. For this it stores on how many days it was opened (it counts up to three) and the last day it counted, how often and when the invitation was shown, when the card was shown and closed, and whether their Google Play pages were opened. Resetting the statistics in the parents' dashboard does not delete this record; clearing the App's data does. Parts of it, as listed in section 2, are also sent to Google Analytics.</li>
         <li><strong>Reminders:</strong> The daily reminders are created on the device itself.</li>
     </ul>
     <p>If the Android backup is turned on, Android may save the data of the App, including saved paintings, to the Google account used on the device. Temporary voice recordings are not part of this backup. You can turn the backup off in the Android settings.</p>
@@ -102,7 +106,7 @@
     <p>Google states that the information collected by Google Analytics, Firebase Crashlytics and Google AdMob is encrypted while it is sent. However, it's important to remember that no internet communication or electronic storage method is 100% secure.</p>
 
     <h2>10. Children and the Rights of Parents</h2>
-    <p>The App is intended for children under 13. We ask parents to supervise how their child uses it. A purchase can be started, and the parents' dashboard opened, only after a simple maths question. The question keeps small children out; it does not check anyone's age.</p>
+    <p>The App is intended for children under 13. We ask parents to supervise how their child uses it. A purchase can be started, and the parents' dashboard opened, only after a simple maths question. The Google Play pages behind our own cards and the invitation (sections 4 and 6) also open only after this question. The question keeps small children out; it does not check anyone's age.</p>
     <p>As a parent you can:</p>
     <ul>
         <li>ask us what information is collected about your child's use of the App, ask us to delete it, or tell us that you do not want any more of it to be collected. Because the App has no accounts and does not know names, we may not be able to tell which information comes from your child's device;</li>
