@@ -13,12 +13,10 @@ import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-// The codec of the ads channel is not exported.
-// ignore: implementation_imports
-import 'package:google_mobile_ads/src/ad_instance_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_fake_ads.dart';
+import 'rating_invite_ads.dart';
 
 /// What leads to the invitation, and what keeps it away, in the real app.
 void main() {
@@ -98,15 +96,6 @@ void main() {
       sdk.remove();
     });
 
-    /// The native side reports that the ad now fills the screen.
-    Future<void> covers(int id) => messenger.handlePlatformMessage(
-          'plugins.flutter.io/google_mobile_ads',
-          StandardMethodCodec(AdMessageCodec()).encodeMethodCall(MethodCall(
-              'onAdEvent',
-              {'adId': id, 'eventName': 'onAdShowedFullScreenContent'})),
-          (_) {},
-        );
-
     test('between two pages', () async {
       final ads = AdService();
       await ads.createInterstitialAd();
@@ -114,7 +103,7 @@ void main() {
       await sdk.loaded(id);
       expect(ads.fullScreenAdShown, isFalse);
       ads.showInterstitialAd();
-      await covers(id);
+      await sdk.covers(id);
       expect(ads.fullScreenAdShown, isTrue);
     });
 
@@ -124,7 +113,7 @@ void main() {
       final id = sdk.rewarded.single;
       await sdk.loaded(id);
       ads.showRewardedAd(onReward: (_) {});
-      await covers(id);
+      await sdk.covers(id);
       expect(ads.fullScreenAdShown, isTrue);
     });
 

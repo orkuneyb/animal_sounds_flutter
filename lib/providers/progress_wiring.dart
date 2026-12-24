@@ -45,6 +45,7 @@ void wireProgress({
     ratingInvite?.finishedSomething();
   };
   coloring?.onPaintingSaved = () => ratingInvite?.finishedSomething();
+  usageStats?.onSoundListened = () => ratingInvite?.heardSound();
 
   // A listener, not onFavoritesChanged: the saved list loads after start-up
   // and clearing it are not toggles, but both change the count.

@@ -127,6 +127,61 @@ void main() {
     });
   });
 
+  group('heard sounds', () {
+    /// Hears [count] sounds and goes back to the animals. True if invited.
+    bool hearAndReturn(int count, {bool listAtTop = true}) {
+      for (var i = 0; i < count; i++) {
+        invite.heardSound();
+      }
+      invite.pageAppears(home, listAtTop: listAtTop);
+      return invite.isOpenAt(home);
+    }
+
+    test('four bring no invitation, the fifth does', () async {
+      await openOnDays(3);
+      expect(hearAndReturn(4), isFalse);
+      expect(hearAndReturn(1), isTrue);
+    });
+
+    test('not on the second day', () async {
+      await openOnDays(2);
+      expect(hearAndReturn(20), isFalse);
+    });
+
+    test('of the launch before do not count', () async {
+      await openOnDays(3);
+      expect(hearAndReturn(4), isFalse);
+      await launch();
+      expect(hearAndReturn(4), isFalse);
+    });
+
+    test('wait until the list is at the top, and nothing is used up',
+        () async {
+      await openOnDays(3);
+      final before = await saved();
+      expect(hearAndReturn(5, listAtTop: false), isFalse);
+      expect(hearAndReturn(3, listAtTop: false), isFalse);
+      expect(await saved(), before);
+      expect(events, isEmpty);
+
+      expect(hearAndReturn(0), isTrue);
+      expect((await saved())['timesShown'], 1);
+    });
+
+    test('bring none in a launch with a full-screen ad', () async {
+      await openOnDays(3);
+      AdService().fullScreenAdShown = true;
+      expect(hearAndReturn(15), isFalse);
+      expect((await saved())['timesShown'], 0);
+    });
+
+    test('a finished game does not wait for the top of the list', () async {
+      await openOnDays(3);
+      invite.finishedSomething();
+      expect(hearAndReturn(0, listAtTop: false), isTrue);
+    });
+  });
+
   group('waiting time', () {
     test('14, 30, 60, then always 90 days after "Later"', () async {
       await openOnDays(3);

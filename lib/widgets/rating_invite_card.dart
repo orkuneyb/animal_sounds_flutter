@@ -15,7 +15,11 @@ import 'package:provider/provider.dart';
 /// row of stars looks as if the rating were given right here, and no animals,
 /// because it is not meant for the child.
 class RatingInviteCard extends StatefulWidget {
-  const RatingInviteCard({super.key});
+  const RatingInviteCard({super.key, this.behindGate = false});
+
+  /// Whether the parent gate was passed on the way to the page of this card.
+  /// "Rate" then does not ask it a second time.
+  final bool behindGate;
 
   @override
   State<RatingInviteCard> createState() => _RatingInviteCardState();
@@ -23,14 +27,14 @@ class RatingInviteCard extends StatefulWidget {
 
 class _RatingInviteCardState extends State<RatingInviteCard> {
   /// True from the tap on "Rate" until the store page is open or the parent
-  /// gate was left.
+  /// gate, if it is asked, was left.
   bool _busy = false;
 
   Future<void> _rate() async {
     if (_busy) return;
     _busy = true;
     final invite = context.read<RatingInviteProvider>();
-    if (!await ParentGateWidget.showAsDialog(context)) {
+    if (!widget.behindGate && !await ParentGateWidget.showAsDialog(context)) {
       _busy = false;
       return;
     }

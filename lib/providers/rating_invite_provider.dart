@@ -138,14 +138,19 @@ enum RatingInvitePlace { animalsTab, parentDashboard }
 
 /// Decides when parents are invited to rate the app on Google Play.
 ///
-/// The invitation comes after something was finished, at most once per launch
-/// and never in a launch that showed a full-screen ad. The app cannot know
-/// whether a rating was given; an opened store page counts as one.
+/// The invitation comes after something was finished or some sounds were heard,
+/// at most once per launch and never in a launch that showed a full-screen ad.
+/// The app cannot know whether a rating was given; an opened store page counts
+/// as one.
 class RatingInviteProvider extends ChangeNotifier {
   RatingInviteProvider({DateTime Function() clock = DateTime.now})
       : _now = clock {
     _load();
   }
+
+  /// How many sounds of one launch are a good moment. Listening is what most
+  /// children do here, and many of them never finish a game.
+  static const int soundsNeeded = 5;
 
   static const String _key = 'rating_invite';
 
@@ -163,6 +168,7 @@ class RatingInviteProvider extends ChangeNotifier {
   RatingInviteRecord _record = const RatingInviteRecord();
 
   bool _somethingFinished = false;
+  int _soundsHeard = 0;
   bool _shownThisLaunch = false;
   RatingInvitePlace? _openPlace;
 
@@ -198,15 +204,22 @@ class RatingInviteProvider extends ChangeNotifier {
   /// the animals tab when the child comes back to it.
   void finishedSomething() => _somethingFinished = true;
 
+  /// An animal was heard; the same one may be heard again.
+  void heardSound() => _soundsHeard++;
+
   /// Decides whether the invitation stands on [place], which is about to be
   /// seen. The date is saved here, before the first frame that shows it.
   ///
+  /// Heard sounds bring it only if [listAtTop]: a child who scrolled goes on
+  /// from there and would not see it. They still count at the next return.
+  ///
   /// Does not notify, because pages call it while they are being built.
-  void pageAppears(RatingInvitePlace place) {
+  void pageAppears(RatingInvitePlace place, {bool listAtTop = true}) {
     // The dashboard opens only after the parent gate was passed, which is a
     // good moment by itself.
-    final goodMoment =
-        _somethingFinished || place == RatingInvitePlace.parentDashboard;
+    final goodMoment = _somethingFinished ||
+        (_soundsHeard >= soundsNeeded && listAtTop) ||
+        place == RatingInvitePlace.parentDashboard;
     if (place == RatingInvitePlace.animalsTab) _somethingFinished = false;
 
     // Only the Play Store has a page for this app.

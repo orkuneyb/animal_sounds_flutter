@@ -65,7 +65,7 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (inviteOpen) ...[
-                  const RatingInviteCard(),
+                  const RatingInviteCard(behindGate: true),
                   const SizedBox(height: 24),
                 ],
 

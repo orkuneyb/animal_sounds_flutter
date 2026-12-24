@@ -320,14 +320,17 @@ void main() {
       expect((await savedRecord())['timesShown'], 1);
     });
 
-    testWidgets('"Rate" asks the parent gate here, too', (tester) async {
+    testWidgets('"Rate" does not ask the parent gate a second time',
+        (tester) async {
       await openDashboard(tester);
       await tester.tap(find.text('rating_invite_rate'.tr()));
       await tester.pumpAndSettle();
-      expect(opened, isEmpty);
-      await passParentGate(tester);
-      expect(opened, hasLength(1));
+      expect(find.byType(ParentGateWidget), findsNothing);
+      expect(Uri.parse(opened.single).queryParameters['id'],
+          'com.devork.animalsounds');
       expect(card, findsNothing);
+      expect(actions(), ['rate']);
+      expect((await savedRecord())['closed'], isTrue);
     });
 
     testWidgets('the row opens the store and ends the invitation',
