@@ -418,6 +418,26 @@ void main() {
         await tester.pump(const Duration(seconds: 4));
       });
 
+      testWidgets('Vehicle Sounds will fit in $language', (tester) async {
+        for (final scale in [1.0, 1.5]) {
+          await pumpPage(
+            tester,
+            const Scaffold(
+              body: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: PromoCard(app: PromotedApp.vehicleSounds),
+              ),
+            ),
+            language: language,
+            width: 320,
+            textScale: scale,
+          );
+          expect(tester.takeException(), isNull, reason: '${scale}x');
+          expect(find.text('vehicle_sounds_name'.tr()), findsOneWidget);
+          expect(find.text('vehicle_sounds_desc'.tr()), findsOneWidget);
+        }
+      });
+
       test('its texts say whose app it is, and that it is an ad: $language',
           () {
         final texts = jsonDecode(
