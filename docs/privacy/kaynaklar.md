@@ -36,6 +36,7 @@ Bu metin hukuki danışmanlık yerine geçmez.
 | Davet ve kart kaydı cihazda | `rating_invite_provider.dart` (`rating_invite` anahtarı), `promo_record.dart` (`promo_card` anahtarı) | |
 | İstatistik sıfırlama bu kaydı silmez | `usage_stats_provider.dart`, `resetAll` | |
 | Uygulama puan verilip verilmediğini bilmez | Yalnızca mağaza sayfasını açar, yanıt almaz | |
+| 1.7.1'e kadar Google Play'in puan penceresi, yalnızca ebeveyn panelinde | 1.7.0 ve 1.7.1'de `review_service.dart`: panel açılınca (en az 5 açılıştan sonra, 90 günde en çok bir kez) veya "Rate the App" satırına dokununca. Yazılan uygulamaya dönmez | [In-app review](https://developer.android.com/guide/playcore/in-app-review) |
 | Mağaza sayfaları ebeveyn sorusundan sonra açılır | `promo_card.dart`, `rating_invite_card.dart`; ebeveyn paneli zaten sorunun arkasında | |
 | Satın alma bilgisi (ürün, fiyat) | `lib/providers/purchase_provider.dart` | Analytics veri bildirimi, "In-app purchases" |
 | Çökme raporları | `lib/main.dart`, `_initFirebase` | Firebase veri bildirimi, "Crashlytics" |
