@@ -32,7 +32,8 @@ void main() {
     service.notificationPermission(true);
     service.rewardedAdWatched('quiz_hint');
     service.parentDashboardOpened();
-    service.reviewPrompted(automatic: false);
+    service.ratingInviteShown(2);
+    service.ratingInviteAction('later');
     service.shareTapped();
     service.moreAppsTapped('animal_match');
     service.removeAdsOfferShown('profile');
@@ -53,7 +54,8 @@ void main() {
       'notification_permission',
       'rewarded_ad_watched',
       'parent_dashboard_opened',
-      'review_prompted',
+      'rating_invite_shown',
+      'rating_invite_action',
       'share_tapped',
       'more_apps_tapped',
       'remove_ads_offer_shown',
@@ -65,7 +67,8 @@ void main() {
     ]);
     expect(captured[1].$2, {'streak': 3});
     expect(captured[7].$2, {'granted': 1});
-    expect(captured[10].$2, {'automatic': 0});
+    expect(captured[10].$2, {'count': 2});
+    expect(captured[11].$2, {'action': 'later'});
   });
 
   test('a throwing backend does not propagate', () async {

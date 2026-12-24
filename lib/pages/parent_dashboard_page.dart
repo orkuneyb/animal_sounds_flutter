@@ -2,14 +2,18 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../providers/rating_invite_provider.dart';
 import '../providers/usage_stats_provider.dart';
 import '../repositories/animal_repository.dart';
 import '../services/analytics_service.dart';
-import '../services/review_service.dart';
+import '../services/external_links.dart';
+import '../services/share_service.dart';
 import '../utils/colors/colors.dart';
 import '../utils/styles.dart';
 import '../widgets/animal_picture.dart';
+import '../widgets/link_failed_message.dart';
 import '../widgets/more_apps_card.dart';
+import '../widgets/rating_invite_card.dart';
 
 /// A professional, data-focused dashboard for parents.
 ///
@@ -26,17 +30,19 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
   @override
   void initState() {
     super.initState();
+    context
+        .read<RatingInviteProvider>()
+        .pageAppears(RatingInvitePlace.parentDashboard);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       AnalyticsService().parentDashboardOpened();
-      ReviewService().maybeAutoPrompt(
-        context.read<UsageStatsProvider>().appOpens,
-      );
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final inviteOpen = context.select((RatingInviteProvider invite) =>
+        invite.isOpenAt(RatingInvitePlace.parentDashboard));
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       appBar: AppBar(
@@ -58,6 +64,11 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (inviteOpen) ...[
+                  const RatingInviteCard(),
+                  const SizedBox(height: 24),
+                ],
+
                 // ---- Overview Cards ----
                 _buildSectionTitle('dashboard_overview'.tr()),
                 const SizedBox(height: 8),
@@ -590,7 +601,7 @@ class _QuickActionsCard extends StatelessWidget {
             ),
           ),
           trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-          onTap: () => ReviewService().requestReview(automatic: false),
+          onTap: () => _openStorePage(context),
         ),
         const Divider(height: 1),
         ListTile(
@@ -603,7 +614,7 @@ class _QuickActionsCard extends StatelessWidget {
             ),
           ),
           trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-          onTap: () => ReviewService().share(),
+          onTap: () => ShareService().share(),
         ),
         const Divider(height: 1),
         ListTile(
@@ -633,6 +644,21 @@ class _QuickActionsCard extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// The parent gate was passed on the way to this page.
+  Future<void> _openStorePage(BuildContext context) async {
+    final invite = context.read<RatingInviteProvider>();
+    final opened = await ExternalLinks.openStorePage(
+      ExternalLinks.appPackage,
+      campaign: 'parent_dashboard',
+    );
+    if (opened) {
+      invite.closeForGood();
+    } else if (context.mounted) {
+      showLinkFailedMessage(
+          context, ExternalLinks.storePageUrl(ExternalLinks.appPackage));
+    }
   }
 
   Future<void> _confirmReset(BuildContext context) async {

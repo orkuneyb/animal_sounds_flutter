@@ -1,14 +1,17 @@
 import 'achievement_provider.dart';
 import 'challenge_provider.dart';
+import 'coloring_provider.dart';
 import 'discovery_provider.dart';
 import 'favorites_provider.dart';
 import 'game_provider.dart';
 import 'quiz_provider.dart';
+import 'rating_invite_provider.dart';
 import 'usage_stats_provider.dart';
 
 /// Connects what the child does (favourites, discoveries, quizzes, games) to
-/// collection badges and weekly challenges, and to the parent dashboard when
-/// [usageStats] is given. Called once at app start.
+/// collection badges and weekly challenges, to the parent dashboard when
+/// [usageStats] is given, and to the invitation to rate the app when
+/// [ratingInvite] is. Called once at app start.
 void wireProgress({
   required AchievementProvider achievements,
   required ChallengeProvider challenges,
@@ -16,7 +19,9 @@ void wireProgress({
   required DiscoveryProvider discovery,
   required QuizProvider quiz,
   required GameProvider game,
+  ColoringProvider? coloring,
   UsageStatsProvider? usageStats,
+  RatingInviteProvider? ratingInvite,
 }) {
   favorites.onFavoritesChanged = (count, added, animalId) {
     achievements.setProgress('first_favorite', count);
@@ -33,8 +38,13 @@ void wireProgress({
       total: score.totalQuestions,
       usedHint: score.usedHint,
     );
+    ratingInvite?.finishedSomething();
   };
-  game.onGameOver = (score) => challenges.recordEvent('game', score: score);
+  game.onGameOver = (score) {
+    challenges.recordEvent('game', score: score);
+    ratingInvite?.finishedSomething();
+  };
+  coloring?.onPaintingSaved = () => ratingInvite?.finishedSomething();
 
   // A listener, not onFavoritesChanged: the saved list loads after start-up
   // and clearing it are not toggles, but both change the count.
