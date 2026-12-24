@@ -6,23 +6,31 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 // ignore: implementation_imports
 import 'package:google_mobile_ads/src/ad_instance_manager.dart';
 
-/// Every banner a page asks for arrives at once.
-void installBanners() {
+/// Every banner a page asks for arrives at once or, with [hold], when the
+/// function returned is called.
+Future<void> Function() installBanners({bool hold = false}) {
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final ads = MethodChannel(
     'plugins.flutter.io/google_mobile_ads',
     StandardMethodCodec(AdMessageCodec()),
   );
+  final waiting = <Object?>[];
+  Future<void> deliver() async {
+    for (final id in [...waiting]) {
+      waiting.remove(id);
+      final loaded =
+          MethodCall('onAdEvent', {'adId': id, 'eventName': 'onAdLoaded'});
+      await messenger.handlePlatformMessage(
+          ads.name, ads.codec.encodeMethodCall(loaded), (_) {});
+    }
+  }
+
   messenger.setMockMethodCallHandler(ads, (call) async {
     if (call.method == 'MobileAds#initialize') return InitializationStatus({});
     if (call.method == 'loadBannerAd') {
-      final loaded = MethodCall('onAdEvent', {
-        'adId': (call.arguments as Map)['adId'],
-        'eventName': 'onAdLoaded',
-      });
-      Future.microtask(() => messenger.handlePlatformMessage(
-          ads.name, ads.codec.encodeMethodCall(loaded), (_) {}));
+      waiting.add((call.arguments as Map)['adId']);
+      if (!hold) Future.microtask(deliver);
     }
     return null;
   });
@@ -35,6 +43,7 @@ void installBanners() {
       _ => null,
     },
   );
+  return deliver;
 }
 
 /// Scrolls every vertical list under [root] to its very end.

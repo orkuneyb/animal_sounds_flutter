@@ -8,7 +8,7 @@ import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
-import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -167,7 +167,7 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
               ],
             ),
           ),
-          const SafeArea(top: false, child: BannerAdWidget()),
+          const SafeArea(top: false, child: PageBanner()),
         ],
       ),
     );

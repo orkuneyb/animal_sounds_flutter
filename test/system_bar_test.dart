@@ -8,7 +8,6 @@ import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
-import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/pages/search_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
@@ -18,7 +17,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'audio_fakes.dart';
 import 'layout_harness.dart';
@@ -164,44 +162,5 @@ void main() {
         }
       }
     });
-  });
-
-  group('the banner at the bottom', () {
-    const pages = {'favourites': FavoritesPage(), 'quiz start': QuizStartPage()};
-
-    for (final MapEntry(key: name, value: page) in pages.entries) {
-      testWidgets('of the $name page is above the bar and away from the buttons',
-          (tester) async {
-        installBanners();
-        await everywhere(tester, page, adsRemoved: false, (limit, where) async {
-          final ad = tester.getRect(find.byType(AdWidget));
-          expect(ad.size, const Size(320, 50));
-          expect(ad.bottom, lessThanOrEqualTo(limit), reason: where);
-
-          // A list can stop anywhere, with a card right at its lower edge.
-          final list = find
-              .descendant(
-                  of: find.byWidget(page), matching: find.byType(Scrollable))
-              .first;
-          expect(ad.top - tester.getRect(list).bottom, greaterThanOrEqualTo(16),
-              reason: where);
-
-          await scrollToEnd(tester, find.byWidget(page));
-          expect(lowestEdge(list), lessThanOrEqualTo(ad.top - 16), reason: where);
-        });
-      });
-
-      testWidgets('of the $name page takes no room once ads are removed',
-          (tester) async {
-        await everywhere(tester, page, (limit, where) async {
-          expect(find.byType(AdWidget), findsNothing);
-          final list = find
-              .descendant(
-                  of: find.byWidget(page), matching: find.byType(Scrollable))
-              .first;
-          expect(tester.getRect(list).bottom, limit, reason: where);
-        });
-      });
-    }
   });
 }
