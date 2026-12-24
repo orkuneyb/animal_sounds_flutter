@@ -106,6 +106,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  // The letters of a test are squares, so only the widths of the screen count.
+  for (final (width, sideBySide) in [(360.0, false), (800.0, true)]) {
+    testWidgets(
+        'the buttons under a recording are '
+        '${sideBySide ? 'side by side' : 'below each other'} at $width px',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 800);
+      addTearDown(tester.view.reset);
+      await open(tester);
+      await record(tester);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('stop_recording'));
+      await tester.pump();
+      await tester.pump();
+
+      final again = tester.getRect(find.widgetWithText(TextButton, 'record_again'));
+      final delete = tester.getRect(find.widgetWithText(TextButton, 'delete'));
+      for (final button in [again, delete]) {
+        expect(button.left, greaterThanOrEqualTo(0));
+        expect(button.right, lessThanOrEqualTo(width));
+      }
+      if (sideBySide) {
+        expect(delete.top, again.top);
+        expect(delete.left, greaterThanOrEqualTo(again.right + 16));
+      } else {
+        expect(delete.top, greaterThanOrEqualTo(again.bottom));
+        expect(delete.center.dx, closeTo(again.center.dx, 0.5));
+      }
+      await close(tester);
+    });
+  }
+
   testWidgets('closing the sheet turns the microphone off', (tester) async {
     await open(tester);
     await record(tester);

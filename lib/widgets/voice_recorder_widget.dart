@@ -431,9 +431,10 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
           ),
         ],
         const SizedBox(height: 16),
-        // Bottom actions
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        // Bottom actions, below each other where the texts are too long
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 16,
           children: [
             TextButton.icon(
               onPressed: _recordAgain,
@@ -447,7 +448,6 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
                 ),
               ),
             ),
-            const SizedBox(width: 16),
             TextButton.icon(
               onPressed: _recordAgain,
               icon: const Icon(Icons.delete_outline_rounded, size: 20),
@@ -509,12 +509,15 @@ class _BigActionButton extends StatelessWidget {
             children: [
               Icon(icon, color: Colors.white, size: 26),
               const SizedBox(width: 10),
-              Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ),
             ],
