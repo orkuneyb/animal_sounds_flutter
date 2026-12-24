@@ -12,7 +12,8 @@ import 'parent_gate_helper.dart';
 void main() {
   setUpAll(loadAppFonts);
 
-  /// Everything to tap is inside the window and can be tapped.
+  /// The question and everything to tap are inside the window, and the buttons
+  /// can be tapped.
   void expectButtons(WidgetTester tester, String where) {
     final window = tester.getRect(find
         .descendant(of: find.byType(Dialog), matching: find.byType(Material))
@@ -22,6 +23,9 @@ void main() {
     final cancel = find.widgetWithText(TextButton, 'cancel'.tr());
     expect(answers.hitTestable(), findsNWidgets(4), reason: where);
     expect(cancel.hitTestable(), findsOneWidget, reason: where);
+    final question = tester.getRect(find.textContaining('= ?'));
+    expect(question.top, greaterThanOrEqualTo(window.top), reason: where);
+    expect(question.bottom, lessThanOrEqualTo(window.bottom), reason: where);
     for (final button in [
       cancel,
       for (var i = 0; i < 4; i++) answers.at(i),
