@@ -111,7 +111,7 @@ class _GamesTabState extends State<GamesTab>
       pinned: true,
       backgroundColor: const Color(0xFF7B68EE),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
+        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
         title: Text(
           'tab_games'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

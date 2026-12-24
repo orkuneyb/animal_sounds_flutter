@@ -108,7 +108,7 @@ class _ExploreTabState extends State<ExploreTab>
       pinned: true,
       backgroundColor: AppColors.primary,
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
+        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
         title: Text(
           'tab_explore'.tr(),
           style: AppTextStyles.headingSmall.copyWith(
