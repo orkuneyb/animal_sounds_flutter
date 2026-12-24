@@ -145,6 +145,7 @@ void main() {
           unorderedEquals([
             'more_apps_card.dart',
             'parent_dashboard_page.dart',
+            'promo_card.dart',
             'rating_invite_card.dart',
           ]));
     });

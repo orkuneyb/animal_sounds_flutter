@@ -1,19 +1,27 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
+import 'package:animal_sounds_flutter/models/promoted_app.dart';
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
+import 'package:animal_sounds_flutter/providers/promo_provider.dart';
+import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
+import 'package:animal_sounds_flutter/widgets/keep_place.dart';
+import 'package:animal_sounds_flutter/widgets/page_appears.dart';
+import 'package:animal_sounds_flutter/widgets/promo_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 /// The Explore tab — daily discovery, collection progress, achievements.
+///
+/// The promo card is the only advertising here: no banner may join it.
 class ExploreTab extends StatefulWidget {
   const ExploreTab({super.key});
 
@@ -22,25 +30,63 @@ class ExploreTab extends StatefulWidget {
 }
 
 class _ExploreTabState extends State<ExploreTab>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, PageAppears {
+  final ScrollController _scroll = ScrollController();
+  final GlobalKey _promoKey = GlobalKey();
+
+  /// What the promo card showed in the last build.
+  PromotedApp? _promo;
+
   @override
   bool get wantKeepAlive => true;
 
   @override
+  void onPageAppears() {
+    context.read<PromoProvider>().pageAppears(
+          withAds: context.read<PurchaseProvider>().entitlement ==
+              AdsEntitlement.notRemoved,
+          listAtTop: !_scroll.hasClients || _scroll.offset <= 0,
+        );
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     super.build(context);
+    final open = context.select((PromoProvider promo) => promo.open);
+    final adsRemoved =
+        context.select((PurchaseProvider purchase) => purchase.adsRemoved);
+    final promo = adsRemoved ? null : open;
+    if (_promo != null && promo == null) keepPlaceWithout(_promoKey, _scroll);
+    _promo = promo;
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: CustomScrollView(
+        controller: _scroll,
         physics: const BouncingScrollPhysics(),
         slivers: [
           _buildHeader(context),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+            sliver: SliverToBoxAdapter(child: _buildDailyAnimalCard(context)),
+          ),
+          if (promo != null)
+            SliverToBoxAdapter(
+              key: _promoKey,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                child: PromoCard(app: promo),
+              ),
+            ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                _buildDailyAnimalCard(context),
-                const SizedBox(height: 20),
                 _buildCollectionSection(context),
                 const SizedBox(height: 20),
                 _buildAchievementsSection(context),
@@ -62,7 +108,7 @@ class _ExploreTabState extends State<ExploreTab>
       pinned: true,
       backgroundColor: AppColors.primary,
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
+        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
         title: Text(
           'tab_explore'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

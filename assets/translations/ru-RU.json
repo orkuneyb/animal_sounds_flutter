@@ -791,6 +791,10 @@
     "animal_match_name": "Звериные пары",
     "animal_match_desc": "Игра на память с теми же 3D-животными",
     "more_apps_note": "От DevOrk, как и это приложение. Откроется Google Play.",
+    "vehicle_sounds_name": "Звуки машин",
+    "vehicle_sounds_desc": "64 машины со звуками и 5 мини-игр",
+    "app_promo_label": "Реклама",
+    "app_promo_title": "Вы уже видели другое наше приложение?",
     "dashboard_reset_confirm_title": "Сбросить статистику",
     "dashboard_reset_confirm_message": "Вся статистика использования будет удалена. Вы уверены?",
 

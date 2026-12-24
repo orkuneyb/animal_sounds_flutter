@@ -791,6 +791,10 @@
     "animal_match_name": "Animal Match",
     "animal_match_desc": "A memory game with the same 3D animals",
     "more_apps_note": "Made by DevOrk, like this app. Opens Google Play.",
+    "vehicle_sounds_name": "Vehicle Sounds",
+    "vehicle_sounds_desc": "64 vehicles to hear and 5 mini games",
+    "app_promo_label": "Ad",
+    "app_promo_title": "Have you seen our other app?",
     "dashboard_reset_confirm_title": "Reset Statistics",
     "dashboard_reset_confirm_message": "All usage statistics will be deleted. Are you sure?",
 
