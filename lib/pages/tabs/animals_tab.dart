@@ -1,18 +1,24 @@
+import 'dart:math';
+
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
+import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/page_appears.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
+import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderSliver;
 import 'package:provider/provider.dart';
 
 /// The picture shown on each group tile.
@@ -35,18 +41,47 @@ class AnimalsTab extends StatefulWidget {
 }
 
 class _AnimalsTabState extends State<AnimalsTab>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, PageAppears {
+  static const _place = RatingInvitePlace.animalsTab;
+
   AnimalGroup? _group;
   bool _searchOpen = false;
   String _query = '';
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
 
+  final ScrollController _scroll = ScrollController();
+  final GlobalKey _inviteKey = GlobalKey();
+
+  /// A new number makes a new grid, which starts at the top.
+  int _gridNumber = 0;
+
   @override
   bool get wantKeepAlive => true;
 
   @override
+  void onPageAppears() {
+    // The invitation stands above the animals; without them it has no place.
+    if (_visibleAnimals.isEmpty) return;
+    final invite = context.read<RatingInviteProvider>();
+    final wasOpen = invite.isOpenAt(_place);
+    final scrolled = _scroll.hasClients ? max(0.0, _scroll.offset) : 0.0;
+    invite.pageAppears(_place, listAtTop: scrolled == 0);
+    final isOpen = invite.isOpenAt(_place);
+    if (scrolled == 0 || wasOpen == isOpen) return;
+    if (isOpen) {
+      _gridNumber++;
+    } else {
+      // It is taken away above animals that must not move.
+      final card = _inviteKey.currentContext?.findRenderObject() as RenderSliver?;
+      final height = card?.geometry?.scrollExtent ?? 0;
+      _scroll.position.correctBy(-min(height, scrolled));
+    }
+  }
+
+  @override
   void dispose() {
+    _scroll.dispose();
     _searchController.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -78,6 +113,8 @@ class _AnimalsTabState extends State<AnimalsTab>
   Widget build(BuildContext context) {
     super.build(context);
     final animals = _visibleAnimals;
+    final inviteOpen = context
+        .select((RatingInviteProvider invite) => invite.isOpenAt(_place));
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: SafeArea(
@@ -92,7 +129,12 @@ class _AnimalsTabState extends State<AnimalsTab>
             Expanded(
               child: animals.isEmpty
                   ? _buildEmpty()
-                  : _AnimalGrid(animals: animals),
+                  : _AnimalGrid(
+                      key: ValueKey(_gridNumber),
+                      animals: animals,
+                      scroll: _scroll,
+                      inviteKey: inviteOpen ? _inviteKey : null,
+                    ),
             ),
           ],
         ),
@@ -242,9 +284,20 @@ class _AnimalsTabState extends State<AnimalsTab>
 }
 
 class _AnimalGrid extends StatelessWidget {
-  const _AnimalGrid({required this.animals});
+  const _AnimalGrid({
+    super.key,
+    required this.animals,
+    required this.scroll,
+    this.inviteKey,
+  });
 
   final List<Animal> animals;
+
+  final ScrollController scroll;
+
+  /// Set while the invitation to rate the app stands above the animals. It
+  /// scrolls away with them, and the group tiles keep it off the banner.
+  final Key? inviteKey;
 
   @override
   Widget build(BuildContext context) {
@@ -255,9 +308,7 @@ class _AnimalGrid extends StatelessWidget {
         final columns = (constraints.maxWidth / 190).floor().clamp(2, 6);
         final cardWidth =
             (constraints.maxWidth - 2 * 16 - (columns - 1) * 14) / columns;
-        return GridView.builder(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-          physics: const BouncingScrollPhysics(),
+        final grid = SliverGrid.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
             childAspectRatio: 0.86,
@@ -280,6 +331,24 @@ class _AnimalGrid extends StatelessWidget {
               ),
             );
           },
+        );
+        return CustomScrollView(
+          controller: scroll,
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            if (inviteKey != null)
+              SliverToBoxAdapter(
+                key: inviteKey,
+                child: const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                  child: RatingInviteCard(),
+                ),
+              ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+              sliver: grid,
+            ),
+          ],
         );
       },
     );

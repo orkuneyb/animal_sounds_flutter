@@ -12,6 +12,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/providers/progress_wiring.dart';
+import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
@@ -183,6 +184,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ChallengeProvider()),
         ChangeNotifierProvider(create: (_) => GameProvider()),
         ChangeNotifierProvider(create: (_) => ColoringProvider()),
+        ChangeNotifierProvider(create: (_) => RatingInviteProvider()),
         ChangeNotifierProvider<PurchaseProvider>(
           create: (_) => purchaseProvider ?? PurchaseProvider(),
         ),
@@ -334,7 +336,9 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       discovery: Provider.of<DiscoveryProvider>(context, listen: false),
       quiz: quizProvider,
       game: Provider.of<GameProvider>(context, listen: false),
+      coloring: Provider.of<ColoringProvider>(context, listen: false),
       usageStats: usageStatsProvider,
+      ratingInvite: Provider.of<RatingInviteProvider>(context, listen: false),
     );
 
     // Register achievement unlock listener to show celebration dialog

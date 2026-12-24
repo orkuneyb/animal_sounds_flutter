@@ -13,6 +13,9 @@ class ExternalLinks {
   static const String privacyPolicyUrl =
       'https://orkuneyuboglu.com/animalsounds/privacy-policy.html';
 
+  /// This app on Google Play.
+  static const String appPackage = 'com.devork.animalsounds';
+
   static const MethodChannel _channel =
       MethodChannel('com.devork.animalsounds/links');
 

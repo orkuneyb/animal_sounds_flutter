@@ -26,7 +26,6 @@ dependencies:
   path_provider: ^2.1.1
   provider: ^6.1.1
   shared_preferences: ^2.2.2
-  in_app_review: ^2.0.12
   share_plus: ^12.0.2
   firebase_core: ^5.1.0
   firebase_analytics: ^13.0.1
@@ -39,7 +38,6 @@ dev_dependencies:
   flutter_local_notifications_platform_interface: ^8.0.0
   flutter_test:
     sdk: flutter
-  in_app_review_platform_interface: ^2.0.5
   plugin_platform_interface: ^2.1.8
 
 flutter_launcher_icons:

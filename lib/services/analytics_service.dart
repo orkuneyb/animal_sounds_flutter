@@ -60,8 +60,13 @@ class AnalyticsService {
 
   void parentDashboardOpened() => logEvent('parent_dashboard_opened');
 
-  void reviewPrompted({required bool automatic}) =>
-      logEvent('review_prompted', {'automatic': automatic ? 1 : 0});
+  /// The invitation to rate the app was shown for the [count]th time.
+  void ratingInviteShown(int count) =>
+      logEvent('rating_invite_shown', {'count': count});
+
+  /// [action] is one of: rate (the store page was opened), later.
+  void ratingInviteAction(String action) =>
+      logEvent('rating_invite_action', {'action': action});
 
   void shareTapped() => logEvent('share_tapped');
 

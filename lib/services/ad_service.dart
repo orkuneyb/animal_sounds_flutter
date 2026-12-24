@@ -31,6 +31,9 @@ class AdService {
   bool get isInterstitialAdReady => _interstitial.isReady(clock());
   bool get isRewardedAdReady => _rewarded.isReady(clock());
 
+  /// True once an ad has filled the screen in this launch.
+  bool fullScreenAdShown = false;
+
   /// The current time; tests set it to let a loaded ad grow old.
   @visibleForTesting
   DateTime Function() clock = DateTime.now;
@@ -76,6 +79,7 @@ class AdService {
     _interstitial = _AdSlot<InterstitialAd>();
     _rewarded = _AdSlot<RewardedAd>();
     _rewardedAdRetryCount = 0;
+    fullScreenAdShown = false;
     clock = DateTime.now;
   }
 
@@ -127,6 +131,7 @@ class AdService {
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) => fullScreenAdShown = true,
       onAdDismissedFullScreenContent: finish,
       onAdFailedToShowFullScreenContent: (ad, error) {
         debugPrint('Interstitial ad failed to show: ${error.message}');
@@ -204,6 +209,7 @@ class AdService {
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) => fullScreenAdShown = true,
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         // Auto-reload for next use

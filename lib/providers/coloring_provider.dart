@@ -15,6 +15,9 @@ class ColoringProvider extends ChangeNotifier {
   List<SavedPainting> get savedPaintings => _savedPaintings;
   bool get isLoaded => _isLoaded;
 
+  /// Called once per painting that was saved.
+  VoidCallback? onPaintingSaved;
+
   /// Returns the app-specific directory used to store paintings.
   Future<Directory> _getPaintingsDirectory() async {
     final appDir = await getApplicationDocumentsDirectory();
@@ -105,6 +108,7 @@ class ColoringProvider extends ChangeNotifier {
         ),
       );
 
+      onPaintingSaved?.call();
       notifyListeners();
       return file.path;
     } catch (e) {
