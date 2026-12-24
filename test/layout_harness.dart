@@ -7,11 +7,13 @@ import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
+import 'package:animal_sounds_flutter/providers/promo_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/search_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -108,7 +110,8 @@ class _AppBundle extends CachingAssetBundle {
 
 /// Shows [page] on a phone [width] wide, in [language] with [textScale].
 /// [saved] replaces the progress of [usedApp], [credits] the credits file.
-/// [clock] tells the invitation to rate the app what time it is.
+/// [adsRemoved] is null as long as that is not known; [store] sells the removal.
+/// [clock] tells the cards that come now and then what time it is.
 Future<void> pumpPage(
   WidgetTester tester,
   Widget page, {
@@ -116,7 +119,8 @@ Future<void> pumpPage(
   required double width,
   double textScale = 1.0,
   double devicePixelRatio = 2.0,
-  bool adsRemoved = true,
+  bool? adsRemoved = true,
+  PurchaseStore? store,
   Map<String, Object>? saved,
   String? credits,
   DateTime Function() clock = DateTime.now,
@@ -126,7 +130,7 @@ Future<void> pumpPage(
   addTearDown(tester.view.reset);
 
   SharedPreferences.setMockInitialValues(
-      {...saved ?? usedApp, 'ads_removed': adsRemoved});
+      {...saved ?? usedApp, 'ads_removed': ?adsRemoved});
   final prefs = await SharedPreferences.getInstance();
   await EasyLocalization.ensureInitialized();
   await tester.pumpWidget(
@@ -149,10 +153,13 @@ Future<void> pumpPage(
           ChangeNotifierProvider(create: (_) => ColoringProvider()),
           ChangeNotifierProvider(create: (_) => DailyProvider()),
           ChangeNotifierProvider(create: (_) => DiscoveryProvider()),
-          ChangeNotifierProvider(create: (_) => PurchaseProvider(prefs: prefs)),
+          ChangeNotifierProvider(
+              create: (_) => PurchaseProvider(prefs: prefs, store: store)),
           // The app creates it at the start, too: see wireProgress.
           ChangeNotifierProvider(
               lazy: false, create: (_) => RatingInviteProvider(clock: clock)),
+          ChangeNotifierProvider(
+              lazy: false, create: (_) => PromoProvider(clock: clock)),
         ],
         child: Builder(
           builder: (context) => MaterialApp(

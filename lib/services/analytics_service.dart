@@ -73,6 +73,13 @@ class AnalyticsService {
   /// The store page of another app of ours was opened, e.g. animal_match.
   void moreAppsTapped(String app) => logEvent('more_apps_tapped', {'app': app});
 
+  /// The promo card on the Explore tab showed [app], e.g. animal_match.
+  void promoShown(String app) => logEvent('promo_shown', {'app': app});
+
+  /// [action] is one of: open (the store page was opened), close.
+  void promoAction(String app, String action) =>
+      logEvent('promo_action', {'app': app, 'action': action});
+
   // --- Remove ads (one-time purchase) ---
 
   /// [source] is one of: profile, profile_card, home_banner, settings.
