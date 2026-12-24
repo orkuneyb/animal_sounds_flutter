@@ -278,7 +278,8 @@ class _AnimalGrid extends StatelessWidget {
     // Three cards with two gaps between them; each card is padded by 8.
     final cardWidth = (MediaQuery.sizeOf(context).width - 2 * 20 - 2 * 14) / 3;
     return GridView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      padding: EdgeInsets.fromLTRB(
+          20, 8, 20, 8 + MediaQuery.paddingOf(context).bottom),
       physics: const BouncingScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,

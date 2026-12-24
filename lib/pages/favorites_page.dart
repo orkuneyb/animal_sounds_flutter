@@ -6,7 +6,7 @@ import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
-import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -109,43 +109,46 @@ class _FavoritesPageState extends State<FavoritesPage> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Consumer<FavoritesProvider>(
-              builder: (context, favoritesProvider, child) {
-                if (favoritesProvider.favorites.isEmpty) {
-                  return _EmptyFavoritesView();
-                }
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: Consumer<FavoritesProvider>(
+                builder: (context, favoritesProvider, child) {
+                  if (favoritesProvider.favorites.isEmpty) {
+                    return _EmptyFavoritesView();
+                  }
 
-                return ListView.builder(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: favoritesProvider.favoriteAnimals.length,
-                  itemBuilder: (context, index) {
-                    final animal = favoritesProvider.favoriteAnimals[index];
-                    return _FavoriteAnimalCard(
-                      key: ValueKey(animal.index),
-                      animal: animal,
-                      onRemove: () =>
-                          favoritesProvider.toggleFavorite(animal.index),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          PageTransitions.createScaleTransition(
-                            AnimalInfoPage(animal: animal),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                );
-              },
+                  return ListView.builder(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: favoritesProvider.favoriteAnimals.length,
+                    itemBuilder: (context, index) {
+                      final animal = favoritesProvider.favoriteAnimals[index];
+                      return _FavoriteAnimalCard(
+                        key: ValueKey(animal.index),
+                        animal: animal,
+                        onRemove: () =>
+                            favoritesProvider.toggleFavorite(animal.index),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            PageTransitions.createScaleTransition(
+                              AnimalInfoPage(animal: animal),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-          const BannerAdWidget(),
-        ],
+            const PageBanner(),
+          ],
+        ),
       ),
     );
   }

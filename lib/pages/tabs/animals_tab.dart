@@ -12,6 +12,7 @@ import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:animal_sounds_flutter/widgets/keep_place.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/page_appears.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
@@ -134,8 +135,10 @@ class _AnimalsTabState extends State<AnimalsTab>
   }
 
   Widget _buildHeader() {
+    final adsRemoved = context.watch<PurchaseProvider>().adsRemoved;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+      padding:
+          EdgeInsets.fromLTRB(20, 12, 12, adsRemoved ? 8 : PageBanner.gap),
       child: Row(
         children: [
           Expanded(
@@ -202,7 +205,8 @@ class _AnimalsTabState extends State<AnimalsTab>
     return Align(
       alignment: AlignmentDirectional.centerEnd,
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(end: 12),
+        padding:
+            const EdgeInsetsDirectional.only(top: PageBanner.gap, end: 12),
         child: TextButton.icon(
           onPressed: () => openRemoveAds(context, source: 'home_banner'),
           style: TextButton.styleFrom(
