@@ -12,6 +12,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 const match = PromotedApp.animalMatch;
 const vehicles = PromotedApp.vehicleSounds;
 
+/// A parent has rated the app: no invitation is due that would go first.
+Map<String, Object> rated({int daysOpened = 3}) => {
+      'rating_invite': jsonEncode({'daysOpened': daysOpened, 'closed': true}),
+    };
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -89,6 +94,8 @@ void main() {
   });
 
   group('first card', () {
+    setUp(() => SharedPreferences.setMockInitialValues(rated(daysOpened: 0)));
+
     test('not on the second day', () async {
       await openOnDays(2);
       expect(explore(), isNull);
@@ -114,12 +121,16 @@ void main() {
     });
 
     test('families that had the app before need no new days', () async {
-      SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
+      SharedPreferences.setMockInitialValues({
+        'stats_app_opens': 5,
+        'review_last_prompt':
+            start.subtract(const Duration(days: 10)).millisecondsSinceEpoch,
+      });
       expect(await visit(1), match);
     });
 
     test('not before the saved data was read', () {
-      SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
+      SharedPreferences.setMockInitialValues(rated());
       invite = RatingInviteProvider(clock: () => now);
       promo = PromoProvider(clock: () => now);
       expect(explore(), isNull);
@@ -135,7 +146,7 @@ void main() {
 
   group('the next card', () {
     setUp(() async {
-      SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
+      SharedPreferences.setMockInitialValues(rated());
       expect(await visit(1), match);
       events.clear();
     });
@@ -193,7 +204,7 @@ void main() {
 
   group('no card', () {
     setUp(() async {
-      SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
+      SharedPreferences.setMockInitialValues(rated());
       day(1);
       await launch();
     });
@@ -243,7 +254,7 @@ void main() {
   group('two apps', () {
     const both = [match, vehicles];
 
-    setUp(() => SharedPreferences.setMockInitialValues({'stats_app_opens': 5}));
+    setUp(() => SharedPreferences.setMockInitialValues(rated()));
 
     test('take turns, 14 days apart', () async {
       expect(await visit(1, apps: both), match);
@@ -269,6 +280,27 @@ void main() {
   group('the invitation to rate the app', () {
     setUp(() => SharedPreferences.setMockInitialValues({'stats_app_opens': 5}));
 
+    test('goes first when both are due', () async {
+      for (final number in [1, 2, 30]) {
+        expect(await visit(number), isNull);
+      }
+      expect(events, isEmpty);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('promo_card'), isNull);
+
+      expect(finishAndReturn(), isTrue);
+      expect(await visit(33), match);
+    });
+
+    test('goes first on the third day of a new family', () async {
+      SharedPreferences.setMockInitialValues({});
+      await openOnDays(3);
+      expect(explore(), isNull);
+      expect(finishAndReturn(), isTrue);
+      expect(await visit(6, minutes: -1), isNull);
+      expect(await visit(6), match);
+    });
+
     test('keeps the card away for three days', () async {
       day(1);
       await launch();
@@ -288,45 +320,26 @@ void main() {
       expect(await visit(5), match);
     });
 
-    test('is kept away by the card for three days', () async {
-      expect(await visit(1), match);
-      expect(finishAndReturn(), isFalse);
-      expect(events, ['promo_shown {app: animal_match}']);
-
-      day(4, minutes: -1);
-      await launch();
-      expect(finishAndReturn(), isFalse);
-      day(4);
+    test('makes way for good once "Rate" was chosen', () async {
+      day(1);
       await launch();
       expect(finishAndReturn(), isTrue);
-    });
-
-    test('waits three days after the card was closed or the store opened',
-        () async {
-      for (final answer in [() => promo.close(), () => promo.storeOpened()]) {
-        SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
-        expect(await visit(1), match);
-        day(2);
-        answer();
-        day(4);
-        await launch();
-        expect(finishAndReturn(), isFalse);
-        day(5);
-        await launch();
-        expect(finishAndReturn(), isTrue);
+      invite.closeForGood();
+      expect(await visit(4, minutes: -1), isNull);
+      for (final number in [4, 18, 32, 400]) {
+        expect(await visit(number), match);
       }
     });
 
-    test('keeps its heard sounds while the card holds it back', () async {
-      expect(await visit(1), match);
-      for (var i = 0; i < RatingInviteProvider.soundsNeeded; i++) {
-        invite.heardSound();
-      }
-      invite.pageAppears(RatingInvitePlace.animalsTab);
-      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isFalse);
-      day(4);
-      invite.pageAppears(RatingInvitePlace.animalsTab);
-      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isTrue);
+    test('goes first again when its waiting time is over', () async {
+      day(1);
+      await launch();
+      expect(finishAndReturn(), isTrue);
+      expect(await visit(4), match);
+      // The invitation is due from day 15 on, the card from day 18 on.
+      expect(await visit(18), isNull);
+      expect(finishAndReturn(), isTrue);
+      expect(await visit(21), match);
     });
 
     test('Google\'s review card of older versions counts as one', () async {
@@ -340,8 +353,68 @@ void main() {
     });
   });
 
+  group('the card keeps the invitation away', () {
+    // The invitation is due again from day 3 on.
+    setUp(() => SharedPreferences.setMockInitialValues({
+          'rating_invite': jsonEncode({
+            'daysOpened': 3,
+            'timesShown': 1,
+            'lastShown': start
+                .subtract(const Duration(days: 12))
+                .toUtc()
+                .toIso8601String(),
+            'waitDays': 14,
+          }),
+        }));
+
+    test('for three days', () async {
+      expect(await visit(2), match);
+      events.clear();
+      day(3);
+      await launch();
+      expect(finishAndReturn(), isFalse);
+      day(5, minutes: -1);
+      await launch();
+      expect(finishAndReturn(), isFalse);
+      expect(events, isEmpty);
+      day(5);
+      await launch();
+      expect(finishAndReturn(), isTrue);
+    });
+
+    test('for three days after it was closed or the store opened', () async {
+      final saved = (await SharedPreferences.getInstance())
+          .getString('rating_invite')!;
+      for (final answer in [() => promo.close(), () => promo.storeOpened()]) {
+        SharedPreferences.setMockInitialValues({'rating_invite': saved});
+        expect(await visit(2), match);
+        day(3);
+        answer();
+        day(5);
+        await launch();
+        expect(finishAndReturn(), isFalse);
+        day(6);
+        await launch();
+        expect(finishAndReturn(), isTrue);
+      }
+    });
+
+    test('but the heard sounds still count then', () async {
+      expect(await visit(2), match);
+      for (var i = 0; i < RatingInviteProvider.soundsNeeded; i++) {
+        invite.heardSound();
+      }
+      day(3);
+      invite.pageAppears(RatingInvitePlace.animalsTab);
+      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isFalse);
+      day(5);
+      invite.pageAppears(RatingInvitePlace.animalsTab);
+      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isTrue);
+    });
+  });
+
   test('the date is saved before the card can be seen', () async {
-    SharedPreferences.setMockInitialValues({'stats_app_opens': 5});
+    SharedPreferences.setMockInitialValues(rated());
     expect(await visit(1), match);
     final prefs = await SharedPreferences.getInstance();
     expect(jsonDecode(prefs.getString('promo_card')!), {

@@ -76,13 +76,18 @@ void main() {
           PurchaseStore? store,
           String language = 'en-US',
           double width = 360,
-          double textScale = 1}) =>
+          double textScale = 1,
+          bool inviteDue = false}) =>
       pumpPage(tester, const MainNavigationPage(),
           language: language,
           width: width,
           textScale: textScale,
           adsRemoved: adsRemoved,
-          store: store);
+          store: store,
+          saved: {
+            ...usedApp,
+            'rating_invite': jsonEncode({'daysOpened': 3, 'closed': !inviteDue}),
+          });
 
   /// Ends with the first frame that shows the tab.
   Future<void> chooseTab(WidgetTester tester, String key) async {
@@ -151,6 +156,15 @@ void main() {
       expect(find.byType(BannerAdWidget), findsNothing);
       await chooseTab(tester, 'tab_animals');
       expect(find.byType(BannerAdWidget), findsOneWidget);
+    });
+
+    testWidgets('the invitation to rate the app goes first', (tester) async {
+      await openHome(tester, inviteDue: true);
+      await chooseTab(tester, 'tab_explore');
+      await tester.pumpAndSettle();
+      expect(card, findsNothing);
+      expect(promoEvents(), isEmpty);
+      expect(await savedPromo(), isNull);
     });
 
     testWidgets('a family that removed ads does not see it', (tester) async {

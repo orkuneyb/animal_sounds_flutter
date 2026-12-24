@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// Google Play counts the card as advertising in a children's app. It comes
 /// now and then, never at the start of the app, never in a launch that showed
-/// a full-screen ad and never to a family that paid for having no ads.
+/// a full-screen ad and never to a family that paid for having no ads. The
+/// invitation to rate the app goes first: while one is due, no card comes.
 class PromoProvider extends ChangeNotifier {
   PromoProvider({
     DateTime Function() clock = DateTime.now,
@@ -53,7 +54,9 @@ class PromoProvider extends ChangeNotifier {
 
     final now = _now();
     final invite = RatingInviteRecord.saved(prefs)?.openedOn(now);
-    if (invite == null || !invite.openedOnEnoughDays) return;
+    if (invite == null || !invite.openedOnEnoughDays || invite.isDue(now)) {
+      return;
+    }
     if (!daysHavePassed(daysBetweenCards, since: invite.lastShown, now: now)) {
       return;
     }
