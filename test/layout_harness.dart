@@ -170,7 +170,7 @@ Future<void> pumpPage(
           ChangeNotifierProvider(create: (_) => DailyProvider(clock: clock)),
           ChangeNotifierProvider(create: (_) => DiscoveryProvider()),
           ChangeNotifierProvider(create: (_) => GameProvider()),
-          Provider(create: (_) => breaks ?? AdBreaks()),
+          Provider(create: (_) => breaks ?? AdBreaks(clock: clock)),
           ChangeNotifierProvider(
               create: (_) => PurchaseProvider(prefs: prefs, store: store)),
           // The app creates it at the start, too: see wireProgress.

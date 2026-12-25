@@ -57,6 +57,7 @@ void main() {
     String language = 'en-US',
     bool adsRemoved = true,
     Map<String, Object> saved = const {},
+    DateTime Function() clock = DateTime.now,
   }) async {
     await pumpPage(
       tester,
@@ -68,6 +69,7 @@ void main() {
       width: 360,
       adsRemoved: adsRemoved,
       saved: saved,
+      clock: clock,
     );
     await tester.pump();
   }
@@ -213,7 +215,12 @@ void main() {
   }
 
   testWidgets('shows no ad, however many animals were opened', (tester) async {
-    await open(tester, adsRemoved: false, saved: {'ad_breaks': '{"animals":9}'});
+    var now = DateTime(2026);
+    await open(tester,
+        adsRemoved: false,
+        clock: () => now,
+        saved: {'ad_breaks': '{"animals":9}'});
+    now = now.add(const Duration(minutes: 5));
     for (var i = 0; i < 16; i++) {
       await tester.tap(board(PlankEnd.end));
       await tester.pump(const Duration(milliseconds: 50));
