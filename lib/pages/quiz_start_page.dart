@@ -12,6 +12,7 @@ import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
+import 'package:animal_sounds_flutter/widgets/short_text.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -108,7 +109,7 @@ class _QuizStartPageState extends State<QuizStartPage> {
                   // Next to the boards the text needs some width of its own.
                   room.maxWidth >= 600 &&
                           room.maxWidth > room.maxHeight * 1.5
-                      ? _buildInARow(room.biggest)
+                      ? _buildInARow(context, room.biggest)
                       : _buildUpright(),
             ),
           ),
@@ -172,39 +173,71 @@ class _QuizStartPageState extends State<QuizStartPage> {
         ],
       );
 
-  Widget _buildInARow(Size room) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1100),
-            child: Row(
-              children: [
-                Expanded(flex: 3, child: _buildText()),
-                const SizedBox(width: _gap),
-                Expanded(
-                  flex: 4,
-                  child: SizedBox(
-                    height: (room.height - 16).clamp(110.0, 320.0),
-                    child: Row(children: _buildGames()),
-                  ),
+  /// [context] is one below the page, whose letters are measured here.
+  Widget _buildInARow(BuildContext context, Size room) {
+    // The sheet and the boards end in view, with their shadow.
+    const edge = EdgeInsets.fromLTRB(16, 4, 16, 6);
+    final wide = min(room.width - edge.horizontal, 1100.0);
+    final high = room.height - edge.vertical;
+    final text = (wide - _gap) * .5;
+    return SingleChildScrollView(
+      padding: edge,
+      child: Center(
+        child: SizedBox(
+          width: wide,
+          child: Row(
+            children: [
+              SizedBox(
+                width: text,
+                child: _buildText(
+                    size: _textSizeIn(context, Size(text, high)),
+                    edge: _lowEdge),
+              ),
+              const SizedBox(width: _gap),
+              Expanded(
+                child: SizedBox(
+                  height: high.clamp(110.0, 320.0),
+                  child: Row(children: _buildGames()),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 
-  Widget _buildText() => PaperSheet(
+  static const EdgeInsets _lowEdge = EdgeInsets.fromLTRB(18, 15, 12, 11);
+  static const double _speaker = 48, _speakerGap = 8;
+
+  /// The largest letters with which the sheet is not higher than [sheet].
+  double _textSizeIn(BuildContext context, Size sheet) {
+    final room = _lowEdge.deflateSize(sheet);
+    var size = 16.0;
+    while (size > 13 &&
+        !textFits(context, _description, readText(size),
+            width: room.width - _speaker - _speakerGap, height: room.height)) {
+      size -= .5;
+    }
+    return size;
+  }
+
+  Widget _buildText({
+    double size = 16,
+    EdgeInsets edge = const EdgeInsets.fromLTRB(18, 18, 12, 14),
+  }) =>
+      PaperSheet(
         seed: 3,
-        padding: const EdgeInsets.fromLTRB(18, 18, 12, 14),
+        padding: edge,
         child: Row(
           children: [
             Expanded(
-              child: Text(_description, style: readText(16, color: Tones.bark)),
+              child:
+                  Text(_description, style: readText(size, color: Tones.bark)),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: _speakerGap),
             LogButton(
-              size: 48,
+              size: _speaker,
               icon: Icons.volume_up_rounded,
               color: Tones.pawDark,
               label: _description,
