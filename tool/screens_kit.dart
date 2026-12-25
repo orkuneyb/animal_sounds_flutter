@@ -1,0 +1,74 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../test/audio_fakes.dart';
+import '../test/layout_harness.dart';
+
+/// Takes pictures of pages without a phone, to look at them in several
+/// languages. Used by the files next to it, which are run like tests:
+///
+///     flutter test tool/screens.dart
+///
+/// The pictures land in build/screens. Windows' own fonts stand in for the
+/// Arabic and Hindi letters that Android brings along.
+const screenLanguages = ['tr-TR', 'ar-SA', 'hi-IN'];
+
+const _letters = {
+  'ar-SA': 'C:/Windows/Fonts/segoeuib.ttf',
+  'hi-IN': 'C:/Windows/Fonts/Nirmala.ttc',
+};
+
+Future<void> _load(String family, String file) async {
+  final bytes = File(file).readAsBytesSync();
+  await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes))))
+      .load();
+}
+
+/// One run holds one language: a font once loaded stays for all of it.
+Future<void> loadScreenFonts(String language) async {
+  await loadAppFonts();
+  // GoogleFonts names this family as the one to fall back to.
+  if (_letters[language] case final file?) await _load('Nunito', file);
+  final flutter = File(Platform.resolvedExecutable).path.replaceAll(r'\', '/');
+  final cache = flutter.substring(0, flutter.indexOf('/bin/cache/') + 11);
+  await _load('MaterialIcons',
+      '${cache}artifacts/material_fonts/materialicons-regular.otf');
+}
+
+/// Shows [page] and writes it to build/screens/[name]-[language].png.
+/// [then] can press something before the picture is taken.
+Future<void> takeScreen(
+  WidgetTester tester,
+  String name,
+  Widget page, {
+  required String language,
+  double width = 360,
+  double height = 760,
+  Future<void> Function()? then,
+}) async {
+  FakeAudio.install();
+  final border = GlobalKey();
+  await pumpPage(tester, RepaintBoundary(key: border, child: page),
+      language: language, width: width, height: height);
+  await then?.call();
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate().toList()) {
+      await precacheImage((element.widget as Image).image, element);
+    }
+  });
+  await tester.pump(const Duration(milliseconds: 600));
+  final target =
+      border.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  await tester.runAsync(() async {
+    final image = await target.toImage(pixelRatio: 2);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('build/screens/$name-$language.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
