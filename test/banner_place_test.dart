@@ -25,7 +25,9 @@ import 'system_bar_harness.dart';
 /// navigation bar of the system.
 void main() {
   const distance = 16.0;
-  const screens = [Size(360, 640), Size(800, 1280), Size(1280, 800)];
+  const screens = [
+    Size(360, 640), Size(411, 915), Size(800, 1280), Size(1280, 800), //
+  ];
 
   final animal = AnimalRepository.animals.first;
   final pages = <String, Widget>{
@@ -85,6 +87,20 @@ void main() {
       if (!rect.isEmpty && screen.overlaps(rect)) yield rect;
     }
   }
+
+  // A child presses it without looking, and there is only one like it.
+  testWidgets('the large button that starts the quiz is further away',
+      (tester) async {
+    installBanners();
+    for (final screen in screens) {
+      await open(tester, const QuizStartPage(), screen);
+      final button = tester.getRect(find.byType(ElevatedButton));
+      final ad = tester.getRect(find.byType(AdWidget));
+      expect(ad.top - button.bottom, greaterThanOrEqualTo(2 * distance),
+          reason: '$screen');
+      await close(tester);
+    }
+  });
 
   for (final MapEntry(key: name, value: page) in pages.entries) {
     testWidgets('the banner of the $name page is away from what can be tapped',

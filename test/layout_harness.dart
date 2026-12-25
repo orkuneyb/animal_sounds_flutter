@@ -66,6 +66,12 @@ Map<String, Object> get usedApp {
       'lastVisitDate': now.toIso8601String(),
       'todayCompleted': true,
     }),
+    'daily_completed_days': jsonEncode([
+      for (var ago = 0; ago < 128; ago++)
+        DateTime(now.year, now.month, now.day - ago)
+            .toIso8601String()
+            .substring(0, 10),
+    ]),
     'animal_discoveries': jsonEncode({
       for (var id = 0; id < 128; id++)
         '$id': {'animalId': id, 'soundListened': true, 'infoVisited': true},

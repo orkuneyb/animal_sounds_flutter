@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../test/audio_fakes.dart';
 import '../test/layout_harness.dart';
@@ -44,7 +45,8 @@ Future<void> loadScreenFonts(String language) async {
 /// [then] can press something before the picture is taken. [painted] are the
 /// pictures that no Image widget shows, because a painter draws them. [saved]
 /// is the progress of the child, [clock] its day, [top] the height of the
-/// status bar.
+/// status bar. A phone draws the ads itself, so with [ads] a grey box stands
+/// where the banner is.
 Future<void> takeScreen(
   WidgetTester tester,
   String name,
@@ -59,6 +61,7 @@ Future<void> takeScreen(
   double top = 0,
   DateTime Function() clock = DateTime.now,
   String? file,
+  bool ads = false,
 }) async {
   FakeAudio.install();
   final border = GlobalKey();
@@ -81,6 +84,7 @@ Future<void> takeScreen(
     height: height,
     saved: saved,
     clock: clock,
+    adsRemoved: !ads,
   );
   await then?.call();
   await tester.runAsync(() async {
@@ -100,10 +104,36 @@ Future<void> takeScreen(
   final target =
       border.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
-    final image = await target.toImage(pixelRatio: pixelRatio);
+    var image = await target.toImage(pixelRatio: pixelRatio);
+    for (final banner in find.byType(AdWidget).evaluate()) {
+      image = await _withBox(
+          image, tester.getRect(find.byWidget(banner.widget)), pixelRatio);
+    }
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     File(file ?? 'build/screens/$name-$language.png')
       ..createSync(recursive: true)
       ..writeAsBytesSync(bytes!.buffer.asUint8List());
   });
+}
+
+Future<ui.Image> _withBox(ui.Image page, Rect place, double pixelRatio) {
+  final recorder = ui.PictureRecorder();
+  final box = Rect.fromLTRB(place.left * pixelRatio, place.top * pixelRatio,
+      place.right * pixelRatio, place.bottom * pixelRatio);
+  final text = TextPainter(
+    text: TextSpan(
+      text: 'AD ${place.width.round()} x ${place.height.round()}',
+      style: TextStyle(
+          fontFamily: 'Nunito_800',
+          fontSize: 16 * pixelRatio,
+          color: Colors.white),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  final canvas = Canvas(recorder)
+    ..drawImage(page, Offset.zero, Paint())
+    ..drawRect(box, Paint()..color = const Color(0xFF5A6472));
+  text.paint(canvas,
+      box.center - Offset(text.width / 2, text.height / 2));
+  return recorder.endRecording().toImage(page.width, page.height);
 }
