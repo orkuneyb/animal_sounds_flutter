@@ -8,7 +8,7 @@ abstract final class AdUnits {
 
 /// Phones that get test ads, separated by commas. A tap on a real ad of our
 /// own could cost the AdMob account, so a build to be tried out on a phone is
-/// made with `--dart-define=test_phones=...`. The number of a phone is in its
-/// log ("setTestDeviceIds") after the first request for an ad, which it may
-/// make in airplane mode. An emulator always gets test ads.
+/// made with `--dart-define=test_phones=...`. Google's guide says that a phone
+/// writes its number to the log ("setTestDeviceIds") when it first asks for an
+/// ad. An emulator always gets test ads.
 const String testPhones = String.fromEnvironment('test_phones');

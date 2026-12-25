@@ -34,6 +34,8 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   // No question to the parents in the way.
   await prefs.setBool('reminder_offer_shown', true);
+  // The finger moves by itself: no ad may ever lie under it.
+  await prefs.setBool('ads_removed', true);
   // One home whose animals are all found.
   await prefs.setString(
       'animal_discoveries',
