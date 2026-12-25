@@ -41,7 +41,7 @@
 
 ### 3. Screens and languages
 
-- `test/screens_test.dart`: every page of `ways_test.dart` on 360x640, 640x360 and 800x1280 in all 8 languages, with a bar of the system: no overflow, no exception. Pages that already have such a test are left out.
+- `test/every_screen_test.dart`: every page of `ways_test.dart` on 360x640, 640x360 and 800x1280 in all 8 languages, with a bar of the system: no overflow, no exception. Pages that already have such a test are left out.
 
 ### 4. Pictures for the store
 
@@ -52,3 +52,14 @@
 - Release notes in 8 languages as a draft in `docs/release-notes/2.0.0.md`, the open questions and the way back to 1.7.2.
 - A fresh reviewer reads the whole branch; what is found gets fixed.
 - All tests, `flutter analyze`, size of the bundle, secret scan, push, report.
+
+### 6. Ads (added by the portfolio session on 25 December)
+
+- The rewarded unit of this app, asked for only by the quiz and the badges.
+- Breaks on the way back from the stage to the album and to the list.
+- `google_mobile_ads` 9.3.0 with `AgeRestrictedTreatment.child`, in a commit of its own.
+- Pictures of the pages with their banner in Turkish, German and Arabic.
+
+## Result
+
+All six tasks are done. What was tried, found, fixed and left open stands in `docs/release-notes/2.0.0-hazirlik.md`. Nothing went to Google Play, and the branch did not merge into `master`.
