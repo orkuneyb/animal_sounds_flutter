@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
@@ -32,6 +33,12 @@ void main() {
     'map-house': () => const MapPage(),
     'map-jungle': () => const MapPage(start: 6),
     'map-ice': () => const MapPage(start: 11),
+    // Some found and some hiding, on land, on snow and under water.
+    'home-meadow': () => const AnimalHomePage(AnimalHome.meadow, start: 2),
+    'home-savanna': () => const AnimalHomePage(AnimalHome.savanna, start: 1),
+    'home-ice': () => const AnimalHomePage(AnimalHome.ice),
+    'home-shore': () => const AnimalHomePage(AnimalHome.sea),
+    'home-deep': () => const AnimalHomePage(AnimalHome.sea, start: 1),
     'animals': () => const AnimalsTab(),
     'collection': () => const CollectionPage(),
     // On the ground, under water and on a branch.
@@ -47,9 +54,21 @@ void main() {
         name,
         page(),
         language: language,
+        // Until those that were found have come out, one after the other.
+        then: () async {
+          for (var i = 0; name.startsWith('home-') && i < 60; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+        },
         painted: [
           if (name.startsWith('map-'))
             for (final home in walk) ...PlanetPictures.of(home),
+          if (name.startsWith('home-'))
+            for (final stop in stopsOf((page() as AnimalHomePage).home)) ...[
+              stop.scene.picture,
+              stop.scene.hides,
+              for (final animal in stop.animals) animal.imagePath,
+            ],
         ],
       );
     });

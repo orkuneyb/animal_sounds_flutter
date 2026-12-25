@@ -116,6 +116,9 @@ enum Scene {
         ice => 'assets/props/snow.webp',
       };
 
+  /// Plants and water sway; stones and snow lie still.
+  bool get hidesSway => this != desert && this != mountain && this != ice;
+
   HomeLook get look => HomeLook.of(home);
 
   static const _divers = {

@@ -4,9 +4,9 @@ import 'package:animal_sounds_flutter/map/map_layout.dart';
 import 'package:animal_sounds_flutter/map/planet_model.dart';
 import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
-import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
@@ -93,18 +93,18 @@ void main() {
               language == 'ar-SA' ? TextDirection.rtl : TextDirection.ltr));
       await settle(tester);
       expect(find.text(_name(1)), findsOneWidget);
-      expect(find.byType(StagePage), findsNothing);
+      expect(find.byType(AnimalHomePage), findsNothing);
       await close(tester);
     });
   }
 
-  testWidgets('the home on top opens with its own animals only',
+  testWidgets('the home on top opens',
       (tester) async {
     await open(tester, start: 5);
     await tester.tapAt(_land(0));
     await settle(tester);
-    final stage = tester.widget<StagePage>(find.byType(StagePage));
-    expect(stage.animals, animalsOf(walk[5]));
+    final home = tester.widget<AnimalHomePage>(find.byType(AnimalHomePage));
+    expect(home.home, walk[5]);
     await close(tester);
   });
 
@@ -112,7 +112,7 @@ void main() {
     await open(tester);
     await tester.tap(find.byType(HomeSign));
     await settle(tester);
-    expect(find.byType(StagePage), findsOneWidget);
+    expect(find.byType(AnimalHomePage), findsOneWidget);
     await close(tester);
   });
 
@@ -124,7 +124,7 @@ void main() {
     expect(breaks.offered, 0);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    expect(find.byType(StagePage), findsNothing);
+    expect(find.byType(AnimalHomePage), findsNothing);
     expect(breaks.offered, 1);
     await close(tester);
   });
@@ -133,7 +133,7 @@ void main() {
     await open(tester);
     await tester.tapAt(const Offset(180, 120));
     await settle(tester);
-    expect(find.byType(StagePage), findsNothing);
+    expect(find.byType(AnimalHomePage), findsNothing);
     expect(find.text(_name(0)), findsOneWidget);
     await close(tester);
   });
@@ -173,7 +173,7 @@ void main() {
 
     await tester.tapAt(_land(0));
     await settle(tester);
-    expect(find.byType(StagePage), findsNothing);
+    expect(find.byType(AnimalHomePage), findsNothing);
     for (final MapEntry(value: (door, page)) in doors.entries) {
       await tester.tap(door());
       await settle(tester);
@@ -183,7 +183,7 @@ void main() {
     breaks.close();
     await tester.tapAt(_land(0));
     await settle(tester);
-    expect(find.byType(StagePage), findsOneWidget);
+    expect(find.byType(AnimalHomePage), findsOneWidget);
     await close(tester);
   });
 
@@ -207,7 +207,7 @@ void main() {
     expect(find.text(_name(1)), findsOneWidget);
     tester.semantics.tap(find.semantics.byValue(RegExp('^${_name(1)}, ')));
     await settle(tester);
-    expect(find.byType(StagePage), findsOneWidget);
+    expect(find.byType(AnimalHomePage), findsOneWidget);
     await close(tester);
     semantics.dispose();
   });

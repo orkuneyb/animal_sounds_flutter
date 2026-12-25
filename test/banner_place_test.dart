@@ -1,3 +1,5 @@
+import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
@@ -29,6 +31,7 @@ void main() {
     'favourites': const FavoritesPage(),
     'quiz start': const QuizStartPage(),
     'map': const MapPage(),
+    'meadow': const AnimalHomePage(AnimalHome.meadow),
   };
 
   setUpAll(loadAppFonts);

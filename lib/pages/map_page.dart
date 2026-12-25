@@ -6,8 +6,8 @@ import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
-import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
 import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
@@ -85,8 +85,7 @@ class _MapPageState extends State<MapPage>
   /// here where an ad may come.
   Future<void> _enter() async {
     final breaks = context.read<AdBreaks>();
-    final animals = animalsOf(_planet.home);
-    await _open(StagePage(animal: animals.first, animals: animals));
+    await _open(AnimalHomePage(_planet.home));
     breaks.take();
   }
 

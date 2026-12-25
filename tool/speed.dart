@@ -1,7 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ui' show FramePhase, FrameTiming, PointerDeviceKind;
 
 import 'package:animal_sounds_flutter/main.dart';
+import 'package:animal_sounds_flutter/map/walk.dart';
+import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
@@ -26,9 +30,16 @@ Future<void> main() async {
   GoogleFonts.config.allowRuntimeFetching = false;
   await EasyLocalization.ensureInitialized();
   await SoundLibrary.load();
+  final prefs = await SharedPreferences.getInstance();
   // No question to the parents in the way.
-  await (await SharedPreferences.getInstance())
-      .setBool('reminder_offer_shown', true);
+  await prefs.setBool('reminder_offer_shown', true);
+  // One home whose animals are all found.
+  await prefs.setString(
+      'animal_discoveries',
+      jsonEncode({
+        for (final animal in animalsOf(AnimalHome.ice))
+          '${animal.index}': {'animalId': animal.index, 'soundListened': true},
+      }));
   WidgetsBinding.instance.addTimingsCallback(_timings.addAll);
   runApp(EasyLocalization(
     supportedLocales: const [Locale('tr', 'TR')],
@@ -135,6 +146,12 @@ Future<void> _run() async {
     await _measure('$round map', null, () => _wait(6));
     await _measure('$round map turning', null, swipe);
     await _measure('$round map on its own', const MapPage(start: 5), swipe);
+    await _measure('$round home hiding',
+        const AnimalHomePage(AnimalHome.jungle), () => _wait(6));
+    await _measure('$round home walking',
+        const AnimalHomePage(AnimalHome.forest), swipe);
+    await _measure('$round home found', const AnimalHomePage(AnimalHome.ice),
+        () => _wait(6));
     await _measure(
         '$round stage', StagePage(animal: lion), () => _wait(6));
   }

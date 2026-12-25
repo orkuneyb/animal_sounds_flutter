@@ -39,3 +39,36 @@ class StagePicture extends ChangeNotifier {
     super.dispose();
   }
 }
+
+/// The pictures that a page with many of them needs right now. What it no
+/// longer needs is let go. Tells its listeners when one is there.
+class HeldPictures extends ChangeNotifier {
+  final Map<String, StagePicture> _pictures = {};
+
+  Iterable<String> get held => _pictures.keys;
+
+  /// The picture of [asset], or null as long as it is not there.
+  ui.Image? operator [](String asset) => _pictures[asset]?.image;
+
+  /// Holds the pictures of the [wanted] assets from now on, and no others.
+  void hold(Set<String> wanted, ImageConfiguration configuration) {
+    _pictures.removeWhere((asset, picture) {
+      if (wanted.contains(asset)) return false;
+      picture.dispose();
+      return true;
+    });
+    for (final asset in wanted) {
+      _pictures[asset] ??= StagePicture()
+        ..addListener(notifyListeners)
+        ..load(asset, configuration);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final picture in _pictures.values) {
+      picture.dispose();
+    }
+    super.dispose();
+  }
+}

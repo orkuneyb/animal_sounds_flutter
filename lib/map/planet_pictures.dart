@@ -14,46 +14,20 @@ String landOf(AnimalHome home) => 'assets/lands/${home.name}.webp';
 
 /// The pictures of the homes near the top of the planet. The others are let
 /// go: all of them together would fill the memory of a small phone.
-class PlanetPictures extends ChangeNotifier {
+class PlanetPictures extends HeldPictures {
   /// So many homes to either side are held, one more than can be seen.
   static const int _around = 2;
 
-  final Map<String, StagePicture> _pictures = {};
-
-  Iterable<String> get held => _pictures.keys;
-
-  ui.Image? operator [](String asset) => _pictures[asset]?.image;
-
   /// Holds what is needed while [place] is on top.
-  void show(int place, ImageConfiguration configuration) {
-    final wanted = <String>{
-      for (var i = place - _around; i <= place + _around; i++)
-        ...of(PlanetModel.homeOf(i)),
-    };
-    _pictures.removeWhere((asset, picture) {
-      if (wanted.contains(asset)) return false;
-      picture.dispose();
-      return true;
-    });
-    for (final asset in wanted) {
-      _pictures[asset] ??= StagePicture()
-        ..addListener(notifyListeners)
-        ..load(asset, configuration);
-    }
-  }
+  void show(int place, ImageConfiguration configuration) => hold({
+        for (var i = place - _around; i <= place + _around; i++)
+          ...of(PlanetModel.homeOf(i)),
+      }, configuration);
 
   static List<String> of(AnimalHome home) => [
         landOf(home),
         for (final guest in HomeLook.of(home).guests) Animal.pictureOf(guest),
       ];
-
-  @override
-  void dispose() {
-    for (final picture in _pictures.values) {
-      picture.dispose();
-    }
-    super.dispose();
-  }
 }
 
 /// Small shapes that are drawn many times: made once as pictures, because a
