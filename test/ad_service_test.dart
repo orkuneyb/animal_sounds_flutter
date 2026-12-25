@@ -6,10 +6,10 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 void main() {
   group('AdService.childDirectedConfiguration', () {
-    test('tags every ad request as child-directed', () {
+    test('asks for ads for children with every request', () {
       expect(
-        AdService.childDirectedConfiguration.tagForChildDirectedTreatment,
-        TagForChildDirectedTreatment.yes,
+        AdService.childDirectedConfiguration.ageRestrictedTreatment,
+        AgeRestrictedTreatment.child,
       );
     });
 

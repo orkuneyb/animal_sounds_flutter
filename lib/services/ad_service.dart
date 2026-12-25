@@ -41,12 +41,11 @@ class AdService {
   @visibleForTesting
   DateTime Function() clock = DateTime.now;
 
-  /// The app is made for children, so every ad request is tagged as
-  /// child-directed and limited to G-rated content (Google Play Families
-  /// policy).
+  /// The app is made for children, so every request asks for ads for children
+  /// and for G-rated content only (Google Play Families policy).
   static final RequestConfiguration childDirectedConfiguration =
       RequestConfiguration(
-    tagForChildDirectedTreatment: TagForChildDirectedTreatment.yes,
+    ageRestrictedTreatment: AgeRestrictedTreatment.child,
     maxAdContentRating: MaxAdContentRating.g,
   );
 
