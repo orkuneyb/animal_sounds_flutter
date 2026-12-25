@@ -42,12 +42,32 @@ void main() {
     }
   }
 
+  /// As [expectButtons], and what is said during the wait can be read too.
+  void expectWait(WidgetTester tester, String left, String where) {
+    expectButtons(tester, where);
+    final window = tester.getRect(find
+        .descendant(of: find.byType(Dialog), matching: find.byType(Material))
+        .first);
+    final question = tester.getRect(find.textContaining('= ?'));
+    final answers = tester.getRect(find.byType(OutlinedButton).first);
+    for (final text in [left, 'parent_gate_wrong'.tr()]) {
+      expect(find.text(text).hitTestable(), findsOneWidget, reason: where);
+      final box = tester.getRect(find.text(text));
+      expect(box.top, greaterThanOrEqualTo(question.bottom), reason: where);
+      expect(box.bottom, lessThanOrEqualTo(answers.top), reason: where);
+      expect(box.left, greaterThanOrEqualTo(window.left), reason: where);
+      expect(box.right, lessThanOrEqualTo(window.right), reason: where);
+    }
+    expect(tester.takeException(), isNull, reason: where);
+  }
+
   for (final language in languages) {
     testWidgets('the buttons of the parent gate are visible in $language',
         (tester) async {
       for (final width in phoneWidths) {
         for (final scale in [1.0, 1.3, 1.5, 2.0]) {
           final where = '$width px, ${scale}x';
+          resetParentGateWait();
           // 640 px less the 24 px of the status bar.
           await pumpPage(tester, const Scaffold(),
               language: language,
@@ -64,9 +84,13 @@ void main() {
               OutlinedButton, '${wrongParentGateAnswer(tester)}'));
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 100));
-          expect(find.text('parent_gate_wrong'.tr()), findsOneWidget);
-          expectButtons(tester, '$where, after a wrong answer');
-          await tester.pump(const Duration(seconds: 1));
+          expectWait(tester, '0:10', '$where, after a wrong answer');
+
+          // The next question comes while the answers are still closed.
+          await tester.pump(const Duration(milliseconds: 900));
+          expectWait(tester, '0:09', '$where, during the wait');
+          await tester.pump(const Duration(seconds: 9));
+          expectButtons(tester, '$where, after the wait');
         }
       }
     });
