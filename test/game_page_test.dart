@@ -2,18 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/theme.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_fakes.dart';
+import 'layout_harness.dart' show loadAppFonts;
 
 const screens = [
   Size(360, 640),
@@ -26,14 +28,8 @@ const screens = [
 void main() {
   late FakeAudio audio;
 
-  setUpAll(() async {
-    // The app's own font, so that the measured names are the real ones.
-    final nunito = FontLoader('Nunito')
-      ..addFont(File('assets/google_fonts/Nunito-Bold.ttf')
-          .readAsBytes()
-          .then(ByteData.sublistView));
-    await nunito.load();
-  });
+  // The app's own font, so that the measured names are the real ones.
+  setUpAll(loadAppFonts);
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -57,7 +53,7 @@ void main() {
           Provider(create: (_) => AdBreaks()),
         ],
         child: MaterialApp(
-          theme: ThemeData(fontFamily: 'Nunito'),
+          theme: natureTheme(),
           builder: (context, child) => MediaQuery.withClampedTextScaling(
             minScaleFactor: textScale,
             maxScaleFactor: textScale,
@@ -183,11 +179,7 @@ void main() {
         final name = texts[animal.name] as String;
         final size = fitNameFontSize(
           name,
-          const TextStyle(
-            fontFamily: 'Nunito',
-            fontWeight: FontWeight.w700,
-            height: 1.15,
-          ),
+          inkText(15).copyWith(height: 1.15),
           space,
         );
         expect(size, greaterThanOrEqualTo(11),

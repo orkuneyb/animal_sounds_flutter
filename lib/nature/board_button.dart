@@ -5,7 +5,8 @@ import 'plank.dart';
 import 'tones.dart';
 
 /// A large button with a word: a board, painted [Wood.green] when it is the
-/// one that goes on. A long word shrinks to fit.
+/// one that goes on. A long word shrinks to fit, or goes on in a second line
+/// with [lines].
 class BoardButton extends StatelessWidget {
   const BoardButton({
     super.key,
@@ -16,6 +17,8 @@ class BoardButton extends StatelessWidget {
     this.size = 22,
     this.wood = Wood.green,
     this.seed = 4,
+    this.lines = 1,
+    this.wide = true,
   });
 
   final String label;
@@ -29,6 +32,10 @@ class BoardButton extends StatelessWidget {
   final double size;
   final Wood wood;
   final int seed;
+  final int lines;
+
+  /// Takes all the width it can get, not only what the word needs.
+  final bool wide;
 
   static const double _least = 48;
 
@@ -52,14 +59,22 @@ class BoardButton extends StatelessWidget {
             padding: EdgeInsets.symmetric(
                 horizontal: size * .9, vertical: size * .52),
             child: Row(
+              mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (sign != null) ...[sign, SizedBox(width: size * .4)],
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(label, maxLines: 1, style: carvedText(size)),
-                  ),
+                  child: lines > 1
+                      ? Text(label,
+                          maxLines: lines,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: carvedText(size))
+                      : FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child:
+                              Text(label, maxLines: 1, style: carvedText(size)),
+                        ),
                 ),
               ],
             ),

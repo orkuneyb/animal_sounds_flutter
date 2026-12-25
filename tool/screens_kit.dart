@@ -64,19 +64,17 @@ Future<void> takeScreen(
   bool ads = false,
 }) async {
   FakeAudio.install();
-  final border = GlobalKey();
+  final inside = GlobalKey();
   await pumpPage(
     tester,
-    RepaintBoundary(
-      key: border,
-      child: Builder(
-        builder: (context) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            padding: EdgeInsets.only(top: top),
-            viewPadding: EdgeInsets.only(top: top),
-          ),
-          child: page,
+    Builder(
+      key: inside,
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          padding: EdgeInsets.only(top: top),
+          viewPadding: EdgeInsets.only(top: top),
         ),
+        child: page,
       ),
     ),
     language: language,
@@ -92,7 +90,7 @@ Future<void> takeScreen(
       await precacheImage((element.widget as Image).image, element);
     }
     for (final asset in painted) {
-      await precacheImage(AssetImage(asset), border.currentContext!);
+      await precacheImage(AssetImage(asset), inside.currentContext!);
     }
   });
   // The stickers of the album load their pictures themselves.
@@ -101,10 +99,12 @@ Future<void> takeScreen(
         () => Future<void>.delayed(const Duration(milliseconds: 40)));
     await tester.pump(const Duration(milliseconds: 50));
   }
-  final target =
-      border.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  // All of the screen, with the windows that lie on the page.
+  final screen = tester.binding.renderViews.single.debugLayer! as OffsetLayer;
   await tester.runAsync(() async {
-    var image = await target.toImage(pixelRatio: pixelRatio);
+    var image = await screen.toImage(
+        Offset.zero & tester.view.physicalSize,
+        pixelRatio: pixelRatio / tester.view.devicePixelRatio);
     for (final banner in find.byType(AdWidget).evaluate()) {
       image = await _withBox(
           image, tester.getRect(find.byWidget(banner.widget)), pixelRatio);

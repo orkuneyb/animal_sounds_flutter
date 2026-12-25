@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../utils/colors/colors.dart';
-import '../utils/styles.dart';
+import '../nature/fill_bar.dart';
+import '../nature/paper.dart';
+import '../nature/tones.dart';
 
 /// An animated bar that compares two numeric values side by side.
 ///
@@ -9,6 +10,11 @@ import '../utils/styles.dart';
 /// highlighted, and value labels are placed at each end. Where people read
 /// from the right, the first value ("left" here) stands on the right.
 class ComparisonBarWidget extends StatelessWidget {
+  /// The colours of the two animals: far apart also for those who cannot tell
+  /// red from green, as one is much darker.
+  static const Color first = Tones.leafDark;
+  static const Color second = Tones.paw;
+
   /// Display name for the left value (e.g. "150 kg").
   final String leftLabel;
 
@@ -21,10 +27,10 @@ class ComparisonBarWidget extends StatelessWidget {
   /// Numeric value for the right bar.
   final double rightValue;
 
-  /// Pastel color for the left animal.
+  /// Color of the left animal.
   final Color leftColor;
 
-  /// Pastel color for the right animal.
+  /// Color of the right animal.
   final Color rightColor;
 
   /// Duration of the grow animation.
@@ -36,10 +42,14 @@ class ComparisonBarWidget extends StatelessWidget {
     required this.rightLabel,
     required this.leftValue,
     required this.rightValue,
-    this.leftColor = const Color(0xFF81D4FA),
-    this.rightColor = const Color(0xFFFFCC80),
+    this.leftColor = first,
+    this.rightColor = second,
     this.duration = const Duration(milliseconds: 800),
   });
+
+  static final TextStyle _winner = inkText(15);
+  static final TextStyle _loser =
+      inkText(15, color: KraftPaper.ink).copyWith(fontWeight: FontWeight.w700);
 
   @override
   Widget build(BuildContext context) {
@@ -59,12 +69,7 @@ class ComparisonBarWidget extends StatelessWidget {
             width: 70,
             child: Text(
               leftLabel,
-              style: AppTextStyles.label.copyWith(
-                color: leftWins
-                    ? AppColors.onSurface
-                    : AppColors.onSurfaceVariant,
-                fontWeight: leftWins ? FontWeight.w700 : FontWeight.w500,
-              ),
+              style: leftWins ? _winner : _loser,
               textAlign: TextAlign.end,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -120,7 +125,7 @@ class ComparisonBarWidget extends StatelessWidget {
                         bottom: 0,
                         child: Container(
                           width: 2,
-                          color: AppColors.outlineVariant,
+                          color: FillBar.groove,
                         ),
                       ),
                     ],
@@ -136,12 +141,7 @@ class ComparisonBarWidget extends StatelessWidget {
             width: 70,
             child: Text(
               rightLabel,
-              style: AppTextStyles.label.copyWith(
-                color: rightWins
-                    ? AppColors.onSurface
-                    : AppColors.onSurfaceVariant,
-                fontWeight: rightWins ? FontWeight.w700 : FontWeight.w500,
-              ),
+              style: rightWins ? _winner : _loser,
               textAlign: TextAlign.start,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -186,17 +186,8 @@ class _AnimatedBar extends StatelessWidget {
           return Container(
             width: animatedWidth,
             decoration: BoxDecoration(
-              color: isHighlighted ? color : color.withOpacity(0.5),
+              color: isHighlighted ? color : color.withValues(alpha: .55),
               borderRadius: borderRadius,
-              boxShadow: isHighlighted
-                  ? [
-                      BoxShadow(
-                        color: color.withOpacity(0.3),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1),
-                      ),
-                    ]
-                  : null,
             ),
           );
         },

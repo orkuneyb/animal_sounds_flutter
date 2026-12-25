@@ -61,3 +61,31 @@ class PawPainter extends CustomPainter {
   @override
   bool shouldRepaint(PawPainter old) => old.color != color || old.edge != edge;
 }
+
+/// The paw that makes an animal call, [size] wide, with a sign on its pad.
+class PawFace extends StatelessWidget {
+  const PawFace({
+    super.key,
+    required this.size,
+    this.icon = Icons.volume_up_rounded,
+    this.color = Tones.paw,
+    this.edge = Tones.pawDark,
+  });
+
+  final double size;
+  final IconData icon;
+  final Color color, edge;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        painter: PawPainter(color, edge: edge),
+        child: SizedBox(
+          width: size,
+          height: size * .94,
+          child: Align(
+            alignment: const Alignment(0, .58),
+            child: Icon(icon, color: Colors.white, size: size * .36),
+          ),
+        ),
+      );
+}

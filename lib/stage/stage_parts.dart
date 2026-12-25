@@ -132,23 +132,14 @@ class CallPaw extends StatelessWidget {
         },
       );
 
-  Widget _buildPaw(double size, {required bool sounds}) => CustomPaint(
-        painter: sounds
-            ? const PawPainter(Tones.paw, edge: Tones.pawDark)
-            : const PawPainter(Color(0xFFB9AFA2), edge: Color(0xFF8E8477)),
-        child: SizedBox(
-          width: size,
-          height: size * .94,
-          child: Align(
-            alignment: const Alignment(0, .58),
-            child: Icon(
-              sounds ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-              color: Colors.white,
-              size: size * .36,
-            ),
-          ),
-        ),
-      );
+  Widget _buildPaw(double size, {required bool sounds}) => sounds
+      ? PawFace(size: size)
+      : PawFace(
+          size: size,
+          icon: Icons.volume_off_rounded,
+          color: const Color(0xFFB9AFA2),
+          edge: const Color(0xFF8E8477),
+        );
 }
 
 /// A signpost to the neighbour, who already looks out of it.

@@ -152,3 +152,53 @@ List<String> namelessButtons(WidgetTester tester) {
       .rootSemanticsNode!);
   return nameless;
 }
+
+/// Everything to press that is smaller than 48 dp. The edge of a list may cut
+/// a button in half: then only its other side counts.
+List<String> smallButtons(WidgetTester tester) {
+  const least = 47.9;
+  final small = <String>[];
+  void look(SemanticsNode node) {
+    node.visitChildren((child) {
+      look(child);
+      return true;
+    });
+    final data = node.getSemanticsData();
+    if (!data.hasAction(SemanticsAction.tap) ||
+        data.flagsCollection.isHidden ||
+        node.isMergedIntoParent) {
+      return;
+    }
+    final clip = node.parentPaintClipRect ?? Rect.largest;
+    final rect = node.rect;
+    final cutHigh = rect.top <= clip.top || rect.bottom >= clip.bottom;
+    final cutWide = rect.left <= clip.left || rect.right >= clip.right;
+    var place = rect;
+    for (SemanticsNode? at = node; at != null; at = at.parent) {
+      if (at.transform case final transform?) {
+        place = MatrixUtils.transformRect(transform, place);
+      }
+    }
+    // The outermost node counts in the pixels of the screen.
+    final size = place.size / tester.view.devicePixelRatio;
+    if ((size.width < least && !cutWide) ||
+        (size.height < least && !cutHigh)) {
+      small.add('"${data.label}" is only ${size.width.toStringAsFixed(1)} x '
+          '${size.height.toStringAsFixed(1)}');
+    }
+  }
+
+  look(tester.binding.renderViews.single.owner!.semanticsOwner!
+      .rootSemanticsNode!);
+  return small;
+}
+
+/// Everything on the screen that is hard to read, has no word for a screen
+/// reader or is too small for a finger. [gone] are words that may be faint,
+/// because they are crossed out.
+List<String> flaws(WidgetTester tester, {Iterable<String> gone = const []}) => [
+      for (final text in faintTexts(tester))
+        if (!gone.any((word) => text.startsWith('"$word"'))) text,
+      ...namelessButtons(tester),
+      ...smallButtons(tester),
+    ];

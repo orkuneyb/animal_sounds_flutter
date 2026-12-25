@@ -14,7 +14,11 @@ enum Wood {
 
   /// Painted green: the button that goes on.
   green(Color(0xFF47832F), Tones.leafDark, Color(0xFF245A1C),
-      Color(0xFF16390F));
+      Color(0xFF16390F)),
+
+  /// Painted blue: the button that gives something for watching an ad.
+  blue(Color(0xFF3C82A4), Color(0xFF2A6A8C), Color(0xFF1F5470),
+      Color(0xFF123547));
 
   const Wood(this._light, this._base, this._dark, this.edge);
 

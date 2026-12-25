@@ -18,7 +18,6 @@ void main() {
 
   /// Pages that still wear the old look. The list only gets shorter.
   const stillOld = {
-    'QuizPage', 'SoundGuessGamePage', 'ComparePage', //
     'ColoringPage', 'GalleryPage', 'AchievementsPage', //
     'WeeklyChallengePage', 'DailyDiscoveryPage', //
     'SettingsPage', 'ParentDashboardPage', 'RemoveAdsPage', 'CreditsPage', //
@@ -50,8 +49,8 @@ void main() {
           find.byType(KraftPaper).evaluate().isEmpty) {
         note('no paper');
       }
-      faintTexts(tester).forEach(note);
-      namelessButtons(tester).forEach(note);
+      flaws(tester).forEach(note);
+      // Stricter with what stands at the edge of a list.
       final room = await androidTapTargetGuideline.evaluate(tester);
       if (!room.passed) note(room.reason!);
     }
@@ -85,8 +84,6 @@ void main() {
     /// Files that still use the old colours. The list only gets shorter.
     const old = {
       'animal.dart', //
-      'comparison_bar_widget.dart', //
-      'quiz_page.dart', 'sound_guess_game_page.dart', 'compare_page.dart', //
       'coloring_page.dart', 'gallery_page.dart', 'achievements_page.dart',
       'weekly_challenge_page.dart', 'daily_discovery_page.dart',
       'streak_calendar_widget.dart', //
@@ -94,7 +91,7 @@ void main() {
       'credits_page.dart', 'more_apps_card.dart', 'matching_pair.dart', //
       'achievement_unlock_dialog.dart', 'leave_painting_dialog.dart',
       'parent_gate_widget.dart', 'promo_card.dart', 'rating_invite_card.dart',
-      'recorder_sheet.dart', 'rewarded_ad_button.dart',
+      'recorder_sheet.dart',
       'voice_recorder_widget.dart',
     };
 

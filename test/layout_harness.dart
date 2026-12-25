@@ -181,6 +181,7 @@ Future<void> pumpPage(
         ],
         child: Builder(
           builder: (context) => MaterialApp(
+            debugShowCheckedModeBanner: false,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,

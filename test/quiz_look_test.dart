@@ -1,5 +1,5 @@
+import 'package:animal_sounds_flutter/nature/fill_bar.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'quiz_harness.dart';
@@ -9,8 +9,8 @@ void main() {
     testWidgets('the bar of the quiz fills from the start in $language',
         (tester) async {
       final h = await QuizHarness.pump(tester, language: language);
-      final track = tester.getRect(find.byKey(const ValueKey('quiz track')));
-      final filled = tester.getRect(find.byKey(const ValueKey('quiz filled')));
+      final track = tester.getRect(find.byType(FillBar));
+      final filled = tester.getRect(find.byKey(FillBar.filled));
       expect(track.width, greaterThan(300), reason: 'as wide as the page');
       expect(filled.width, moreOrLessEquals(track.width / 5, epsilon: 1));
       language == 'ar-SA'

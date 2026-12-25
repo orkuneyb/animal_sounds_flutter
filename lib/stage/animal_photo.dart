@@ -11,9 +11,15 @@ import 'stage_facts.dart';
 /// A printed photo of an animal: a white rim, a little crooked. [below] is
 /// written on the rim.
 class PhotoPrint extends StatelessWidget {
-  const PhotoPrint(this.animal, {super.key, this.below = const []});
+  const PhotoPrint(Animal this.animal, {super.key, this.below = const []})
+      : blank = null;
 
-  final Animal animal;
+  /// No animal yet: [blank] stands where the photo will be.
+  const PhotoPrint.blank(Widget this.blank, {super.key, this.below = const []})
+      : animal = null;
+
+  final Animal? animal;
+  final Widget? blank;
   final List<Widget> below;
 
   @override
@@ -30,7 +36,8 @@ class PhotoPrint extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AspectRatio(aspectRatio: 1.32, child: AnimalPhoto(animal)),
+              AspectRatio(
+                  aspectRatio: 1.32, child: blank ?? AnimalPhoto(animal!)),
               if (below.isNotEmpty) const SizedBox(height: 6),
               ...below,
             ],

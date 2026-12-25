@@ -402,11 +402,6 @@ class _AchievementCard extends StatelessWidget {
                       compact: true,
                       rewardDescription: 'watch_ad_achievement_hint'.tr(),
                       placement: 'achievement_hint',
-                      gradientColors: const [
-                        Color(0xFF7E57C2),
-                        Color(0xFF512DA8),
-                      ],
-                      icon: Icons.lightbulb_outline_rounded,
                       onRewardEarned: (amount) {
                         onHintRevealed();
                       },
