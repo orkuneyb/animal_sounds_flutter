@@ -1,11 +1,11 @@
 import 'package:animal_sounds_flutter/nature/board_button.dart';
-import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/note.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -152,13 +152,20 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
         ? Tooltip(
             message: label,
             excludeFromSemantics: true,
-            child: LogButton(
-              size: 48,
-              icon: premium
-                  ? Icons.card_giftcard_rounded
-                  : Icons.play_circle_filled_rounded,
-              label: label,
+            child: Pressable(
+              semanticLabel: label,
               onTap: onTap,
+              child: SizedBox(
+                width: premium ? 56 : 76,
+                height: 50,
+                child: Plank(
+                  seed: 8,
+                  wood: Wood.blue,
+                  nails: false,
+                  padding: EdgeInsets.zero,
+                  child: Center(child: _buildSigns(premium)),
+                ),
+              ),
             ),
           )
         : BoardButton(

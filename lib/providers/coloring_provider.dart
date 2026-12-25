@@ -15,6 +15,13 @@ class ColoringProvider extends ChangeNotifier {
   List<SavedPainting> get savedPaintings => _savedPaintings;
   bool get isLoaded => _isLoaded;
 
+  @visibleForTesting
+  void setPaintingsForTesting(List<SavedPainting> paintings) {
+    _savedPaintings = paintings;
+    _isLoaded = true;
+    notifyListeners();
+  }
+
   /// Called once per painting that was saved.
   VoidCallback? onPaintingSaved;
 

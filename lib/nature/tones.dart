@@ -26,6 +26,9 @@ abstract final class Tones {
   /// For what is wrong or cannot be taken back, also in small letters.
   static const Color berryDark = Color(0xFFA8241F);
 
+  /// Stars and medals. On paper it needs a dark rim.
+  static const Color gold = Color(0xFFF6B92B);
+
   /// The shadow of a thing that stands on the ground.
   static const Color shadow = Color(0x40201005);
 }

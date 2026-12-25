@@ -18,8 +18,6 @@ void main() {
 
   /// Pages that still wear the old look. The list only gets shorter.
   const stillOld = {
-    'ColoringPage', 'GalleryPage', 'AchievementsPage', //
-    'WeeklyChallengePage', 'DailyDiscoveryPage', //
     'SettingsPage', 'ParentDashboardPage', 'RemoveAdsPage', 'CreditsPage', //
   };
 
@@ -84,12 +82,9 @@ void main() {
     /// Files that still use the old colours. The list only gets shorter.
     const old = {
       'animal.dart', //
-      'coloring_page.dart', 'gallery_page.dart', 'achievements_page.dart',
-      'weekly_challenge_page.dart', 'daily_discovery_page.dart',
-      'streak_calendar_widget.dart', //
       'settings.dart', 'parent_dashboard_page.dart', 'remove_ads_page.dart',
       'credits_page.dart', 'more_apps_card.dart', 'matching_pair.dart', //
-      'achievement_unlock_dialog.dart', 'leave_painting_dialog.dart',
+      'achievement_unlock_dialog.dart',
       'parent_gate_widget.dart', 'promo_card.dart', 'rating_invite_card.dart',
       'recorder_sheet.dart',
       'voice_recorder_widget.dart',

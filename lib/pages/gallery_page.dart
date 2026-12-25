@@ -1,13 +1,20 @@
 import 'dart:io';
 
+import 'package:animal_sounds_flutter/models/coloring_data.dart';
+import 'package:animal_sounds_flutter/nature/notice_sheet.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/paper_page.dart';
+import 'package:animal_sounds_flutter/nature/question.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/status_bar.dart';
+import 'package:animal_sounds_flutter/stage/animal_photo.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-/// Gallery page displaying all saved paintings in a grid layout.
+/// All saved paintings as prints on the paper. A tap shows one large, a long
+/// press offers to throw it away.
 class GalleryPage extends StatefulWidget {
   const GalleryPage({super.key});
 
@@ -16,6 +23,9 @@ class GalleryPage extends StatefulWidget {
 }
 
 class _GalleryPageState extends State<GalleryPage> {
+  /// A print is never wider.
+  static const double _widest = 250;
+
   @override
   void initState() {
     super.initState();
@@ -30,223 +40,127 @@ class _GalleryPageState extends State<GalleryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      appBar: AppBar(
-        systemOverlayStyle: darkStatusBar,
-        title: Text(
-          'gallery_title'.tr(),
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.onPrimary,
-        elevation: 0,
-      ),
-      body: Consumer<ColoringProvider>(
-        builder: (context, provider, _) {
-          if (!provider.isLoaded) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (provider.savedPaintings.isEmpty) {
-            return _buildEmptyState();
-          }
-
-          return _buildGalleryGrid(provider);
-        },
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.brush_rounded,
-            size: 80,
-            color: Colors.grey[350],
-          ),
-          const SizedBox(height: 20),
-          Text(
-            'gallery_empty'.tr(),
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey[500],
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'gallery_empty_hint'.tr(),
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[400],
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGalleryGrid(ColoringProvider provider) {
-    final paintings = provider.savedPaintings;
-    final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
-
-    return GridView.builder(
-      padding: EdgeInsets.fromLTRB(
-          12, 12, 12, 12 + MediaQuery.paddingOf(context).bottom),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 0.85,
-      ),
-      itemCount: paintings.length,
-      itemBuilder: (context, index) {
-        final painting = paintings[index];
-        final file = File(painting.filePath);
-
-        return GestureDetector(
-          onTap: () => _viewFullScreen(painting.filePath),
-          onLongPress: () => _confirmDelete(provider, painting.filePath),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Image
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(16),
-                    ),
-                    child: file.existsSync()
-                        ? Image.file(file, fit: BoxFit.cover)
-                        : Container(
-                            color: Colors.grey[200],
-                            child: const Icon(Icons.broken_image_rounded,
-                                size: 40, color: Colors.grey),
-                          ),
+    final gallery = context.watch<ColoringProvider>();
+    final paintings = gallery.savedPaintings;
+    return PaperPage(
+      title: 'gallery_title'.tr(),
+      child: !gallery.isLoaded
+          ? const Center(child: CircularProgressIndicator())
+          : paintings.isEmpty
+              ? EmptyPage(NoticeSheet(
+                  icon: Icons.brush_rounded,
+                  title: 'gallery_empty'.tr(),
+                  text: 'gallery_empty_hint'.tr(),
+                ))
+              : GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+                  gridDelegate:
+                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: _widest,
+                    crossAxisSpacing: 18,
+                    mainAxisSpacing: 20,
+                    childAspectRatio: .74,
+                  ),
+                  itemCount: paintings.length,
+                  itemBuilder: (context, i) => _Painting(
+                    paintings[i],
+                    onTap: () => _show(paintings[i]),
+                    onLongPress: () => _throwAway(paintings[i]),
                   ),
                 ),
-                // Label
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        painting.animalName.isNotEmpty
-                            ? painting.animalName.tr()
-                            : 'painting'.tr(),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.onSurface,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        dateFormat.format(painting.createdAt),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.grey[500],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
-  void _viewFullScreen(String filePath) {
-    final file = File(filePath);
-    if (!file.existsSync()) return;
-
+  void _show(SavedPainting painting) {
+    if (!File(painting.filePath).existsSync()) return;
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => _FullScreenImagePage(filePath: filePath),
-      ),
+      MaterialPageRoute<void>(builder: (_) => _Large(painting)),
     );
   }
 
-  void _confirmDelete(ColoringProvider provider, String filePath) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('delete_painting_title'.tr()),
-        content: Text('delete_painting_message'.tr()),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text('cancel'.tr()),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              provider.deletePainting(filePath);
-            },
-            child: Text(
-              'delete'.tr(),
-              style: const TextStyle(color: AppColors.error),
+  Future<void> _throwAway(SavedPainting painting) async {
+    final gallery = context.read<ColoringProvider>();
+    final sure = await askOnPaper(
+      context,
+      title: 'delete_painting_title'.tr(),
+      text: 'delete_painting_message'.tr(),
+      no: 'cancel'.tr(),
+      yes: 'delete'.tr(),
+      danger: true,
+    );
+    if (sure) gallery.deletePainting(painting.filePath);
+  }
+}
+
+String _nameOf(SavedPainting painting) =>
+    (painting.animalName.isEmpty ? 'painting' : painting.animalName).tr();
+
+class _Painting extends StatelessWidget {
+  const _Painting(this.painting,
+      {required this.onTap, required this.onLongPress});
+
+  final SavedPainting painting;
+  final VoidCallback onTap, onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final file = File(painting.filePath);
+    final date = DateFormat('dd/MM/yyyy HH:mm').format(painting.createdAt);
+    return GestureDetector(
+      onLongPress: onLongPress,
+      child: Pressable(
+        semanticLabel: '${_nameOf(painting)}, $date',
+        onTap: onTap,
+        child: PhotoPrint.blank(
+          file.existsSync()
+              // The file is three times as large as the page it was made on.
+              ? Image.file(file,
+                  fit: BoxFit.cover,
+                  cacheWidth: (_GalleryPageState._widest *
+                          MediaQuery.devicePixelRatioOf(context))
+                      .ceil())
+              : const ColoredBox(
+                  color: SheetPainter.color,
+                  child: Icon(Icons.broken_image_rounded,
+                      size: 44, color: Tones.plank),
+                ),
+          fills: true,
+          below: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(_nameOf(painting), style: inkText(16)),
             ),
-          ),
-        ],
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(date, style: readText(13)),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-// =============================================================================
-// Full-screen image viewer
-// =============================================================================
+/// One painting as large as the screen, to look at closely with two fingers.
+class _Large extends StatelessWidget {
+  const _Large(this.painting);
 
-class _FullScreenImagePage extends StatelessWidget {
-  final String filePath;
-
-  const _FullScreenImagePage({required this.filePath});
+  final SavedPainting painting;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: Center(
+  Widget build(BuildContext context) => PaperPage(
+        title: _nameOf(painting),
+        lowHeader: true,
         child: InteractiveViewer(
-          minScale: 0.5,
-          maxScale: 3.0,
-          child: Image.file(
-            File(filePath),
-            fit: BoxFit.contain,
+          minScale: .5,
+          maxScale: 3,
+          child: SizedBox.expand(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+              child: Image.file(File(painting.filePath), fit: BoxFit.contain),
+            ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }

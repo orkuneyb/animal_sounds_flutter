@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'log_button.dart';
@@ -6,7 +8,8 @@ import 'plank.dart';
 /// The top of every page behind the map: the way back, the name of the page
 /// on a board and, if there is one, a last thing at the end.
 class WoodenHeader extends StatelessWidget {
-  const WoodenHeader(this.title, {super.key, this.end, this.onBack});
+  const WoodenHeader(this.title,
+      {super.key, this.end, this.onBack, this.low = false});
 
   final String title;
 
@@ -16,13 +19,19 @@ class WoodenHeader extends StatelessWidget {
   /// Instead of just closing the page.
   final VoidCallback? onBack;
 
+  /// No higher than [lowButton] allows, where the page needs all the room.
+  final bool low;
+
+  static const double lowButton = 60;
+
   /// The width of the button on a screen of this [size].
   static double buttonOn(Size size) =>
       (size.shortestSide * .145).clamp(48.0, 84.0);
 
   @override
   Widget build(BuildContext context) {
-    final button = buttonOn(MediaQuery.sizeOf(context));
+    final wanted = buttonOn(MediaQuery.sizeOf(context));
+    final button = low ? min(wanted, lowButton) : wanted;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       child: SizedBox(

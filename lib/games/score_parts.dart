@@ -54,8 +54,6 @@ class Stars extends StatelessWidget {
   final int earned;
   final double size;
 
-  static const Color _gold = Color(0xFFF6B92B);
-
   /// A dark rim, without which gold cannot be seen on light paper.
   static const _rim = [
     Shadow(color: Tones.plankDark, offset: Offset(1.4, 0)),
@@ -74,7 +72,7 @@ class Stars extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: i < earned
                   ? Icon(Icons.star_rounded,
-                      size: size, color: _gold, shadows: _rim)
+                      size: size, color: Tones.gold, shadows: _rim)
                   : Icon(Icons.star_outline_rounded,
                       size: size, color: Tones.plankDark),
             ),

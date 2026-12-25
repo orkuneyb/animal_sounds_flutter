@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -83,8 +84,10 @@ void main() {
     await tester.pump();
   }
 
+  Finder tool(String key) => find.byTooltip(key.tr());
+
   Future<void> tapTool(WidgetTester tester, String key) async {
-    await tester.tap(find.byTooltip(key.tr()));
+    await tester.tap(tool(key));
     await tester.pumpAndSettle();
   }
 
@@ -108,7 +111,7 @@ void main() {
   Future<void> save(WidgetTester tester) async {
     // Writing the picture needs real time.
     await tester.runAsync(() async {
-      await tester.tap(find.byTooltip('save_painting'.tr()));
+      await tester.tap(tool('save_painting'));
       final provider = tester
           .element(find.byType(ColoringPage))
           .read<ColoringProvider>();
@@ -255,6 +258,90 @@ void main() {
       expect(question, findsNothing);
       expect(page, findsNothing);
     });
+  });
+
+  group('the colours and the brushes', () {
+    /// A round dab of paint; those of the palette come last.
+    Finder dab(Color color) => find.byWidgetPredicate((widget) =>
+        widget is DecoratedBox &&
+        widget.decoration is BoxDecoration &&
+        (widget.decoration as BoxDecoration).shape == BoxShape.circle &&
+        (widget.decoration as BoxDecoration).color?.toARGB32() ==
+            color.toARGB32());
+
+    testWidgets('paint with what was chosen', (tester) async {
+      await openPage(tester);
+      await tester.tap(dab(Colors.blue).last);
+      await tester.pumpAndSettle();
+      final brushes = dab(Colors.blue);
+      expect(brushes, findsNWidgets(4), reason: 'three brushes and the paint');
+
+      final from = corner(tester), line = from + const Offset(45, 0);
+      await stroke(tester, from);
+      expect(await pixel(tester, line), isSameColorAs(Colors.blue));
+      expect(await pixel(tester, line + const Offset(0, 6)),
+          isSameColorAs(Colors.white));
+
+      await tester.tap(brushes.at(2));
+      await tester.pumpAndSettle();
+      await stroke(tester, from + const Offset(0, 40));
+      expect(await pixel(tester, line + const Offset(0, 46)),
+          isSameColorAs(Colors.blue));
+    });
+
+    testWidgets('a colour puts the eraser away', (tester) async {
+      await openPage(tester);
+      await tapTool(tester, 'eraser');
+      await tester.tap(dab(Colors.orange).last);
+      await tester.pumpAndSettle();
+      final from = corner(tester);
+      await stroke(tester, from);
+      expect(await pixel(tester, from + const Offset(45, 0)),
+          isSameColorAs(Colors.orange));
+    });
+  });
+
+  test('no two tools have the same name', () {
+    for (final language in languages) {
+      final words = jsonDecode(
+              File('assets/translations/$language.json').readAsStringSync())
+          as Map<String, dynamic>;
+      const tools = [
+        'back', 'undo', 'clear_all', 'save_painting', 'eraser', 'brush', //
+      ];
+      expect({for (final tool in tools) words[tool]}, hasLength(tools.length),
+          reason: language);
+    }
+  });
+
+  testWidgets('everything is wiped away only after a question',
+      (tester) async {
+    await openPage(tester);
+    final from = corner(tester), middle = from + const Offset(45, 0);
+    await stroke(tester, from);
+
+    await tapTool(tester, 'clear_all');
+    await tester.tap(find.text('cancel'.tr()));
+    await tester.pumpAndSettle();
+    expect(await pixel(tester, middle), isSameColorAs(Colors.red));
+
+    await tapTool(tester, 'clear_all');
+    await tester.tap(find.text('clear'.tr()));
+    await tester.pumpAndSettle();
+    expect(await pixel(tester, middle), isSameColorAs(Colors.white));
+  });
+
+  testWidgets('says that the picture is saved', (tester) async {
+    await openPage(tester);
+    await stroke(tester, corner(tester));
+    await tester.runAsync(() async {
+      await tester.tap(tool('save_painting'));
+      await Future<void>.delayed(const Duration(seconds: 1));
+    });
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('painting_saved'.tr()), findsOneWidget);
+    await tester.pumpAndSettle();
   });
 
   for (final language in languages) {

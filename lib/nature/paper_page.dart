@@ -14,13 +14,15 @@ class PaperPage extends StatelessWidget {
     this.end,
     this.onBack,
     this.banner = false,
+    this.lowHeader = false,
   });
 
   final String title;
 
-  /// See [WoodenHeader.end] and [WoodenHeader.onBack].
+  /// See [WoodenHeader.end], [WoodenHeader.onBack] and [WoodenHeader.low].
   final Widget? end;
   final VoidCallback? onBack;
+  final bool lowHeader;
   final bool banner;
 
   /// Gets all the room that is left.
@@ -32,7 +34,7 @@ class PaperPage extends StatelessWidget {
           child: SafeArea(
             child: Column(
               children: [
-                WoodenHeader(title, end: end, onBack: onBack),
+                WoodenHeader(title, end: end, onBack: onBack, low: lowHeader),
                 Expanded(child: child),
                 if (banner) const PageBanner(),
               ],

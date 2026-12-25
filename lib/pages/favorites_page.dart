@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
+import 'package:animal_sounds_flutter/nature/notice_sheet.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/question.dart';
@@ -50,7 +51,11 @@ class FavoritesPage extends StatelessWidget {
               onTap: () => _clear(context),
             ),
       child: favorites.favorites.isEmpty
-          ? const _Empty()
+          ? EmptyPage(NoticeSheet(
+              icon: Icons.favorite_border_rounded,
+              color: Tones.berry,
+              title: 'no_favorites_yet'.tr(),
+            ))
           : LayoutBuilder(
               builder: (context, room) => ListView.builder(
                 padding: EdgeInsets.fromLTRB(
@@ -73,33 +78,6 @@ class FavoritesPage extends StatelessWidget {
             ),
     );
   }
-}
-
-class _Empty extends StatelessWidget {
-  const _Empty();
-
-  @override
-  Widget build(BuildContext context) => Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(28),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: PaperSheet(
-              seed: 7,
-              padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-              child: Column(
-                children: [
-                  const Icon(Icons.favorite_border_rounded,
-                      size: 72, color: Tones.berry),
-                  const SizedBox(height: 14),
-                  Text('no_favorites_yet'.tr(),
-                      textAlign: TextAlign.center, style: inkText(19)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
 }
 
 class _FavoriteTile extends StatelessWidget {

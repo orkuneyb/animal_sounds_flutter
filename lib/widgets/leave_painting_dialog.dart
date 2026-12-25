@@ -1,5 +1,7 @@
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
+import 'package:animal_sounds_flutter/nature/log_button.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -19,50 +21,43 @@ class LeavePaintingDialog extends StatelessWidget {
       false;
 
   @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      insetPadding: const EdgeInsets.all(24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'leave_painting_title'.tr(),
-              style: AppTextStyles.headingSmall.copyWith(
-                color: AppColors.onSurface,
+  Widget build(BuildContext context) => Dialog(
+        insetPadding: const EdgeInsets.all(24),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'leave_painting_title'.tr(),
+                style: inkText(21),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _choice(
-                  context,
-                  leave: false,
-                  icon: Icons.brush_rounded,
-                  label: 'keep_painting',
-                  color: AppColors.primary,
-                  iconColor: AppColors.onPrimary,
-                ),
-                const SizedBox(width: 12),
-                _choice(
-                  context,
-                  leave: true,
-                  icon: Icons.delete_outline_rounded,
-                  label: 'leave_painting',
-                  color: AppColors.errorContainer,
-                  iconColor: AppColors.error,
-                ),
-              ],
-            ),
-          ],
+              const SizedBox(height: 20),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _choice(
+                    context,
+                    leave: false,
+                    icon: Icons.brush_rounded,
+                    label: 'keep_painting',
+                    color: Tones.leafDark,
+                  ),
+                  const SizedBox(width: 12),
+                  _choice(
+                    context,
+                    leave: true,
+                    icon: Icons.delete_outline_rounded,
+                    label: 'leave_painting',
+                    color: Tones.berryDark,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _choice(
     BuildContext context, {
@@ -70,33 +65,29 @@ class LeavePaintingDialog extends StatelessWidget {
     required IconData icon,
     required String label,
     required Color color,
-    required Color iconColor,
-  }) {
-    return Expanded(
-      child: InkWell(
-        key: ValueKey(label),
-        onTap: () => Navigator.of(context).pop(leave),
-        borderRadius: BorderRadius.circular(16),
-        child: Column(
-          children: [
-            Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-              child: Icon(icon, size: 48, color: iconColor),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              label.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.onSurface,
+  }) =>
+      Expanded(
+        child: Pressable(
+          key: ValueKey(label),
+          semanticLabel: label.tr(),
+          onTap: () => Navigator.pop(context, leave),
+          child: Column(
+            children: [
+              CustomPaint(
+                painter: const LogPainter(),
+                child: SizedBox.square(
+                  dimension: 92,
+                  child: Icon(icon, size: 50, color: color),
+                ),
               ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+              const SizedBox(height: 14),
+              Text(
+                label.tr(),
+                style: inkText(16),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 }

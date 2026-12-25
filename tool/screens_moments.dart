@@ -39,6 +39,7 @@ void main() {
           pixelRatio: size == 'tablet' ? 1 : 2,
           top: size == 'low' ? 0 : 24,
           ads: moment.ads,
+          saved: moment.saved,
           then: () => moment.reach(tester),
           file: 'build/screens-look/$language/${moment.name}-$size.png',
         );

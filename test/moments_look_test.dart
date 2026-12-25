@@ -34,7 +34,8 @@ void main() {
             height: screen.height,
             devicePixelRatio: 1,
             textScale: textScale,
-            adsRemoved: !moment.ads);
+            adsRemoved: !moment.ads,
+            saved: moment.saved);
         await moment.reach(tester);
         final gone = [
           for (final text in tester.widgetList<Text>(find.byType(Text)))

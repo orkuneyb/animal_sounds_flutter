@@ -1,10 +1,25 @@
+import 'dart:io';
+import 'dart:math';
+
 import 'package:animal_sounds_flutter/games/quiz_parts.dart';
+import 'package:animal_sounds_flutter/models/coloring_data.dart';
 import 'package:animal_sounds_flutter/models/quiz_question.dart';
+import 'package:animal_sounds_flutter/nature/paper_page.dart';
+import 'package:animal_sounds_flutter/pages/achievements_page.dart';
+import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
+import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
+import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
+import 'package:animal_sounds_flutter/pages/weekly_challenge_page.dart';
+import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
+import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
+import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
+import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
+import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +28,8 @@ import 'package:provider/provider.dart';
 /// What a page shows only after something was done on it: an answer, a result,
 /// a window. [reach] gets there from the fresh page.
 class Moment {
-  const Moment(this.name, this.page, this.reach, {this.ads = true});
+  const Moment(this.name, this.page, this.reach,
+      {this.ads = true, this.saved});
 
   final String name;
   final Widget Function() page;
@@ -21,6 +37,9 @@ class Moment {
 
   /// False for those who removed the ads.
   final bool ads;
+
+  /// What the app remembers, in place of what a well-used one does.
+  final Map<String, Object>? saved;
 }
 
 /// All of them. moments_look_test.dart looks at each, and
@@ -63,7 +82,105 @@ final moments = <Moment>[
     await _choose(tester, 'elephant');
     await _wait(tester, 12);
   }),
+  Moment('paint-eraser', _paintingPage, (tester) async {
+    await _paint(tester);
+    await _tap(tester, find.byTooltip('eraser'.tr()));
+  }),
+  Moment('paint-white', _paintingPage, (tester) async {
+    await _paint(tester);
+    await _tap(tester, find.bySemanticsLabel('10 / 12'));
+  }),
+  Moment('paint-clear', _paintingPage, (tester) async {
+    await _paint(tester);
+    await _tap(tester, find.byTooltip('clear_all'.tr()));
+  }),
+  Moment('paint-leave', _paintingPage, (tester) async {
+    await _paint(tester);
+    await _tap(tester, find.byTooltip('back'.tr()));
+  }),
+  Moment('gallery-full', GalleryPage.new, _hangPaintings),
+  Moment('gallery-large', GalleryPage.new, (tester) async {
+    await _hangPaintings(tester);
+    await _tap(tester, find.text('lion'.tr()));
+  }),
+  Moment('gallery-delete', GalleryPage.new, (tester) async {
+    await _hangPaintings(tester);
+    await tester.longPress(find.text('lion'.tr()));
+    await _wait(tester);
+  }),
+  Moment('badges-some', AchievementsPage.new, (tester) async {
+    final badges = tester
+        .element(find.byType(AchievementsPage))
+        .read<AchievementProvider>();
+    await badges.checkAndUnlock('first_sound');
+    await badges.setProgress('sound_explorer', 7);
+    await _wait(tester);
+  }),
+  Moment('badges-hint', AchievementsPage.new,
+      (tester) => _tap(tester, find.byType(RewardedAdButton).first),
+      ads: false),
+  Moment('week-done', WeeklyChallengePage.new, (tester) async {
+    final week = tester
+        .element(find.byType(WeeklyChallengePage))
+        .read<ChallengeProvider>();
+    for (final challenge in week.challenges) {
+      challenge.progress = challenge.target;
+    }
+    tester.element(find.byType(PaperPage)).markNeedsBuild();
+    // ignore: invalid_use_of_protected_member
+    week.notifyListeners();
+    await _wait(tester, 10);
+  }),
+  Moment('day-open', DailyDiscoveryPage.new, (tester) => _wait(tester, 12),
+      saved: const {'first_launch': false}),
 ];
+
+Widget _paintingPage() => ColoringPage(
+    animal: AnimalRepository.animals.firstWhere((a) => a.name == 'lion'));
+
+/// A red wave across the canvas.
+Future<void> _paint(WidgetTester tester) async {
+  final canvas = tester.getRect(find.byWidgetPredicate(
+      (widget) => widget is GestureDetector && widget.onPanStart != null));
+  final finger = await tester
+      .startGesture(canvas.centerLeft + Offset(canvas.width * .2, 0));
+  for (var i = 1; i <= 24; i++) {
+    await finger.moveTo(canvas.centerLeft +
+        Offset(canvas.width * (.2 + i * .025),
+            sin(i / 3) * canvas.height * .25));
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  await finger.up();
+  await _wait(tester);
+}
+
+/// Hangs up paintings that are really files: those are only read outside the
+/// clock of the test.
+Future<void> _hangPaintings(WidgetTester tester) async {
+  final page = tester.element(find.byType(GalleryPage));
+  final paintings = [
+    for (final name in ['lion', 'sea_turtle', 'african_wild_dog', 'cat'])
+      SavedPainting(
+        filePath: AnimalRepository.animals
+            .firstWhere((animal) => animal.name == name)
+            .imagePath,
+        animalName: name,
+        createdAt: DateTime(2026, 12, 25, 14, 30),
+      ),
+  ];
+  await tester.runAsync(() async {
+    // The page finds no folder on this computer, and says so first.
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await tester.pump();
+    for (final painting in paintings) {
+      await precacheImage(FileImage(File(painting.filePath)), page);
+    }
+    page.read<ColoringProvider>().setPaintingsForTesting(paintings);
+    await tester.pump();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  });
+  await _wait(tester);
+}
 
 Future<void> _wait(WidgetTester tester, [int tenths = 6]) async {
   for (var i = 0; i < tenths; i++) {

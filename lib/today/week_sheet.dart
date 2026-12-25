@@ -2,12 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models/weekly_challenge.dart';
 import '../nature/paper.dart';
-import '../nature/tones.dart';
 import '../providers/challenge_provider.dart';
-import '../utils/icon_helper.dart';
 import '../widgets/pressable.dart';
+import 'challenge_row.dart';
 
 /// The challenges of this week on a sheet nailed into the notebook.
 class WeekSheet extends StatelessWidget {
@@ -39,65 +37,11 @@ class WeekSheet extends StatelessWidget {
             ),
             for (final challenge in week.challenges) ...[
               const SizedBox(height: 14),
-              _ChallengeRow(challenge),
+              ChallengeRow(challenge),
             ],
           ],
         ),
       ),
-    );
-  }
-}
-
-class _ChallengeRow extends StatelessWidget {
-  const _ChallengeRow(this.challenge);
-
-  final WeeklyChallenge challenge;
-
-  @override
-  Widget build(BuildContext context) {
-    final done = challenge.isCompleted;
-    return Row(
-      children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: done ? Tones.leafDark : KraftPaper.color,
-          ),
-          child: Icon(
-            done
-                ? Icons.check_rounded
-                : challengeIconFromCodePoint(challenge.iconCodePoint),
-            size: 24,
-            color: done ? Colors.white : Tones.bark,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(challenge.titleKey.tr(), style: inkText(16)),
-              const SizedBox(height: 5),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: challenge.progressPercent,
-                  minHeight: 8,
-                  color: Tones.leafDark,
-                  backgroundColor: const Color(0xFFE5D3AC),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        Text(
-          '${challenge.progress.clamp(0, challenge.target)}/${challenge.target}',
-          style: inkText(15, color: KraftPaper.ink),
-        ),
-      ],
     );
   }
 }

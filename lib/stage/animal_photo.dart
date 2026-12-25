@@ -12,15 +12,20 @@ import 'stage_facts.dart';
 /// written on the rim.
 class PhotoPrint extends StatelessWidget {
   const PhotoPrint(Animal this.animal, {super.key, this.below = const []})
-      : blank = null;
+      : blank = null,
+        fills = false;
 
-  /// No animal yet: [blank] stands where the photo will be.
-  const PhotoPrint.blank(Widget this.blank, {super.key, this.below = const []})
+  /// Not an animal in its landscape: [blank] stands in place of the photo.
+  const PhotoPrint.blank(Widget this.blank,
+      {super.key, this.below = const [], this.fills = false})
       : animal = null;
 
   final Animal? animal;
   final Widget? blank;
   final List<Widget> below;
+
+  /// Takes all the height it is given instead of having one of its own.
+  final bool fills;
 
   @override
   Widget build(BuildContext context) => Transform.rotate(
@@ -36,8 +41,11 @@ class PhotoPrint extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AspectRatio(
-                  aspectRatio: 1.32, child: blank ?? AnimalPhoto(animal!)),
+              fills
+                  ? Expanded(child: SizedBox.expand(child: blank))
+                  : AspectRatio(
+                      aspectRatio: 1.32,
+                      child: blank ?? AnimalPhoto(animal!)),
               if (below.isNotEmpty) const SizedBox(height: 6),
               ...below,
             ],
