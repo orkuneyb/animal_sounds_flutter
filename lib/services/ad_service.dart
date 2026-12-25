@@ -34,10 +34,15 @@ class AdService {
   /// The app is made for children, so every request asks for ads for children
   /// and for G-rated content only (Google Play Families policy).
   static final RequestConfiguration childDirectedConfiguration =
+      configurationFor(testPhones);
+
+  @visibleForTesting
+  static RequestConfiguration configurationFor(String testPhones) =>
       RequestConfiguration(
-    ageRestrictedTreatment: AgeRestrictedTreatment.child,
-    maxAdContentRating: MaxAdContentRating.g,
-  );
+        ageRestrictedTreatment: AgeRestrictedTreatment.child,
+        maxAdContentRating: MaxAdContentRating.g,
+        testDeviceIds: testPhones.isEmpty ? null : testPhones.split(','),
+      );
 
   // -------------------------------------------------------------------------
   // Remove-ads entitlement switches (driven by PurchaseProvider)
@@ -98,7 +103,7 @@ class AdService {
         if (!await ensureAdsEnabled()) return false;
         await initialize();
         await InterstitialAd.load(
-          adUnitId: AdUnits.current.interstitial,
+          adUnitId: AdUnits.interstitial,
           request: const AdRequest(),
           adLoadCallback: InterstitialAdLoadCallback(
             onAdLoaded: (ad) => slot.loaded(ad, clock()),
@@ -156,7 +161,7 @@ class AdService {
         if (!await ensureAdsEnabled()) return false;
         await initialize();
         await RewardedAd.load(
-          adUnitId: AdUnits.current.rewarded,
+          adUnitId: AdUnits.rewarded,
           request: const AdRequest(),
           rewardedAdLoadCallback: RewardedAdLoadCallback(
             onAdLoaded: (ad) {
