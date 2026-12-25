@@ -36,11 +36,11 @@ SCENES = [
     ("intro", ("#FF8A5C", "#FFC46B"), None, 3.6),
     ("new", ("#7B5CFA", "#C45CF0"), None, 4.2),
     ("02_sound:1", ("#FFB300", "#FF7A45"), "alpaca", 4.0),
-    ("05_guess:2", ("#2F9BFF", "#6C63FF"), "owl", 4.0),
-    ("04_quiz:3", ("#7B5CFA", "#C45CF0"), None, 4.0),
-    ("03_info:4", ("#33B36B", "#128A62"), None, 4.0),
-    ("08_daily:5", ("#B06AF2", "#F56FA8"), "chicken", 4.0),
-    ("09_collection:6", ("#18B6A4", "#2F80ED"), None, 4.0),
+    ("05_guess:4", ("#2F9BFF", "#6C63FF"), "owl", 4.0),
+    ("08_games:7", ("#7B5CFA", "#C45CF0"), None, 4.0),
+    ("07_info:6", ("#33B36B", "#128A62"), None, 4.0),
+    ("06_today:5", ("#B06AF2", "#F56FA8"), "chicken", 4.0),
+    ("04_album:3", ("#18B6A4", "#2F80ED"), None, 4.0),
     ("outro", ("#FF7A45", "#F0457A"), None, 4.0),
 ]
 OLD = ["elephant", "lion", "dog", "tiger", "giraffe", "owl", "cow", "monkey"]

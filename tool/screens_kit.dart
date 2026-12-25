@@ -40,9 +40,11 @@ Future<void> loadScreenFonts(String language) async {
       '${cache}artifacts/material_fonts/materialicons-regular.otf');
 }
 
-/// Shows [page] and writes it to build/screens/[name]-[language].png.
+/// Shows [page] and writes it to [file], or build/screens/[name]-[language].png.
 /// [then] can press something before the picture is taken. [painted] are the
-/// pictures that no Image widget shows, because a painter draws them.
+/// pictures that no Image widget shows, because a painter draws them. [saved]
+/// is the progress of the child, [clock] its day, [top] the height of the
+/// status bar.
 Future<void> takeScreen(
   WidgetTester tester,
   String name,
@@ -53,11 +55,33 @@ Future<void> takeScreen(
   double pixelRatio = 2,
   Future<void> Function()? then,
   Iterable<String> painted = const [],
+  Map<String, Object>? saved,
+  double top = 0,
+  DateTime Function() clock = DateTime.now,
+  String? file,
 }) async {
   FakeAudio.install();
   final border = GlobalKey();
-  await pumpPage(tester, RepaintBoundary(key: border, child: page),
-      language: language, width: width, height: height);
+  await pumpPage(
+    tester,
+    RepaintBoundary(
+      key: border,
+      child: Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            padding: EdgeInsets.only(top: top),
+            viewPadding: EdgeInsets.only(top: top),
+          ),
+          child: page,
+        ),
+      ),
+    ),
+    language: language,
+    width: width,
+    height: height,
+    saved: saved,
+    clock: clock,
+  );
   await then?.call();
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate().toList()) {
@@ -78,7 +102,7 @@ Future<void> takeScreen(
   await tester.runAsync(() async {
     final image = await target.toImage(pixelRatio: pixelRatio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('build/screens/$name-$language.png')
+    File(file ?? 'build/screens/$name-$language.png')
       ..createSync(recursive: true)
       ..writeAsBytesSync(bytes!.buffer.asUint8List());
   });
