@@ -1,4 +1,5 @@
 import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
@@ -110,7 +111,12 @@ class _RatingInviteCardState extends State<RatingInviteCard> {
         ),
         FilledButton(
           onPressed: _rate,
-          style: FilledButton.styleFrom(minimumSize: size),
+          // Soft: children see this card, too.
+          style: FilledButton.styleFrom(
+            minimumSize: size,
+            backgroundColor: Tones.heartwood,
+            foregroundColor: Tones.bark,
+          ),
           child: Text('rating_invite_rate'.tr()),
         ),
       ],

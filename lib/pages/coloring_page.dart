@@ -97,6 +97,9 @@ class _ColoringPageState extends State<ColoringPage> {
 
   /// The tools and the canvas share the screen: neither the tools here nor
   /// the brushes below may take more height than they do.
+  /// For the messages about saving.
+  static const _noteTime = Duration(seconds: 4);
+
   Widget _buildTools() {
     final animal = widget.animal.name.tr();
     return Padding(
@@ -110,12 +113,14 @@ class _ColoringPageState extends State<ColoringPage> {
           ),
           const SizedBox(width: 6),
           Expanded(
-            child: Center(
-              child: Semantics(
-                header: true,
-                label: '${'coloring_title'.tr()} - $animal',
-                excludeSemantics: true,
-                child: PlankSign(animal, size: 21),
+            child: Semantics(
+              header: true,
+              label: '${'coloring_title'.tr()} - $animal',
+              excludeSemantics: true,
+              // Large letters shrink before they take room from the canvas.
+              child: SizedBox(
+                height: PaintTool.size,
+                child: Center(child: PlankSign(animal, size: 21)),
               ),
             ),
           ),
@@ -309,12 +314,12 @@ class _ColoringPageState extends State<ColoringPage> {
       if (path != null) {
         setState(() => _savedVersion = version);
         showNote(context, 'painting_saved'.tr(),
-            icon: Icons.check_circle_rounded);
+            icon: Icons.check_circle_rounded, duration: _noteTime);
       }
     } catch (e) {
       if (!mounted) return;
       showNote(context, 'painting_save_error'.tr(),
-          icon: Icons.error_rounded);
+          icon: Icons.error_rounded, duration: _noteTime);
     }
   }
 }

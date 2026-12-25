@@ -105,7 +105,9 @@ class _QuizStartPageState extends State<QuizStartPage> {
           Expanded(
             child: LayoutBuilder(
               builder: (context, room) =>
-                  room.maxWidth > room.maxHeight * 1.5
+                  // Next to the boards the text needs some width of its own.
+                  room.maxWidth >= 600 &&
+                          room.maxWidth > room.maxHeight * 1.5
                       ? _buildInARow(room.biggest)
                       : _buildUpright(),
             ),

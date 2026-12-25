@@ -36,7 +36,7 @@ class _QuizPageState extends State<QuizPage> {
   String? selectedAnswer;
   final SoundPlayer _soundPlayer = SoundPlayer();
   final FlutterTts flutterTts = FlutterTts();
-  bool _isTtsInitialized = false;
+  bool _isStarted = false;
   final AdService _adService = AdService();
 
   /// Number of the newest speech or sound asked for. One that is still
@@ -103,10 +103,10 @@ class _QuizPageState extends State<QuizPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    if (!_isTtsInitialized) {
-      _initTts();
-      _isTtsInitialized = true;
-    }
+    // Also called when the phone is turned: the quiz goes on then.
+    if (_isStarted) return;
+    _isStarted = true;
+    _initTts();
 
     questions = QuizRepository.getQuestions(context);
     questions.shuffle();

@@ -1,4 +1,6 @@
+import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
+import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
@@ -45,6 +47,41 @@ void main() {
       await tester.pump(const Duration(minutes: 1));
     });
   }
+
+  testWidgets('large letters take nothing from the room to paint',
+      (tester) async {
+    final rooms = <double>[];
+    for (final scale in [1.0, 1.5, 2.0]) {
+      await pumpPage(tester, ColoringPage(animal: AnimalRepository.animals.first),
+          language: 'en-US', width: 360, height: 640, textScale: scale);
+      rooms.add(tester
+          .getSize(find.byWidgetPredicate((widget) =>
+              widget is GestureDetector && widget.onPanStart != null))
+          .height);
+    }
+    expect(rooms.toSet(), hasLength(1), reason: '$rooms');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
+  testWidgets('what a game is about has room to be read next to another app',
+      (tester) async {
+    for (final screen in const [
+      Size(411, 420), Size(360, 400), Size(360, 300), Size(640, 360), //
+    ]) {
+      await pumpPage(tester, const QuizStartPage(),
+          language: 'en-US', width: screen.width, height: screen.height);
+      expect(
+          tester
+              .getSize(find.descendant(
+                  of: find.byType(PaperSheet), matching: find.byType(Text)))
+              .width,
+          greaterThan(150),
+          reason: '$screen');
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
 
   testWidgets('no page got a banner and none lost it', (tester) async {
     installBanners();

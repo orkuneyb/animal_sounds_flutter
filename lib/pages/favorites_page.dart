@@ -118,7 +118,8 @@ class _FavoriteTile extends StatelessWidget {
               children: [
                 Expanded(
                   child: Pressable(
-                    semanticLabel: animal.name.tr(),
+                    semanticLabel:
+                        '${animal.name.tr()}. ${animal.description.tr()}',
                     onTap: onTap,
                     child: _buildAnimal(),
                   ),

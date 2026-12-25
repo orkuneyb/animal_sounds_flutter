@@ -270,7 +270,15 @@ void main() {
 
     permission = null;
     await record(tester);
-    expect(find.text('mic_permission_denied'), findsNothing);
+    await tester.tap(find.text('stop_recording'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('record_again'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('mic_permission_denied'), findsNothing,
+        reason: 'it was allowed in the meantime');
+    expect(find.text('you_try_description'), findsOneWidget);
     await close(tester);
   });
 

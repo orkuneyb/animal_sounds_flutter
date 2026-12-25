@@ -87,17 +87,26 @@ void main() {
     });
 
     // Whoever opens a window from a new place looks at it in
-    // window_moments.dart first, then adds the place here.
+    // window_moments.dart first, then counts it here.
     test('windows from new places', () {
-      final windows = RegExp(r'\b(show(General|Modal|About|Time|Date|License|'
-          r'Cupertino|Bottom|Menu|Search|Adaptive)\w*|showDialog(<\w+>)?|'
-          r'PopupMenuButton\w*|DropdownButton\w*|DropdownMenu\w*)\(');
-      final generic = RegExp(r'\bshow(General|Modal)\w*<\w+>\(');
-      expect({...filesWith(windows), ...filesWith(generic)}, {
-        'achievement_unlock_dialog.dart', 'animal_chooser.dart',
-        'gear_page.dart', 'leave_painting_dialog.dart',
-        'parent_gate_widget.dart', 'question.dart', 'quiz_results.dart',
-        'recorder_sheet.dart', 'settings.dart', //
+      final opener = RegExp(r'\b(show(Dialog|General|Modal|About|Time|Date|'
+          r'License|Cupertino|Bottom|Menu|Search|Adaptive)\w*(<[^>(]+>)?|'
+          r'(Popup|Dropdown)\w*(Button|Menu)\w*(<[^>(]+>)?)\(');
+      final openers = {
+        for (final MapEntry(key: path, value: source) in sources.entries)
+          if (opener.allMatches(source).length case final count when count > 0)
+            path.split('/').last: count,
+      };
+      expect(openers, {
+        'achievement_unlock_dialog.dart': 1,
+        'animal_chooser.dart': 1,
+        'gear_page.dart': 1,
+        'leave_painting_dialog.dart': 1,
+        'parent_gate_widget.dart': 2,
+        'question.dart': 1,
+        'quiz_results.dart': 1,
+        'recorder_sheet.dart': 1,
+        'settings.dart': 1,
       });
     });
   });

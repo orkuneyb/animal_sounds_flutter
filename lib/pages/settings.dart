@@ -191,10 +191,17 @@ class _SettingsPageState extends State<SettingsPage> {
         words: words,
         title: 'reminder_time'.tr(),
         text: 'reminder_time_desc'.tr(),
-        end: Text(
-          _dailyReminderTime.format(context),
-          style: inkText(17,
-              color: _dailyReminderEnabled ? Tones.leafDark : words),
+        // Large letters would leave no width for the title.
+        end: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 76),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              _dailyReminderTime.format(context),
+              style: inkText(17,
+                  color: _dailyReminderEnabled ? Tones.leafDark : words),
+            ),
+          ),
         ),
         onTap: _dailyReminderEnabled ? _pickReminderTime : null,
       ),

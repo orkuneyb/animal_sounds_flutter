@@ -25,6 +25,8 @@ class PaintTool extends StatelessWidget {
   final VoidCallback? onTap;
   final bool active;
 
+  static const double size = 46;
+
   @override
   Widget build(BuildContext context) => Tooltip(
         message: label,
@@ -33,7 +35,7 @@ class PaintTool extends StatelessWidget {
           position: DecorationPosition.foreground,
           decoration: ShapeDecoration(
               shape: CircleBorder(side: active ? _inUse : BorderSide.none)),
-          child: LogButton(size: 46, icon: icon, label: label, onTap: onTap),
+          child: LogButton(size: size, icon: icon, label: label, onTap: onTap),
         ),
       );
 }

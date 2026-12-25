@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,9 +128,14 @@ void main() {
       expect(find.text('restore_purchases'.tr()), findsOneWidget);
       await close(tester);
 
+      final events = <String>[];
+      AnalyticsService().setBackend(
+          (name, parameters) async => events.add('$name $parameters'));
+      addTearDown(() => AnalyticsService().setBackend(null));
       await open(tester, const SettingsPage(), adsRemoved: false);
       await tester.tap(find.text('remove_ads'.tr()));
       await tester.pumpAndSettle();
+      expect(events, ['remove_ads_offer_shown {source: settings}']);
       expect(find.byType(RemoveAdsPage), findsNothing);
       await passParentGate(tester);
       expect(find.byType(RemoveAdsPage), findsOneWidget);

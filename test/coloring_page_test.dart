@@ -341,7 +341,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('painting_saved'.tr()), findsOneWidget);
+    for (var i = 0; i < 34; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('painting_saved'.tr()), findsOneWidget,
+        reason: 'long enough to be read');
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
+    expect(find.text('painting_saved'.tr()), findsNothing);
   });
 
   for (final language in languages) {

@@ -117,6 +117,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
         setState(() => _isRefused = true);
         return;
       }
+      _isRefused = false;
 
       final filePath = await _recorder.startRecording();
       if (filePath == null) {

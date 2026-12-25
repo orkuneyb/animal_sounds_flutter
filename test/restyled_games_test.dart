@@ -3,6 +3,7 @@ import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/widgets/comparison_bar_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,31 @@ void main() {
   }
 
   group('the quiz', () {
+    // A phone that is turned, a foldable that is opened, half a screen.
+    for (final (before, after) in const [
+      (Size(800, 1280), Size(1280, 800)),
+      (Size(411, 850), Size(411, 420)),
+    ]) {
+      testWidgets('goes on with its questions when $before becomes $after',
+          (tester) async {
+        final h = await QuizHarness.pump(tester, size: before);
+        final asked = [...h.questions];
+        await h.tapText('watch_ad_hint'.tr());
+        await h.ads.earnReward();
+        await h.ads.close();
+        await wait(tester);
+        tester.view.physicalSize = after;
+        await wait(tester);
+        expect(h.questions, asked);
+        // On the low screen the answers have to be pulled up first.
+        await tester.ensureVisible(find.text(h.question.correctAnswer));
+        await wait(tester);
+        await h.answer(right: true);
+        expect(right, findsOneWidget);
+        await h.close();
+      });
+    }
+
     testWidgets('takes two wrong answers away for an ad', (tester) async {
       final h = await QuizHarness.pump(tester);
       await h.tapText('watch_ad_hint'.tr());
@@ -54,6 +80,29 @@ void main() {
       expect(right, findsOneWidget);
       await h.close();
     });
+
+    for (final (adsRemoved, event) in [
+      (false, 'rewarded_ad_watched'),
+      (true, 'reward_granted_premium'),
+    ]) {
+      testWidgets('counts a hint as $event', (tester) async {
+        final events = <String>[];
+        AnalyticsService().setBackend(
+            (name, parameters) async => events.add('$name $parameters'));
+        addTearDown(() => AnalyticsService().setBackend(null));
+        final h = await QuizHarness.pump(tester, adsRemoved: adsRemoved);
+        await h.tapText((adsRemoved ? 'premium_hint' : 'watch_ad_hint').tr());
+        if (!adsRemoved) {
+          expect(events.where((e) => e.startsWith('reward')), isEmpty);
+          await h.ads.earnReward();
+          await h.ads.close();
+        }
+        await wait(tester);
+        expect(events.where((e) => e.startsWith('reward')),
+            [allOf(startsWith(event), contains('quiz_hint'))]);
+        await h.close();
+      });
+    }
 
     testWidgets('marks the right answer and the wrong one', (tester) async {
       final h = await QuizHarness.pump(tester);

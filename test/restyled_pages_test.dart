@@ -129,6 +129,20 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('are read out with what is written on them', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final favorites = await openWith(tester, ['dog']);
+      final dog = favorites.favoriteAnimals.single;
+      expect(
+          find.bySemanticsLabel(RegExp(
+              '${RegExp.escape(dog.name.tr())}.*'
+              '${RegExp.escape(dog.description.tr())}',
+              dotAll: true)),
+          findsOneWidget);
+      semantics.dispose();
+      await close(tester);
+    });
+
     testWidgets('are only cleared after a question', (tester) async {
       final favorites = await openWith(tester, ['dog', 'cat']);
       final bin = find.byIcon(Icons.delete_outline_rounded);
