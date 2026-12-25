@@ -33,6 +33,8 @@ class _PressableState extends State<Pressable> {
       button: true,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
+      // Leaving out what is inside also leaves out its tap.
+      onTap: widget.semanticLabel != null ? widget.onTap : null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _set(true),
