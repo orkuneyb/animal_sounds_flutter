@@ -49,7 +49,7 @@ void main() {
 
   test('remove-ads keys exist in every locale', () {
     for (final key in [
-      'remove_ads', 'remove_ads_short', 'remove_ads_title', 'benefit_no_banners',
+      'remove_ads', 'remove_ads_title', 'benefit_no_banners',
       'benefit_no_interstitials', 'benefit_free_rewards',
       'one_time_note', 'restore_purchases', 'restore_success',
       'restore_nothing_found', 'store_unavailable', 'purchase_pending',

@@ -1,10 +1,8 @@
 import 'dart:ui' show Display, PlatformDispatcher;
 
 import 'package:animal_sounds_flutter/pages/map_page.dart';
-import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
-import 'package:animal_sounds_flutter/providers/search_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
@@ -176,7 +174,6 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => SettingsProvider()),
-        ChangeNotifierProvider(create: (_) => SearchProvider()),
         ChangeNotifierProvider(create: (_) => FavoritesProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
@@ -394,7 +391,6 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
           });
           return const MapPage();
         },
-        '/settingsPage': (context) => const SettingsPage(),
       },
     );
   }

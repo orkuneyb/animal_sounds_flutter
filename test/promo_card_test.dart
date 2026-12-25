@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:animal_sounds_flutter/models/promoted_app.dart';
-import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
+import 'package:animal_sounds_flutter/today/day_photo.dart';
+import 'package:animal_sounds_flutter/today/week_sheet.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
@@ -25,6 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fakes/fake_purchase_store.dart';
 import 'layout_harness.dart';
 import 'parent_gate_helper.dart';
+import 'today_harness.dart';
 
 final card = find.byType(PromoCard);
 final closeButton =
@@ -32,7 +34,8 @@ final closeButton =
 
 void main() {
   late List<String> opened;
-    /// Name and parameters.
+
+  /// Name and parameters.
   late List<String> events;
 
   /// The start of the addresses that this device can open.
@@ -76,11 +79,13 @@ void main() {
           PurchaseStore? store,
           String language = 'en-US',
           double width = 360,
+          double height = 720,
           double textScale = 1,
           bool inviteDue = false}) =>
-      pumpPage(tester, const MainNavigationPage(),
+      openApp(tester,
           language: language,
           width: width,
+          height: height,
           textScale: textScale,
           adsRemoved: adsRemoved,
           store: store,
@@ -89,79 +94,81 @@ void main() {
             'rating_invite': jsonEncode({'daysOpened': 3, 'closed': !inviteDue}),
           });
 
-  /// Ends with the first frame that shows the tab.
-  Future<void> chooseTab(WidgetTester tester, String key) async {
-    await tester.tap(find.descendant(
-        of: find.byType(NavigationBar), matching: find.text(key.tr())));
-    await tester.pump();
-  }
-
-  Future<void> openExplore(WidgetTester tester, {PurchaseStore? store}) async {
+  Future<void> openWithCard(WidgetTester tester, {PurchaseStore? store}) async {
     await openHome(tester, store: store);
-    await chooseTab(tester, 'tab_explore');
-    await tester.pumpAndSettle();
+    await visitToday(tester);
     expect(card, findsOneWidget);
   }
 
-  Finder collection() => find.text('collection_title'.tr());
-
-  ScrollPosition position(WidgetTester tester) => tester
-      .state<ScrollableState>(find
-          .descendant(
-              of: find.byType(ExploreTab), matching: find.byType(Scrollable))
-          .first)
-      .position;
-
-  group('on the Explore tab', () {
-    testWidgets('it is not there when the app opens', (tester) async {
+  group('on the Today page', () {
+    testWidgets('it does not count before the page is opened', (tester) async {
       await openHome(tester);
-      expect(find.byType(PromoCard, skipOffstage: false), findsNothing);
+      expect(card, findsNothing);
       expect(promoEvents(), isEmpty);
       expect(await savedPromo(), isNull);
     });
 
     testWidgets('it stands in the first frame', (tester) async {
       await openHome(tester);
-      await chooseTab(tester, 'tab_explore');
+      await openToday(tester);
       expect(card, findsOneWidget);
+      final before = tester.getTopLeft(find.byType(WeekSheet)).dy;
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byType(WeekSheet)).dy, before);
       expect(promoEvents(), ['promo_shown {app: animal_match}']);
       expect((await savedPromo())!['lastShown'], isNotNull);
-
-      final before = tester.getTopLeft(collection());
-      await tester.pumpAndSettle();
-      expect(tester.getTopLeft(collection()), before);
     });
 
     testWidgets('it stands below the animal of the day', (tester) async {
-      await openExplore(tester);
-      final daily = tester.getRect(
-          find.widgetWithIcon(ElevatedButton, Icons.auto_awesome_rounded));
-      expect(tester.getRect(card).top, greaterThan(daily.bottom));
-      expect(tester.getRect(card).bottom,
-          lessThan(tester.getRect(collection()).top));
+      await openWithCard(tester);
+      final place = tester.getRect(card);
+      expect(place.top, greaterThan(tester.getRect(find.byType(DayPhoto)).bottom));
+      expect(place.bottom, lessThan(tester.getRect(find.byType(WeekSheet)).top));
     });
 
-    testWidgets('it stays while the child looks at other tabs', (tester) async {
-      await openExplore(tester);
-      await chooseTab(tester, 'tab_animals');
+    testWidgets('it does not count until it was scrolled into view',
+        (tester) async {
+      await openHome(tester, height: 480);
+      await visitToday(tester);
+      expect(card, findsOneWidget);
+      expect(tester.getRect(card).top, greaterThan(400));
+      expect(promoEvents(), isEmpty);
+      expect(await savedPromo(), isNull);
+
+      await leaveToday(tester);
+      await visitToday(tester);
+      expect(card, findsOneWidget, reason: 'nobody has seen it yet');
+      todayList(tester).jumpTo(todayList(tester).maxScrollExtent);
       await tester.pumpAndSettle();
-      expect(card, findsNothing);
-      await chooseTab(tester, 'tab_explore');
+      expect(promoEvents(), ['promo_shown {app: animal_match}']);
+      expect((await savedPromo())!['lastShown'], isNotNull);
+    });
+
+    testWidgets('it is still there on the next visit, and counts once',
+        (tester) async {
+      await openWithCard(tester);
+      await leaveToday(tester);
+      await visitToday(tester);
       expect(card, findsOneWidget);
       expect(promoEvents(), hasLength(1));
     });
 
     testWidgets('it is the only advertising there', (tester) async {
-      await openExplore(tester);
+      await openWithCard(tester);
       expect(find.byType(BannerAdWidget), findsNothing);
-      await chooseTab(tester, 'tab_animals');
+    });
+
+    testWidgets('without it there is a banner', (tester) async {
+      await openHome(tester);
+      AdService().lastFullScreenAd = DateTime(2027);
+      await visitToday(tester);
+      expect(card, findsNothing);
       expect(find.byType(BannerAdWidget), findsOneWidget);
     });
 
     testWidgets('the invitation to rate the app goes first', (tester) async {
       await openHome(tester, inviteDue: true);
-      await chooseTab(tester, 'tab_explore');
-      await tester.pumpAndSettle();
+      await visitToday(tester);
       expect(card, findsNothing);
       expect(promoEvents(), isEmpty);
       expect(await savedPromo(), isNull);
@@ -169,8 +176,7 @@ void main() {
 
     testWidgets('a family that removed ads does not see it', (tester) async {
       await openHome(tester, adsRemoved: true);
-      await chooseTab(tester, 'tab_explore');
-      await tester.pumpAndSettle();
+      await visitToday(tester);
       expect(card, findsNothing);
       expect(promoEvents(), isEmpty);
       expect(await savedPromo(), isNull);
@@ -179,106 +185,60 @@ void main() {
     testWidgets('it waits until it is known whether ads were removed',
         (tester) async {
       await openHome(tester, adsRemoved: null);
-      await chooseTab(tester, 'tab_explore');
-      await tester.pumpAndSettle();
+      await visitToday(tester);
       expect(card, findsNothing);
       expect(await savedPromo(), isNull);
       // The app waits some seconds for the answer of the store.
       await tester.pump(const Duration(seconds: 4));
     });
-  });
 
-  group('a scrolled list keeps its place', () {
-    testWidgets('no card comes into it', (tester) async {
-      await openHome(tester);
+    testWidgets('a full-screen ad takes it away', (tester) async {
+      await openWithCard(tester);
+      await leaveToday(tester);
       AdService().lastFullScreenAd = DateTime(2027);
-      await chooseTab(tester, 'tab_explore');
-      await tester.pumpAndSettle();
-      await tester.dragFrom(const Offset(180, 500), const Offset(0, -150));
-      await tester.pumpAndSettle();
-      expect(position(tester).pixels, greaterThan(50));
-      final before = tester.getTopLeft(collection());
-
-      await chooseTab(tester, 'tab_games');
-      AdService().lastFullScreenAd = null;
-      await chooseTab(tester, 'tab_explore');
-      await tester.pumpAndSettle();
+      await visitToday(tester);
       expect(card, findsNothing);
-      expect(tester.getTopLeft(collection()), before);
-      expect(await savedPromo(), isNull);
+      expect(find.byType(BannerAdWidget), findsOneWidget);
     });
 
-    Finder achievements() => find.text('achievements_title'.tr());
-
-    /// Scrolls until [pixels] of the card, and of the space of 20 below it, are
-    /// under the bar of the page.
-    Future<void> hideCard(WidgetTester tester, double pixels) async {
-      const bar = kToolbarHeight;
-      final way = tester.getRect(card).top + pixels - bar;
-      // On a screen this low the page can be scrolled that far.
-      tester.view.physicalSize = const Size(360, 440) * 2;
-      await tester.pumpAndSettle();
-      position(tester).jumpTo(position(tester).pixels + way);
-      await tester.pumpAndSettle();
-      expect(tester.getRect(card).top, moreOrLessEquals(bar - pixels));
-    }
-
-    testWidgets('when an ad takes the card away', (tester) async {
-      await openExplore(tester);
-      await hideCard(tester, tester.getSize(card).height + 20);
-      final before = tester.getTopLeft(achievements()).dy;
-
-      await chooseTab(tester, 'tab_games');
-      AdService().lastFullScreenAd = DateTime(2027);
-      await chooseTab(tester, 'tab_explore');
-      expect(card, findsNothing);
-      expect(tester.getTopLeft(achievements()).dy, moreOrLessEquals(before));
-      await tester.pumpAndSettle();
-      expect(tester.getTopLeft(achievements()).dy, moreOrLessEquals(before));
-    });
-
-    testWidgets('when a purchase takes the card away', (tester) async {
+    testWidgets('a purchase takes it away at once', (tester) async {
       final store = FakePurchaseStore();
       addTearDown(store.close);
-      await openExplore(tester, store: store);
-      final purchase = tester
-          .element(find.byType(MainNavigationPage))
-          .read<PurchaseProvider>();
+      await openWithCard(tester, store: store);
+      final purchase =
+          tester.element(find.byType(TodayPage)).read<PurchaseProvider>();
       unawaited(purchase.initialize());
       await tester.pump(const Duration(seconds: 2));
       expect(card, findsOneWidget);
-      await hideCard(tester, tester.getSize(card).height + 20);
-      final before = tester.getTopLeft(achievements()).dy;
-
-      await chooseTab(tester, 'tab_profile');
       store.emit([ownedPurchase(status: PurchaseStatus.purchased)]);
       await tester.pumpAndSettle();
       expect(purchase.adsRemoved, isTrue);
-      await chooseTab(tester, 'tab_explore');
       expect(card, findsNothing);
-      expect(tester.getTopLeft(achievements()).dy, moreOrLessEquals(before));
     });
 
-    testWidgets('when half of the card is closed', (tester) async {
-      await openExplore(tester);
-      await hideCard(tester, 20);
-      final visible = tester.getRect(card).height - 20;
-      final before = tester.getTopLeft(collection()).dy;
-      // The button is partly under the bar; its lower half is still there.
-      await tester.tapAt(tester.getRect(closeButton).bottomCenter -
-          const Offset(0, 8));
-      await tester.pump();
+    testWidgets('it does not come into a page that was scrolled',
+        (tester) async {
+      await openHome(tester, height: 480);
+      AdService().lastFullScreenAd = DateTime(2027);
+      await visitToday(tester);
+      todayList(tester).jumpTo(150);
+      await tester.pumpAndSettle();
+      final before = tester.getTopLeft(find.byType(WeekSheet)).dy;
+
+      navigatorOf(tester).push(
+          MaterialPageRoute<void>(builder: (_) => const Text('another')));
+      await tester.pumpAndSettle();
+      AdService().lastFullScreenAd = null;
+      navigatorOf(tester).pop();
+      await tester.pumpAndSettle();
       expect(card, findsNothing);
-      // Only the visible part, and the space below it, closes up.
-      expect(tester.getTopLeft(collection()).dy,
-          moreOrLessEquals(before - visible - 20));
+      expect(tester.getTopLeft(find.byType(WeekSheet)).dy, before);
     });
   });
 
   group('closing', () {
     testWidgets('works at once, without the parent gate', (tester) async {
-      await openHome(tester);
-      await chooseTab(tester, 'tab_explore');
+      await openWithCard(tester);
       await tester.tap(closeButton);
       await tester.pump();
       expect(card, findsNothing);
@@ -289,15 +249,24 @@ void main() {
       final saved = (await savedPromo())!;
       expect(saved['closedAt'], isNotNull);
       expect(saved['opened'], isFalse);
+    });
 
-      await chooseTab(tester, 'tab_animals');
-      await chooseTab(tester, 'tab_explore');
+    testWidgets('brings no banner under the finger; the next visit has one',
+        (tester) async {
+      await openWithCard(tester);
+      await tester.tap(closeButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(BannerAdWidget), findsNothing);
+
+      await leaveToday(tester);
+      await visitToday(tester);
       expect(card, findsNothing);
+      expect(find.byType(BannerAdWidget), findsOneWidget);
     });
 
     testWidgets('a finger next to the button does not open the gate',
         (tester) async {
-      await openExplore(tester);
+      await openWithCard(tester);
       final button = tester.getRect(closeButton);
       await tester.tapAt(button.centerLeft - const Offset(12, 0));
       await tester.pumpAndSettle();
@@ -308,7 +277,7 @@ void main() {
 
   group('the store', () {
     Future<void> tapCard(WidgetTester tester) async {
-      await openExplore(tester);
+      await openWithCard(tester);
       await tester.tap(find.text('animal_match_name'.tr()));
       await tester.pumpAndSettle();
     }
@@ -365,14 +334,14 @@ void main() {
   group('looks', () {
     testWidgets('it uses the picture of the card in the parent dashboard',
         (tester) async {
-      await openExplore(tester);
+      await openWithCard(tester);
       expect(find.descendant(of: card, matching: find.byType(MatchingPair)),
           findsOneWidget);
     });
 
     testWidgets('a screen reader can use it', (tester) async {
       final semantics = tester.ensureSemantics();
-      await openExplore(tester);
+      await openWithCard(tester);
       expect(
         tester.getSemantics(closeButton),
         isSemantics(tooltip: 'Close', isButton: true, hasTapAction: true),
@@ -399,10 +368,7 @@ void main() {
             };
             await openHome(tester,
                 language: language, width: width, textScale: scale);
-            // The other tabs are laid out as well; only the card counts here.
-            problems.clear();
-            await chooseTab(tester, 'tab_explore');
-            await tester.pumpAndSettle();
+            await visitToday(tester);
             FlutterError.onError = previous;
             expect(problems, isEmpty);
 
@@ -475,18 +441,14 @@ void main() {
   });
 
   group('the source', () {
-    String textOf(String path) => File(path).readAsStringSync();
-
-    test('the card stands on the Explore tab only, which has no banner', () {
+    test('the card stands on the Today page only', () {
       final users = [
         for (final file in Directory('lib').listSync(recursive: true))
           if (file is File && file.path.endsWith('.dart'))
-            if (file.readAsStringSync().contains('child: PromoCard('))
+            if (file.readAsStringSync().contains('PromoCard(app:'))
               file.uri.pathSegments.last,
       ];
-      expect(users, ['explore_tab.dart']);
-      expect(textOf('lib/pages/tabs/explore_tab.dart'),
-          isNot(contains('BannerAdWidget')));
+      expect(users, ['today_page.dart']);
     });
   });
 }

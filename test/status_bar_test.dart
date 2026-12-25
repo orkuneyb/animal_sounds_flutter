@@ -1,9 +1,7 @@
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
-import 'package:animal_sounds_flutter/pages/search_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:flutter/material.dart';
@@ -38,11 +36,9 @@ void main() {
 
   for (final Widget page in const [
     AchievementsPage(),
-    CollectionPage(),
     CreditsPage(),
     FavoritesPage(),
     RemoveAdsPage(),
-    SearchPage(),
     SettingsPage(),
   ]) {
     testWidgets('the status bar can be read on ${page.runtimeType}',

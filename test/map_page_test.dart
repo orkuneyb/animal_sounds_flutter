@@ -4,13 +4,13 @@ import 'package:animal_sounds_flutter/map/map_layout.dart';
 import 'package:animal_sounds_flutter/map/planet_model.dart';
 import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
+import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/profile_tab.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -139,11 +139,11 @@ void main() {
   });
 
   final doors = <String, (Finder Function(), Type)>{
-    'search': (() => find.byIcon(Icons.search_rounded), AnimalsTab),
-    'settings': (() => find.byIcon(Icons.settings_rounded), ProfileTab),
-    'today': (() => find.text('today'.tr()), ExploreTab),
-    'games': (() => find.text('tab_games'.tr()), GamesTab),
-    'album': (() => find.text('album'.tr()), CollectionPage),
+    'search': (() => find.byIcon(Icons.search_rounded), AnimalListPage),
+    'settings': (() => find.byIcon(Icons.settings_rounded), GearPage),
+    'today': (() => find.text('today'.tr()), TodayPage),
+    'games': (() => find.text('tab_games'.tr()), GamesPage),
+    'album': (() => find.text('album'.tr()), AlbumPage),
   };
   for (final MapEntry(key: name, value: (door, page)) in doors.entries) {
     testWidgets('$name leads to its page and back, without a break',
@@ -152,7 +152,7 @@ void main() {
       await tester.tap(door());
       await settle(tester);
       expect(find.byType(page), findsOneWidget);
-      final back = find.byType(BackButton).hitTestable();
+      final back = find.byIcon(Icons.arrow_back_rounded).hitTestable();
       expect(back, findsOneWidget, reason: 'no way back for a small child');
       await tester.tap(back);
       await settle(tester);

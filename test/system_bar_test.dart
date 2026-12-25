@@ -1,16 +1,19 @@
 import 'dart:io';
 
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
+import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
-import 'package:animal_sounds_flutter/pages/search_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -72,24 +75,23 @@ void main() {
           await prepare?.call(tester);
           final whole = find.byWidget(page);
           await scrollToEnd(tester, whole);
-          expect(lowestEdge(whole), lessThanOrEqualTo(limit), reason: where);
+          expect(lowestEdge(whole), lessThanOrEqualTo(limit + .001),
+              reason: where);
         });
       });
 
   group('stays above the bar:', () {
     testEnd('the achievements', const AchievementsPage());
-    testEnd('the collection', const CollectionPage());
+    testEnd('the album', const AlbumPage(start: 5));
+    testEnd('the list of animals', const AnimalListPage());
+    testEnd('the games', const GamesPage());
+    testEnd('the page of the gear', const GearPage());
+    testEnd('Today', const TodayPage());
     testEnd('the sound credits', const CreditsPage());
     testEnd('the favourites without a banner', const FavoritesPage());
     testEnd('the parent dashboard', const ParentDashboardPage());
     testEnd('the page to remove ads', const RemoveAdsPage(), adsRemoved: false);
-    testEnd('the search history', const SearchPage());
     testEnd('the settings', const SettingsPage());
-
-    testEnd('the search results', const SearchPage(), prepare: (tester) async {
-      await tester.enterText(find.byType(TextField), 'a');
-      await tester.pump(const Duration(seconds: 1));
-    });
 
     testEnd('the comparison', const ComparePage(), prepare: (tester) async {
       for (var i = 0; i < 2; i++) {

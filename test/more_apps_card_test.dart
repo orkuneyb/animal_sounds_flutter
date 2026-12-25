@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/profile_tab.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/widgets/more_apps_card.dart';
@@ -55,7 +55,7 @@ void main() {
   }
 
   testWidgets('the card is seen only after the parent gate', (tester) async {
-    await pumpPage(tester, const ProfileTab(), language: 'en-US', width: 360);
+    await pumpPage(tester, const GearPage(), language: 'en-US', width: 360);
     expect(find.byType(MoreAppsCard), findsNothing);
 
     final dashboard = find.text('parent_dashboard'.tr());

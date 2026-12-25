@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
@@ -11,8 +10,8 @@ import 'package:animal_sounds_flutter/providers/progress_wiring.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
-import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,16 +22,15 @@ import 'audio_fake_ads.dart';
 import 'audio_fakes.dart';
 import 'layout_harness.dart';
 import 'rating_invite_ads.dart';
+import 'today_harness.dart';
 
-/// The invitation for a child who only listens: real sound pages, opened from
-/// the animals tab as a child does.
+/// The invitation for a child who only listens: real stages, then the Today
+/// page.
 void main() {
   late FakeAudio audio;
   late FakeAds ads;
 
   final card = find.byType(RatingInviteCard);
-  final animals = find.descendant(
-      of: find.byType(SliverGrid), matching: find.byType(Pressable));
 
   setUpAll(loadAppFonts);
 
@@ -48,12 +46,8 @@ void main() {
 
   /// Opens the app on a day on which the invitation is due.
   Future<void> openHome(WidgetTester tester) async {
-    await pumpPage(tester, const MainNavigationPage(),
-        language: 'en-US',
-        width: 360,
-        adsRemoved: false,
-        saved: usedApp);
-    final context = tester.element(find.byType(MainNavigationPage));
+    await openApp(tester, saved: usedApp);
+    final context = tester.element(find.text('map'));
     wireProgress(
       achievements: context.read<AchievementProvider>(),
       challenges: context.read<ChallengeProvider>(),
@@ -67,16 +61,18 @@ void main() {
   }
 
   Future<void> openAnimal(WidgetTester tester) async {
-    await tester.tap(animals.hitTestable().first);
+    final animals = AnimalRepository.animals;
+    navigatorOf(tester).push(MaterialPageRoute<void>(
+        builder: (_) => StagePage(animal: animals.first, animals: animals)));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(StagePage), findsOneWidget);
   }
 
-  /// Ends with the first frame in which the animals can be seen again.
   Future<void> goBack(WidgetTester tester) async {
     await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   Future<void> listen(WidgetTester tester, int times) async {
@@ -85,21 +81,7 @@ void main() {
       await openAnimal(tester);
       expect(audio.started, hasLength(before + 1));
       await goBack(tester);
-      if (i < times - 1) await tester.pump(const Duration(seconds: 1));
     }
-  }
-
-  ScrollPosition list(WidgetTester tester) => tester
-      .state<ScrollableState>(find
-          .ancestor(
-              of: find.byType(SliverGrid), matching: find.byType(Scrollable))
-          .first)
-      .position;
-
-  Future<void> scrollBy(WidgetTester tester, double distance) async {
-    await tester.dragFrom(const Offset(180, 500), Offset(0, -distance));
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
   }
 
   Future<int> timesShown() async {
@@ -114,63 +96,36 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  testWidgets('comes with the way back from the fifth sound', (tester) async {
+  testWidgets('comes after the fifth sound', (tester) async {
     await openHome(tester);
     await listen(tester, 4);
-    await tester.pump(const Duration(seconds: 1));
+    await visitToday(tester);
     expect(card, findsNothing);
     expect(await timesShown(), 0);
+    await leaveToday(tester);
 
     await listen(tester, 1);
-    expect(card, findsOneWidget);
-    expect(await timesShown(), 1);
-
-    // It was there from the first frame: the page only slides in sideways.
-    final before = tester.getTopLeft(animals.first).dy;
-    await tester.pump(const Duration(seconds: 1));
-    expect(tester.getTopLeft(animals.first).dy, before);
+    await visitToday(tester);
     expect(card.hitTestable(), findsOneWidget);
+    expect(await timesShown(), 1);
     await close(tester);
   });
 
-  testWidgets('sounds reached with the arrows count, too', (tester) async {
+  testWidgets('sounds reached by swiping count, too', (tester) async {
     await openHome(tester);
     await openAnimal(tester);
     for (var i = 0; i < 4; i++) {
-      await tester.fling(
-          find.byType(StagePage), const Offset(-200, 0), 1000);
+      await tester.fling(find.byType(StagePage), const Offset(-200, 0), 1000);
       await tester.pump(const Duration(milliseconds: 500));
     }
     expect(audio.started.toSet(), hasLength(5));
     await goBack(tester);
+    await visitToday(tester);
     expect(card, findsOneWidget);
     await close(tester);
   });
 
-  testWidgets('a child who scrolled keeps the place, and the invitation waits',
-      (tester) async {
-    await openHome(tester);
-    await scrollBy(tester, 900);
-    final place = list(tester).pixels;
-    expect(place, greaterThan(500));
-
-    await listen(tester, 6);
-    await tester.pump(const Duration(seconds: 1));
-    expect(card, findsNothing);
-    expect(list(tester).pixels, place);
-    expect(await timesShown(), 0);
-
-    // At the top again: not under the finger, but with the next way back.
-    await scrollBy(tester, -2000);
-    expect(list(tester).pixels, 0);
-    expect(card, findsNothing);
-    await listen(tester, 1);
-    expect(card, findsOneWidget);
-    expect(await timesShown(), 1);
-    await close(tester);
-  });
-
-  /// Shows a full-screen ad over the animals, as in a break between two games.
+  /// Shows a full-screen ad, as on the way out of a home.
   Future<void> showAd(WidgetTester tester) async {
     await AdService().createInterstitialAd();
     await ads.loaded(ads.interstitials.last);
@@ -186,30 +141,25 @@ void main() {
   testWidgets('does not come after a full-screen ad', (tester) async {
     await openHome(tester);
     await listen(tester, 4);
-    await tester.pump(const Duration(seconds: 1));
     await showAd(tester);
-
     await listen(tester, 6);
+    await visitToday(tester);
     expect(card, findsNothing);
     expect(await timesShown(), 0);
     await close(tester);
   });
 
-  testWidgets('an ad takes it away without moving the animals',
-      (tester) async {
+  testWidgets('an ad takes it away', (tester) async {
     await openHome(tester);
     await listen(tester, 5);
-    await tester.pump(const Duration(seconds: 1));
+    await visitToday(tester);
     expect(card, findsOneWidget);
-    await scrollBy(tester, 900);
-    final animal = animals.hitTestable().first;
-    final before = tester.getTopLeft(animal);
+    await leaveToday(tester);
 
     await showAd(tester);
     await listen(tester, 1);
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(RatingInviteCard, skipOffstage: false), findsNothing);
-    expect(tester.getTopLeft(animals.hitTestable().first), before);
+    await visitToday(tester);
+    expect(card, findsNothing);
     await close(tester);
   });
 }

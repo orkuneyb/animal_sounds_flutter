@@ -11,11 +11,11 @@ import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/providers/promo_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
-import 'package:animal_sounds_flutter/providers/search_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
+import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -154,7 +154,6 @@ Future<void> pumpPage(
       child: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => FavoritesProvider()),
-          ChangeNotifierProvider(create: (_) => SearchProvider()),
           ChangeNotifierProvider(create: (_) => SettingsProvider()),
           ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
           ChangeNotifierProvider(create: (_) => AchievementProvider()),
@@ -177,6 +176,7 @@ Future<void> pumpPage(
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
+            theme: ThemeData(textTheme: AppTextStyles.textTheme),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: TextScaler.linear(textScale)),

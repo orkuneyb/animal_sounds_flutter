@@ -1,0 +1,205 @@
+import 'package:animal_sounds_flutter/album/album_doors.dart';
+import 'package:animal_sounds_flutter/album/index_tabs.dart';
+import 'package:animal_sounds_flutter/album/sticker.dart';
+import 'package:animal_sounds_flutter/map/walk.dart';
+import 'package:animal_sounds_flutter/models/animal.dart';
+import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/paw.dart';
+import 'package:animal_sounds_flutter/nature/wooden_header.dart';
+import 'package:animal_sounds_flutter/pages/achievements_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
+import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/gallery_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
+import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+/// The album: a page for every home. A found animal is a sticker and opens
+/// its stage; a missing one is an outline and leads to where it hides.
+class AlbumPage extends StatefulWidget {
+  const AlbumPage({super.key, this.start = 0});
+
+  /// The place in the [walk] of the home that is opened first.
+  final int start;
+
+  @override
+  State<AlbumPage> createState() => _AlbumPageState();
+}
+
+class _AlbumPageState extends State<AlbumPage> {
+  late final PageController _pages = PageController(initialPage: widget.start);
+  late int _current = widget.start;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _open(Widget page) => Navigator.push(
+      context, MaterialPageRoute<void>(builder: (_) => page));
+
+  /// Turns to page [i]. The pages between are not leafed through: each of
+  /// them would have to draw its stickers.
+  void _turnTo(int i) {
+    if ((i - _current).abs() > 1) _pages.jumpToPage(i + (i > _current ? -1 : 1));
+    if (MediaQuery.disableAnimationsOf(context)) return _pages.jumpToPage(i);
+    _pages.animateToPage(i,
+        duration: const Duration(milliseconds: 320), curve: Curves.easeOut);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final discovery = context.watch<DiscoveryProvider>();
+    final size = MediaQuery.sizeOf(context), low = size.height < 480;
+    final home = walk[_current], animals = animalsOf(home);
+    final doors = AlbumDoors(
+      upright: low,
+      onFavorites: () => _open(const FavoritesPage()),
+      onPaintings: () => _open(const GalleryPage()),
+      onBadges: () => _open(const AchievementsPage()),
+    );
+    return Scaffold(
+      body: KraftPaper(
+        child: SafeArea(
+          child: Column(
+            children: [
+              WoodenHeader(
+                home.labelKey.tr(),
+                end: Center(
+                  child: FittedBox(
+                    child: Text(
+                      '${discovery.foundOf(animals)}/${animals.length}',
+                      style: inkText(22),
+                    ),
+                  ),
+                ),
+              ),
+              if (!low)
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                      child: doors,
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: Row(
+                  children: [
+                    if (low)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 12),
+                        child: doors,
+                      ),
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _pages,
+                        itemCount: walk.length,
+                        onPageChanged: (i) => setState(() => _current = i),
+                        itemBuilder: (context, i) =>
+                            _buildPage(walk[i], discovery, size),
+                      ),
+                    ),
+                    SizedBox(
+                      width: (size.shortestSide * .13).clamp(48.0, 74.0),
+                      child: IndexTabs(
+                        homes: walk,
+                        current: _current,
+                        onChosen: _turnTo,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const PageBanner(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPage(AnimalHome home, DiscoveryProvider discovery, Size size) {
+    final animals = animalsOf(home);
+    return LayoutBuilder(
+      builder: (context, room) {
+        final wide = (size.shortestSide * .28).clamp(88.0, 190.0);
+        final columns = (room.maxWidth / wide).floor().clamp(2, 8);
+        return GridView.builder(
+          key: PageStorageKey(home),
+          padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns, childAspectRatio: .80),
+          itemCount: animals.length,
+          itemBuilder: (context, i) {
+            final found = discovery.isFound(animals[i].index);
+            return _AlbumPlace(
+              animal: animals[i],
+              found: found,
+              onTap: () => found
+                  ? _open(StagePage(animal: animals[i], animals: animals))
+                  : _open(AnimalHomePage(home, start: _stopOf(home, animals[i]))),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  static int _stopOf(AnimalHome home, Animal animal) =>
+      stopsOf(home).indexWhere((stop) => stop.animals.contains(animal));
+}
+
+/// The place of one animal: its sticker, and its name once it was found.
+class _AlbumPlace extends StatelessWidget {
+  const _AlbumPlace({
+    required this.animal,
+    required this.found,
+    required this.onTap,
+  });
+
+  final Animal animal;
+  final bool found;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+        semanticLabel: found ? animal.name.tr() : '${animal.name.tr()}, ?',
+        onTap: onTap,
+        child: LayoutBuilder(
+          builder: (context, room) {
+            final line = (room.maxHeight * .18).clamp(18.0, 40.0);
+            return Column(
+              children: [
+                Expanded(child: Sticker(animal: animal, found: found)),
+                SizedBox(
+                  height: line,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: found
+                        ? FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(animal.name.tr(),
+                                style: inkText(line * .70)),
+                          )
+                        : Center(
+                            child: CustomPaint(
+                              size: Size.square(line * .60),
+                              painter: const PawPainter(KraftPaper.pencil),
+                            ),
+                          ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+}

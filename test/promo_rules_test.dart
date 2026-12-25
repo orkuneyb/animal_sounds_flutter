@@ -38,13 +38,14 @@ void main() {
     await pumpEventQueue();
   }
 
-  /// The Explore tab is chosen. Returns the app on the card, or null.
-  PromotedApp? explore({bool withAds = true, bool listAtTop = true}) {
-    promo.pageAppears(withAds: withAds, listAtTop: listAtTop);
+  /// The Today page is looked at. Returns the app on the card, or null.
+  PromotedApp? explore({bool withAds = true}) {
+    promo.pageAppears(withAds: withAds);
+    promo.seen();
     return promo.open;
   }
 
-  /// A new launch on day [number], and the Explore tab in it.
+  /// A new launch on day [number], and the Today page in it.
   Future<PromotedApp?> visit(int number,
       {int minutes = 0, List<PromotedApp>? apps}) async {
     day(number, minutes: minutes);
@@ -52,14 +53,15 @@ void main() {
     return explore();
   }
 
-  /// A finished game and the way back to the animals. True if invited.
+  /// A finished game and a look at the Today page. True if invited.
   bool finishAndReturn() {
     invite.finishedSomething();
-    invite.pageAppears(RatingInvitePlace.animalsTab);
-    return invite.isOpenAt(RatingInvitePlace.animalsTab);
+    invite.pageAppears(RatingInvitePlace.today);
+    invite.seen();
+    return invite.isOpenAt(RatingInvitePlace.today);
   }
 
-  /// Opens the app on [count] days, without the Explore tab.
+  /// Opens the app on [count] days, without the Today page.
   Future<void> openOnDays(int count) async {
     for (var number = 1; number <= count; number++) {
       day(number);
@@ -238,10 +240,15 @@ void main() {
       expect(explore(), isNull);
     });
 
-    test('while the list is scrolled; it is due at the next visit', () async {
-      expect(explore(listAtTop: false), isNull);
+    test('as shown, while it was not seen; it stays for the next visit',
+        () async {
+      promo.pageAppears(withAds: true);
+      expect(promo.open, match);
       await nothingSaved();
       expect(explore(), match);
+      expect(events, hasLength(1));
+      promo.seen();
+      expect(events, hasLength(1));
     });
 
     test('if there is no app', () async {
@@ -405,15 +412,15 @@ void main() {
         invite.heardSound();
       }
       day(3);
-      invite.pageAppears(RatingInvitePlace.animalsTab);
-      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isFalse);
+      invite.pageAppears(RatingInvitePlace.today);
+      expect(invite.isOpenAt(RatingInvitePlace.today), isFalse);
       day(5);
-      invite.pageAppears(RatingInvitePlace.animalsTab);
-      expect(invite.isOpenAt(RatingInvitePlace.animalsTab), isTrue);
+      invite.pageAppears(RatingInvitePlace.today);
+      expect(invite.isOpenAt(RatingInvitePlace.today), isTrue);
     });
   });
 
-  test('the date is saved before the card can be seen', () async {
+  test('the date is saved when the card is seen', () async {
     SharedPreferences.setMockInitialValues(rated());
     expect(await visit(1), match);
     final prefs = await SharedPreferences.getInstance();

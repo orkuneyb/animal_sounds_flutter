@@ -5,10 +5,11 @@ import 'dart:ui' show FramePhase, FrameTiming, PointerDeviceKind;
 import 'package:animal_sounds_flutter/main.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -23,7 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// The app walks through its pages by itself, with a finger made of pointer
 /// events, and writes one SPEED line for each to the log. The list of animals
-/// is the page to compare with: it is as fast as 1.7.2. Nothing is sent to
+/// is the page to compare with: a plain list of pictures. Nothing is sent to
 /// Firebase.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -137,12 +138,14 @@ Future<void> _run() async {
   }
 
   for (var round = 1; round <= 3; round++) {
-    await _measure('$round list', const AnimalsTab(), () async {
+    await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
         await _wait(1);
       }
     });
+    // A page of the album after the other, each with new stickers.
+    await _measure('$round album', const AlbumPage(start: 5), swipe);
     await _measure('$round map', null, () => _wait(6));
     await _measure('$round map turning', null, swipe);
     await _measure('$round map on its own', const MapPage(start: 5), swipe);

@@ -149,7 +149,7 @@ class RatingInviteRecord {
 }
 
 /// The pages that have room for the invitation.
-enum RatingInvitePlace { animalsTab, parentDashboard }
+enum RatingInvitePlace { today, parentDashboard }
 
 /// Decides when parents are invited to rate the app on Google Play.
 ///
@@ -212,26 +212,23 @@ class RatingInviteProvider extends ChangeNotifier {
   }
 
   /// A quiz, a game or a painting was finished. The invitation may stand on
-  /// the animals tab when the child comes back to it.
+  /// the Today page when it is opened next.
   void finishedSomething() => _somethingFinished = true;
 
   /// An animal was heard; the same one may be heard again.
   void heardSound() => _soundsHeard++;
 
   /// Decides whether the invitation stands on [place], which is about to be
-  /// seen. The date is saved here, before the first frame that shows it.
-  ///
-  /// Heard sounds bring it only if [listAtTop]: a child who scrolled goes on
-  /// from there and would not see it. They still count at the next return.
+  /// on the screen. It counts as shown only with [seen]; until then it stays.
   ///
   /// Does not notify, because pages call it while they are being built.
-  void pageAppears(RatingInvitePlace place, {bool listAtTop = true}) {
+  void pageAppears(RatingInvitePlace place) {
     // The dashboard opens only after the parent gate was passed, which is a
     // good moment by itself.
     final goodMoment = _somethingFinished ||
-        (_soundsHeard >= soundsNeeded && listAtTop) ||
+        _soundsHeard >= soundsNeeded ||
         place == RatingInvitePlace.parentDashboard;
-    if (place == RatingInvitePlace.animalsTab) _somethingFinished = false;
+    if (place == RatingInvitePlace.today) _somethingFinished = false;
 
     // Only the Play Store has a page for this app.
     final prefs = _prefs;
@@ -250,14 +247,21 @@ class RatingInviteProvider extends ChangeNotifier {
     final promo = PromoRecord.saved(prefs).lastShown;
     if (!daysHavePassed(daysBetweenCards, since: promo, now: now)) return;
 
-    _shownThisLaunch = true;
     _openPlace = place;
-    _save(record.shown(now));
+  }
+
+  /// The invitation is on the screen, not only on the page: it may stand at
+  /// the end of a long one. Counts once per launch.
+  void seen() {
+    if (_openPlace == null || _shownThisLaunch) return;
+    _shownThisLaunch = true;
+    _save(_record.shown(_now()));
     AnalyticsService().ratingInviteShown(_record.timesShown);
   }
 
   /// "Later", or the store could not be opened.
   void postpone() {
+    seen();
     _save(_record.postponed(_now()));
     _openPlace = null;
     notifyListeners();
@@ -265,6 +269,7 @@ class RatingInviteProvider extends ChangeNotifier {
 
   /// The store page was opened: the invitation never comes again.
   void closeForGood() {
+    seen();
     _save(_record.closedForGood());
     _openPlace = null;
     notifyListeners();

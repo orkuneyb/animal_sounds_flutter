@@ -6,7 +6,7 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Decides when a card on the Explore tab shows another app of ours.
+/// Decides when a card on the Today page shows another app of ours.
 ///
 /// Google Play counts the card as advertising in a children's app. It comes
 /// now and then, never at the start of the app, never in a launch that showed
@@ -29,18 +29,20 @@ class PromoProvider extends ChangeNotifier {
 
   PromotedApp? _open;
 
+  /// Whether the open card was on the screen.
+  bool _seen = false;
+
   /// The app that the card shows now, or null if there is no card.
   PromotedApp? get open => _open;
 
-  /// Decides whether the card stands on the page that is about to be seen.
-  /// The date is saved here, before the first frame that shows the card.
+  /// Decides whether the card stands on the page that is about to be on the
+  /// screen. It counts as shown only with [seen]; until then it stays.
   ///
   /// [withAds] is false for a family that removed ads, and as long as that is
-  /// not known. The card comes only if [listAtTop], so that a child who
-  /// scrolled keeps the place; it is then due at the next visit.
+  /// not known.
   ///
   /// Does not notify, because the page calls it while it is being built.
-  void pageAppears({required bool withAds, required bool listAtTop}) {
+  void pageAppears({required bool withAds}) {
     final prefs = _prefs;
     // Only the Play Store has pages for our apps.
     if (prefs == null || defaultTargetPlatform != TargetPlatform.android) {
@@ -50,7 +52,7 @@ class PromoProvider extends ChangeNotifier {
       _open = null;
       return;
     }
-    if (_open != null || !listAtTop) return;
+    if (_open != null) return;
 
     final now = _now();
     final invite = RatingInviteRecord.saved(prefs)?.openedOn(now);
@@ -65,7 +67,17 @@ class PromoProvider extends ChangeNotifier {
     if (app == null) return;
 
     _open = app;
-    record.shown(app, now).save(prefs);
+    _seen = false;
+  }
+
+  /// The card is on the screen, not only on the page: it may stand at the end
+  /// of a long one. Counts once per card.
+  void seen() {
+    final app = _open;
+    final prefs = _prefs;
+    if (app == null || prefs == null || _seen) return;
+    _seen = true;
+    PromoRecord.saved(prefs).shown(app, _now()).save(prefs);
     AnalyticsService().promoShown(app.id);
   }
 
@@ -83,6 +95,7 @@ class PromoProvider extends ChangeNotifier {
     final app = _open;
     final prefs = _prefs;
     if (app == null || prefs == null) return;
+    seen();
     change(PromoRecord.saved(prefs), app).save(prefs);
     AnalyticsService().promoAction(app.id, action);
     _open = null;

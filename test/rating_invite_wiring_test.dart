@@ -59,8 +59,8 @@ void main() {
     });
 
     bool invited() {
-      invite.pageAppears(RatingInvitePlace.animalsTab);
-      return invite.isOpenAt(RatingInvitePlace.animalsTab);
+      invite.pageAppears(RatingInvitePlace.today);
+      return invite.isOpenAt(RatingInvitePlace.today);
     }
 
     test('nothing finished', () => expect(invited(), isFalse));

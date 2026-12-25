@@ -6,11 +6,14 @@ import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
+import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -39,8 +42,13 @@ void main() {
     'home-ice': () => const AnimalHomePage(AnimalHome.ice),
     'home-shore': () => const AnimalHomePage(AnimalHome.sea),
     'home-deep': () => const AnimalHomePage(AnimalHome.sea, start: 1),
-    'animals': () => const AnimalsTab(),
-    'collection': () => const CollectionPage(),
+    // A page with gaps and one in the middle of the walk.
+    'album-house': () => const AlbumPage(),
+    'album-savanna': () => const AlbumPage(start: 7),
+    'today': () => const TodayPage(),
+    'games': () => const GamesPage(),
+    'animals': () => const AnimalListPage(),
+    'gear': () => const GearPage(),
     // On the ground, under water and on a branch.
     'stage-lion': () => StagePage(animal: named('lion')),
     'stage-shark': () => StagePage(animal: named('shark')),

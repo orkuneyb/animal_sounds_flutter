@@ -1,13 +1,9 @@
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
-import 'package:animal_sounds_flutter/pages/search_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/profile_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,28 +16,22 @@ void main() {
 
   final pages = <String, Widget Function()>{
     'dashboard': () => const ParentDashboardPage(),
-    'explore': () => const ExploreTab(),
-    'games': () => const GamesTab(),
-    'home': () => const AnimalsTab(),
-    'collection': () => const CollectionPage(),
     'favourites': () => const FavoritesPage(),
-    'profile': () => const ProfileTab(),
-    'search history': () => const SearchPage(),
-    'search results': () => const SearchPage(),
     'credits': () => const CreditsPage(),
     'settings': () => const SettingsPage(),
   };
 
   testWidgets('texts are measured with the real font', (tester) async {
-    await pumpPage(tester, const GamesTab(), language: 'en-US', width: 360);
-    final title = tester.getSize(find.text('Compare').first);
+    await pumpPage(tester, const GamesPage(), language: 'en-US', width: 360);
+    final title = find.text('Compare').first;
+    final size = tester.widget<Text>(title).style!.fontSize!;
     // The test font draws every letter as wide as it is high.
-    expect(title.width, lessThan(20 * 'Compare'.length * 0.8));
+    expect(tester.getSize(title).width, lessThan(size * 'Compare'.length * .8));
   });
 
   testWidgets('pages without any progress fit as well', (tester) async {
     for (final language in languages) {
-      for (final page in const [FavoritesPage(), ProfileTab(), SearchPage()]) {
+      for (final page in const [FavoritesPage(), AnimalListPage()]) {
         await pumpPage(tester, page,
             language: language, width: 320, textScale: 1.3, saved: {});
         expect(tester.takeException(), isNull, reason: '$page $language');
@@ -58,12 +48,6 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: page) in pages.entries) {
-    testFits(name, page, prepare: name != 'search results'
-        ? null
-        // The English key finds the animal in every language.
-        : (tester) async {
-            await tester.enterText(find.byType(TextField), 'wild');
-            await tester.pump(const Duration(seconds: 2));
-          });
+    testFits(name, page);
   }
 }

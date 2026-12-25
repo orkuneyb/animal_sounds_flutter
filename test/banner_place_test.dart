@@ -1,10 +1,13 @@
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -26,7 +29,10 @@ void main() {
 
   final animal = AnimalRepository.animals.first;
   final pages = <String, Widget>{
-    'home': const AnimalsTab(),
+    'animals': const AnimalListPage(),
+    'album': const AlbumPage(),
+    'today': const TodayPage(),
+    'games': const GamesPage(),
     'animal info': AnimalInfoPage(animal: animal),
     'favourites': const FavoritesPage(),
     'quiz start': const QuizStartPage(),
@@ -118,8 +124,9 @@ void main() {
       }
     });
 
-    // The map has no list; map_layout_test tells how the planet grows.
-    if (name == 'map') continue;
+    // The map has no list; map_layout_test tells how the planet grows, and
+    // games_page_test how the boards do.
+    if (name == 'map' || name == 'games') continue;
 
     testWidgets('the $name page keeps no room for a banner without ads',
         (tester) async {

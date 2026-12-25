@@ -11,8 +11,8 @@ import 'dart:ui' as ui;
 
 import 'package:animal_sounds_flutter/main.dart';
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
@@ -314,7 +314,7 @@ void main() {
     });
     await page('coloring', '07_coloring', () => ColoringPage(animal: elephant));
     await page('daily', '08_daily', () => const DailyDiscoveryPage());
-    await page('collection', '09_collection', () => const CollectionPage());
+    await page('collection', '09_collection', () => const AlbumPage());
     await page(
         'achievements', '10_achievements', () => const AchievementsPage());
     await tab('explore', '11_explore', Icons.explore_outlined);

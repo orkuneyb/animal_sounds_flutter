@@ -14,6 +14,7 @@ import '../widgets/animal_picture.dart';
 import '../widgets/link_failed_message.dart';
 import '../widgets/more_apps_card.dart';
 import '../widgets/rating_invite_card.dart';
+import 'settings.dart';
 
 /// A professional, data-focused dashboard for parents.
 ///
@@ -30,9 +31,10 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
   @override
   void initState() {
     super.initState();
-    context
-        .read<RatingInviteProvider>()
-        .pageAppears(RatingInvitePlace.parentDashboard);
+    // It stands on top there and is seen with the first frame.
+    context.read<RatingInviteProvider>()
+      ..pageAppears(RatingInvitePlace.parentDashboard)
+      ..seen();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       AnalyticsService().parentDashboardOpened();
@@ -628,7 +630,10 @@ class _QuickActionsCard extends StatelessWidget {
             ),
           ),
           trailing: const Icon(Icons.chevron_right, color: AppColors.outline),
-          onTap: () => Navigator.pushNamed(context, '/settingsPage'),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
+          ),
         ),
         const Divider(height: 1),
         ListTile(

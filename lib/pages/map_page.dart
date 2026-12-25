@@ -6,12 +6,12 @@ import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/games_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/profile_tab.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/games_page.dart';
+import 'package:animal_sounds_flutter/pages/gear_page.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
@@ -135,7 +135,7 @@ class _MapPageState extends State<MapPage>
               size: place.search.width,
               icon: Icons.search_rounded,
               label: words.searchFieldLabel,
-              onTap: () => _open(const AnimalsTab()),
+              onTap: () => _open(const AnimalListPage()),
             ),
           ),
           Positioned.fromRect(
@@ -144,7 +144,7 @@ class _MapPageState extends State<MapPage>
               size: place.settings.width,
               icon: Icons.settings_rounded,
               label: 'settings'.tr(),
-              onTap: () => _open(const ProfileTab()),
+              onTap: () => _open(const GearPage()),
             ),
           ),
           Positioned(
@@ -161,7 +161,7 @@ class _MapPageState extends State<MapPage>
                 icon: Icons.wb_sunny_rounded,
                 color: Tones.paw,
                 word: 'today'.tr(),
-                onTap: () => _open(const ExploreTab()),
+                onTap: () => _open(const TodayPage()),
               ),
             ),
             (
@@ -170,7 +170,7 @@ class _MapPageState extends State<MapPage>
                 icon: Icons.extension_rounded,
                 color: Tones.leafDark,
                 word: 'tab_games'.tr(),
-                onTap: () => _open(const GamesTab()),
+                onTap: () => _open(const GamesPage()),
               ),
             ),
             (
@@ -179,7 +179,7 @@ class _MapPageState extends State<MapPage>
                 icon: Icons.auto_stories_rounded,
                 color: Tones.berry,
                 word: 'album'.tr(),
-                onTap: () => _open(const CollectionPage()),
+                onTap: () => _open(const AlbumPage()),
               ),
             ),
           ])

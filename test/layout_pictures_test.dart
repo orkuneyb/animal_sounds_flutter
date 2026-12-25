@@ -1,12 +1,8 @@
-import 'package:animal_sounds_flutter/pages/collection_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
-import 'package:animal_sounds_flutter/pages/search_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/explore_tab.dart';
-import 'package:animal_sounds_flutter/pages/tabs/profile_tab.dart';
-import 'package:animal_sounds_flutter/services/sound_library.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +13,6 @@ import 'layout_harness.dart';
 /// large enough to stay sharp.
 void main() {
   setUpAll(loadAppFonts);
-  tearDown(() => SoundLibrary.setForTest(null));
 
   test('the decoded width covers the shown pixels', () {
     expect(AnimalPicture.decodeWidth(52, 3), 160);
@@ -28,12 +23,9 @@ void main() {
 
   final pages = <String, Widget Function()>{
     'dashboard': () => const ParentDashboardPage(),
-    'explore': () => const ExploreTab(),
-    'home': () => const AnimalsTab(),
-    'collection': () => const CollectionPage(),
+    'today': () => const TodayPage(),
+    'animals': () => const AnimalListPage(),
     'favourites': () => const FavoritesPage(),
-    'profile': () => const ProfileTab(),
-    'search': () => const SearchPage(),
     'credits': () => const CreditsPage(),
   };
 
@@ -42,12 +34,7 @@ void main() {
       testWidgets('$name at $width px, ratio $ratio', (tester) async {
         await pumpPage(tester, page(),
             language: 'en-US', width: width, devicePixelRatio: ratio);
-        if (name == 'search') {
-          await tester.enterText(find.byType(TextField), 'wild');
-          await tester.pump(const Duration(seconds: 2));
-        }
-        // The profile shows its pictures at the top.
-        if (name != 'profile') await scrollThrough(tester);
+        await scrollThrough(tester);
 
         final pictures = find.byType(Image);
         expect(pictures, findsWidgets);
@@ -61,6 +48,12 @@ void main() {
           final box = tester.renderObject<RenderBox>(picture.first)
               .constraints
               .biggest;
+          // A landscape fills its box from top to bottom.
+          if (provider case ResizeImage(:final height?)) {
+            expect(height, greaterThanOrEqualTo((box.height * ratio).floor()));
+            expect(height, lessThan(box.height * ratio + 32));
+            continue;
+          }
           final needed = box.shortestSide * ratio;
           if (provider is! ResizeImage) {
             // Decoded in full only when about that many pixels are shown.
@@ -73,14 +66,4 @@ void main() {
       });
     }
   }
-
-  testWidgets('an animal without a sound asks for no listening',
-      (tester) async {
-    SoundLibrary.setForTest({'lion'});
-    await pumpPage(tester, const CollectionPage(),
-        language: 'en-US', width: 411);
-
-    expect(find.byIcon(Icons.hearing_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.menu_book_rounded), findsWidgets);
-  });
 }

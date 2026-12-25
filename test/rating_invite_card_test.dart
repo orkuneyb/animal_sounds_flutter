@@ -1,15 +1,15 @@
 import 'dart:convert';
 
-import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
-import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
+import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
+import 'package:animal_sounds_flutter/today/week_sheet.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
-import 'package:animal_sounds_flutter/widgets/pressable.dart';
+import 'package:animal_sounds_flutter/widgets/promo_card.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'layout_harness.dart';
 import 'parent_gate_helper.dart';
+import 'today_harness.dart';
 
 final card = find.byType(RatingInviteCard);
 
@@ -77,57 +78,73 @@ void main() {
     AdService().resetEntitlementForTesting();
   });
 
-  Future<void> openHome(WidgetTester tester, {bool adsRemoved = true}) =>
-      pumpPage(tester, const MainNavigationPage(),
-          language: 'en-US', width: 360, adsRemoved: adsRemoved);
+  Future<void> openHome(WidgetTester tester,
+          {bool adsRemoved = true, double height = 720}) =>
+      openApp(tester, adsRemoved: adsRemoved, height: height);
 
-  Future<void> chooseTab(WidgetTester tester, String key) async {
-    await tester.tap(find.descendant(
-        of: find.byType(NavigationBar), matching: find.text(key.tr())));
-    await tester.pump();
+  /// Something was finished, then the Today page is opened.
+  Future<void> visitAfterGame(WidgetTester tester) async {
+    inviteOf(tester).finishedSomething();
+    await visitToday(tester);
   }
 
-  /// Opens the dashboard as the profile tab does, after the start of the app.
+  /// Opens the dashboard as the gear does, after the start of the app.
   Future<void> openDashboard(WidgetTester tester) async {
-    await pumpPage(tester, const Scaffold(body: Text('profile')),
+    await pumpPage(tester, const Scaffold(body: Text('gear')),
         language: 'en-US', width: 360);
     tester.state<NavigatorState>(find.byType(Navigator).first).push(
         MaterialPageRoute<void>(builder: (_) => const ParentDashboardPage()));
     await tester.pumpAndSettle();
   }
 
-  group('on the animals tab', () {
-    Offset firstAnimal(WidgetTester tester) => tester.getTopLeft(find
-        .descendant(of: find.byType(SliverGrid), matching: find.byType(Pressable))
-        .first);
+  group('on the Today page', () {
+    double weekTop(WidgetTester tester) =>
+        tester.getTopLeft(find.byType(WeekSheet)).dy;
 
-    testWidgets('it is not there when the app opens', (tester) async {
+    testWidgets('it does not come before something was finished',
+        (tester) async {
       await openHome(tester);
+      await visitToday(tester);
       expect(card, findsNothing);
       expect(events.where((event) => event.$1.startsWith('rating')), isEmpty);
     });
 
     testWidgets('it stands in the first frame after a game', (tester) async {
       await openHome(tester);
-      await chooseTab(tester, 'tab_games');
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
-      expect(find.byType(RatingInviteCard, skipOffstage: false), findsNothing);
-
-      await chooseTab(tester, 'tab_animals');
+      inviteOf(tester).finishedSomething();
+      await openToday(tester);
       expect(card, findsOneWidget);
+      final before = weekTop(tester);
+      await tester.pumpAndSettle();
+      expect(weekTop(tester), before);
+      expect(card.hitTestable(), findsOneWidget);
       expect((await savedRecord())['timesShown'], 1);
       expect(events.where((event) => event.$1 == 'rating_invite_shown').single.$2,
           {'count': 1});
-
-      final before = firstAnimal(tester);
-      await tester.pumpAndSettle();
-      expect(firstAnimal(tester), before);
     });
 
-    testWidgets('it stands in the first frame after a painting above the tab',
+    testWidgets('it does not count until it was scrolled into view',
+        (tester) async {
+      await openHome(tester, height: 480);
+      await visitAfterGame(tester);
+      expect(card, findsOneWidget);
+      expect((await savedRecord())['timesShown'], 0);
+
+      // Nobody has seen it: it stands there on the next visit, too.
+      await leaveToday(tester);
+      await visitToday(tester);
+      expect(card, findsOneWidget);
+      expect((await savedRecord())['timesShown'], 0);
+
+      todayList(tester).jumpTo(todayList(tester).maxScrollExtent);
+      await tester.pumpAndSettle();
+      expect((await savedRecord())['timesShown'], 1);
+    });
+
+    testWidgets('it stands in the first frame after a page above',
         (tester) async {
       await openHome(tester);
+      await visitToday(tester);
       await playOnAnotherPage(tester);
       expect(card, findsOneWidget);
       final height = tester.getSize(card).height;
@@ -135,7 +152,7 @@ void main() {
       expect(tester.getSize(card).height, height);
     });
 
-    testWidgets('a back gesture uncovers the tab with the card in place',
+    testWidgets('a back gesture uncovers the page with the card in place',
         (tester) async {
       Future<void> gesture(String method, [double? progress]) async {
         await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
@@ -156,70 +173,50 @@ void main() {
       }
 
       await openHome(tester);
-      tester.state<NavigatorState>(find.byType(Navigator).first).push(
-          MaterialPageRoute<void>(
-              builder: (_) => const Scaffold(body: Text('painting'))));
+      await visitToday(tester);
+      navigatorOf(tester).push(MaterialPageRoute<void>(
+          builder: (_) => const Scaffold(body: Text('day'))));
       await tester.pumpAndSettle();
       inviteOf(tester).finishedSomething();
-      expect(find.byType(AnimalsTab), findsNothing);
+      expect(find.byType(TodayPage), findsNothing);
 
       await gesture('startBackGesture', 0.0);
       await gesture('updateBackGestureProgress', 0.4);
       // Both pages are visible under the finger.
-      expect(find.text('painting'), findsOneWidget);
-      expect(find.byType(AnimalsTab), findsOneWidget);
+      expect(find.text('day'), findsOneWidget);
+      expect(find.byType(TodayPage), findsOneWidget);
       expect(card, findsOneWidget);
 
       await gesture('commitBackGesture');
       await tester.pumpAndSettle();
-      expect(find.text('painting'), findsNothing);
+      expect(find.text('day'), findsNothing);
       expect(card, findsOneWidget);
       expect((await savedRecord())['timesShown'], 1);
     });
 
-    testWidgets('it does not come while the tab is on the screen',
+    testWidgets('it does not come while the page is on the screen',
         (tester) async {
       await openHome(tester);
-      final before = firstAnimal(tester);
+      await visitToday(tester);
+      final before = weekTop(tester);
       inviteOf(tester).finishedSomething();
       await tester.pumpAndSettle();
       expect(card, findsNothing);
-      expect(firstAnimal(tester), before);
+      expect(weekTop(tester), before);
     });
 
-    testWidgets('it can be seen even if the animals were scrolled',
+    testWidgets('it is the only card, and no banner stands with it',
         (tester) async {
-      await openHome(tester);
-      final position = tester
-          .state<ScrollableState>(find
-              .ancestor(
-                  of: find.byType(SliverGrid), matching: find.byType(Scrollable))
-              .first)
-          .position;
-      await tester.dragFrom(const Offset(180, 500), const Offset(0, -900));
-      await tester.pumpAndSettle();
-      expect(position.pixels, greaterThan(500));
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
-
-      final navigationTop = tester.getRect(find.byType(NavigationBar)).top;
-      expect(tester.getRect(card).bottom, lessThan(navigationTop));
-      expect(card.hitTestable(), findsOneWidget);
-    });
-
-    testWidgets('the banner is not next to it', (tester) async {
       await openHome(tester, adsRemoved: false);
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
-      final banner = tester.getRect(find.byType(BannerAdWidget).first);
-      expect(banner.height, 50);
-      expect(tester.getRect(card).top - banner.bottom, greaterThan(100));
+      await visitAfterGame(tester);
+      expect(card, findsOneWidget);
+      expect(find.byType(PromoCard), findsNothing);
+      expect(find.byType(BannerAdWidget), findsNothing);
     });
 
     testWidgets('"Later" takes it away for this launch', (tester) async {
       await openHome(tester);
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
+      await visitAfterGame(tester);
       await tester.tap(find.text('rating_invite_later'.tr()));
       await tester.pumpAndSettle();
       expect(card, findsNothing);
@@ -227,18 +224,18 @@ void main() {
       expect(opened, isEmpty);
       expect(actions(), ['later']);
 
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
+      await leaveToday(tester);
+      await visitAfterGame(tester);
       expect(card, findsNothing);
     });
 
     testWidgets('it is gone after a full-screen ad', (tester) async {
       await openHome(tester);
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
+      await visitAfterGame(tester);
       expect(card, findsOneWidget);
+      await leaveToday(tester);
       AdService().lastFullScreenAd = DateTime(2027);
-      await playOnAnotherPage(tester);
+      await visitAfterGame(tester);
       expect(card, findsNothing);
     });
   });
@@ -246,8 +243,7 @@ void main() {
   group('"Rate"', () {
     Future<void> tapRate(WidgetTester tester) async {
       await openHome(tester);
-      await playOnAnotherPage(tester);
-      await tester.pumpAndSettle();
+      await visitAfterGame(tester);
       await tester.tap(find.text('rating_invite_rate'.tr()));
       await tester.pumpAndSettle();
     }
@@ -395,13 +391,9 @@ void main() {
               if (!text.contains('overflowed')) return previous?.call(details);
               problems.add('$where: ${text.split('\n').first}');
             };
-            await pumpPage(tester, const AnimalsTab(),
-                language: language,
-                width: width,
-                textScale: scale,
-                adsRemoved: false);
-            await playOnAnotherPage(tester);
-            await tester.pumpAndSettle();
+            await openApp(tester,
+                language: language, width: width, textScale: scale);
+            await visitAfterGame(tester);
             FlutterError.onError = previous;
 
             expect(card, findsOneWidget, reason: where);

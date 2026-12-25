@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const home = RatingInvitePlace.animalsTab;
+const home = RatingInvitePlace.today;
 const dashboard = RatingInvitePlace.parentDashboard;
 
 void main() {
@@ -34,10 +34,11 @@ void main() {
         as Map<String, dynamic>;
   }
 
-  /// A finished game and the way back to the animals. True if invited.
+  /// A finished game and a look at the Today page. True if invited.
   bool finishAndReturn() {
     invite.finishedSomething();
     invite.pageAppears(home);
+    invite.seen();
     return invite.isOpenAt(home);
   }
 
@@ -128,12 +129,13 @@ void main() {
   });
 
   group('heard sounds', () {
-    /// Hears [count] sounds and goes back to the animals. True if invited.
-    bool hearAndReturn(int count, {bool listAtTop = true}) {
+    /// Hears [count] sounds and looks at the Today page. True if invited.
+    bool hearAndReturn(int count) {
       for (var i = 0; i < count; i++) {
         invite.heardSound();
       }
-      invite.pageAppears(home, listAtTop: listAtTop);
+      invite.pageAppears(home);
+      invite.seen();
       return invite.isOpenAt(home);
     }
 
@@ -155,19 +157,6 @@ void main() {
       expect(hearAndReturn(4), isFalse);
     });
 
-    test('wait until the list is at the top, and nothing is used up',
-        () async {
-      await openOnDays(3);
-      final before = await saved();
-      expect(hearAndReturn(5, listAtTop: false), isFalse);
-      expect(hearAndReturn(3, listAtTop: false), isFalse);
-      expect(await saved(), before);
-      expect(events, isEmpty);
-
-      expect(hearAndReturn(0), isTrue);
-      expect((await saved())['timesShown'], 1);
-    });
-
     test('bring none in a launch with a full-screen ad', () async {
       await openOnDays(3);
       AdService().lastFullScreenAd = DateTime(2027);
@@ -175,11 +164,6 @@ void main() {
       expect((await saved())['timesShown'], 0);
     });
 
-    test('a finished game does not wait for the top of the list', () async {
-      await openOnDays(3);
-      invite.finishedSomething();
-      expect(hearAndReturn(0, listAtTop: false), isTrue);
-    });
   });
 
   group('waiting time', () {
@@ -282,6 +266,7 @@ void main() {
       await openOnDays(3);
       expect(finishAndReturn(), isTrue);
       invite.pageAppears(dashboard);
+      invite.seen();
       expect(invite.isOpenAt(dashboard), isFalse);
       expect(invite.isOpenAt(home), isTrue);
       expect((await saved())['timesShown'], 1);
@@ -308,12 +293,65 @@ void main() {
     });
   });
 
+  group('at the end of a page, not seen', () {
+    /// The invitation stands on the Today page, below the edge of the screen.
+    Future<void> stand() async {
+      await openOnDays(3);
+      invite.finishedSomething();
+      invite.pageAppears(home);
+      expect(invite.isOpenAt(home), isTrue);
+    }
+
+    test('nothing is counted', () async {
+      await stand();
+      expect((await saved())['timesShown'], 0);
+      expect((await saved())['lastShown'], isNull);
+      expect(events, isEmpty);
+    });
+
+    test('it is still there at the next visit', () async {
+      await stand();
+      invite.pageAppears(home);
+      expect(invite.isOpenAt(home), isTrue);
+    });
+
+    test('the next launch may bring it', () async {
+      await stand();
+      await launch();
+      expect(finishAndReturn(), isTrue);
+      expect((await saved())['timesShown'], 1);
+    });
+
+    test('it may stand in the parent dashboard instead', () async {
+      await stand();
+      invite.pageAppears(dashboard);
+      expect(invite.isOpenAt(dashboard), isTrue);
+      expect(invite.isOpenAt(home), isFalse);
+    });
+
+    test('once seen, it is counted once', () async {
+      await stand();
+      invite.seen();
+      invite.seen();
+      expect((await saved())['timesShown'], 1);
+      expect(events, hasLength(1));
+    });
+
+    test('an answer counts as seen', () async {
+      await stand();
+      invite.postpone();
+      expect((await saved())['timesShown'], 1);
+      expect((await saved())['waitDays'], 14);
+    });
+  });
+
   group('saving', () {
-    test('the date is saved before the page is drawn', () async {
+    test('the date is saved as soon as it was seen', () async {
       await openOnDays(3);
       final prefs = await SharedPreferences.getInstance();
       invite.finishedSomething();
       invite.pageAppears(home);
+      invite.seen();
       // Reads the storage itself; no frame was drawn since the decision.
       await prefs.reload();
       final record =

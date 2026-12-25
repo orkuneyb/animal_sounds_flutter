@@ -27,7 +27,6 @@ class AnimalPicture extends StatelessWidget {
 
   /// The width to decode for [shownWidth] on a screen with [pixelRatio], or
   /// null when the full file is needed.
-  @visibleForTesting
   static int? decodeWidth(double shownWidth, double pixelRatio) {
     final width = (shownWidth * pixelRatio / _step).ceil() * _step;
     return width < fileWidth ? width : null;
