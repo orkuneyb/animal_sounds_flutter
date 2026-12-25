@@ -70,6 +70,7 @@ flutter:
     - assets/animal_images/
     - assets/scenes/
     - assets/lands/
+    - assets/props/
     - assets/animal_sounds/
     - assets/translations/
     - assets/google_fonts/

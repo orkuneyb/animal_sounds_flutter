@@ -103,6 +103,19 @@ enum Scene {
   /// Made by scripts/art/scenes.py.
   String get picture => 'assets/scenes/$name.webp';
 
+  /// What an animal hides behind here. Made by scripts/art/cutouts.py.
+  String get hides => switch (this) {
+        house || city || meadow => 'assets/props/bush.webp',
+        farm || savanna => 'assets/props/grass.webp',
+        lake => 'assets/props/reeds.webp',
+        forest || jungle => 'assets/props/ferns.webp',
+        desert => 'assets/props/desert_rocks.webp',
+        shore => 'assets/props/wave.webp',
+        deep => 'assets/props/coral.webp',
+        mountain => 'assets/props/boulders.webp',
+        ice => 'assets/props/snow.webp',
+      };
+
   HomeLook get look => HomeLook.of(home);
 
   static const _divers = {

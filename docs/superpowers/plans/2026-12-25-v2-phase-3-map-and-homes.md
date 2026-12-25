@@ -62,7 +62,7 @@
 
 ### 5. The hiding places
 
-- Gemini, flat magenta behind: green bush, ferns, reeds, snow mound, boulder, desert rocks, coral, wave; bush and dry grass from the sample. `art/props/*.jpeg` (the sheets), `scripts/art/props.py`, `assets/props/<name>.webp`.
+- Gemini, flat magenta behind: green bush, ferns, reeds, snow mound, boulder, desert rocks, coral, wave; bush and dry grass from the sample. `art/props/*.webp` (the sheets), `scripts/art/cutouts.py` (also cuts the lands), `assets/props/<name>.webp`.
 - `Scene.hides`: the file of its hiding place. Test: every scene has one, with clear corners.
 
 ### 6. A home
