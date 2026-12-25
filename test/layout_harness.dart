@@ -7,12 +7,14 @@ import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
+import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/providers/promo_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/search_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -112,6 +114,7 @@ class _AppBundle extends CachingAssetBundle {
 /// [saved] replaces the progress of [usedApp], [credits] the credits file.
 /// [adsRemoved] is null as long as that is not known; [store] sells the removal.
 /// [clock] tells the cards that come now and then what time it is.
+/// [breaks] notes the breaks for a full-screen ad.
 /// [systemBar] is what the navigation bar of the system covers at the bottom.
 Future<void> pumpPage(
   WidgetTester tester,
@@ -127,6 +130,7 @@ Future<void> pumpPage(
   Map<String, Object>? saved,
   String? credits,
   DateTime Function() clock = DateTime.now,
+  AdBreaks? breaks,
 }) async {
   tester.view.devicePixelRatio = devicePixelRatio;
   tester.view.physicalSize = Size(width, height) * devicePixelRatio;
@@ -158,6 +162,8 @@ Future<void> pumpPage(
           ChangeNotifierProvider(create: (_) => ColoringProvider()),
           ChangeNotifierProvider(create: (_) => DailyProvider()),
           ChangeNotifierProvider(create: (_) => DiscoveryProvider()),
+          ChangeNotifierProvider(create: (_) => GameProvider()),
+          Provider(create: (_) => breaks ?? AdBreaks()),
           ChangeNotifierProvider(
               create: (_) => PurchaseProvider(prefs: prefs, store: store)),
           // The app creates it at the start, too: see wireProgress.

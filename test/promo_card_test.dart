@@ -191,7 +191,7 @@ void main() {
   group('a scrolled list keeps its place', () {
     testWidgets('no card comes into it', (tester) async {
       await openHome(tester);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       await chooseTab(tester, 'tab_explore');
       await tester.pumpAndSettle();
       await tester.dragFrom(const Offset(180, 500), const Offset(0, -150));
@@ -200,7 +200,7 @@ void main() {
       final before = tester.getTopLeft(collection());
 
       await chooseTab(tester, 'tab_games');
-      AdService().fullScreenAdShown = false;
+      AdService().lastFullScreenAd = null;
       await chooseTab(tester, 'tab_explore');
       await tester.pumpAndSettle();
       expect(card, findsNothing);
@@ -229,7 +229,7 @@ void main() {
       final before = tester.getTopLeft(achievements()).dy;
 
       await chooseTab(tester, 'tab_games');
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       await chooseTab(tester, 'tab_explore');
       expect(card, findsNothing);
       expect(tester.getTopLeft(achievements()).dy, moreOrLessEquals(before));

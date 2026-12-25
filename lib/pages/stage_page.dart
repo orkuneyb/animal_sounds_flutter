@@ -10,6 +10,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_traits.dart';
@@ -28,7 +29,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:provider/provider.dart';
 
 /// One animal in its landscape. The paw and the animal itself make it call;
-/// it moves with its own voice. There is never an ad here: a small child taps
+/// it moves with its own voice. No ad is ever shown here: a small child taps
 /// the paw again and again.
 class StagePage extends StatefulWidget {
   const StagePage({super.key, required this.animal, this.animals});
@@ -61,7 +62,9 @@ class _StagePageState extends State<StagePage>
     super.initState();
     _ticker.start();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _call();
+      if (!mounted) return;
+      context.read<AdBreaks>().animalShown();
+      _call();
     });
   }
 
@@ -144,6 +147,7 @@ class _StagePageState extends State<StagePage>
     if (next.index == _animal.index) return;
     _model.hush();
     setState(() => _animal = next);
+    context.read<AdBreaks>().animalShown();
     _loadPictures();
     _call();
   }

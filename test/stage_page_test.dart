@@ -212,15 +212,19 @@ void main() {
     });
   }
 
-  testWidgets('has no ad, however many animals were opened', (tester) async {
-    await open(tester, adsRemoved: false, saved: {'sound_play_count': 14});
+  testWidgets('shows no ad, however many animals were opened', (tester) async {
+    await open(tester, adsRemoved: false, saved: {'ad_breaks': '{"animals":9}'});
     for (var i = 0; i < 16; i++) {
       await tester.tap(board(PlankEnd.end));
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(audio.started, hasLength(17));
     expect(find.byType(BannerAdWidget), findsNothing);
-    expect(ads.requests.where((request) => request.startsWith('load')), isEmpty);
+    expect(ads.banners, isEmpty);
+    // One may be fetched for the way back to the map; none comes here.
+    await ads.loaded(ads.interstitials.single);
+    await tester.tap(board(PlankEnd.end));
+    await tester.pump(const Duration(seconds: 1));
     expect(ads.shown, isEmpty);
     await close(tester);
   });

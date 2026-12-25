@@ -53,7 +53,7 @@ void main() {
     expect(sdk.rewarded, hasLength(1));
   });
 
-  test('a shown interstitial is disposed and the next one requested',
+  test('a shown interstitial is disposed and no other one requested',
       () async {
     final ads = AdService();
     await ads.createInterstitialAd();
@@ -73,7 +73,7 @@ void main() {
     await sdk.dismissed(shown);
     expect(closed, 1);
     expect(sdk.disposed, [shown]);
-    expect(sdk.interstitials, hasLength(2));
+    expect(sdk.interstitials, hasLength(1));
   });
 
   test('an interstitial that cannot be shown still lets the app go on',
@@ -87,7 +87,7 @@ void main() {
     await sdk.failedToShow(broken);
     expect(closed, 1);
     expect(sdk.disposed, [broken]);
-    expect(sdk.interstitials, hasLength(2));
+    expect(sdk.interstitials, hasLength(1));
   });
 
   test('an ad that is gone when it is shown still lets the app go on',
@@ -111,7 +111,7 @@ void main() {
     );
     await pumpEventQueue();
     expect(notReady, 1);
-    expect(sdk.interstitials, hasLength(2));
+    expect(sdk.interstitials, hasLength(1));
     expect(sdk.rewarded, hasLength(2));
   });
 

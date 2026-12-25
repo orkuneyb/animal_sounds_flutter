@@ -3,6 +3,7 @@ import 'package:animal_sounds_flutter/models/quiz_question.dart';
 import 'package:animal_sounds_flutter/models/quiz_score.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
@@ -776,7 +777,17 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
       _silence();
       _saveScore();
       Navigator.of(sheetContext).pop();
+      final breaks = context.read<AdBreaks>();
       Navigator.of(context).pop();
+      breaks.take();
+    }
+
+    /// The next quiz waits for the ad that may come here.
+    void again(BuildContext sheetContext) {
+      _silence();
+      _saveScore();
+      Navigator.of(sheetContext).pop();
+      context.read<AdBreaks>().take(then: _startAgain);
     }
 
     _speakResultTexts(textsToRead);
@@ -989,26 +1000,7 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
                             ],
                           ),
                           child: ElevatedButton(
-                            onPressed: () {
-                              _silence();
-                              _saveScore();
-                              Navigator.of(sheetContext).pop();
-                              setState(() {
-                                _currentQuestionIndex = 0;
-                                _hintUsedInQuiz = false;
-                                _score = 0;
-                                _isAnswered = false;
-                                selectedAnswer = null;
-                                _hintUsed = false;
-                                _eliminatedOptions = {};
-                                _extraLifeUsed = false;
-                                _showExtraLifeOption = false;
-                                questions =
-                                    QuizRepository.getQuestions(context);
-                                questions.shuffle();
-                                questions = questions.take(5).toList();
-                              });
-                            },
+                            onPressed: () => again(sheetContext),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.transparent,
                               shadowColor: Colors.transparent,
@@ -1038,6 +1030,24 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
         );
       },
     );
+  }
+
+  void _startAgain() {
+    if (!mounted) return;
+    setState(() {
+      _currentQuestionIndex = 0;
+      _hintUsedInQuiz = false;
+      _score = 0;
+      _isAnswered = false;
+      selectedAnswer = null;
+      _hintUsed = false;
+      _eliminatedOptions = {};
+      _extraLifeUsed = false;
+      _showExtraLifeOption = false;
+      questions = QuizRepository.getQuestions(context);
+      questions.shuffle();
+      questions = questions.take(5).toList();
+    });
   }
 
   void _saveScore() {

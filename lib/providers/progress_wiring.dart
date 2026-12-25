@@ -1,3 +1,4 @@
+import '../services/ad_breaks.dart';
 import 'achievement_provider.dart';
 import 'challenge_provider.dart';
 import 'coloring_provider.dart';
@@ -10,8 +11,9 @@ import 'usage_stats_provider.dart';
 
 /// Connects what the child does (favourites, discoveries, quizzes, games) to
 /// collection badges and weekly challenges, to the parent dashboard when
-/// [usageStats] is given, and to the invitation to rate the app when
-/// [ratingInvite] is. Called once at app start.
+/// [usageStats] is given, to the invitation to rate the app when
+/// [ratingInvite] is, and to the full-screen ads when [adBreaks] is. Called
+/// once at app start.
 void wireProgress({
   required AchievementProvider achievements,
   required ChallengeProvider challenges,
@@ -22,6 +24,7 @@ void wireProgress({
   ColoringProvider? coloring,
   UsageStatsProvider? usageStats,
   RatingInviteProvider? ratingInvite,
+  AdBreaks? adBreaks,
 }) {
   favorites.onFavoritesChanged = (count, added, animalId) {
     achievements.setProgress('first_favorite', count);
@@ -39,10 +42,12 @@ void wireProgress({
       usedHint: score.usedHint,
     );
     ratingInvite?.finishedSomething();
+    adBreaks?.gameFinished();
   };
   game.onGameOver = (score) {
     challenges.recordEvent('game', score: score);
     ratingInvite?.finishedSomething();
+    adBreaks?.gameFinished();
   };
   coloring?.onPaintingSaved = () => ratingInvite?.finishedSomething();
   usageStats?.onSoundListened = () => ratingInvite?.heardSound();

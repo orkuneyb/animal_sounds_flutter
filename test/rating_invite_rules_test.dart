@@ -23,7 +23,7 @@ void main() {
 
   /// Starts the app again; what was saved stays.
   Future<void> launch() async {
-    AdService().fullScreenAdShown = false;
+    AdService().lastFullScreenAd = null;
     invite = RatingInviteProvider(clock: () => now);
     await pumpEventQueue();
   }
@@ -170,7 +170,7 @@ void main() {
 
     test('bring none in a launch with a full-screen ad', () async {
       await openOnDays(3);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       expect(hearAndReturn(15), isFalse);
       expect((await saved())['timesShown'], 0);
     });
@@ -289,7 +289,7 @@ void main() {
 
     test('with a full-screen ad brings none', () async {
       await openOnDays(3);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       expect(finishAndReturn(), isFalse);
       invite.pageAppears(dashboard);
       expect(invite.isOpenAt(dashboard), isFalse);
@@ -302,7 +302,7 @@ void main() {
     test('takes the invitation away after a full-screen ad', () async {
       await openOnDays(3);
       expect(finishAndReturn(), isTrue);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       invite.pageAppears(home);
       expect(invite.isOpenAt(home), isFalse);
     });

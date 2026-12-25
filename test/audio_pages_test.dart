@@ -9,6 +9,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_constants.dart';
@@ -53,6 +54,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          Provider(create: (_) => AdBreaks()),
           ChangeNotifierProvider(create: (_) => FavoritesProvider()),
           ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
           ChangeNotifierProvider(create: (_) => AchievementProvider()),

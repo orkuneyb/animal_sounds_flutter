@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -50,8 +51,11 @@ void main() {
     final game = GameProvider(random: Random(3));
     addTearDown(game.dispose);
     await tester.pumpWidget(
-      ChangeNotifierProvider<GameProvider>.value(
-        value: game,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: game),
+          Provider(create: (_) => AdBreaks()),
+        ],
         child: MaterialApp(
           theme: ThemeData(fontFamily: 'Nunito'),
           builder: (context, child) => MediaQuery.withClampedTextScaling(

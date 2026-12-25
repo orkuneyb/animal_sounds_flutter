@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -112,6 +113,7 @@ class QuizHarness {
     double textScale = 1,
     bool adsRemoved = false,
     bool adCanLoad = true,
+    AdBreaks? breaks,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = size;
@@ -136,6 +138,7 @@ class QuizHarness {
         child: MultiProvider(
           providers: [
             ChangeNotifierProvider.value(value: quiz),
+            Provider(create: (_) => breaks ?? AdBreaks()),
             ChangeNotifierProvider(create: (_) => PurchaseProvider(prefs: prefs)),
           ],
           child: Builder(

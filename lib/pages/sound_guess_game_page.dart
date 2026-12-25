@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
+import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -190,7 +191,12 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
     }
   }
 
-  void _restartGame() {
+  /// The end of a game is a place for an ad; the next game and its sound wait
+  /// for it.
+  void _restartGame() =>
+      context.read<AdBreaks>().take(then: () => mounted ? _startAgain() : null);
+
+  void _startAgain() {
     final provider = _game;
     _gameOverController.reset();
     setState(() {
@@ -209,47 +215,52 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   Widget build(BuildContext context) {
     return Consumer<GameProvider>(
       builder: (context, provider, _) {
-        return Scaffold(
-          body: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFE3F2FD),
-                  Color(0xFFFFF8E1),
-                  Color(0xFFE8F5E9),
-                ],
-                stops: [0.0, 0.5, 1.0],
+        return PopScope(
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop && _game.isGameOver) context.read<AdBreaks>().take();
+          },
+          child: Scaffold(
+            body: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFFE3F2FD),
+                    Color(0xFFFFF8E1),
+                    Color(0xFFE8F5E9),
+                  ],
+                  stops: [0.0, 0.5, 1.0],
+                ),
               ),
-            ),
-            child: SafeArea(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final height = constraints.maxHeight;
-                  // On a low screen the answers need the room more than
-                  // the button and the gaps do.
-                  final isLow = height < 500;
-                  return Stack(
-                    children: [
-                      Column(
-                        children: [
-                          _buildTopBar(provider),
-                          SizedBox(height: isLow ? 0 : 12),
-                          _buildSoundButton(
-                            provider,
-                            size: (height * 0.17).clamp(56.0, 150.0),
-                            gap: isLow ? 6 : 12,
-                          ),
-                          SizedBox(height: isLow ? 12 : 20),
-                          Expanded(child: _buildOptionsGrid(provider)),
-                          SizedBox(height: isLow ? 8 : 16),
-                        ],
-                      ),
-                      if (provider.isGameOver) _buildGameOverOverlay(provider),
-                    ],
-                  );
-                },
+              child: SafeArea(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final height = constraints.maxHeight;
+                    // On a low screen the answers need the room more than
+                    // the button and the gaps do.
+                    final isLow = height < 500;
+                    return Stack(
+                      children: [
+                        Column(
+                          children: [
+                            _buildTopBar(provider),
+                            SizedBox(height: isLow ? 0 : 12),
+                            _buildSoundButton(
+                              provider,
+                              size: (height * 0.17).clamp(56.0, 150.0),
+                              gap: isLow ? 6 : 12,
+                            ),
+                            SizedBox(height: isLow ? 12 : 20),
+                            Expanded(child: _buildOptionsGrid(provider)),
+                            SizedBox(height: isLow ? 8 : 16),
+                          ],
+                        ),
+                        if (provider.isGameOver) _buildGameOverOverlay(provider),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

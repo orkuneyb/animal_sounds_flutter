@@ -237,7 +237,7 @@ void main() {
       await playOnAnotherPage(tester);
       await tester.pumpAndSettle();
       expect(card, findsOneWidget);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       await playOnAnotherPage(tester);
       expect(card, findsNothing);
     });

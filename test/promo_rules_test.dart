@@ -32,7 +32,7 @@ void main() {
 
   /// Starts the app again; what was saved stays.
   Future<void> launch({List<PromotedApp>? apps}) async {
-    AdService().fullScreenAdShown = false;
+    AdService().lastFullScreenAd = null;
     invite = RatingInviteProvider(clock: () => now);
     promo = PromoProvider(clock: () => now, apps: apps);
     await pumpEventQueue();
@@ -226,7 +226,7 @@ void main() {
     });
 
     test('in a launch with a full-screen ad', () async {
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       expect(explore(), isNull);
       await nothingSaved();
       expect(await visit(1, minutes: 5), match);
@@ -234,7 +234,7 @@ void main() {
 
     test('any more after a full-screen ad', () {
       expect(explore(), match);
-      AdService().fullScreenAdShown = true;
+      AdService().lastFullScreenAd = DateTime(2027);
       expect(explore(), isNull);
     });
 

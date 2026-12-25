@@ -12,6 +12,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fakes/fake_ad_breaks.dart';
+
 /// Providers load from SharedPreferences in their constructors.
 Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 20));
 
@@ -173,6 +175,31 @@ void main() {
 
       expect(restored.seenAnimals, {cow});
     });
+  });
+
+  test('wireProgress counts finished quizzes and games for the ad break',
+      () async {
+    final quiz = QuizProvider(), game = GameProvider(), breaks = FakeAdBreaks();
+    wireProgress(
+      achievements: AchievementProvider(),
+      challenges: ChallengeProvider(),
+      favorites: FavoritesProvider(),
+      discovery: DiscoveryProvider(),
+      quiz: quiz,
+      game: game,
+      adBreaks: breaks,
+    );
+    await settle();
+    await quiz.saveScore(QuizScore(
+        correctAnswers: 0, totalQuestions: 5, dateTime: DateTime(2026)));
+    expect(breaks.games, 1);
+
+    game.startGame();
+    final right = game.currentOptions.indexOf(game.correctAnimal!);
+    game.checkAnswer(right);
+    expect(breaks.games, 1);
+    game.checkAnswer(right == 0 ? 1 : 0);
+    expect(breaks.games, 2);
   });
 
   test('wireProgress links favourites and quizzes to badges and challenges',

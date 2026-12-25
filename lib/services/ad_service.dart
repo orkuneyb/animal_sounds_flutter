@@ -31,8 +31,11 @@ class AdService {
   bool get isInterstitialAdReady => _interstitial.isReady(clock());
   bool get isRewardedAdReady => _rewarded.isReady(clock());
 
+  /// When an ad last filled the screen in this launch, with a reward or not.
+  DateTime? lastFullScreenAd;
+
   /// True once an ad has filled the screen in this launch.
-  bool fullScreenAdShown = false;
+  bool get fullScreenAdShown => lastFullScreenAd != null;
 
   /// The current time; tests set it to let a loaded ad grow old.
   @visibleForTesting
@@ -79,7 +82,7 @@ class AdService {
     _interstitial = _AdSlot<InterstitialAd>();
     _rewarded = _AdSlot<RewardedAd>();
     _rewardedAdRetryCount = 0;
-    fullScreenAdShown = false;
+    lastFullScreenAd = null;
     clock = DateTime.now;
   }
 
@@ -100,8 +103,8 @@ class AdService {
     await MobileAds.instance.initialize();
   }
 
-  /// Loads an interstitial. Safe to call on every page: it does nothing
-  /// while one is loading or waiting to be shown.
+  /// Loads an interstitial. Does nothing while one is loading or waiting to
+  /// be shown.
   Future<void> createInterstitialAd() => _interstitial.load(clock(), (slot) async {
         if (!await ensureAdsEnabled()) return false;
         await initialize();
@@ -117,8 +120,9 @@ class AdService {
       });
 
   /// Shows the loaded interstitial and calls [onAdClosed] when it is gone, or
-  /// at once when there is none to show.
-  void showInterstitialAd({Function? onAdClosed}) {
+  /// at once when there is none to show. [onAdShown] tells that one really
+  /// came. The next one is asked for by AdBreaks, when it may soon be due.
+  void showInterstitialAd({VoidCallback? onAdShown, VoidCallback? onAdClosed}) {
     final ad = adsDisabled ? null : _interstitial.take(clock());
     if (ad == null) {
       onAdClosed?.call();
@@ -126,12 +130,14 @@ class AdService {
     }
     void finish(InterstitialAd ad) {
       ad.dispose();
-      createInterstitialAd();
       onAdClosed?.call();
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (_) => fullScreenAdShown = true,
+      onAdShowedFullScreenContent: (_) {
+        lastFullScreenAd = clock();
+        onAdShown?.call();
+      },
       onAdDismissedFullScreenContent: finish,
       onAdFailedToShowFullScreenContent: (ad, error) {
         debugPrint('Interstitial ad failed to show: ${error.message}');
@@ -209,7 +215,7 @@ class AdService {
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdShowedFullScreenContent: (_) => fullScreenAdShown = true,
+      onAdShowedFullScreenContent: (_) => lastFullScreenAd = clock(),
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         // Auto-reload for next use
