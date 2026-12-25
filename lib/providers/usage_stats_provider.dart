@@ -101,7 +101,11 @@ class UsageStatsProvider extends ChangeNotifier {
   // Increment helpers
   // ---------------------------------------------------------------------------
 
+  /// Called for every sound that is counted.
+  VoidCallback? onSoundListened;
+
   Future<void> incrementSoundsListened(int animalId) async {
+    onSoundListened?.call();
     await _ready;
     _soundsListened++;
     final key = animalId.toString();
