@@ -29,7 +29,7 @@ Tarih: 25 Aralık 2026. Görev: ANSO-006, 1. adım. Durum: 25 Aralık'ta onaylan
 | Ebeveyn paneli, bildirimler, ayarlar, reklam kaldırma, paylaşma, kaynaklar | Sağ üstteki çark. Ebeveyn kapısının bugün durduğu her yerde durur |
 | Puan daveti, Animal Match kartı | Bugün sayfasının sonu. Gösterilme koşulları aynı, davet ebeveyn panelinde de kalır |
 
-**Kalkan tek şey (karar):** alttaki dört sekme. Yerini harita ve alt raf alır, içindekiler kaybolmaz. Ödüllü düğmeler (quizde ipucu, ek can, iki kat puan; Rozetler'de ipucu) kalır.
+**Kalkan tek şey (karar):** alttaki dört sekme. Yerini harita ve alt raf alır. Ödüllü düğmeler (quizde ipucu, ek can, iki kat puan; Rozetler'de ipucu) kalır.
 
 ## Kayıtlar
 
@@ -58,7 +58,7 @@ Play kendi uygulamalarımızın tanıtımını da reklam sayıyor ve sayfa baş�
 
 512 piksel sahneye yetmiyor. Aslan, zebra, baykuş, yunus ve fil Gemini'de yeniden çizdirilip 1024 piksele indirildi. Çizim aynı kaldı (iç kısımda ortalama fark 255'te 2-4), kenarlar temizlendi, dosya ortalama 107 KB; zebranın kuyruğu kaydı, yunusun birkaç damlasında mor kalıntı var. 153'ü için paket yaklaşık 98 MB olur; kullanıcı sonucu görmeden 153'üne geçilmez.
 
-**Resim işi.** Savan hazır; 11 alanın arka planı ve saklanma yerleri Gemini'de üretilecek. Yaklaşık 17 resimde dal, su veya kaya çizili (baykuş, papağan, yunus, kuğu gibi). Bu yüzden sahnede üç hareket türü olur: yerde duran, konan, yüzen veya uçan. Örnekteki hareket yalnızca aslana göre ayarlandı.
+**Resim işi.** Savan hazır; 11 alanın arka planı ve saklanma yerleri Gemini'de üretilecek. Yaklaşık 17 resimde dal, su veya kaya çizili (baykuş, papağan, yunus, kuğu gibi). Bu yüzden sahnede üç hareket türü olur: yerde duran, konan, yüzen veya uçan.
 
 **Akıcılık.** Örnek, yayın derlemesiyle 2 çekirdekli, 2 GB bellekli Android 16 emülatöründe harita, sahne ve yaşam alanında 60 kare/sn verdi. Ekran kartı kapatılıp çizim işlemciye bırakılınca sıradan bir resim listesi 23-26, sahne ve yaşam alanı 30-32, harita 12-18, albüm 4 kare/sn verdi. Gerçek zayıf telefonda ölçülmedi. Bu yüzden gezegenin zemini ve albümdeki çıkartmalar bir kez çizilip resim olarak saklanır, haritanın hedefi listenin hızıdır, resimler gerektikçe yüklenir.
 
