@@ -22,12 +22,14 @@ Tarih: 25 Aralık 2026. Görev: ANSO-006, 1. adım. Durum: 25 Aralık'ta onaylan
 | Bugün | 2.0'da |
 |---|---|
 | Hayvan listesi, gruplar, arama | Harita ve yaşam alanları; arama sol üstte, boşken 153 hayvanın listesi |
-| Hayvan bilgisi, boyama, ses kaydı, favori | Sahnede kitap, palet, mikrofon, kalp. Sayfaları ve cihazın sesli okuması aynı |
+| Hayvan bilgisi, boyama, ses kaydı, favori | Sahnede kitap, palet, mikrofon, kalp. Cihazın sesli okuması aynı |
 | Quiz, sesi tahmin et, karşılaştırma | Oyunlar. Kuralları ve rekorları aynı |
 | Günlük keşif, seri, haftalık görev | Bugün |
 | Koleksiyon, favoriler, boyama galerisi, başarılar | Albüm: alan sayfaları, Sevdiklerim, Resimlerim, Rozetler |
 | Ebeveyn paneli, bildirimler, ayarlar, reklam kaldırma, paylaşma, kaynaklar | Sağ üstteki çark. Ebeveyn kapısının bugün durduğu her yerde durur |
 | Puan daveti, Animal Match kartı | Bugün sayfasında, günün hayvanının altında. Gösterilme koşulları aynı; kart ancak yarısı ekranda göründüğünde gösterilmiş sayılır. Davet ebeveyn panelinde de kalır |
+
+**Tek görünüm (karar, 25 Aralık):** sayfaların hepsi ve bütün pencereler tabela, kütük ve kâğıttan yapılır; ilk kararda bilgi, boyama, favori, oyun ve ebeveyn sayfaları eski görünümde kalıyordu. Değişen yalnızca görünümdür: oyun kuralları, kayıt anahtarları, satın alma, ebeveyn kilidi, reklamların yeri ve sıklığı aynı kalır. Ebeveyn sayfaları aynı aileden ama sakindir. Ortak parçalar `lib/nature` içindedir, `test/new_look_test.dart` her sayfanın onları kullandığını denetler.
 
 **Kalkan tek şey (karar):** alttaki dört sekme. Yerini harita ve alt raf alır. Ödüllü düğmeler (quizde ipucu, ek can, iki kat puan; Rozetler'de ipucu) kalır.
 
@@ -73,6 +75,7 @@ Play kendi uygulamalarımızın tanıtımını da reklam sayıyor ve sayfa baş�
 | 3. Yaşam alanı ve harita | 153 hayvanın her biri tam bir durakta; durakta en çok 6; dokunulan hayvan açılıyor; sağdan sola düzen; tam ekran reklamın sayacı ve 3 dakikası; bant sonradan gelince hiçbir düğme kaymıyor |
 | 4. Albüm, Bugün, Oyunlar, çark | 1.7.2'den alınmış kayıtla açılışta favori, boyama, seri, başarı, istatistik ve satın alma yerinde; bugünkü her sayfaya bir yol var |
 | 5. Yayın öncesi | 1.7.2 üstüne güncelleme; 8 dil, 360x640, 640x360, tablet; zayıf telefonda akıcılık; mağaza görselleri yeniden |
+| 6. Eski görünümde kalan sayfalar ve pencereler | Davranış testleri eski sayfalarda da geçiyor; tuval, soru yazısı ve bant ölçüleri aynı; yazı karşıtlığı en az 4,5:1, dokunma alanı en az 48 dp; eski renkler kaynakta kalmıyor |
 
 ## 2.1 için oyun fikirleri
 

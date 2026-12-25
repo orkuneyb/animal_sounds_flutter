@@ -1,4 +1,5 @@
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/nature/board_button.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
@@ -94,7 +95,7 @@ void main() {
     installBanners();
     for (final screen in screens) {
       await open(tester, const QuizStartPage(), screen);
-      final button = tester.getRect(find.byType(ElevatedButton));
+      final button = tester.getRect(find.byType(BoardButton));
       final ad = tester.getRect(find.byType(AdWidget));
       expect(ad.top - button.bottom, greaterThanOrEqualTo(2 * distance),
           reason: '$screen');
@@ -188,7 +189,7 @@ void main() {
           expect(find.text(text.tr()).hitTestable(), findsOneWidget,
               reason: '$text, ads removed: $adsRemoved');
         }
-        final start = tester.getRect(find.byType(ElevatedButton));
+        final start = tester.getRect(find.byType(BoardButton));
         expect(start.bottom,
             lessThanOrEqualTo(616 - 48 - (adsRemoved ? 0 : 50 + distance)));
         await quiz.close();

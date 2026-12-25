@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -32,6 +33,7 @@ class _GalleryPageState extends State<GalleryPage> {
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
+        systemOverlayStyle: darkStatusBar,
         title: Text(
           'gallery_title'.tr(),
           style: const TextStyle(fontWeight: FontWeight.w700),

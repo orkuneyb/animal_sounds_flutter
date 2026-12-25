@@ -18,7 +18,6 @@ void main() {
 
   /// Pages that still wear the old look. The list only gets shorter.
   const stillOld = {
-    'AnimalInfoPage', 'FavoritesPage', 'QuizStartPage', //
     'QuizPage', 'SoundGuessGamePage', 'ComparePage', //
     'ColoringPage', 'GalleryPage', 'AchievementsPage', //
     'WeeklyChallengePage', 'DailyDiscoveryPage', //
@@ -86,8 +85,7 @@ void main() {
     /// Files that still use the old colours. The list only gets shorter.
     const old = {
       'animal.dart', //
-      'animal_info_page.dart', 'comparison_bar_widget.dart',
-      'favorites_page.dart', 'quiz_start_page.dart', //
+      'comparison_bar_widget.dart', //
       'quiz_page.dart', 'sound_guess_game_page.dart', 'compare_page.dart', //
       'coloring_page.dart', 'gallery_page.dart', 'achievements_page.dart',
       'weekly_challenge_page.dart', 'daily_discovery_page.dart',

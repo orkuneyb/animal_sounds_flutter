@@ -1,4 +1,14 @@
+import 'dart:math';
+
 import 'package:animal_sounds_flutter/models/animal.dart';
+import 'package:animal_sounds_flutter/nature/board_button.dart';
+import 'package:animal_sounds_flutter/nature/home_look.dart';
+import 'package:animal_sounds_flutter/nature/log_button.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/paper_page.dart';
+import 'package:animal_sounds_flutter/nature/plank.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
@@ -6,11 +16,10 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
-import 'package:animal_sounds_flutter/widgets/page_banner.dart';
+import 'package:animal_sounds_flutter/stage/animal_photo.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:provider/provider.dart';
@@ -122,117 +131,121 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: Column(
+  Widget build(BuildContext context) => PaperPage(
+        title: _animal.name.tr(),
+        end: _buildHeart(),
+        banner: true,
+        child: LayoutBuilder(
+          builder: (context, room) {
+            // The photo stands next to the facts where the screen is low.
+            final wide = room.maxWidth > 600 && room.maxWidth > room.maxHeight;
+            // It leaves the button below it in view, and upright the first
+            // facts, too.
+            final photo = _buildPhoto(wide
+                ? max(180, (room.maxHeight - 90) * 1.32)
+                : max(220, room.maxHeight * .58));
+            return PaperScroll(
+              width: wide ? 960 : 560,
+              children: wide
+                  ? [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 2, child: photo),
+                          const SizedBox(width: 20),
+                          Expanded(flex: 3, child: _buildFacts()),
+                        ],
+                      ),
+                    ]
+                  : [photo, const SizedBox(height: 16), _buildFacts()],
+            );
+          },
+        ),
+      );
+
+  Widget _buildHeart() => Consumer<FavoritesProvider>(
+        builder: (context, favorites, _) {
+          final favorite = favorites.isFavorite(_animal.index);
+          return LogButton(
+            size: WoodenHeader.buttonOn(MediaQuery.sizeOf(context)),
+            icon: favorite
+                ? Icons.favorite_rounded
+                : Icons.favorite_border_rounded,
+            color: favorite ? Tones.berry : Tones.bark,
+            label: 'favorites_title'.tr(),
+            onTap: () => favorites.toggleFavorite(_animal.index),
+          );
+        },
+      );
+
+  Widget _buildPhoto(double width) => Column(
         children: [
-          _buildHeader(),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-              children: [
-                _FactCard(
-                  icon: _animal.home.icon,
-                  tint: const Color(0xFFDDF0C8),
-                  label: 'info_lives'.tr(),
-                  value: _animal.home.labelKey.tr(),
-                  speaking: _speaking,
-                  onSpeak: _speak,
-                ),
-                _FactCard(
-                  icon: _animal.food.icon,
-                  tint: const Color(0xFFFFD9D6),
-                  label: 'info_eats'.tr(),
-                  value: _animal.food.labelKey.tr(),
-                  speaking: _speaking,
-                  onSpeak: _speak,
-                ),
-                _FactCard(
-                  icon: Icons.straighten_rounded,
-                  tint: const Color(0xFFCFE6FB),
-                  label: 'info_size'.tr(),
-                  value: _animal.bigness.labelKey.tr(),
-                  speaking: _speaking,
-                  onSpeak: _speak,
-                  footer: _SizePicture(animal: _animal),
-                ),
-                for (final fact in _animal.funFacts)
-                  _FunFactCard(
-                    text: fact.tr(),
-                    speaking: _speaking,
-                    onSpeak: _speak,
-                  ),
-                _buildDetails(),
-              ],
+          Container(
+            constraints: BoxConstraints(maxWidth: width),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: PhotoPrint(_animal),
+          ),
+          const SizedBox(height: 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 260),
+            child: BoardButton(
+              label: 'compare'.tr(),
+              icon: Icons.compare_arrows_rounded,
+              size: 18,
+              wood: Wood.plain,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => const ComparePage()),
+              ),
             ),
           ),
-          const SafeArea(top: false, child: PageBanner()),
         ],
-      ),
-    );
-  }
+      );
 
-  Widget _buildHeader() {
-    return Container(
-      color: _animal.color,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
-          child: Row(
-            children: [
-              _HeaderButton(
-                icon: Icons.arrow_back_rounded,
-                label: MaterialLocalizations.of(context).backButtonTooltip,
-                onTap: () => Navigator.pop(context),
+  Widget _buildFacts() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, sheet) in [
+            _FactSheet(
+              icon: _animal.home.icon,
+              tint: HomeLook.of(_animal.home).ground,
+              label: 'info_lives'.tr(),
+              value: _animal.home.labelKey.tr(),
+              speaking: _speaking,
+              onSpeak: _speak,
+            ),
+            _FactSheet(
+              icon: _animal.food.icon,
+              tint: const Color(0xFFF3B7A0),
+              label: 'info_eats'.tr(),
+              value: _animal.food.labelKey.tr(),
+              speaking: _speaking,
+              onSpeak: _speak,
+            ),
+            _FactSheet(
+              icon: Icons.straighten_rounded,
+              tint: const Color(0xFF9BD3E8),
+              label: 'info_size'.tr(),
+              value: _animal.bigness.labelKey.tr(),
+              speaking: _speaking,
+              onSpeak: _speak,
+              footer: _SizePicture(animal: _animal),
+            ),
+            for (final fact in _animal.funFacts)
+              _FactSheet(
+                icon: Icons.lightbulb_rounded,
+                tint: const Color(0xFFF6CF6B),
+                value: fact.tr(),
+                speaking: _speaking,
+                onSpeak: _speak,
               ),
-              const SizedBox(width: 10),
-              Image.asset(_animal.imagePath, width: 76, height: 76),
-              const SizedBox(width: 10),
-              Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    _animal.name.tr(),
-                    maxLines: 1,
-                    style: AppTextStyles.headingLarge.copyWith(
-                      color: AppColors.ink,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ),
-              _HeaderButton(
-                icon: Icons.compare_arrows_rounded,
-                label: 'compare'.tr(),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(builder: (_) => const ComparePage()),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Consumer<FavoritesProvider>(
-                builder: (context, favorites, _) {
-                  final isFavorite = favorites.isFavorite(_animal.index);
-                  return _HeaderButton(
-                    icon: isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    iconColor:
-                        isFavorite ? const Color(0xFFE5484D) : AppColors.ink,
-                    label: 'favorites_title'.tr(),
-                    onTap: () => favorites.toggleFavorite(_animal.index),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+            _buildDetails(),
+          ].indexed) ...[
+            if (i > 0) const SizedBox(height: 14),
+            sheet,
+          ],
+        ],
+      );
 
   /// The long texts, folded away so the page stays picture-first.
   Widget _buildDetails() {
@@ -244,26 +257,19 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
       ('habitat', _animal.habitat),
       ('diet', _animal.diet),
     ];
-    return Card(
-      margin: const EdgeInsets.only(top: 4),
-      color: Colors.white,
-      elevation: 0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+    return PaperSheet(
+      seed: 9,
+      padding: const EdgeInsets.fromLTRB(6, 14, 6, 8),
+      // So that the row can show that it is touched.
+      child: Material(
+        type: MaterialType.transparency,
         child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-          childrenPadding: const EdgeInsets.fromLTRB(18, 0, 10, 14),
-          iconColor: AppColors.ink,
-          collapsedIconColor: AppColors.inkSoft,
-          title: Text(
-            'info_more'.tr(),
-            style: AppTextStyles.bodyLarge.copyWith(
-              color: AppColors.ink,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
+          shape: const Border(),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 8, 6),
+          iconColor: Tones.bark,
+          collapsedIconColor: Tones.bark,
+          title: Text('info_more'.tr(), style: inkText(18)),
           children: [
             for (final (labelKey, textKey) in rows)
               Padding(
@@ -275,23 +281,13 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            labelKey.tr(),
-                            style: AppTextStyles.bodySmall.copyWith(
-                              color: AppColors.inkSoft,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            textKey.tr(),
-                            style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.ink,
-                            ),
-                          ),
+                          Text(labelKey.tr(), style: inkText(15)),
+                          Text(textKey.tr(), style: readText(15)),
                         ],
                       ),
                     ),
-                    _SpeakButton(
+                    const SizedBox(width: 10),
+                    _Speaker(
                       text: textKey.tr(),
                       speaking: _speaking,
                       onSpeak: _speak,
@@ -306,21 +302,22 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   }
 }
 
-/// One picture fact: a tinted icon, a small label and one big word.
-class _FactCard extends StatelessWidget {
-  const _FactCard({
+/// One fact on a sheet: a picture, one big word with a small [label] or a
+/// sentence without one. A tap reads it aloud.
+class _FactSheet extends StatelessWidget {
+  const _FactSheet({
     required this.icon,
     required this.tint,
-    required this.label,
     required this.value,
     required this.speaking,
     required this.onSpeak,
+    this.label,
     this.footer,
   });
 
   final IconData icon;
   final Color tint;
-  final String label;
+  final String? label;
   final String value;
   final ValueNotifier<String?> speaking;
   final ValueChanged<String> onSpeak;
@@ -328,70 +325,52 @@ class _FactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spoken = '$label: $value';
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Pressable(
-        onTap: () => onSpeak(spoken),
-        semanticLabel: spoken,
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: tint,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Icon(icon, size: 36, color: AppColors.ink),
+    final spoken = label == null ? value : '$label: $value';
+    return Pressable(
+      onTap: () => onSpeak(spoken),
+      semanticLabel: spoken,
+      child: PaperSheet(
+        seed: icon.codePoint % 13,
+        padding: const EdgeInsets.fromLTRB(16, 20, 14, 14),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: tint,
+                    borderRadius: BorderRadius.circular(PaperTile.radius),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            color: AppColors.inkSoft,
-                            fontWeight: FontWeight.w700,
-                          ),
+                  child: Icon(icon, size: 34, color: Tones.bark),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: label == null
+                      ? Text(value, style: readText(17, color: Tones.bark))
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(label!,
+                                style: inkText(15, color: KraftPaper.ink)),
+                            Text(value, style: inkText(23)),
+                          ],
                         ),
-                        Text(
-                          value,
-                          style: AppTextStyles.headingMedium.copyWith(
-                            color: AppColors.ink,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  _SpeakButton(
-                    text: spoken,
-                    speaking: speaking,
-                    onSpeak: onSpeak,
-                  ),
-                ],
-              ),
-              if (footer != null) footer!,
-            ],
-          ),
+                ),
+                const SizedBox(width: 10),
+                _Speaker(text: spoken, speaking: speaking, onSpeak: onSpeak),
+              ],
+            ),
+            ?footer,
+          ],
         ),
       ),
     );
   }
 }
 
-/// A child figure next to the animal, drawn to rough scale.
+/// A child next to the animal, drawn to rough scale.
 class _SizePicture extends StatelessWidget {
   const _SizePicture({required this.animal});
 
@@ -400,20 +379,21 @@ class _SizePicture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const childHeight = 80.0;
+    final side = (childHeight * animal.bigness.scale).clamp(40.0, 136.0);
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: SizedBox(
-        height: 136,
+        height: max(childHeight, side),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             const Icon(Icons.boy_rounded,
-                size: childHeight, color: AppColors.inkSoft),
+                size: childHeight, color: KraftPaper.pencil),
             const SizedBox(width: 18),
-            Image.asset(
-              animal.imagePath,
-              height: (childHeight * animal.bigness.scale).clamp(40.0, 136.0),
+            SizedBox.square(
+              dimension: side,
+              child: AnimalPicture(animal.imagePath, shownWidth: side),
             ),
           ],
         ),
@@ -422,8 +402,9 @@ class _SizePicture extends StatelessWidget {
   }
 }
 
-class _FunFactCard extends StatelessWidget {
-  const _FunFactCard({
+/// Reads [text] aloud, and stops while it is read.
+class _Speaker extends StatelessWidget {
+  const _Speaker({
     required this.text,
     required this.speaking,
     required this.onSpeak,
@@ -434,98 +415,16 @@ class _FunFactCard extends StatelessWidget {
   final ValueChanged<String> onSpeak;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Pressable(
-        onTap: () => onSpeak(text),
-        semanticLabel: text,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFF1C9),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.lightbulb_rounded,
-                  size: 30, color: Color(0xFFE8A317)),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  text,
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    color: AppColors.ink,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              _SpeakButton(text: text, speaking: speaking, onSpeak: onSpeak),
-            ],
-          ),
+  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
+        valueListenable: speaking,
+        builder: (context, current, _) => LogButton(
+          size: 48,
+          icon: current == text
+              ? Icons.stop_circle_rounded
+              : Icons.volume_up_rounded,
+          color: Tones.pawDark,
+          label: 'listen_fact'.tr(),
+          onTap: () => onSpeak(text),
         ),
-      ),
-    );
-  }
-}
-
-/// Speaker button that turns into a stop button while its text is read.
-class _SpeakButton extends StatelessWidget {
-  const _SpeakButton({
-    required this.text,
-    required this.speaking,
-    required this.onSpeak,
-  });
-
-  final String text;
-  final ValueNotifier<String?> speaking;
-  final ValueChanged<String> onSpeak;
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<String?>(
-      valueListenable: speaking,
-      builder: (context, current, _) {
-        final active = current == text;
-        return IconButton(
-          onPressed: () => onSpeak(text),
-          iconSize: 28,
-          constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
-          color: AppColors.pop,
-          icon: Icon(active ? Icons.stop_circle_rounded : Icons.volume_up_rounded),
-        );
-      },
-    );
-  }
-}
-
-class _HeaderButton extends StatelessWidget {
-  const _HeaderButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.iconColor = AppColors.ink,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color iconColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: label,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, size: 24, color: iconColor),
-      ),
-    );
-  }
+      );
 }

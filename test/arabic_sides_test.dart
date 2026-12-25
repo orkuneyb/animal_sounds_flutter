@@ -26,7 +26,7 @@ void main() {
       await pumpPage(tester, const QuizStartPage(),
           language: language, width: 360);
       final x = tester
-          .getCenter(find.byIcon(Icons.arrow_back_ios_new_rounded))
+          .getCenter(find.byIcon(Icons.arrow_back_rounded))
           .dx;
       expect(arabic ? 360 - x : x, lessThan(80));
       await close(tester);

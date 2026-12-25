@@ -44,6 +44,7 @@ class GameBoard extends StatelessWidget {
     required this.title,
     required this.explanation,
     required this.onTap,
+    this.chosen,
   });
 
   final GameKind kind;
@@ -53,8 +54,16 @@ class GameBoard extends StatelessWidget {
   final String explanation;
   final VoidCallback onTap;
 
+  /// Where one of several is chosen: whether it is this one. Null elsewhere.
+  final bool? chosen;
+
   @override
-  Widget build(BuildContext context) => Pressable(
+  Widget build(BuildContext context) => chosen == null
+      ? _buildBoard()
+      : MergeSemantics(
+          child: Semantics(selected: chosen, child: _buildBoard()));
+
+  Widget _buildBoard() => Pressable(
         semanticLabel: '$title. $explanation',
         onTap: onTap,
         child: RepaintBoundary(
@@ -67,7 +76,7 @@ class GameBoard extends StatelessWidget {
                     bottom: sign * .5,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: Tones.plankDark,
+                        color: chosen == true ? Tones.paw : Tones.plankDark,
                         borderRadius: BorderRadius.circular(18),
                         boxShadow: const [
                           BoxShadow(color: Tones.shadow, offset: Offset(0, 5)),
@@ -88,6 +97,17 @@ class GameBoard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (chosen == true)
+                    const PositionedDirectional(
+                      top: 2,
+                      end: 2,
+                      child: CircleAvatar(
+                        radius: 15,
+                        backgroundColor: Tones.leafDark,
+                        foregroundColor: Tones.carved,
+                        child: Icon(Icons.check_rounded, size: 22),
+                      ),
+                    ),
                   Positioned(
                     left: 0,
                     right: 0,

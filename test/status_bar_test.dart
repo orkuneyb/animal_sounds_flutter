@@ -1,16 +1,11 @@
-import 'package:animal_sounds_flutter/pages/achievements_page.dart';
-import 'package:animal_sounds_flutter/pages/compare_page.dart';
-import 'package:animal_sounds_flutter/pages/credits_page.dart';
-import 'package:animal_sounds_flutter/pages/favorites_page.dart';
-import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
-import 'package:animal_sounds_flutter/pages/quiz_page.dart';
-import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
-import 'package:animal_sounds_flutter/pages/settings.dart';
+import 'dart:io';
+
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'app_pages.dart';
 import 'audio_fakes.dart';
 import 'layout_harness.dart';
 
@@ -37,31 +32,24 @@ void main() {
     expect(await iconsOn(const Scaffold()), Brightness.dark);
   });
 
-  for (final Widget page in const [
-    AchievementsPage(),
-    ComparePage(),
-    CreditsPage(),
-    FavoritesPage(),
-    ParentDashboardPage(),
-    QuizPage(),
-    RemoveAdsPage(),
-    SettingsPage(),
-  ]) {
+  for (final build in appPages) {
+    final page = build();
     testWidgets('the status bar can be read on ${page.runtimeType}',
         (tester) async {
       FakeAudio.install();
       await pumpPage(tester, page, language: 'tr-TR', width: 411);
-      final style = tester
-          .widget<AnnotatedRegion<SystemUiOverlayStyle>>(find
-              .descendant(
-                of: find.byType(AppBar),
-                matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
-              )
-              .first)
-          .value;
-      expect(style.statusBarIconBrightness, Brightness.dark);
+      // A page that asks for nothing gets it from withDarkStatusBar.
+      for (final asks in tester.widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byType(AnnotatedRegion<SystemUiOverlayStyle>))) {
+        expect(asks.value.statusBarIconBrightness, Brightness.dark);
+      }
       await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(minutes: 1));
     });
   }
+
+  test('the app gives it to every page', () {
+    expect(File('lib/main.dart').readAsStringSync(),
+        contains('builder: withDarkStatusBar'));
+  });
 }

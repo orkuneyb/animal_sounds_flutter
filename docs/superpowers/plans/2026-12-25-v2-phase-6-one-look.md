@@ -32,10 +32,10 @@
 
 ### 0. What must stay, and the ground for the rest
 
-- `test/look/must_stay_test.dart`: the place of the canvas on four screens, the pages with a banner, the size of the letters of a question. It passes before anything changes.
+- `test/must_stay_test.dart`: the place of the canvas on four screens, the pages with a banner, the size of the letters of a question. It passes before anything changes.
 - `lib/nature/theme.dart`: `ThemeData natureTheme()`, used by the app and by both test harnesses.
 - `lib/nature/`: `PaperPage`, `PaperTile`, `BoardButton`, `FillBar`, `askOnPaper`, `showNote`.
-- `test/look/new_look_test.dart`: every page of `test/look/pages.dart` stands on a known ground, has the wooden sign, no app bar, letters of at least 4.5:1 and room for a finger. Pages that are not done yet stand in a list that gets shorter with every group. A second test reads the sources: nobody uses the old colours.
+- `test/new_look_test.dart`: every page of `test/app_pages.dart` stands on a known ground, has the wooden sign, no app bar, letters of at least 4.5:1 and room for a finger. Pages that are not done yet stand in a list that gets shorter with every group. A second test reads the sources: nobody uses the old colours.
 
 ### 1. Animal info, favourites, start of the quiz
 

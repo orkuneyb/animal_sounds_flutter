@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:animal_sounds_flutter/nature/board_button.dart';
 import 'package:animal_sounds_flutter/home/resident.dart';
 import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
@@ -85,7 +86,7 @@ void main() {
     QuizPage: [
       () => word('tab_games'),
       () => word('game_quiz'),
-      () => find.byType(ElevatedButton),
+      () => find.byType(BoardButton),
     ],
     SoundGuessGamePage: [
       () => word('tab_games'),

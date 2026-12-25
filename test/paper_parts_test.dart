@@ -231,7 +231,11 @@ void main() {
     expect(find.text('Endgültig löschen').hitTestable(), findsOneWidget);
     expect(find.text('Abbrechen').hitTestable(), findsOneWidget);
     // What does not fit is not cut away but scrolls.
-    await tester.drag(find.text(long), const Offset(0, -2000));
+    await tester.drag(
+        find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(SingleChildScrollView)),
+        const Offset(0, -2000));
     await tester.pumpAndSettle();
     expect(tester.getRect(find.text(long)).bottom,
         lessThan(tester.getRect(find.text('Abbrechen')).top));
