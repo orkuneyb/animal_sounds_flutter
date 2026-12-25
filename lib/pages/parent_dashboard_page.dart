@@ -397,7 +397,7 @@ class _PopularAnimalsSection extends StatelessWidget {
           final animal = AnimalRepository.animals[animalId];
           return Container(
             width: 90,
-            margin: const EdgeInsets.only(right: 12),
+            margin: const EdgeInsetsDirectional.only(end: 12),
             child: Column(
               children: [
                 Stack(

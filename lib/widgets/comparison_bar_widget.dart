@@ -6,7 +6,8 @@ import '../utils/styles.dart';
 /// An animated bar that compares two numeric values side by side.
 ///
 /// Both bars grow from the center outward. The bar with the larger value is
-/// highlighted, and value labels are placed at each end.
+/// highlighted, and value labels are placed at each end. Where people read
+/// from the right, the first value ("left" here) stands on the right.
 class ComparisonBarWidget extends StatelessWidget {
   /// Display name for the left value (e.g. "150 kg").
   final String leftLabel;
@@ -64,7 +65,7 @@ class ComparisonBarWidget extends StatelessWidget {
                     : AppColors.onSurfaceVariant,
                 fontWeight: leftWins ? FontWeight.w700 : FontWeight.w500,
               ),
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -81,33 +82,33 @@ class ComparisonBarWidget extends StatelessWidget {
                   return Stack(
                     children: [
                       // Left bar (grows right-to-left from center)
-                      Positioned(
-                        right: halfWidth,
+                      PositionedDirectional(
+                        end: halfWidth,
                         top: 0,
                         bottom: 0,
                         child: _AnimatedBar(
                           width: halfWidth * leftFraction,
                           color: leftColor,
                           isHighlighted: leftWins,
-                          alignment: Alignment.centerRight,
-                          borderRadius: const BorderRadius.horizontal(
-                            left: Radius.circular(6),
+                          alignment: AlignmentDirectional.centerEnd,
+                          borderRadius: const BorderRadiusDirectional.horizontal(
+                            start: Radius.circular(6),
                           ),
                           duration: duration,
                         ),
                       ),
                       // Right bar (grows left-to-right from center)
-                      Positioned(
-                        left: halfWidth,
+                      PositionedDirectional(
+                        start: halfWidth,
                         top: 0,
                         bottom: 0,
                         child: _AnimatedBar(
                           width: halfWidth * rightFraction,
                           color: rightColor,
                           isHighlighted: rightWins,
-                          alignment: Alignment.centerLeft,
-                          borderRadius: const BorderRadius.horizontal(
-                            right: Radius.circular(6),
+                          alignment: AlignmentDirectional.centerStart,
+                          borderRadius: const BorderRadiusDirectional.horizontal(
+                            end: Radius.circular(6),
                           ),
                           duration: duration,
                         ),
@@ -141,7 +142,7 @@ class ComparisonBarWidget extends StatelessWidget {
                     : AppColors.onSurfaceVariant,
                 fontWeight: rightWins ? FontWeight.w700 : FontWeight.w500,
               ),
-              textAlign: TextAlign.left,
+              textAlign: TextAlign.start,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

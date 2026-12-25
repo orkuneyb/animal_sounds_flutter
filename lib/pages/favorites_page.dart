@@ -86,7 +86,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
             builder: (context, favoritesProvider, child) {
               if (favoritesProvider.favorites.isNotEmpty) {
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: IconButton(
                     icon: const Icon(
                       Icons.delete_outline_rounded,
@@ -215,8 +215,8 @@ class _FavoriteAnimalCard extends StatelessWidget {
           color: AppColors.error,
           borderRadius: BorderRadius.circular(16),
         ),
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 24),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 24),
         child: const Icon(
           Icons.delete_outline_rounded,
           color: Colors.white,

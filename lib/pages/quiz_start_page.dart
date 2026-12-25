@@ -125,7 +125,7 @@ class _QuizStartPageState extends State<QuizStartPage>
                       const SizedBox(height: 16),
                       // Back button row
                       Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: Container(
@@ -208,9 +208,11 @@ class _QuizStartPageState extends State<QuizStartPage>
                   ),
                 ),
               ),
-              // Start button, in view on every screen
+              // Start button, in view on every screen. It is large and pressed
+              // in a hurry, so the banner is twice as far away as elsewhere.
               Padding(
-                padding: EdgeInsets.fromLTRB(28, 12, 28, adsRemoved ? 24 : 0),
+                padding: EdgeInsets.fromLTRB(
+                    28, 12, 28, adsRemoved ? 24 : PageBanner.gap),
                 child: SizedBox(
                   width: double.infinity,
                   height: 58,

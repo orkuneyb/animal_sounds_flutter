@@ -292,7 +292,7 @@ class WeeklyChallengePage extends StatelessWidget {
               curve: Curves.easeInOut,
               builder: (context, value, _) {
                 return FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: value,
                   child: Container(
                     decoration: BoxDecoration(
