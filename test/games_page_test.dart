@@ -92,8 +92,14 @@ void main() {
             tester.getRect(find.byWidget(element.widget)),
         ];
         expect(boards, hasLength(4));
+        // All in a row where two rows would be slits.
+        expect({for (final board in boards) board.top}, hasLength(
+            size.width > 2 * size.height ? 1 : lessThanOrEqualTo(2)),
+            reason: '$size');
         for (final board in boards) {
           expect(board.shortestSide, greaterThanOrEqualTo(90),
+              reason: '$size $board');
+          expect(board.height, lessThanOrEqualTo(board.width * 1.26),
               reason: '$size $board');
           // Lower screens scroll.
           if (size.height >= 640) {

@@ -4,7 +4,9 @@ import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -99,7 +101,40 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pump();
     expect(count(tester), AnimalRepository.animals.length);
+
+    await tester.enterText(find.byType(TextField), 'dog'.tr());
+    await tester.tap(birds);
+    await tester.pump();
+    expect(count(tester), AnimalRepository.inGroup(AnimalGroup.birds).length);
+    expect(find.descendant(
+            of: find.byType(TextField), matching: find.text('dog'.tr())),
+        findsNothing);
     semantics.dispose();
+    await close(tester);
+  });
+
+  testWidgets('a name is found by any of its words', (tester) async {
+    await open(tester, language: 'en-US');
+    await tester.enterText(find.byType(TextField), 'bear');
+    await tester.pump();
+    expect(tile('polar_bear'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('the animal on the button of a group is one of the group',
+      (tester) async {
+    await open(tester);
+    for (final group in AnimalGroup.values) {
+      final picture = tester.widget<AnimalPicture>(find.descendant(
+          of: find.byWidgetPredicate((widget) =>
+              widget is Pressable &&
+              widget.semanticLabel == group.labelKey.tr()),
+          matching: find.byType(AnimalPicture)));
+      expect(
+          AnimalRepository.inGroup(group).map((animal) => animal.imagePath),
+          contains(picture.imagePath),
+          reason: '$group');
+    }
     await close(tester);
   });
 

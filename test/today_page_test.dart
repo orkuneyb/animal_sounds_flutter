@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:animal_sounds_flutter/nature/paw.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/pages/weekly_challenge_page.dart';
@@ -71,6 +73,40 @@ void main() {
     });
     expect(find.textContaining('streak_days'.tr()), findsNothing);
     await close(tester);
+  });
+
+  testWidgets('a visited day leaves an orange paw; today has a ring until then',
+      (tester) async {
+    final now = DateTime.now();
+    String key(int daysAgo) {
+      final day = DateTime(now.year, now.month, now.day - daysAgo);
+      return '${day.year}-${'${day.month}'.padLeft(2, '0')}'
+          '-${'${day.day}'.padLeft(2, '0')}';
+    }
+
+    /// Which of the seven days have an orange paw, and which have a ring.
+    Future<List<List<int>>> prints(List<String> visited) async {
+      await open(tester, saved: {'daily_completed_days': jsonEncode(visited)});
+      final paws = [
+        for (final paint in tester.widgetList<CustomPaint>(find.descendant(
+            of: find.byType(DayPhoto), matching: find.byType(CustomPaint))))
+          if (paint.painter case PawPainter(:final color)) color,
+      ];
+      final rings = [
+        for (final box in tester.widgetList<Container>(find.descendant(
+            of: find.byType(DayPhoto), matching: find.byType(Container))))
+          if (box.constraints?.maxWidth == 38) box.decoration != null,
+      ];
+      await close(tester);
+      expect((paws.length, rings.length), (7, 7));
+      return [
+        [for (final (i, paw) in paws.indexed) if (paw == Tones.paw) i],
+        [for (final (i, ring) in rings.indexed) if (ring) i],
+      ];
+    }
+
+    expect(await prints([key(5), key(1)]), [[1, 5], [6]]);
+    expect(await prints([key(1), key(0)]), [[5, 6], <int>[]]);
   });
 
   testWidgets('the sheet shows every challenge of the week and opens them',
