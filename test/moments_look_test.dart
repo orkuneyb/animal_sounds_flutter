@@ -44,6 +44,14 @@ void main() {
           for (final text in tester.widgetList<Text>(find.byType(Text)))
             if (text.style?.decoration == TextDecoration.lineThrough)
               text.data!,
+          // The answers of the parent gate, while it waits.
+          for (final button
+              in tester.widgetList<OutlinedButton>(find.byType(OutlinedButton)))
+            if (!button.enabled) ...[
+              for (final text in tester.widgetList<Text>(find.descendant(
+                  of: find.byWidget(button), matching: find.byType(Text))))
+                text.data!,
+            ],
         ];
         expect(flaws(tester, gone: gone), isEmpty);
         await tester.pumpWidget(const SizedBox());

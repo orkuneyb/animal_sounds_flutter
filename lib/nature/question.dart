@@ -22,6 +22,7 @@ Future<bool> askOnPaper(
       void close(bool answer) => Navigator.pop(window, answer);
       return AlertDialog(
         scrollable: true,
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         title: Text(title),
         content: Text(text),
         actions: danger

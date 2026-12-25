@@ -1,4 +1,4 @@
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -213,7 +213,7 @@ void main() {
         ?.color;
     await start(tester);
     for (var i = 0; i < 4; i++) {
-      expect(color(i), AppColors.onSurface);
+      expect(color(i), Tones.bark);
       expect(
         tester.getSemantics(find.byType(OutlinedButton).at(i)),
         isSemantics(isButton: true, isEnabled: true, hasTapAction: true),

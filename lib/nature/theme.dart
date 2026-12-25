@@ -25,8 +25,16 @@ ThemeData natureTheme() {
     outlineVariant: KraftPaper.faint,
     surfaceTint: Colors.transparent,
   );
-  final letters = GoogleFonts.nunitoTextTheme()
+  // Thin letters do not go with those of the app. Material takes these sizes
+  // for the About window and the list of licences.
+  final plain = GoogleFonts.nunitoTextTheme()
       .apply(bodyColor: Tones.bark, displayColor: Tones.bark);
+  final letters = plain.copyWith(
+    headlineSmall: inkText(22),
+    titleLarge: inkText(21),
+    bodyMedium: plain.bodyMedium!.copyWith(fontWeight: FontWeight.w700),
+    bodySmall: plain.bodySmall!.copyWith(fontWeight: FontWeight.w700),
+  );
   final round = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(PaperTile.radius));
   final word = inkText(16);
@@ -38,6 +46,14 @@ ThemeData natureTheme() {
     textTheme: letters,
     scaffoldBackgroundColor: KraftPaper.color,
     iconTheme: const IconThemeData(color: Tones.bark, size: 24),
+    appBarTheme: AppBarTheme(
+      backgroundColor: KraftPaper.color,
+      foregroundColor: Tones.bark,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      titleTextStyle: inkText(21),
+    ),
+    cardColor: SheetPainter.color,
     dividerTheme: const DividerThemeData(color: FillBar.groove, thickness: 1.5),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

@@ -31,30 +31,15 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
 
 import 'fakes/fake_purchase_store.dart';
+import 'moment.dart';
+import 'window_moments.dart';
 
-/// What a page shows only after something was done on it: an answer, a result,
-/// a window. [reach] gets there from the fresh page.
-class Moment {
-  const Moment(this.name, this.page, this.reach,
-      {this.ads = true, this.saved, this.store});
-
-  final String name;
-  final Widget Function() page;
-  final Future<void> Function(WidgetTester tester) reach;
-
-  /// False for those who removed the ads.
-  final bool ads;
-
-  /// What the app remembers, in place of what a well-used one does.
-  final Map<String, Object>? saved;
-
-  /// Where the ads can be removed.
-  final FakePurchaseStore Function()? store;
-}
+export 'moment.dart';
 
 /// All of them. moments_look_test.dart looks at each, and
 /// tool/screens_moments.dart takes its picture.
 final moments = <Moment>[
+  ...windowMoments,
   Moment('quiz-sound', QuizPage.new, (tester) => _ask(tester, _aboutSound)),
   Moment('quiz-wrong', QuizPage.new, (tester) async {
     final questions = await _ask(tester, (q) => !_aboutSound(q));
@@ -62,61 +47,61 @@ final moments = <Moment>[
   }),
   Moment('quiz-hint', QuizPage.new, (tester) async {
     await _ask(tester, (q) => !_aboutSound(q));
-    await _tap(tester, find.text('premium_hint'.tr()));
+    await tapOn(tester, find.text('premium_hint'.tr()));
   }, ads: false),
   for (final right in [2, 5])
     Moment('quiz-results-$right', QuizPage.new,
         (tester) => _finish(tester, right: right)),
   Moment('quiz-doubled', QuizPage.new, (tester) async {
     await _finish(tester, right: 5);
-    await _tap(tester, find.text('premium_double_score'.tr()));
-    await _wait(tester, 45);
+    await tapOn(tester, find.text('premium_double_score'.tr()));
+    await passTime(tester, 45);
   }, ads: false),
   Moment('sound-right', SoundGuessGamePage.new, (tester) async {
-    await _wait(tester);
+    await passTime(tester);
     await _guess(tester, well: true);
   }),
   Moment('sound-over', SoundGuessGamePage.new, (tester) async {
-    await _wait(tester);
+    await passTime(tester);
     for (var i = 0; i < 9; i++) {
       await _guess(tester, well: true);
-      await _wait(tester, 12);
+      await passTime(tester, 12);
     }
     await _guess(tester, well: false);
-    await _wait(tester);
+    await passTime(tester);
   }),
   Moment('compare-chooser', ComparePage.new,
-      (tester) => _tap(tester, find.text('compare_select'.tr()).first)),
+      (tester) => tapOn(tester, find.text('compare_select'.tr()).first)),
   Moment('compare-two', ComparePage.new, (tester) async {
     await _choose(tester, 'mouse');
     await _choose(tester, 'elephant');
-    await _wait(tester, 12);
+    await passTime(tester, 12);
   }),
   Moment('paint-eraser', _paintingPage, (tester) async {
     await _paint(tester);
-    await _tap(tester, find.byTooltip('eraser'.tr()));
+    await tapOn(tester, find.byTooltip('eraser'.tr()));
   }),
   Moment('paint-white', _paintingPage, (tester) async {
     await _paint(tester);
-    await _tap(tester, find.bySemanticsLabel('10 / 12'));
+    await tapOn(tester, find.bySemanticsLabel('10 / 12'));
   }),
   Moment('paint-clear', _paintingPage, (tester) async {
     await _paint(tester);
-    await _tap(tester, find.byTooltip('clear_all'.tr()));
+    await tapOn(tester, find.byTooltip('clear_all'.tr()));
   }),
   Moment('paint-leave', _paintingPage, (tester) async {
     await _paint(tester);
-    await _tap(tester, find.byTooltip('back'.tr()));
+    await tapOn(tester, find.byTooltip('back'.tr()));
   }),
   Moment('gallery-full', GalleryPage.new, _hangPaintings),
   Moment('gallery-large', GalleryPage.new, (tester) async {
     await _hangPaintings(tester);
-    await _tap(tester, find.text('lion'.tr()));
+    await tapOn(tester, find.text('lion'.tr()));
   }),
   Moment('gallery-delete', GalleryPage.new, (tester) async {
     await _hangPaintings(tester);
     await tester.longPress(find.text('lion'.tr()));
-    await _wait(tester);
+    await passTime(tester);
   }),
   Moment('badges-some', AchievementsPage.new, (tester) async {
     final badges = tester
@@ -124,10 +109,10 @@ final moments = <Moment>[
         .read<AchievementProvider>();
     await badges.checkAndUnlock('first_sound');
     await badges.setProgress('sound_explorer', 7);
-    await _wait(tester);
+    await passTime(tester);
   }),
   Moment('badges-hint', AchievementsPage.new,
-      (tester) => _tap(tester, find.byType(RewardedAdButton).first),
+      (tester) => tapOn(tester, find.byType(RewardedAdButton).first),
       ads: false),
   Moment('week-done', WeeklyChallengePage.new, (tester) async {
     final week = tester
@@ -139,39 +124,39 @@ final moments = <Moment>[
     tester.element(find.byType(PaperPage)).markNeedsBuild();
     // ignore: invalid_use_of_protected_member
     week.notifyListeners();
-    await _wait(tester, 10);
+    await passTime(tester, 10);
   }),
-  Moment('day-open', DailyDiscoveryPage.new, (tester) => _wait(tester, 12),
+  Moment('day-open', DailyDiscoveryPage.new, (tester) => passTime(tester, 12),
       saved: const {'first_launch': false}),
   Moment('settings-reminder', SettingsPage.new, (tester) async {
-    await _tap(tester, find.byType(Switch).first);
+    await tapOn(tester, find.byType(Switch).first);
   }),
   Moment('settings-time', SettingsPage.new, (tester) async {
-    await _tap(tester, find.byType(Switch).first);
-    await _tap(tester, find.text('reminder_time'.tr()));
+    await tapOn(tester, find.byType(Switch).first);
+    await tapOn(tester, find.text('reminder_time'.tr()));
   }),
-  Moment('parents-new', ParentDashboardPage.new, _wait,
+  Moment('parents-new', ParentDashboardPage.new, passTime,
       saved: const {'first_launch': false}),
   Moment('parents-reset', ParentDashboardPage.new,
-      (tester) => _tap(tester, find.text('dashboard_reset_stats'.tr()))),
+      (tester) => tapOn(tester, find.text('dashboard_reset_stats'.tr()))),
   Moment('buy-price', RemoveAdsPage.new, _openShop, store: _shop),
   Moment('buy-waiting', RemoveAdsPage.new, (tester) async {
     (await _openShop(tester)).emit([
       ownedPurchase(status: PurchaseStatus.pending),
     ]);
-    await _wait(tester);
+    await passTime(tester);
   }, store: _shop),
   Moment('buy-failed', RemoveAdsPage.new, (tester) async {
     (await _openShop(tester)).emit([
       ownedPurchase(status: PurchaseStatus.error),
     ]);
-    await _wait(tester);
+    await passTime(tester);
   }, store: _shop),
   Moment('buy-nothing-found', RemoveAdsPage.new, (tester) async {
     await _openShop(tester);
-    await _tap(tester, find.text('restore_purchases'.tr()));
+    await tapOn(tester, find.text('restore_purchases'.tr()));
   }, store: _shop),
-  Moment('buy-done', RemoveAdsPage.new, _wait, ads: false),
+  Moment('buy-done', RemoveAdsPage.new, passTime, ads: false),
 ];
 
 late FakePurchaseStore _openedShop;
@@ -184,7 +169,7 @@ Future<FakePurchaseStore> _openShop(WidgetTester tester) async {
   final purchases =
       tester.element(find.byType(RemoveAdsPage)).read<PurchaseProvider>();
   await tester.runAsync(purchases.initialize);
-  await _wait(tester);
+  await passTime(tester);
   return _openedShop;
 }
 
@@ -204,7 +189,7 @@ Future<void> _paint(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 16));
   }
   await finger.up();
-  await _wait(tester);
+  await passTime(tester);
 }
 
 /// Hangs up paintings that are really files: those are only read outside the
@@ -232,20 +217,7 @@ Future<void> _hangPaintings(WidgetTester tester) async {
     await tester.pump();
     await Future<void>.delayed(const Duration(milliseconds: 100));
   });
-  await _wait(tester);
-}
-
-Future<void> _wait(WidgetTester tester, [int tenths = 6]) async {
-  for (var i = 0; i < tenths; i++) {
-    await tester.pump(const Duration(milliseconds: 100));
-  }
-}
-
-Future<void> _tap(WidgetTester tester, Finder what) async {
-  await tester.ensureVisible(what);
-  await _wait(tester, 4);
-  await tester.tapAt(tester.getCenter(what));
-  await _wait(tester);
+  await passTime(tester);
 }
 
 /// Puts the questions that fit [which] into the quiz.
@@ -264,7 +236,7 @@ bool _aboutSound(QuizQuestion q) =>
 
 Future<void> _answer(WidgetTester tester, QuizQuestion question,
         {required bool well}) =>
-    _tap(
+    tapOn(
         tester,
         find
             .byWidgetPredicate((widget) =>
@@ -276,9 +248,9 @@ Future<void> _finish(WidgetTester tester, {required int right}) async {
   final questions = await _ask(tester, (q) => !_aboutSound(q));
   for (final (i, question) in questions.indexed) {
     await _answer(tester, question, well: i < right);
-    await _wait(tester, 42);
+    await passTime(tester, 42);
   }
-  await _wait(tester, 10);
+  await passTime(tester, 10);
 }
 
 Future<void> _guess(WidgetTester tester, {required bool well}) async {
@@ -287,18 +259,18 @@ Future<void> _guess(WidgetTester tester, {required bool well}) async {
   final animal = game.currentOptions
       .firstWhere((animal) => (animal == game.correctAnimal) == well);
   await tester.tap(find.text(animal.name.tr()));
-  await _wait(tester, 4);
+  await passTime(tester, 4);
 }
 
 Future<void> _choose(WidgetTester tester, String animal) async {
-  await _tap(tester, find.text('compare_select'.tr()).first);
+  await tapOn(tester, find.text('compare_select'.tr()).first);
   final animals = find.byType(GridView);
   final name =
       find.descendant(of: animals, matching: find.text(animal.tr()));
   await tester.scrollUntilVisible(name, 200,
       scrollable:
           find.descendant(of: animals, matching: find.byType(Scrollable)));
-  await _wait(tester, 5);
+  await passTime(tester, 5);
   await tester.tap(name);
-  await _wait(tester, 5);
+  await passTime(tester, 5);
 }

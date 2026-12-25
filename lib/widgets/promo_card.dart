@@ -1,12 +1,12 @@
 import 'package:animal_sounds_flutter/models/promoted_app.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/promo_provider.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -48,20 +48,11 @@ class _PromoCardState extends State<PromoCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    return PaperTile(
+      padding: EdgeInsets.zero,
       child: Material(
-        color: AppColors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(20),
+        type: MaterialType.transparency,
+        borderRadius: BorderRadius.circular(PaperTile.radius),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,16 +89,11 @@ class _PromoCardState extends State<PromoCard> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.outline),
+                border: Border.all(color: Tones.plankDark, width: 1.5),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: Text(
-                'app_promo_label'.tr(),
-                style: AppTextStyles.bodySmall.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
+              child: Text('app_promo_label'.tr(),
+                  style: inkText(13, color: KraftPaper.ink)),
             ),
           ),
         ),
@@ -116,7 +102,7 @@ class _PromoCardState extends State<PromoCard> {
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           icon: const Icon(Icons.close_rounded),
-          color: AppColors.onSurfaceVariant,
+          color: Tones.bark,
         ),
       ],
     );
@@ -125,41 +111,20 @@ class _PromoCardState extends State<PromoCard> {
   Widget _buildPicture() => switch (widget.app) {
         PromotedApp.animalMatch => const MatchingPair(),
         PromotedApp.vehicleSounds => const Icon(Icons.directions_car_rounded,
-            size: 64, color: AppColors.primary),
+            size: 64, color: Tones.leafDark),
       };
 
   Widget _buildTexts() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'app_promo_title'.tr(),
-          style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
+        Text('app_promo_title'.tr(), style: readText(15)),
         const SizedBox(height: 2),
-        Text(
-          '${widget.app.id}_name'.tr(),
-          style: AppTextStyles.bodyLarge.copyWith(
-            fontWeight: FontWeight.w700,
-            color: AppColors.onSurface,
-          ),
-        ),
+        Text('${widget.app.id}_name'.tr(), style: inkText(17)),
         const SizedBox(height: 2),
-        Text(
-          '${widget.app.id}_desc'.tr(),
-          style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.onSurface,
-          ),
-        ),
+        Text('${widget.app.id}_desc'.tr(), style: readText(15)),
         const SizedBox(height: 4),
-        Text(
-          'more_apps_note'.tr(),
-          style: AppTextStyles.bodySmall.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
+        Text('more_apps_note'.tr(), style: readText(14)),
       ],
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/nature/fill_bar.dart';
 import 'package:animal_sounds_flutter/widgets/voice_recorder_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -246,6 +247,72 @@ void main() {
 
     // Starting over silences it.
     await tester.tap(find.text('record_again'));
+    await tester.pump();
+    await tester.pump();
+    expect(audio.playing, isEmpty);
+    expect(find.text('start_recording'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('without the microphone the child is told, and can try again',
+      (tester) async {
+    await open(tester);
+    final answer = permission = Completer<bool>();
+    await tester.tap(find.text('start_recording'));
+    await tester.pump();
+    answer.complete(false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('mic_permission_denied'), findsOneWidget);
+    // Not at the bottom of the page: the sheet of the recorder covers that.
+    expect(find.byType(SnackBar), findsNothing);
+    expect(starts, 0);
+
+    permission = null;
+    await record(tester);
+    expect(find.text('mic_permission_denied'), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('a recording ends by itself after ten seconds', (tester) async {
+    await open(tester);
+    await record(tester);
+    for (var second = 1; second < 10; second++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.text('9s / 10s'), findsOneWidget);
+    expect(tester.widget<FillBar>(find.byType(FillBar)).value,
+        closeTo(.9, .001));
+    expect(microphoneOn, isTrue);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    await tester.pump();
+    expect(microphoneOn, isFalse);
+    expect(find.text('compare_sounds'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('a second tap ends the sound, and so does deleting',
+      (tester) async {
+    await open(tester);
+    await record(tester);
+    await tester.tap(find.text('stop_recording'));
+    await tester.pump();
+    await tester.pump();
+    for (final voice in ['animal_sound', 'your_voice']) {
+      await tester.tap(find.text(voice));
+      await tester.pump();
+      await tester.pump();
+      expect(audio.playing, hasLength(1), reason: voice);
+      await tester.tap(find.text(voice));
+      await tester.pump();
+      await tester.pump();
+      expect(audio.playing, isEmpty, reason: voice);
+    }
+    await tester.tap(find.text('your_voice'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('delete'));
     await tester.pump();
     await tester.pump();
     expect(audio.playing, isEmpty);

@@ -4,9 +4,10 @@ import 'dart:math';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../utils/colors/colors.dart';
+import '../nature/fill_bar.dart';
+import '../nature/paper.dart';
+import '../nature/tones.dart';
 import '../utils/parent_gate_wait.dart';
-import '../utils/styles.dart';
 
 /// A math-question gate to prevent children from accessing parent settings.
 ///
@@ -31,7 +32,8 @@ class ParentGateWidget extends StatefulWidget {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        // No wider than on a phone.
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         child: ParentGateWidget(
           onSuccess: () => Navigator.of(ctx).pop(true),
           onCancel: () => Navigator.of(ctx).pop(false),
@@ -47,9 +49,6 @@ class ParentGateWidget extends StatefulWidget {
       context: context,
       isDismissible: false,
       enableDrag: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
       builder: (ctx) => ParentGateWidget(
         onSuccess: () => Navigator.of(ctx).pop(true),
         onCancel: () => Navigator.of(ctx).pop(false),
@@ -168,7 +167,7 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
         ? '$_operand1 + $_operand2 = ?'
         : '$_operand1 - $_operand2 = ?';
     final waiting = _secondsLeft > 0;
-    final wrongStyle = AppTextStyles.bodySmall.copyWith(color: AppColors.error);
+    final wrongStyle = readText(15, color: Tones.berryDark);
 
     return AnimatedBuilder(
       animation: _shakeAnimation,
@@ -185,52 +184,32 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Title
-            Icon(
-              Icons.lock_outline,
-              size: 36,
-              color: AppColors.onSurfaceVariant,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'parent_gate_title'.tr(),
-              style: AppTextStyles.headingSmall.copyWith(
-                color: AppColors.onSurface,
-              ),
-              textAlign: TextAlign.center,
-            ),
+            const Icon(Icons.shield_rounded,
+                size: 36, color: Color(0xFF1F5F96)),
             const SizedBox(height: 8),
-            Text(
-              'parent_gate_subtitle'.tr(),
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
+            Text('parent_gate_title'.tr(),
+                textAlign: TextAlign.center, style: inkText(20)),
+            const SizedBox(height: 6),
+            Text('parent_gate_subtitle'.tr(),
+                textAlign: TextAlign.center, style: readText(15)),
+            const SizedBox(height: 18),
 
             // Question
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
               decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(12),
+                color: FillBar.groove,
+                borderRadius: BorderRadius.circular(PaperTile.radius),
                 border: Border.all(
-                  color: waiting
-                      ? AppColors.error.withOpacity(0.5)
-                      : AppColors.outlineVariant,
+                  color: waiting ? Tones.berryDark : KraftPaper.faint,
+                  width: 2,
                 ),
               ),
               // A question in two lines is hard to read.
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  questionText,
-                  style: AppTextStyles.headingLarge.copyWith(
-                    color: AppColors.onSurface,
-                    letterSpacing: 2,
-                  ),
-                ),
+                child: Text(questionText,
+                    style: inkText(32).copyWith(letterSpacing: 2)),
               ),
             ),
             if (waiting) ...[
@@ -247,7 +226,7 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                   Text(
                     '${_secondsLeft ~/ 60}:'
                     '${'${_secondsLeft % 60}'.padLeft(2, '0')}',
-                    style: wrongStyle.copyWith(fontWeight: FontWeight.w700),
+                    style: wrongStyle.copyWith(fontWeight: FontWeight.w900),
                   ),
                 ],
               ),
@@ -268,35 +247,15 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
               children: _options.map((option) {
                 return OutlinedButton(
                   onPressed: waiting ? null : () => _onOptionSelected(option),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.onSurface,
-                    side: const BorderSide(color: AppColors.outlineVariant),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      '$option',
-                      style: AppTextStyles.headingSmall,
-                    ),
+                    child: Text('$option', style: const TextStyle(fontSize: 22)),
                   ),
                 );
               }).toList(),
             ),
-            const SizedBox(height: 16),
-
-            // Cancel button
-            TextButton(
-              onPressed: widget.onCancel,
-              child: Text(
-                'cancel'.tr(),
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-            ),
+            const SizedBox(height: 10),
+            TextButton(onPressed: widget.onCancel, child: Text('cancel'.tr())),
           ],
         ),
       ),

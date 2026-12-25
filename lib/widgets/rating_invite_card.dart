@@ -1,11 +1,10 @@
+import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -66,38 +65,16 @@ class _RatingInviteCardState extends State<RatingInviteCard> {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      child: Container(
+      child: PaperTile(
         padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 8),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _buildLabel(),
             const SizedBox(height: 8),
-            Text(
-              'rating_invite_title'.tr(),
-              style: AppTextStyles.bodyLarge.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.onSurface,
-              ),
-            ),
+            Text('rating_invite_title'.tr(), style: inkText(18)),
             const SizedBox(height: 4),
-            Text(
-              'rating_invite_body'.tr(),
-              style: AppTextStyles.bodySmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
+            Text('rating_invite_body'.tr(), style: readText(15)),
             const SizedBox(height: 8),
             _buildButtons(),
           ],
@@ -109,16 +86,10 @@ class _RatingInviteCardState extends State<RatingInviteCard> {
   Widget _buildLabel() {
     return Row(
       children: [
-        const Icon(Icons.shield_rounded, size: 18, color: Color(0xFF1565C0)),
+        const Icon(Icons.shield_rounded, size: 18, color: Color(0xFF1F5F96)),
         const SizedBox(width: 6),
         Expanded(
-          child: Text(
-            'rating_invite_label'.tr(),
-            style: AppTextStyles.bodySmall.copyWith(
-              fontWeight: FontWeight.w700,
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
+          child: Text('rating_invite_label'.tr(), style: readText(14)),
         ),
       ],
     );
@@ -137,7 +108,7 @@ class _RatingInviteCardState extends State<RatingInviteCard> {
           style: TextButton.styleFrom(minimumSize: size),
           child: Text('rating_invite_later'.tr()),
         ),
-        FilledButton.tonal(
+        FilledButton(
           onPressed: _rate,
           style: FilledButton.styleFrom(minimumSize: size),
           child: Text('rating_invite_rate'.tr()),

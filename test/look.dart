@@ -159,6 +159,11 @@ List<String> namelessButtons(WidgetTester tester) {
 /// a button in half: then only its other side counts.
 List<String> smallButtons(WidgetTester tester) {
   const least = 47.9;
+  // What is left of the page around a window closes the window, however little
+  // of it there is. The back key does, too.
+  final words = MaterialLocalizations.of(
+      tester.element(find.byType(Navigator).first));
+  final around = {words.scrimLabel, words.modalBarrierDismissLabel};
   final small = <String>[];
   void look(SemanticsNode node) {
     node.visitChildren((child) {
@@ -168,6 +173,7 @@ List<String> smallButtons(WidgetTester tester) {
     final data = node.getSemanticsData();
     if (!data.hasAction(SemanticsAction.tap) ||
         data.flagsCollection.isHidden ||
+        around.contains(data.label) ||
         node.isMergedIntoParent) {
       return;
     }
@@ -197,7 +203,7 @@ List<String> smallButtons(WidgetTester tester) {
 
 /// Everything on the screen that is hard to read, has no word for a screen
 /// reader or is too small for a finger. [gone] are words that may be faint,
-/// because they are crossed out.
+/// because they are crossed out or closed.
 List<String> flaws(WidgetTester tester, {Iterable<String> gone = const []}) => [
       for (final text in faintTexts(tester))
         if (!gone.any((word) => text.startsWith('"$word"'))) text,

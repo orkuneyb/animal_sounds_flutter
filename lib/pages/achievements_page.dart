@@ -5,6 +5,7 @@ import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/widgets/medal.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +101,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       child: Row(
         children: [
-          _Medal(badge),
+          Medal(badge),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -140,52 +141,6 @@ class _AchievementsPageState extends State<AchievementsPage> {
                   setState(() => _revealedHints.add(badge.id)),
             ),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Gold once it is won, bare wood with a lock until then.
-class _Medal extends StatelessWidget {
-  const _Medal(this.badge);
-
-  final Achievement badge;
-
-  @override
-  Widget build(BuildContext context) {
-    final won = badge.isUnlocked;
-    return SizedBox.square(
-      dimension: 54,
-      child: Stack(
-        children: [
-          Container(
-            margin: const EdgeInsets.all(1),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: won ? Tones.gold : FillBar.groove,
-              border: Border.all(
-                  color: won ? Tones.plankDark : KraftPaper.faint, width: 2.5),
-            ),
-            child: Center(
-              child: Icon(badge.iconData,
-                  size: 28, color: won ? Tones.bark : KraftPaper.pencil),
-            ),
-          ),
-          if (!won)
-            const PositionedDirectional(
-              end: 0,
-              bottom: 0,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                    color: Tones.plankDark, shape: BoxShape.circle),
-                child: Padding(
-                  padding: EdgeInsets.all(3),
-                  child:
-                      Icon(Icons.lock_rounded, size: 13, color: Tones.carved),
-                ),
-              ),
-            ),
         ],
       ),
     );

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../nature/tones.dart';
+
 /// Animated sound wave visualization with staggered vertical bars.
 ///
 /// Displays 5-7 bars that animate their height in a wave pattern,
@@ -26,7 +28,7 @@ class SoundWaveAnimation extends StatefulWidget {
   const SoundWaveAnimation({
     super.key,
     this.barCount = 7,
-    this.color = Colors.green,
+    this.color = Tones.leafDark,
     this.maxHeight = 40,
     this.barWidth = 5,
     this.spacing = 4,

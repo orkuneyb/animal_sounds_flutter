@@ -72,23 +72,33 @@ void main() {
             if (source.contains(pattern)) path.split('/').last,
         };
 
-    /// Files that still use the old colours. The list only gets shorter.
-    const old = {
-      'achievement_unlock_dialog.dart',
-      'parent_gate_widget.dart', 'promo_card.dart', 'rating_invite_card.dart',
-      'recorder_sheet.dart',
-      'voice_recorder_widget.dart',
-    };
-
-    test('its colours', () {
-      expect(filesWith(RegExp(r'utils/(colors/colors|styles)\.dart')), old);
+    test('its colours are gone', () {
+      for (final file in ['colors/colors.dart', 'styles.dart']) {
+        expect(File('lib/utils/$file').existsSync(), isFalse, reason: file);
+      }
+      expect(filesWith(RegExp(r'\b(AppColors|AppTextStyles)\b')), isEmpty);
     });
 
-    test('windows and messages of their own', () {
-      expect(filesWith('AlertDialog(').difference(old), {'question.dart'});
-      expect(filesWith(RegExp(r'[^a-zA-Z]SnackBar\('))
-          .difference(old), {'note.dart'});
-      expect(filesWith('AppBar(').difference(old), isEmpty);
+    test('pages and messages of their own', () {
+      expect(filesWith('AlertDialog('), {'question.dart'});
+      expect(filesWith(RegExp(r'[^a-zA-Z]SnackBar\(')), {'note.dart'});
+      expect(filesWith(RegExp(r'[^a-zA-Z](Sliver)?AppBar\(')), isEmpty);
+      expect(filesWith(RegExp(r'[^a-zA-Z]Card\(')), isEmpty);
+    });
+
+    // Whoever opens a window from a new place looks at it in
+    // window_moments.dart first, then adds the place here.
+    test('windows from new places', () {
+      final windows = RegExp(r'\b(show(General|Modal|About|Time|Date|License|'
+          r'Cupertino|Bottom|Menu|Search|Adaptive)\w*|showDialog(<\w+>)?|'
+          r'PopupMenuButton\w*|DropdownButton\w*|DropdownMenu\w*)\(');
+      final generic = RegExp(r'\bshow(General|Modal)\w*<\w+>\(');
+      expect({...filesWith(windows), ...filesWith(generic)}, {
+        'achievement_unlock_dialog.dart', 'animal_chooser.dart',
+        'gear_page.dart', 'leave_painting_dialog.dart',
+        'parent_gate_widget.dart', 'question.dart', 'quiz_results.dart',
+        'recorder_sheet.dart', 'settings.dart', //
+      });
     });
   });
 }

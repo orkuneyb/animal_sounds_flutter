@@ -36,4 +36,18 @@ abstract final class FakePhone {
         buildNumber: '18',
         buildSignature: '');
   }
+
+  /// Gives the app a microphone, if it is [allowed] to use it, and a folder
+  /// for what it hears.
+  static void microphone({required bool allowed}) {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const folders = MethodChannel('plugins.flutter.io/path_provider');
+    messenger
+      ..setMockMethodCallHandler(
+          const MethodChannel('com.devork.animalsounds/recorder'),
+          (_) async => allowed)
+      ..setMockMethodCallHandler(folders, (_) async => 'C:/no-such-folder');
+    addTearDown(() => messenger.setMockMethodCallHandler(folders, null));
+  }
 }

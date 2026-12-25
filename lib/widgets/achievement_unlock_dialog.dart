@@ -2,9 +2,10 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:animal_sounds_flutter/models/achievement.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/widgets/medal.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
 /// Shows the achievement unlock celebration dialog.
@@ -16,7 +17,8 @@ void showAchievementUnlockDialog(
   showGeneralDialog(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Achievement Unlock',
+    barrierLabel:
+        MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: Colors.black54,
     transitionDuration: const Duration(milliseconds: 400),
     pageBuilder: (context, animation, secondaryAnimation) {
@@ -56,7 +58,6 @@ class _AchievementUnlockDialog extends StatefulWidget {
 class _AchievementUnlockDialogState extends State<_AchievementUnlockDialog>
     with TickerProviderStateMixin {
   late final AnimationController _confettiController;
-  late final AnimationController _glowController;
   late final AnimationController _iconBounceController;
   late final List<_ConfettiParticle> _particles;
   final Random _random = Random();
@@ -87,11 +88,6 @@ class _AchievementUnlockDialogState extends State<_AchievementUnlockDialog>
       duration: const Duration(milliseconds: 2500),
     )..forward();
 
-    _glowController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    )..repeat(reverse: true);
-
     _iconBounceController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
@@ -107,7 +103,6 @@ class _AchievementUnlockDialogState extends State<_AchievementUnlockDialog>
   void dispose() {
     _autoDismiss?.cancel();
     _confettiController.dispose();
-    _glowController.dispose();
     _iconBounceController.dispose();
     super.dispose();
   }
@@ -117,168 +112,69 @@ class _AchievementUnlockDialogState extends State<_AchievementUnlockDialog>
     return GestureDetector(
       onTap: _dismiss,
       behavior: HitTestBehavior.opaque,
+      // A screen reader closes it with the barrier, which has a word for that.
+      excludeFromSemantics: true,
       child: Center(
-        child: GestureDetector(
-          onTap: _dismiss,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              // Confetti particles
-              AnimatedBuilder(
-                animation: _confettiController,
-                builder: (context, _) {
-                  return CustomPaint(
-                    size: const Size(320, 400),
-                    painter: _ConfettiPainter(
-                      particles: _particles,
-                      progress: _confettiController.value,
-                    ),
-                  );
-                },
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // Confetti particles
+            AnimatedBuilder(
+              animation: _confettiController,
+              builder: (context, _) {
+                return CustomPaint(
+                  size: const Size(320, 400),
+                  painter: _ConfettiPainter(
+                    particles: _particles,
+                    progress: _confettiController.value,
+                  ),
+                );
+              },
+            ),
+
+            // On a low screen it shrinks instead of being cut.
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(width: 290, child: _buildSheet()),
               ),
-
-              // Main card
-              Container(
-                width: 280,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 32,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.secondary.withOpacity(0.3),
-                      blurRadius: 30,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Glow + Icon
-                    AnimatedBuilder(
-                      animation: _glowController,
-                      builder: (context, child) {
-                        final glowOpacity =
-                            0.2 + _glowController.value * 0.3;
-                        return Container(
-                          width: 88,
-                          height: 88,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [
-                                AppColors.secondary
-                                    .withOpacity(glowOpacity),
-                                AppColors.secondary.withOpacity(0.0),
-                              ],
-                              stops: const [0.4, 1.0],
-                            ),
-                          ),
-                          child: child,
-                        );
-                      },
-                      child: ScaleTransition(
-                        scale: CurvedAnimation(
-                          parent: _iconBounceController,
-                          curve: Curves.elasticOut,
-                        ),
-                        child: Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                AppColors.secondaryLight,
-                                AppColors.secondary,
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color:
-                                    AppColors.secondary.withOpacity(0.4),
-                                blurRadius: 16,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Icon(
-                            widget.achievement.iconData,
-                            color: Colors.white,
-                            size: 32,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // Achievement unlocked label
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.successContainer,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        'achievement_unlocked'.tr(),
-                        style: AppTextStyles.label.copyWith(
-                          color: AppColors.onPrimaryContainer,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    // Achievement name
-                    Text(
-                      widget.achievement.title.tr(),
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.headingSmall.copyWith(
-                        color: AppColors.onSurface,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    // Description
-                    Text(
-                      widget.achievement.description
-                          .tr(args: ['${widget.achievement.maxProgress}']),
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // Great job message
-                    Text(
-                      'achievement_great_job'.tr(),
-                      style: AppTextStyles.bodyLarge.copyWith(
-                        color: AppColors.secondary,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSheet() {
+    final badge = widget.achievement;
+    return PaperSheet(
+      seed: 5,
+      padding: const EdgeInsets.fromLTRB(24, 30, 24, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ScaleTransition(
+            scale: CurvedAnimation(
+              parent: _iconBounceController,
+              curve: Curves.elasticOut,
+            ),
+            child: Medal(badge, size: 92, won: true),
+          ),
+          const SizedBox(height: 14),
+          Text('achievement_unlocked'.tr(),
+              textAlign: TextAlign.center, style: readText(16)),
+          const SizedBox(height: 6),
+          Text(badge.title.tr(),
+              textAlign: TextAlign.center, style: inkText(24)),
+          const SizedBox(height: 6),
+          Text(badge.description.tr(args: ['${badge.maxProgress}']),
+              textAlign: TextAlign.center, style: readText(16)),
+          const SizedBox(height: 14),
+          Text('achievement_great_job'.tr(),
+              textAlign: TextAlign.center,
+              style: inkText(20, color: Tones.leafDark)),
+        ],
       ),
     );
   }
@@ -333,7 +229,7 @@ class _ConfettiPainter extends CustomPainter {
       final opacity = (1.0 - progress).clamp(0.0, 1.0);
 
       final paint = Paint()
-        ..color = p.color.withOpacity(opacity * 0.85)
+        ..color = p.color.withValues(alpha: opacity * 0.85)
         ..style = PaintingStyle.fill;
 
       if (p.isStar) {

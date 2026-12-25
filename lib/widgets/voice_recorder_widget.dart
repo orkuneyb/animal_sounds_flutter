@@ -1,11 +1,16 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/nature/board_button.dart';
+import 'package:animal_sounds_flutter/nature/fill_bar.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/paw.dart';
+import 'package:animal_sounds_flutter/nature/plank.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/services/audio_recorder_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/widgets/sound_wave_animation.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
 /// The possible states of the voice recorder widget.
@@ -52,6 +57,10 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
   /// True while the microphone is being opened or closed, so that a second
   /// tap cannot open it twice.
   bool _isBusy = false;
+
+  /// True once the microphone was not allowed. Said on the sheet itself: a
+  /// message at the bottom of the page would lie behind it.
+  bool _isRefused = false;
 
   bool _isPlaying = false;
   bool _playsRecording = false;
@@ -105,16 +114,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
       // The sheet may have been closed while the permission was asked for.
       if (!mounted) return;
       if (!hasPermission) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('mic_permission_denied'.tr()),
-            backgroundColor: AppColors.warning,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        );
+        setState(() => _isRefused = true);
         return;
       }
 
@@ -217,374 +217,187 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
   // ---------------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.primaryContainer,
-            AppColors.tertiaryContainer,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withOpacity(0.15),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
+  Widget build(BuildContext context) => Column(
         children: [
-          // Section title
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.mic_rounded, color: AppColors.primaryDark,
-                  size: 22),
+              const Icon(Icons.mic_rounded, color: Tones.leafDark, size: 28),
               const SizedBox(width: 8),
-              Text(
-                'you_try'.tr(),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.onPrimaryContainer,
+              Flexible(child: Text('you_try'.tr(), style: inkText(22))),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ...switch (_state) {
+            RecorderState.idle => _buildIdle(),
+            RecorderState.recording => _buildRecording(),
+            RecorderState.recorded => _buildRecorded(),
+          },
+        ],
+      );
+
+  List<Widget> _buildIdle() => [
+        if (_isRefused)
+          Semantics(
+            liveRegion: true,
+            child: Text('mic_permission_denied'.tr(),
+                textAlign: TextAlign.center,
+                style: readText(16, color: Tones.berryDark)),
+          )
+        else
+          Text('you_try_description'.tr(),
+              textAlign: TextAlign.center, style: readText(16)),
+        const SizedBox(height: 18),
+        BoardButton(
+          label: 'start_recording'.tr(),
+          icon: Icons.mic_rounded,
+          wide: false,
+          onTap: _startRecording,
+        ),
+      ];
+
+  List<Widget> _buildRecording() => [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ScaleTransition(
+              scale: _pulseAnimation,
+              child: const SizedBox.square(
+                dimension: 18,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Tones.berry),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text('recording'.tr(),
+                  style: inkText(18, color: Tones.berryDark)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        const SoundWaveAnimation(maxHeight: 36),
+        const SizedBox(height: 10),
+        Text('${_recordingSeconds}s / ${_maxRecordingSeconds}s',
+            style: inkText(20)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+          child: FillBar(_recordingSeconds / _maxRecordingSeconds),
+        ),
+        const SizedBox(height: 10),
+        BoardButton(
+          label: 'stop_recording'.tr(),
+          icon: Icons.stop_rounded,
+          wood: Wood.plain,
+          wide: false,
+          onTap: _stopRecording,
+        ),
+      ];
+
+  List<Widget> _buildRecorded() => [
+        Text('compare_sounds'.tr(),
+            textAlign: TextAlign.center, style: readText(16)),
+        const SizedBox(height: 14),
+        // As high as the one with the longer words.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _Voice(
+                  label: 'animal_sound'.tr(),
+                  isPlaying: _isPlayingAnimal,
+                  onTap: _playAnimalSound,
+                  sign: PawFace(
+                    size: 62,
+                    icon: _isPlayingAnimal
+                        ? Icons.stop_rounded
+                        : Icons.volume_up_rounded,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _Voice(
+                  label: 'your_voice'.tr(),
+                  isPlaying: _isPlayingRecorded,
+                  onTap: _playRecordedSound,
+                  // Not a paw: only animals call with it.
+                  sign: CircleAvatar(
+                    radius: 29,
+                    backgroundColor: Tones.leafDark,
+                    child: Icon(
+                      _isPlayingRecorded
+                          ? Icons.stop_rounded
+                          : Icons.mic_rounded,
+                      size: 32,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          _buildContent(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContent() {
-    switch (_state) {
-      case RecorderState.idle:
-        return _buildIdleState();
-      case RecorderState.recording:
-        return _buildRecordingState();
-      case RecorderState.recorded:
-        return _buildRecordedState();
-    }
-  }
-
-  // ---------------------------------------------------------------------------
-  // IDLE state
-  // ---------------------------------------------------------------------------
-
-  Widget _buildIdleState() {
-    return Column(
-      children: [
-        Text(
-          'you_try_description'.tr(),
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.onPrimaryContainer,
-          ),
-          textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 16),
-        _BigActionButton(
-          icon: Icons.mic_rounded,
-          label: 'start_recording'.tr(),
-          color: AppColors.primary,
-          onTap: _startRecording,
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // RECORDING state
-  // ---------------------------------------------------------------------------
-
-  Widget _buildRecordingState() {
-    return Column(
-      children: [
-        // Pulsing red indicator
-        AnimatedBuilder(
-          animation: _pulseAnimation,
-          builder: (context, child) {
-            return Transform.scale(
-              scale: _pulseAnimation.value,
-              child: Container(
-                width: 18,
-                height: 18,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.red,
-                ),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'recording'.tr(),
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: Colors.red,
-          ),
-        ),
-        const SizedBox(height: 12),
-        // Sound wave animation
-        SoundWaveAnimation(
-          barCount: 7,
-          color: AppColors.primaryDark,
-          maxHeight: 36,
-          isAnimating: true,
-        ),
-        const SizedBox(height: 12),
-        // Timer
-        Text(
-          '${_recordingSeconds}s / ${_maxRecordingSeconds}s',
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: AppColors.onPrimaryContainer,
-          ),
-        ),
-        // Progress bar
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: _recordingSeconds / _maxRecordingSeconds,
-              backgroundColor: Colors.white.withOpacity(0.4),
-              valueColor:
-                  const AlwaysStoppedAnimation<Color>(Colors.red),
-              minHeight: 6,
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        _BigActionButton(
-          icon: Icons.stop_rounded,
-          label: 'stop_recording'.tr(),
-          color: Colors.red,
-          onTap: _stopRecording,
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // RECORDED state
-  // ---------------------------------------------------------------------------
-
-  Widget _buildRecordedState() {
-    return Column(
-      children: [
-        Text(
-          'compare_sounds'.tr(),
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: AppColors.onPrimaryContainer,
-          ),
-        ),
-        const SizedBox(height: 14),
-        // Two playback buttons side by side
-        Row(
-          children: [
-            Expanded(
-              child: _PlaybackButton(
-                icon: Icons.volume_up_rounded,
-                label: 'animal_sound'.tr(),
-                isPlaying: _isPlayingAnimal,
-                color: AppColors.secondary,
-                onTap: _playAnimalSound,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _PlaybackButton(
-                icon: Icons.mic_rounded,
-                label: 'your_voice'.tr(),
-                isPlaying: _isPlayingRecorded,
-                color: AppColors.primary,
-                onTap: _playRecordedSound,
-              ),
-            ),
-          ],
-        ),
-        // Sound wave (active when either is playing)
-        if (_isPlayingAnimal || _isPlayingRecorded) ...[
+        if (_isPlaying) ...[
           const SizedBox(height: 12),
           SoundWaveAnimation(
             barCount: 5,
-            color: _isPlayingAnimal
-                ? AppColors.secondary
-                : AppColors.primary,
+            color: _playsRecording ? Tones.leafDark : Tones.pawDark,
             maxHeight: 28,
-            isAnimating: true,
           ),
         ],
-        const SizedBox(height: 16),
-        // Bottom actions, below each other where the texts are too long
+        const SizedBox(height: 12),
+        // Below each other where the texts are too long.
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 16,
           children: [
             TextButton.icon(
               onPressed: _recordAgain,
-              icon: const Icon(Icons.refresh_rounded, size: 20),
+              icon: const Icon(Icons.refresh_rounded, size: 22),
               label: Text('record_again'.tr()),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primaryDark,
-                textStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
-                ),
-              ),
             ),
             TextButton.icon(
               onPressed: _recordAgain,
-              icon: const Icon(Icons.delete_outline_rounded, size: 20),
+              icon: const Icon(Icons.delete_rounded, size: 22),
               label: Text('delete'.tr()),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.error,
-                textStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
-                ),
-              ),
+              style: TextButton.styleFrom(foregroundColor: Tones.berryDark),
             ),
           ],
         ),
-      ],
-    );
-  }
+      ];
 }
 
-// =============================================================================
-// Big action button (record / stop)
-// =============================================================================
-
-class _BigActionButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _BigActionButton({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: color.withOpacity(0.35),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, color: Colors.white, size: 26),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// =============================================================================
-// Playback button for the comparison view
-// =============================================================================
-
-class _PlaybackButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool isPlaying;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _PlaybackButton({
-    required this.icon,
+/// One of the two voices to compare.
+class _Voice extends StatelessWidget {
+  const _Voice({
+    required this.sign,
     required this.label,
     required this.isPlaying,
-    required this.color,
     required this.onTap,
   });
 
+  final Widget sign;
+  final String label;
+  final bool isPlaying;
+  final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+  Widget build(BuildContext context) => PaperTile(
+        color: Tones.heartwood,
+        edge: isPlaying ? Tones.leafDark : null,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+        label: label,
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          decoration: BoxDecoration(
-            color: isPlaying ? color : Colors.white.withOpacity(0.8),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: color.withOpacity(0.4),
-              width: 1.5,
-            ),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                isPlaying ? Icons.stop_rounded : icon,
-                color: isPlaying ? Colors.white : color,
-                size: 30,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  color: isPlaying ? Colors.white : color,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
+        child: Column(
+          children: [
+            sign,
+            const SizedBox(height: 10),
+            Text(label, textAlign: TextAlign.center, style: inkText(16)),
+          ],
         ),
-      ),
-    );
-  }
+      );
 }
