@@ -34,6 +34,10 @@ class AdBreaks {
   static const int animalsAhead = 3;
   static const int gamesAhead = 1;
 
+  /// Nor is it asked for before only so much of the wait is left: many visits
+  /// end earlier, and the ad would be thrown away with them.
+  static const Duration waitAhead = Duration(minutes: 1);
+
   static const String _key = 'ad_breaks';
 
   final DateTime Function() _now;
@@ -78,17 +82,20 @@ class AdBreaks {
     _prefs?.setString(_key, jsonEncode({'animals': animals, 'games': games}));
   }
 
-  void _ask() => AdService().createInterstitialAd().catchError((Object error) {
-        debugPrint('No full-screen ad was asked for: $error');
-      });
+  void _ask() {
+    if (!_past(leastWait - waitAhead)) return;
+    AdService().createInterstitialAd().catchError((Object error) {
+      debugPrint('No full-screen ad was asked for: $error');
+    });
+  }
 
   bool get _due => _animals >= animalsNeeded || _games >= gamesNeeded;
 
-  /// Whether the last ad is long enough ago. A clock turned back lies before
-  /// it; that must not stop the ads for ever.
-  bool get _waited {
+  /// Whether the last ad, or the start, is [wait] ago. A clock turned back
+  /// lies before it; that must not stop the ads for ever.
+  bool _past(Duration wait) {
     final last = AdService().lastFullScreenAd ?? _started;
-    return _now().difference(last).abs() >= leastWait;
+    return _now().difference(last).abs() >= wait;
   }
 
   /// When the ad now opening was called.
@@ -109,7 +116,7 @@ class AdBreaks {
   void take({VoidCallback? then}) {
     if (adOpens) return;
     final ads = AdService();
-    if (_due && _waited && ads.isInterstitialAdReady) {
+    if (_due && _past(leastWait) && ads.isInterstitialAdReady) {
       _called = _now();
       ads.showInterstitialAd(
         onAdShown: () => _set(0, 0),

@@ -103,13 +103,43 @@ void main() {
     expect(sdk.interstitials, hasLength(1), reason: 'the next one is far off');
   });
 
+  // Many visits are shorter than the wait: an ad asked for at their start
+  // would be thrown away unseen, visit after visit.
+  test('a short visit asks for no ad, however much was counted before',
+      () async {
+    await showAnimals(await open(), 6);
+    for (var visit = 0; visit < 5; visit++) {
+      final breaks = await open(fresh: true);
+      now = now.add(const Duration(minutes: 1, seconds: 59));
+      await showAnimals(breaks, 4);
+      breaks.gameFinished();
+      expect(await adAt(breaks), isFalse);
+    }
+    expect(sdk.interstitials, isEmpty);
+  });
+
+  test('in the last minute of the wait it is asked for', () async {
+    await showAnimals(await open(), 6);
+    final breaks = await open(fresh: true);
+    now = now.add(const Duration(minutes: 1, seconds: 59));
+    await showAnimals(breaks, 4);
+    expect(sdk.interstitials, isEmpty);
+    now = now.add(const Duration(seconds: 1));
+    expect(await adAt(breaks), isFalse);
+    expect(sdk.interstitials, hasLength(1));
+    await loadLast();
+    now = now.add(const Duration(minutes: 1));
+    expect(await adAt(breaks), isTrue);
+  });
+
   group('three minutes lie between', () {
     test('the start of the app and the first ad', () async {
       await showAnimals(await open(), 10);
       final again = await open(fresh: true);
+      now = now.add(const Duration(minutes: 2, seconds: 30));
       await showAnimals(again, 1);
       await loadLast();
-      now = now.add(const Duration(minutes: 2, seconds: 59));
+      now = now.add(const Duration(seconds: 29));
       expect(await adAt(again), isFalse);
       now = now.add(const Duration(seconds: 1));
       expect(await adAt(again), isTrue);
@@ -121,9 +151,11 @@ void main() {
       await loadLast();
       expect(await adAt(breaks), isTrue);
 
-      await showAnimals(breaks, 10);
+      await showAnimals(breaks, 9);
+      now = now.add(const Duration(minutes: 2, seconds: 30));
+      await showAnimals(breaks, 1);
       await loadLast();
-      now = now.add(const Duration(minutes: 2, seconds: 59));
+      now = now.add(const Duration(seconds: 29));
       expect(await adAt(breaks), isFalse);
       now = now.add(const Duration(seconds: 1));
       expect(await adAt(breaks), isTrue);
