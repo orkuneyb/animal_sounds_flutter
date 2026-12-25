@@ -1,12 +1,12 @@
 # Gizlilik sayfası: her sözün dayanağı
 
 Sayfa: [privacy-policy.html](privacy-policy.html). Hazırlandığı tarih: 24 Aralık 2026.
-1.7.0 (15), 1.7.1 (16) ve 1.7.2 için geçerlidir. 1.7.1 hiç yayınlanmasa da
-sayfadaki sözler doğru kalır.
+1.7.0 (15), 1.7.1 (16) ve 1.7.2 için geçerlidir. 1.7.1 yayınlanmadan
+atlandı, sayfadaki sözler yine de doğrudur.
 
-**Durum: 1.7.2 taslağı.** Canlı sayfa hâlâ önceki metindir. Bu metin, 1.7.2
-paketi Play'e gitmeden önce uygulama sahibinin onayıyla canlıya konur. O gün
-"Last Updated" tarihi de değiştirilir.
+**Durum: canlı.** Bu metin 25 Aralık 2026'da canlı sayfaya kondu, "Last
+Updated" tarihi de o gündür. Aynı gün canlı sayfa ile depodaki dosya
+karşılaştırıldı: birebir aynı.
 
 Sürümler arasındaki farklar:
 
