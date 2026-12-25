@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -62,5 +64,27 @@ void main() {
 
     expect(idsOf('zonedSchedule'), [1001]);
     expect(idsOf('cancel'), [1002]);
+  });
+
+  test('a reminder shows the paw, not an empty ring', () async {
+    // Android draws only the outline of this picture: the launcher icon, which
+    // fills its whole circle, became a ring.
+    SharedPreferences.setMockInitialValues({
+      'notification_daily_enabled': true,
+      'notification_streak_enabled': true,
+    });
+
+    await NotificationService().rescheduleEnabledReminders();
+
+    final icons = [
+      for (final call in calls.where((c) => c.method == 'zonedSchedule'))
+        ((call.arguments as Map)['platformSpecifics'] as Map)['icon'],
+    ];
+    expect(icons, ['@drawable/ic_reminder', '@drawable/ic_reminder']);
+    expect(File('android/app/src/main/res/drawable/ic_reminder.xml').existsSync(),
+        isTrue);
+    // Only Dart names it, so the build would throw it away as unused.
+    expect(File('android/app/src/main/res/raw/keep.xml').readAsStringSync(),
+        contains('@drawable/ic_reminder'));
   });
 }

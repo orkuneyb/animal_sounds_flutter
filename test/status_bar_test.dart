@@ -1,6 +1,9 @@
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
+import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
+import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
@@ -36,8 +39,11 @@ void main() {
 
   for (final Widget page in const [
     AchievementsPage(),
+    ComparePage(),
     CreditsPage(),
     FavoritesPage(),
+    ParentDashboardPage(),
+    QuizPage(),
     RemoveAdsPage(),
     SettingsPage(),
   ]) {

@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/utils/status_bar.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -132,6 +133,7 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
           ),
         ),
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: darkStatusBar,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
@@ -376,7 +378,10 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
         ),
         const SizedBox(height: 8),
         Container(
+          key: const ValueKey('quiz track'),
           height: 10,
+          width: double.infinity,
+          alignment: AlignmentDirectional.centerStart,
           decoration: BoxDecoration(
             color: AppColors.surfaceContainerHigh,
             borderRadius: BorderRadius.circular(5),
@@ -387,9 +392,10 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
             curve: Curves.easeInOut,
             builder: (context, value, child) {
               return FractionallySizedBox(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 widthFactor: value,
                 child: Container(
+                  key: const ValueKey('quiz filled'),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -759,6 +765,8 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
     // Rate and stars always follow the real score, also after doubling.
     final successRate = score / total;
     final successPercent = (successRate * 100).toStringAsFixed(0);
+    final rateText =
+        'quiz_result.success_rate'.tr(namedArgs: {'percent': successPercent});
     final isGreat = successRate >= 0.7;
 
     final textsToRead = [
@@ -860,7 +868,8 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
                               ),
                             ),
                             Text(
-                              '$successPercent%',
+                              // "%40" or "40%", as the line below has it.
+                              rateText.split(':').last.trim(),
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -893,9 +902,7 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
                     ),
                   if (isGreat) const SizedBox(height: 8),
                   Text(
-                    'quiz_result.success_rate'.tr(namedArgs: {
-                      'percent': successPercent,
-                    }),
+                    rateText,
                     style: const TextStyle(
                       fontSize: 16,
                       color: AppColors.onSurfaceVariant,

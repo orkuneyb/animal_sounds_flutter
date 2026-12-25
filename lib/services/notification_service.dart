@@ -41,6 +41,9 @@ class NotificationService {
   static const String _prefDailyMinute = 'notification_daily_minute';
   static const String _prefStreakEnabled = 'notification_streak_enabled';
 
+  /// White on nothing: Android shows only the outline of it.
+  static const String _icon = '@drawable/ic_reminder';
+
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
@@ -54,7 +57,7 @@ class NotificationService {
     if (_initialized) return;
 
     const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings(_icon);
 
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -101,12 +104,12 @@ class NotificationService {
       NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_reminder',
-          'Daily Reminder',
+          'daily_reminder'.tr(),
           channelDescription: 'Daily animal learning reminder',
           importance: Importance.high,
           priority: Priority.high,
           playSound: true,
-          icon: '@mipmap/ic_launcher',
+          icon: _icon,
         ),
         iOS: const DarwinNotificationDetails(
           presentAlert: true,
@@ -150,12 +153,12 @@ class NotificationService {
       NotificationDetails(
         android: AndroidNotificationDetails(
           'streak_reminder',
-          'Streak Reminder',
+          'streak_reminder'.tr(),
           channelDescription: 'Reminder to keep your learning streak alive',
           importance: Importance.high,
           priority: Priority.high,
           playSound: true,
-          icon: '@mipmap/ic_launcher',
+          icon: _icon,
         ),
         iOS: const DarwinNotificationDetails(
           presentAlert: true,
