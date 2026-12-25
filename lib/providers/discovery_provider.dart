@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/discovery.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:flutter/foundation.dart';
@@ -40,6 +41,17 @@ class DiscoveryProvider extends ChangeNotifier {
 
   bool isDiscovered(int animalId) =>
       _discoveries[animalId]?.isDiscovered ?? false;
+
+  /// Whether a child has met the animal: heard it or opened its page. A badge
+  /// asks for both, see [isDiscovered].
+  bool isFound(int animalId) => switch (_discoveries[animalId]) {
+        null => false,
+        final met =>
+          met.soundListened || met.infoVisited || met.discoveredAt != null,
+      };
+
+  int foundOf(Iterable<Animal> animals) =>
+      animals.where((animal) => isFound(animal.index)).length;
 
   AnimalDiscovery getDiscovery(int animalId) =>
       _discoveries[animalId] ??
