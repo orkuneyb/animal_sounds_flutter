@@ -15,6 +15,7 @@ import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
+import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
@@ -44,8 +45,11 @@ class _AlbumPageState extends State<AlbumPage> {
     super.dispose();
   }
 
-  void _open(Widget page) => Navigator.push(
-      context, MaterialPageRoute<void>(builder: (_) => page));
+  void _open(Widget page) => openPage(context, page);
+
+  /// The stage of an animal that was found, or the home of a missing one. On
+  /// the way back an ad may come.
+  void _visit(Widget page) => openPage(context, page, thenBreak: true);
 
   /// Turns to page [i]. The pages between are not leafed through: each of
   /// them would have to draw its stickers.
@@ -145,8 +149,9 @@ class _AlbumPageState extends State<AlbumPage> {
               animal: animals[i],
               found: found,
               onTap: () => found
-                  ? _open(StagePage(animal: animals[i], animals: animals))
-                  : _open(AnimalHomePage(home, start: _stopOf(home, animals[i]))),
+                  ? _visit(StagePage(animal: animals[i], animals: animals))
+                  : _visit(
+                      AnimalHomePage(home, start: _stopOf(home, animals[i]))),
             );
           },
         );

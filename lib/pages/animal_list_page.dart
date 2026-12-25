@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/stage/scene.dart';
+import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
@@ -204,11 +205,10 @@ class _AnimalListPageState extends State<AnimalListPage> {
             animal: animals[i],
             wide: wide,
             favorite: favorites.isFavorite(animals[i].index),
-            onTap: () => Navigator.push(
+            onTap: () => openPage(
               context,
-              MaterialPageRoute<void>(
-                builder: (_) => StagePage(animal: animals[i], animals: animals),
-              ),
+              StagePage(animal: animals[i], animals: animals),
+              thenBreak: true,
             ),
           ),
         );

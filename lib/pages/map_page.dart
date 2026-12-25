@@ -14,7 +14,7 @@ import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
-import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -74,20 +74,12 @@ class _MapPageState extends State<MapPage>
   void _loadPictures() => _pictures.show(
       _planet.top.value, createLocalImageConfiguration(context));
 
-  /// Opens [page], unless an ad is about to cover the map.
-  Future<void> _open(Widget page) async {
-    if (context.read<AdBreaks>().adOpens) return;
-    await Navigator.push(
-        context, MaterialPageRoute<void>(builder: (_) => page));
-  }
+  void _open(Widget page) => openPage(context, page);
 
   /// Walks into the home on top. The way back to the map is the one place
   /// here where an ad may come.
-  Future<void> _enter() async {
-    final breaks = context.read<AdBreaks>();
-    await _open(AnimalHomePage(_planet.home));
-    breaks.take();
-  }
+  void _enter() =>
+      openPage(context, AnimalHomePage(_planet.home), thenBreak: true);
 
   void _tap(Offset point, MapLayout place) {
     final there = _planet.placeAt(point, place);

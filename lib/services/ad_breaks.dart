@@ -8,8 +8,9 @@ import 'ad_service.dart';
 /// Decides when a full-screen ad comes. All of its numbers stand here.
 ///
 /// The pages count what a child has seen and played, and offer a break where
-/// nothing is interrupted: on the way from a home back to the map and when the
-/// end screen of a game is left. Most of these breaks pass without an ad.
+/// nothing is interrupted: on the way from a home back to the map, from an
+/// animal back to the album or the list, and when the end screen of a game is
+/// left. Most of these breaks pass without an ad.
 ///
 /// There is never one at the start of the app, on leaving it, on the stage of
 /// an animal or in the middle of a game.

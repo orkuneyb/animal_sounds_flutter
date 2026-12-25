@@ -9,11 +9,10 @@ import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
-import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 /// The four games on a meadow.
 class GamesPage extends StatelessWidget {
@@ -21,13 +20,6 @@ class GamesPage extends StatelessWidget {
 
   /// The space between two boards: a finger that misses one hits none.
   static const double _gap = 16;
-
-  /// Opens [page], unless an ad is about to cover the list: the way out of a
-  /// game is one of the two places for one.
-  void _open(BuildContext context, Widget Function() page) {
-    if (context.read<AdBreaks>().adOpens) return;
-    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page()));
-  }
 
   static ColoringPage _anyAnimal() => ColoringPage(
         animal: AnimalRepository
@@ -48,7 +40,7 @@ class GamesPage extends StatelessWidget {
           kind: kind,
           title: word.tr(),
           explanation: '${word}_desc'.tr(),
-          onTap: () => _open(context, page),
+          onTap: () => openPage(context, page()),
         ),
     ];
     return Scaffold(

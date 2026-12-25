@@ -1,4 +1,13 @@
+import 'dart:convert';
+
+import 'package:animal_sounds_flutter/album/sticker.dart';
+import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
+import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/pages/album_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
+import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
@@ -6,7 +15,7 @@ import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -49,6 +58,137 @@ void main() {
     expect(breaks.animals, 2);
     await close(tester);
     expect(breaks.offered, 0);
+  });
+
+  /// Lets a page slide in or out; the animals on it never stand still.
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> tapAndSettle(WidgetTester tester, Finder there) async {
+    await tester.tap(there);
+    await settle(tester);
+  }
+
+  Future<void> back(WidgetTester tester) async {
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+  }
+
+  group('the album', () {
+    Finder place(String name) => find.byWidgetPredicate(
+        (widget) => widget is Sticker && widget.animal.name == name);
+
+    /// The page of the house; only the dog was found so far.
+    Future<void> open(WidgetTester tester) {
+      final dog = AnimalRepository.animals
+          .firstWhere((animal) => animal.name == 'dog');
+      return pumpPage(
+        tester,
+        AlbumPage(start: walk.indexOf(AnimalHome.house)),
+        language: 'en-US',
+        width: 360,
+        breaks: breaks,
+        saved: {
+          'animal_discoveries': jsonEncode({
+            '${dog.index}': {'animalId': dog.index, 'soundListened': true},
+          }),
+        },
+      );
+    }
+
+    testWidgets('offers one break on the way back from the stage',
+        (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, place('dog'));
+      expect(find.byType(StagePage), findsOneWidget);
+      expect(breaks.animals, 1);
+      expect(breaks.offered, 0);
+      await back(tester);
+      expect(find.byType(StagePage), findsNothing);
+      expect(breaks.offered, 1);
+      await close(tester);
+    });
+
+    testWidgets('offers one break on the way back from a home', (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, place('cat'));
+      expect(find.byType(AnimalHomePage), findsOneWidget);
+      expect(breaks.offered, 0);
+      await back(tester);
+      expect(find.byType(AnimalHomePage), findsNothing);
+      expect(breaks.offered, 1);
+      await close(tester);
+    });
+
+    testWidgets('offers none on the way back from the favourites',
+        (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, find.byIcon(Icons.favorite_rounded));
+      expect(find.byType(FavoritesPage), findsOneWidget);
+      await back(tester);
+      expect(find.byType(FavoritesPage), findsNothing);
+      expect(breaks.offered, 0);
+      await close(tester);
+    });
+
+    testWidgets('opens nothing while an ad is about to cover it',
+        (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, place('dog'));
+      await back(tester);
+      expect(breaks.adOpens, isTrue);
+      await tapAndSettle(tester, place('dog'));
+      expect(find.byType(StagePage), findsNothing);
+      await tapAndSettle(tester, find.byIcon(Icons.favorite_rounded));
+      expect(find.byType(FavoritesPage), findsNothing);
+      expect(breaks.offered, 1);
+
+      breaks.close();
+      await tapAndSettle(tester, place('dog'));
+      expect(find.byType(StagePage), findsOneWidget);
+      await close(tester);
+    });
+  });
+
+  group('the list of all animals', () {
+    final dog = find.descendant(
+        of: find.byType(GridView), matching: find.text('Dog'));
+
+    Future<void> open(WidgetTester tester) => pumpPage(
+        tester, const AnimalListPage(),
+        language: 'en-US', width: 360, breaks: breaks);
+
+    testWidgets('offers one break on the way back from the stage',
+        (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, dog);
+      expect(find.byType(StagePage), findsOneWidget);
+      expect(breaks.animals, 1);
+      expect(breaks.offered, 0);
+      await back(tester);
+      expect(find.byType(StagePage), findsNothing);
+      expect(breaks.offered, 1);
+      await close(tester);
+    });
+
+    testWidgets('opens nothing while an ad is about to cover it',
+        (tester) async {
+      await open(tester);
+      await tapAndSettle(tester, dog);
+      await back(tester);
+      expect(breaks.adOpens, isTrue);
+      await tapAndSettle(tester, dog);
+      expect(find.byType(StagePage), findsNothing);
+      expect(breaks.offered, 1);
+
+      breaks.close();
+      await tapAndSettle(tester, dog);
+      expect(find.byType(StagePage), findsOneWidget);
+      await close(tester);
+    });
   });
 
   group('the quiz', () {
