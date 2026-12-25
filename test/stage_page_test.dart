@@ -132,6 +132,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(shown(tester), 'Duck');
     expect(audio.playing, ['duck.mp3']);
+    // Each one counts, although the sound before it was cut off.
+    expect(provider<DiscoveryProvider>(tester).soundListenedCount, 3);
+    expect(listens(tester), 5);
     await close(tester);
   });
 

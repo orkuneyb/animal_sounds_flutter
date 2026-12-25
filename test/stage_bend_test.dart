@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/stage/bend.dart';
 import 'package:animal_sounds_flutter/stage/scene.dart';
 import 'package:animal_sounds_flutter/stage/stage_facts.dart';
 import 'package:animal_sounds_flutter/stage/stage_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -97,5 +101,23 @@ void main() {
         expect(Scene.of(animal).underWater, isTrue, reason: animal.name);
       }
     }
+  });
+
+  testWidgets('every scene has its landscape, wide enough for a tablet',
+      (tester) async {
+    await tester.runAsync(() async {
+      final files = Directory('assets/scenes').listSync().map(
+          (file) => file.path.split(Platform.pathSeparator).last);
+      expect(files, unorderedEquals([
+        for (final scene in Scene.values) '${scene.name}.webp',
+      ]));
+      for (final scene in Scene.values) {
+        final bytes = await rootBundle.load(scene.picture);
+        final picture = await decodeImageFromList(bytes.buffer.asUint8List());
+        expect((picture.width, picture.height), (2016, 1134),
+            reason: scene.name);
+        picture.dispose();
+      }
+    });
   });
 }
