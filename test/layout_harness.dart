@@ -113,7 +113,8 @@ class _AppBundle extends CachingAssetBundle {
 /// Shows [page] on a phone [width] wide, in [language] with [textScale].
 /// [saved] replaces the progress of [usedApp], [credits] the credits file.
 /// [adsRemoved] is null as long as that is not known; [store] sells the removal.
-/// [clock] tells the cards that come now and then what time it is.
+/// [clock] tells the day, its animal, the week and the cards that come now and
+/// then what time it is.
 /// [breaks] notes the breaks for a full-screen ad.
 /// [systemBar] is what the navigation bar of the system covers at the bottom.
 Future<void> pumpPage(
@@ -157,9 +158,10 @@ Future<void> pumpPage(
           ChangeNotifierProvider(create: (_) => SettingsProvider()),
           ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
           ChangeNotifierProvider(create: (_) => AchievementProvider()),
-          ChangeNotifierProvider(create: (_) => ChallengeProvider()),
+          ChangeNotifierProvider(
+              create: (_) => ChallengeProvider(clock: clock)),
           ChangeNotifierProvider(create: (_) => ColoringProvider()),
-          ChangeNotifierProvider(create: (_) => DailyProvider()),
+          ChangeNotifierProvider(create: (_) => DailyProvider(clock: clock)),
           ChangeNotifierProvider(create: (_) => DiscoveryProvider()),
           ChangeNotifierProvider(create: (_) => GameProvider()),
           Provider(create: (_) => breaks ?? AdBreaks()),

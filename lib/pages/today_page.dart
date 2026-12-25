@@ -74,7 +74,8 @@ class _TodayPageState extends State<TodayPage> with PageAppears {
                   builder: (context, room) => SingleChildScrollView(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-                    child: room.maxWidth >= 560
+                    child: room.maxWidth >= 560 &&
+                            room.maxWidth > room.maxHeight
                         ? _buildTwoPages(card, room.maxWidth)
                         : _buildOnePage(card),
                   ),
@@ -94,17 +95,22 @@ class _TodayPageState extends State<TodayPage> with PageAppears {
   Widget _buildWeek() =>
       WeekSheet(onTap: () => _open(const WeeklyChallengePage()));
 
-  Widget _buildOnePage(List<Widget> card) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _buildDay(),
-          ...card,
-          const SizedBox(height: 22),
-          _buildWeek(),
-        ],
+  Widget _buildOnePage(List<Widget> card) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildDay(),
+              ...card,
+              const SizedBox(height: 22),
+              _buildWeek(),
+            ],
+          ),
+        ),
       );
 
-  /// The notebook lies open on a wide screen.
+  /// The notebook lies open on a screen that is wider than high.
   Widget _buildTwoPages(List<Widget> card, double width) => Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1000),

@@ -75,6 +75,28 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('the notebook lies open only on a screen that is wider than high',
+      (tester) async {
+    Future<(Rect, Rect)> sheets(Size size) async {
+      await open(tester, size: size);
+      return (
+        tester.getRect(find.byType(DayPhoto)),
+        tester.getRect(find.byType(WeekSheet)),
+      );
+    }
+
+    final (upPhoto, upWeek) = await sheets(const Size(800, 1280));
+    expect(upWeek.top, greaterThan(upPhoto.bottom));
+    expect(upPhoto.width, inInclusiveRange(560, 680));
+    expect(upPhoto.center.dx, moreOrLessEquals(400, epsilon: 1));
+    expect(upWeek.width, moreOrLessEquals(upPhoto.width, epsilon: 1));
+
+    final (photo, week) = await sheets(const Size(1280, 800));
+    expect(week.left, greaterThan(photo.right));
+    expect(week.top, moreOrLessEquals(photo.top, epsilon: 1));
+    await close(tester);
+  });
+
   testWidgets('a visited day leaves an orange paw; today has a ring until then',
       (tester) async {
     final now = DateTime.now();
