@@ -1111,7 +1111,8 @@ class _ResultsSheet extends StatelessWidget {
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(28, 28, 28, 36),
+          padding: EdgeInsets.fromLTRB(
+              28, 28, 28, 36 + MediaQuery.paddingOf(context).bottom),
           child: child,
         ),
       ),

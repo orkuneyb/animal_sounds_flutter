@@ -114,7 +114,8 @@ class _ComparePageState extends State<ComparePage> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: EdgeInsets.fromLTRB(
+            16, 8, 16, 8 + MediaQuery.paddingOf(context).bottom),
         child: Column(
           children: [
             // ---- Selection Row ----

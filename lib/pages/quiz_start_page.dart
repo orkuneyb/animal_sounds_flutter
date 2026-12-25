@@ -1,12 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
+import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
-import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:provider/provider.dart';
 
 enum GameMode { quiz, soundGuess }
 
@@ -73,6 +77,13 @@ class _QuizStartPageState extends State<QuizStartPage>
     super.dispose();
   }
 
+  /// The picture gets what the text and the two games leave of [height], so
+  /// that both games are in view on a low screen, too. None below 48.
+  double _pictureSize(double height) {
+    final left = height - 480;
+    return left < 48 ? 0 : math.min(left, 140);
+  }
+
   void _navigateToSelectedMode() {
     final Widget destination = _selectedMode == GameMode.quiz
         ? const QuizPage()
@@ -88,27 +99,28 @@ class _QuizStartPageState extends State<QuizStartPage>
 
   @override
   Widget build(BuildContext context) {
+    final adsRemoved = context.watch<PurchaseProvider>().adsRemoved;
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFE8F5E9),
-                    Color(0xFFFFF8E1),
-                    Color(0xFFE3F2FD),
-                  ],
-                  stops: [0.0, 0.5, 1.0],
-                ),
-              ),
-              child: SafeArea(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFFE8F5E9),
+              Color(0xFFFFF8E1),
+              Color(0xFFE3F2FD),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
                 child: _FillOrScroll(
                   padding: const EdgeInsets.symmetric(horizontal: 28.0),
-                  child: Column(
+                  builder: (height) => Column(
                     children: [
                       const SizedBox(height: 16),
                       // Back button row
@@ -131,49 +143,10 @@ class _QuizStartPageState extends State<QuizStartPage>
                         ),
                       ),
                       const Spacer(flex: 1),
-                      // Animated icon
-                      ScaleTransition(
-                        scale: _pulseAnimation,
-                        child: Container(
-                          width: 140,
-                          height: 140,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: _selectedMode == GameMode.quiz
-                                  ? [
-                                      const Color(0xFF66BB6A),
-                                      const Color(0xFF43A047),
-                                    ]
-                                  : [
-                                      const Color(0xFF42A5F5),
-                                      const Color(0xFF1565C0),
-                                    ],
-                            ),
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: (_selectedMode == GameMode.quiz
-                                        ? AppColors.primary
-                                        : AppColors.tertiary)
-                                    .withOpacity(0.3),
-                                spreadRadius: 4,
-                                blurRadius: 20,
-                                offset: const Offset(0, 6),
-                              ),
-                            ],
-                          ),
-                          child: Icon(
-                            _selectedMode == GameMode.quiz
-                                ? Icons.extension_rounded
-                                : Icons.headphones_rounded,
-                            size: 70,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
+                      if (_pictureSize(height) case final size when size > 0) ...[
+                        _buildPicture(size),
+                        const SizedBox(height: 32),
+                      ],
                       // Title with TTS
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -231,83 +204,130 @@ class _QuizStartPageState extends State<QuizStartPage>
                       // Mode Selection Cards
                       _buildModeSelection(),
                       const Spacer(flex: 2),
-                      // Start button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 58,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: _selectedMode == GameMode.quiz
-                                  ? [
-                                      const Color(0xFF66BB6A),
-                                      const Color(0xFF43A047),
-                                    ]
-                                  : [
-                                      const Color(0xFF42A5F5),
-                                      const Color(0xFF1565C0),
-                                    ],
-                            ),
-                            borderRadius: BorderRadius.circular(29),
-                            boxShadow: [
-                              BoxShadow(
-                                color: (_selectedMode == GameMode.quiz
-                                        ? AppColors.primary
-                                        : AppColors.tertiary)
-                                    .withOpacity(0.35),
-                                blurRadius: 12,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          child: ElevatedButton(
-                            onPressed: _navigateToSelectedMode,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(29),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.play_arrow_rounded,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      _selectedMode == GameMode.quiz
-                                          ? 'start_quiz'.tr()
-                                          : 'sound_guess_start'.tr(),
-                                      style: const TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white,
-                                        letterSpacing: 0.5,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
               ),
-            ),
+              // Start button, in view on every screen
+              Padding(
+                padding: EdgeInsets.fromLTRB(28, 12, 28, adsRemoved ? 24 : 0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 58,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: _selectedMode == GameMode.quiz
+                            ? [
+                                const Color(0xFF66BB6A),
+                                const Color(0xFF43A047),
+                              ]
+                            : [
+                                const Color(0xFF42A5F5),
+                                const Color(0xFF1565C0),
+                              ],
+                      ),
+                      borderRadius: BorderRadius.circular(29),
+                      boxShadow: [
+                        BoxShadow(
+                          color: (_selectedMode == GameMode.quiz
+                                  ? AppColors.primary
+                                  : AppColors.tertiary)
+                              .withOpacity(0.35),
+                          blurRadius: 12,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: ElevatedButton(
+                      onPressed: _navigateToSelectedMode,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        shadowColor: Colors.transparent,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(29),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.play_arrow_rounded,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                _selectedMode == GameMode.quiz
+                                    ? 'start_quiz'.tr()
+                                    : 'sound_guess_start'.tr(),
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const PageBanner(),
+            ],
           ),
-          const BannerAdWidget(),
-        ],
+        ),
+      ),
+    );
+  }
+
+  /// The animated icon of the selected game.
+  Widget _buildPicture(double size) {
+    return ScaleTransition(
+      scale: _pulseAnimation,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: _selectedMode == GameMode.quiz
+                ? [
+                    const Color(0xFF66BB6A),
+                    const Color(0xFF43A047),
+                  ]
+                : [
+                    const Color(0xFF42A5F5),
+                    const Color(0xFF1565C0),
+                  ],
+          ),
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: (_selectedMode == GameMode.quiz
+                      ? AppColors.primary
+                      : AppColors.tertiary)
+                  .withOpacity(0.3),
+              spreadRadius: 4,
+              blurRadius: 20,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Icon(
+          _selectedMode == GameMode.quiz
+              ? Icons.extension_rounded
+              : Icons.headphones_rounded,
+          size: size / 2,
+          color: Colors.white,
+        ),
       ),
     );
   }
@@ -452,13 +472,15 @@ class _QuizStartPageState extends State<QuizStartPage>
   }
 }
 
-/// Gives [child] the full height, so that its spacers work, and scrolls when
+/// Gives its child the full height, so that its spacers work, and scrolls when
 /// it needs more than that, such as in landscape.
 class _FillOrScroll extends StatelessWidget {
-  const _FillOrScroll({required this.padding, required this.child});
+  const _FillOrScroll({required this.padding, required this.builder});
 
   final EdgeInsets padding;
-  final Widget child;
+
+  /// Builds the child for the height there is.
+  final Widget Function(double height) builder;
 
   @override
   Widget build(BuildContext context) {
@@ -467,7 +489,7 @@ class _FillOrScroll extends StatelessWidget {
         padding: padding,
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: IntrinsicHeight(child: child),
+          child: IntrinsicHeight(child: builder(constraints.maxHeight)),
         ),
       ),
     );

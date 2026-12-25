@@ -161,7 +161,8 @@ class _SearchResults extends StatelessWidget {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          padding: EdgeInsets.fromLTRB(
+              20, 8, 20, 8 + MediaQuery.paddingOf(context).bottom),
           physics: const BouncingScrollPhysics(),
           itemCount: searchProvider.searchResults.length,
           itemBuilder: (context, index) {
@@ -370,7 +371,8 @@ class _SearchHistory extends StatelessWidget {
             // History list
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: EdgeInsets.fromLTRB(
+                    20, 0, 20, 8 + MediaQuery.paddingOf(context).bottom),
                 physics: const BouncingScrollPhysics(),
                 itemCount: searchProvider.searchHistory.length,
                 itemBuilder: (context, index) {

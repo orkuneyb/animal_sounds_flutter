@@ -124,7 +124,8 @@ class _CreditsPageState extends State<CreditsPage> {
               if (byAnimal.containsKey(animal.name)) animal,
           ];
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            padding: EdgeInsets.fromLTRB(
+                16, 8, 16, 24 + MediaQuery.paddingOf(context).bottom),
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),

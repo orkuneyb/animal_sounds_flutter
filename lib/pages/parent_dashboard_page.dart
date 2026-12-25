@@ -60,7 +60,8 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
       body: Consumer<UsageStatsProvider>(
         builder: (context, stats, _) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.fromLTRB(
+                16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
