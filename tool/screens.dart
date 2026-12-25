@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
@@ -21,11 +22,15 @@ void main() {
   const language = String.fromEnvironment('language', defaultValue: 'tr-TR');
   setUpAll(() => loadScreenFonts(language));
 
-  final lion = AnimalRepository.animals.first;
+  Animal named(String name) =>
+      AnimalRepository.animals.firstWhere((animal) => animal.name == name);
   final pages = <String, Widget Function()>{
     'home': () => const AnimalsTab(),
     'collection': () => const CollectionPage(),
-    'sound': () => StagePage(animal: lion),
+    // On the ground, under water and on a branch.
+    'stage-lion': () => StagePage(animal: named('lion')),
+    'stage-shark': () => StagePage(animal: named('shark')),
+    'stage-owl': () => StagePage(animal: named('owl')),
     'wood': () => const _Wood(),
   };
   for (final MapEntry(key: name, value: page) in pages.entries) {

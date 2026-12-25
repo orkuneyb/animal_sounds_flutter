@@ -12,13 +12,13 @@ import 'dart:ui' as ui;
 import 'package:animal_sounds_flutter/main.dart';
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -291,7 +291,7 @@ void main() {
         AnimalRepository.animals.firstWhere((a) => a.name == 'elephant');
 
     if (want('home')) await _shoot(tester, '01_home');
-    await page('sound', '02_sound', () => AnimalSoundPage(animal: lion));
+    await page('sound', '02_sound', () => StagePage(animal: lion));
     await page('info', '03_info', () => AnimalInfoPage(animal: lion));
     await page('quiz', '04_quiz', () => const QuizPage());
     await page('guess', '05_guess', () => const SoundGuessGamePage());

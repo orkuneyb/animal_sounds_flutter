@@ -72,7 +72,7 @@ lib/
   pages/
     main_navigation_page.dart  # Bottom tab navigation
     tabs/                      # 4 tab pages (Animals, Explore, Games, Profile)
-    animal_sound_page.dart     # Sound playback with controls
+    stage_page.dart            # An animal in its landscape, moved by its own voice
     animal_info_page.dart      # Detailed animal information
     quiz_page.dart             # Quiz with rewarded ad integration
     sound_guess_game_page.dart # Endless sound guessing game
