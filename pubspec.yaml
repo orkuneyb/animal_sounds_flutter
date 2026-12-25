@@ -68,6 +68,7 @@ flutter:
 
   assets:
     - assets/animal_images/
+    - assets/scenes/
     - assets/animal_sounds/
     - assets/translations/
     - assets/google_fonts/

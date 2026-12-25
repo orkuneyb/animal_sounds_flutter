@@ -3,7 +3,7 @@ import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
@@ -25,7 +25,7 @@ void main() {
   final pages = <String, Widget Function()>{
     'home': () => const AnimalsTab(),
     'collection': () => const CollectionPage(),
-    'sound': () => AnimalSoundPage(animal: lion),
+    'sound': () => StagePage(animal: lion),
     'wood': () => const _Wood(),
   };
   for (final MapEntry(key: name, value: page) in pages.entries) {

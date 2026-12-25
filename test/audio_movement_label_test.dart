@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:flutter/widgets.dart';
@@ -29,7 +29,7 @@ void main() {
 
       await pumpPage(
         tester,
-        AnimalSoundPage(animal: butterfly),
+        StagePage(animal: butterfly),
         language: language,
         width: 320,
         textScale: 1.3,

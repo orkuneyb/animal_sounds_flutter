@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
 import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
@@ -12,7 +12,6 @@ import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
-import 'package:animal_sounds_flutter/utils/shared_preferences/sp_constants.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:flutter/material.dart';
@@ -47,14 +46,13 @@ void main() {
     ads.remove();
   });
 
-  /// Opens the app on a day on which the invitation is due, after [visits]
-  /// sound pages since the last full-screen ad.
-  Future<void> openHome(WidgetTester tester, {int visits = 0}) async {
+  /// Opens the app on a day on which the invitation is due.
+  Future<void> openHome(WidgetTester tester) async {
     await pumpPage(tester, const MainNavigationPage(),
         language: 'en-US',
         width: 360,
         adsRemoved: false,
-        saved: {...usedApp, SPConstants.soundPlayCount: visits});
+        saved: usedApp);
     final context = tester.element(find.byType(MainNavigationPage));
     wireProgress(
       achievements: context.read<AchievementProvider>(),
@@ -72,7 +70,7 @@ void main() {
     await tester.tap(animals.hitTestable().first);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(AnimalSoundPage), findsOneWidget);
+    expect(find.byType(StagePage), findsOneWidget);
   }
 
   /// Ends with the first frame in which the animals can be seen again.
@@ -140,7 +138,7 @@ void main() {
     await openAnimal(tester);
     for (var i = 0; i < 4; i++) {
       await tester.fling(
-          find.byType(AnimalSoundPage), const Offset(-200, 0), 1000);
+          find.byType(StagePage), const Offset(-200, 0), 1000);
       await tester.pump(const Duration(milliseconds: 500));
     }
     expect(audio.started.toSet(), hasLength(5));
@@ -172,10 +170,12 @@ void main() {
     await close(tester);
   });
 
-  /// Opens the 15th sound page, with the full-screen ad before its sound.
-  Future<void> openWithAd(WidgetTester tester) async {
+  /// Shows a full-screen ad over the animals, as in a break between two games.
+  Future<void> showAd(WidgetTester tester) async {
+    await AdService().createInterstitialAd();
     await ads.loaded(ads.interstitials.last);
-    await openAnimal(tester);
+    AdService().showInterstitialAd();
+    await tester.pump();
     final ad = ads.shown.single;
     await ads.covers(ad);
     await ads.dismissed(ad);
@@ -183,18 +183,13 @@ void main() {
     expect(AdService().fullScreenAdShown, isTrue);
   }
 
-  testWidgets('does not come after the ad on the 15th sound page',
-      (tester) async {
-    await openHome(tester, visits: 10);
+  testWidgets('does not come after a full-screen ad', (tester) async {
+    await openHome(tester);
     await listen(tester, 4);
     await tester.pump(const Duration(seconds: 1));
-    await openWithAd(tester);
-    await goBack(tester);
-    expect(audio.started, hasLength(5));
-    expect(card, findsNothing);
+    await showAd(tester);
 
-    await tester.pump(const Duration(seconds: 1));
-    await listen(tester, 5);
+    await listen(tester, 6);
     expect(card, findsNothing);
     expect(await timesShown(), 0);
     await close(tester);
@@ -202,7 +197,7 @@ void main() {
 
   testWidgets('an ad takes it away without moving the animals',
       (tester) async {
-    await openHome(tester, visits: 9);
+    await openHome(tester);
     await listen(tester, 5);
     await tester.pump(const Duration(seconds: 1));
     expect(card, findsOneWidget);
@@ -210,8 +205,8 @@ void main() {
     final animal = animals.hitTestable().first;
     final before = tester.getTopLeft(animal);
 
-    await openWithAd(tester);
-    await goBack(tester);
+    await showAd(tester);
+    await listen(tester, 1);
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(RatingInviteCard, skipOffstage: false), findsNothing);
     expect(tester.getTopLeft(animals.hitTestable().first), before);

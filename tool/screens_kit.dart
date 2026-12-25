@@ -49,6 +49,7 @@ Future<void> takeScreen(
   required String language,
   double width = 360,
   double height = 760,
+  double pixelRatio = 2,
   Future<void> Function()? then,
 }) async {
   FakeAudio.install();
@@ -65,7 +66,7 @@ Future<void> takeScreen(
   final target =
       border.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
-    final image = await target.toImage(pixelRatio: 2);
+    final image = await target.toImage(pixelRatio: pixelRatio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     File('build/screens/$name-$language.png')
       ..createSync(recursive: true)

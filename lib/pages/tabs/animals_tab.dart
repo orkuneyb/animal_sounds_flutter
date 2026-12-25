@@ -1,7 +1,7 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
@@ -321,7 +321,7 @@ class _AnimalGrid extends StatelessWidget {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) =>
-                      AnimalSoundPage(animal: animal, animals: animals),
+                      StagePage(animal: animal, animals: animals),
                 ),
               ),
             );

@@ -21,7 +21,8 @@ enum StageMove {
   /// On its own feet: breathes, hops and leans into its call.
   stands,
 
-  /// On a branch that is part of the picture: the branch stays where it is.
+  /// On a branch that is part of the picture, or with claws bent around one
+  /// that is not: what it holds on to stays where it is, behind a bush.
   perches,
 
   /// By one arm from above: swings.
@@ -51,6 +52,10 @@ const Map<String, StageMove> specialMoves = {
   'toucan': StageMove.perches,
   'budgerigar': StageMove.perches,
   'starling': StageMove.perches,
+  'cuckoo': StageMove.perches,
+  'hoopoe': StageMove.perches,
+  'chaffinch': StageMove.perches,
+  'song_thrush': StageMove.perches,
   'gibbon': StageMove.hangs,
   'dolphin': StageMove.drifts,
   'whale': StageMove.drifts,

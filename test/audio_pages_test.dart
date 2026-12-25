@@ -1,7 +1,7 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
-import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
+import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
@@ -78,7 +78,7 @@ void main() {
     testWidgets('plays at once, at the chosen volume, and ends with the page',
         (tester) async {
       prepare(saved: {SPConstants.animalSoundLevel: 0.4});
-      await open(tester, AnimalSoundPage(animal: animal('lion')));
+      await open(tester, StagePage(animal: animal('lion')));
       expect(audio.playing, ['lion.mp3']);
       expect(audio.volume, 0.4);
       await close(tester);
@@ -86,13 +86,13 @@ void main() {
 
     testWidgets('goes silent in the background', (tester) async {
       prepare();
-      await open(tester, AnimalSoundPage(animal: animal('lion')));
+      await open(tester, StagePage(animal: animal('lion')));
       changeAppState(tester, AppLifecycleState.paused);
       await tester.pump();
       expect(audio.playing, isEmpty);
       changeAppState(tester, AppLifecycleState.resumed);
       await tester.pump();
-      expect(audio.started, ['lion.mp3'], reason: 'no ad was shown');
+      expect(audio.started, ['lion.mp3'], reason: 'only a tap calls again');
       await close(tester);
     });
 
@@ -100,57 +100,19 @@ void main() {
         (tester) async {
       prepare();
       SoundLibrary.setForTest({'lion', 'butterfly'});
-      await open(tester, AnimalSoundPage(animal: animal('butterfly')));
+      await open(tester, StagePage(animal: animal('butterfly')));
       expect(find.text('movement_sound'), findsOneWidget);
       expect(audio.playing, ['butterfly.mp3']);
       await close(tester);
 
-      await open(tester, AnimalSoundPage(animal: animal('lion')));
+      await open(tester, StagePage(animal: animal('lion')));
       expect(find.text('movement_sound'), findsNothing);
       await close(tester);
 
       // Without a sound there is nothing to explain yet.
-      await open(tester, AnimalSoundPage(animal: animal('ant')));
+      await open(tester, StagePage(animal: animal('ant')));
       expect(find.text('movement_sound'), findsNothing);
       expect(find.text('sound_coming_soon'), findsOneWidget);
-      await close(tester);
-    });
-
-    Future<int> openWithAd(WidgetTester tester) async {
-      prepare(saved: {SPConstants.soundPlayCount: 14});
-      await AdService().createInterstitialAd();
-      final ad = ads.interstitials.single;
-      await ads.loaded(ad);
-      await open(tester, AnimalSoundPage(animal: animal('lion')));
-      expect(ads.shown, [ad]);
-      return ad;
-    }
-
-    testWidgets('waits for the full-screen ad to close', (tester) async {
-      final ad = await openWithAd(tester);
-      await tester.pump(const Duration(seconds: 3));
-      expect(audio.started, isEmpty);
-      // A tap in the moment before the ad covers the page.
-      await tester.tap(find.byIcon(Icons.play_arrow_rounded));
-      await tester.pump();
-      expect(audio.started, isEmpty);
-
-      await ads.dismissed(ad);
-      await tester.pump();
-      expect(audio.playing, ['lion.mp3']);
-      await close(tester);
-    });
-
-    testWidgets('waits until the app is in front again after the ad',
-        (tester) async {
-      final ad = await openWithAd(tester);
-      changeAppState(tester, AppLifecycleState.paused);
-      await ads.dismissed(ad);
-      await tester.pump();
-      expect(audio.started, isEmpty);
-      changeAppState(tester, AppLifecycleState.resumed);
-      await tester.pump();
-      expect(audio.started, ['lion.mp3']);
       await close(tester);
     });
   });
