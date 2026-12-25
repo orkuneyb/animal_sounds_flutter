@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../nature/soft_spot.dart';
 import 'bend.dart';
 import 'blades.dart';
 import 'scene.dart';
@@ -121,24 +122,14 @@ class AnimalPainter extends CustomPainter {
       StageMove.stands => model.lift * .3,
       _ => 0.0,
     };
-    final shadow = Rect.fromCenter(
-      center: place.bottomCenter,
-      width: place.width * (1 - away * .5),
-      height: place.height * .10,
-    );
-    canvas.drawOval(
-      shadow,
-      Paint()
-        ..shader = RadialGradient(colors: [
-          Color.fromRGBO(40, 22, 4, .42 * (1 - away)),
-          Color.fromRGBO(40, 22, 4, .30 * (1 - away)),
-          const Color.fromRGBO(40, 22, 4, 0),
-        ], stops: const [
-          0,
-          .5,
-          1,
-        ], transform: _Flat(shadow))
-            .createShader(shadow),
+    SoftSpot.shadow(
+      canvas,
+      Rect.fromCenter(
+        center: place.bottomCenter,
+        width: place.width * (1 - away * .5),
+        height: place.height * .10,
+      ),
+      strength: 1 - away,
     );
   }
 
@@ -172,20 +163,4 @@ class AnimalPainter extends CustomPainter {
       old.box != box ||
       old.scene != scene ||
       old.place != place;
-}
-
-/// Presses a round gradient flat into an oval.
-class _Flat extends GradientTransform {
-  const _Flat(this.oval);
-
-  final Rect oval;
-
-  @override
-  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) {
-    final center = oval.center;
-    return Matrix4.identity()
-      ..translateByDouble(center.dx, center.dy, 0, 1)
-      ..scaleByDouble(oval.width / oval.height, 1, 1, 1)
-      ..translateByDouble(-center.dx, -center.dy, 0, 1);
-  }
 }

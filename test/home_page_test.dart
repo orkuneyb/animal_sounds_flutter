@@ -156,8 +156,15 @@ void main() {
   testWidgets('two fingers open one animal', (tester) async {
     await open(tester, AnimalHome.house);
     final animals = animalsOf(AnimalHome.house);
-    await tester.tap(residentOf(animals[0]));
-    await tester.tap(residentOf(animals[1]));
+    // Both are down before the first one goes up. The navigator lets go of the
+    // second as soon as a page opens.
+    final first =
+        await tester.startGesture(tester.getCenter(residentOf(animals[0])));
+    final second = await tester
+        .startGesture(tester.getCenter(residentOf(animals[1])), pointer: 9);
+    await tester.pump(const Duration(milliseconds: 60));
+    await first.up();
+    await second.up();
     await settle(tester);
     expect(find.byType(StagePage, skipOffstage: false), findsOneWidget);
     await close(tester);

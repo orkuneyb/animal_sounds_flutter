@@ -158,9 +158,13 @@ class FoundCount extends StatelessWidget {
                 child: FittedBox(
                   child: Text(
                     '$found/$all',
+                    // A dark rim, readable on every landscape. A blurred
+                    // shadow would cost a weak phone more than the animals.
                     style: carvedText(size * .32).copyWith(shadows: const [
-                      Shadow(color: Tones.bark, blurRadius: 3),
-                      Shadow(color: Tones.bark, offset: Offset(0, 1.5)),
+                      Shadow(color: Tones.bark, offset: Offset(1.2, 0)),
+                      Shadow(color: Tones.bark, offset: Offset(-1.2, 0)),
+                      Shadow(color: Tones.bark, offset: Offset(0, -1.2)),
+                      Shadow(color: Tones.bark, offset: Offset(0, 1.8)),
                     ]),
                   ),
                 ),

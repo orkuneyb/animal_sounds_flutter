@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../nature/soft_spot.dart';
 import 'blades.dart';
 import 'scene.dart';
 import 'stage_model.dart';
@@ -72,12 +73,6 @@ class ForegroundPainter extends CustomPainter {
   final Size size;
   final Grass _grass;
 
-  /// A cloud of dust one pixel wide; only its strength changes.
-  late final Shader _puff = RadialGradient(
-    colors: [scene.dust, scene.dust.withValues(alpha: 0)],
-    stops: const [.25, 1],
-  ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1));
-
   @override
   void paint(Canvas canvas, Size size) {
     for (final bit in model.bits) {
@@ -97,18 +92,12 @@ class ForegroundPainter extends CustomPainter {
       case BitKind.dust when scene.underWater:
         _paintBubble(canvas, place, bit.size * tall * (.5 + age * .2), fade);
       case BitKind.dust:
-        canvas
-          ..save()
-          ..translate(place.dx, place.dy)
-          ..scale(bit.size * tall * (.9 + age * 1.5))
-          ..drawCircle(
-            Offset.zero,
-            1,
-            Paint()
-              ..shader = _puff
-              ..color = Color.fromRGBO(0, 0, 0, .75 * fade),
-          )
-          ..restore();
+        SoftSpot.dust(
+          canvas,
+          place,
+          bit.size * tall * (.9 + age * 1.5),
+          scene.dust.withValues(alpha: .75 * fade),
+        );
       case BitKind.leaf:
         if (scene.leaves.isEmpty) return;
         final reach = bit.size * tall * 1.7;

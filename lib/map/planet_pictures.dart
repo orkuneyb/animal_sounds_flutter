@@ -41,21 +41,6 @@ class PlanetStamps {
             Paint()..color = Colors.white,
           );
         }),
-        shadow = _stamp(const Size(128, 28), (canvas, size) {
-          canvas
-            ..scale(1, size.height / size.width)
-            ..drawCircle(
-              Offset(size.width / 2, size.width / 2),
-              size.width / 2,
-              Paint()
-                ..shader = ui.Gradient.radial(
-                  Offset(size.width / 2, size.width / 2),
-                  size.width / 2,
-                  const [Color(0x6B281604), Color(0x4D281604), Color(0x00281604)],
-                  const [0, .5, 1],
-                ),
-            );
-        }),
         cloud = _stamp(
             Size(1, cloudHeight) * screen.shortestSide * .32 * pixels,
             (canvas, size) {
@@ -84,7 +69,6 @@ class PlanetStamps {
 
   /// White, to be coloured.
   final ui.Image paw;
-  final ui.Image shadow;
   final ui.Image cloud;
 
   static ui.Image _stamp(Size size, void Function(Canvas, Size) draw) {
@@ -98,7 +82,6 @@ class PlanetStamps {
 
   void dispose() {
     paw.dispose();
-    shadow.dispose();
     cloud.dispose();
   }
 }

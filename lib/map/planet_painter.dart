@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../models/animal.dart';
 import '../nature/home_look.dart';
+import '../nature/soft_spot.dart';
 import '../stage/stage_facts.dart';
 import 'map_layout.dart';
 import 'planet_ground.dart';
@@ -152,30 +153,21 @@ class PlanetPainter extends CustomPainter {
         : sin(model.time * 2.2 + at + which) * .012 - hop * .03;
     _stand(canvas, at, across, place.unit * deep, () {
       final under = wide * (1 - hop * .15);
-      canvas
-        ..drawImageRect(
-          stamps.shadow,
-          Offset.zero &
-              Size(stamps.shadow.width.toDouble(),
-                  stamps.shadow.height.toDouble()),
+      SoftSpot.shadow(
+          canvas,
           Rect.fromCenter(
-              center: Offset.zero, width: under, height: under * .16),
-          _picture,
-        )
-        ..drawImageRect(
-          image,
-          Rect.fromLTRB(
-              box.left * image.width,
-              box.top * image.height,
-              box.right * image.width,
-              box.bottom * image.height),
-          Rect.fromLTRB(
-              -wide / 2 * (1 - breath),
-              -tall * (1 + breath) - hop * place.unit * .06,
-              wide / 2 * (1 - breath),
-              -hop * place.unit * .06),
-          _picture,
-        );
+              center: Offset.zero, width: under, height: under * .16));
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTRB(box.left * image.width, box.top * image.height,
+            box.right * image.width, box.bottom * image.height),
+        Rect.fromLTRB(
+            -wide / 2 * (1 - breath),
+            -tall * (1 + breath) - hop * place.unit * .06,
+            wide / 2 * (1 - breath),
+            -hop * place.unit * .06),
+        _picture,
+      );
     });
   }
 

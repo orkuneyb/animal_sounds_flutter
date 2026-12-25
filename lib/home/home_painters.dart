@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../models/animal.dart';
+import '../nature/soft_spot.dart';
 import '../stage/scene.dart';
 import '../stage/stage_facts.dart';
 import '../stage/stage_picture.dart';
@@ -149,12 +150,6 @@ class ResidentPainter extends CustomPainter {
   final StageBox _box;
   final StageMove _move;
 
-  /// A round shadow one pixel wide, to be pressed flat.
-  static final Shader _shade = const RadialGradient(
-    colors: [Color(0x6B281604), Color(0x4D281604), Color(0x00281604)],
-    stops: [0, .5, 1],
-  ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1));
-
   /// No two animals of a stop move together.
   double get _own => animal.index * 1.7;
 
@@ -277,12 +272,8 @@ class ResidentPainter extends CustomPainter {
   }
 
   void _paintShadow(Canvas canvas, Offset foot, double wide, double high) =>
-      canvas
-        ..save()
-        ..translate(foot.dx, foot.dy)
-        ..scale(wide / 2, high / 2)
-        ..drawCircle(Offset.zero, 1, Paint()..shader = _shade)
-        ..restore();
+      SoftSpot.shadow(
+          canvas, Rect.fromCenter(center: foot, width: wide, height: high));
 
   @override
   bool shouldRepaint(ResidentPainter old) =>
