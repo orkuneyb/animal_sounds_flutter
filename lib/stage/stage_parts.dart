@@ -19,7 +19,8 @@ class Backdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final look = scene.look;
-    return DecoratedBox(
+    // Never both: a full screen painted twice costs a weak phone too much.
+    final colors = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -28,15 +29,20 @@ class Backdrop extends StatelessWidget {
           stops: const [0, .44, .46, 1],
         ),
       ),
-      child: Image.asset(
-        scene.picture,
-        key: ValueKey(scene),
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-        excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => const SizedBox(),
-      ),
+      child: const SizedBox.expand(),
+    );
+    return Image.asset(
+      scene.picture,
+      key: ValueKey(scene),
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      excludeFromSemantics: true,
+      // It is shown larger than it is; a better filter would change nothing.
+      filterQuality: FilterQuality.low,
+      frameBuilder: (_, picture, frame, atOnce) =>
+          frame == null && !atOnce ? colors : picture,
+      errorBuilder: (_, _, _) => colors,
     );
   }
 }

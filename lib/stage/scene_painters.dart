@@ -57,20 +57,20 @@ class ForegroundPainter extends CustomPainter {
     required this.scene,
     required this.animal,
     required this.size,
-  })  : _blades = growBlades(
+  })  : _grass = Grass(growBlades(
           Offset.zero & size,
           tall: min(size.height * .20, 120) * scene.bladeHeight,
           apart: 5.2,
           colors: scene.blades,
           seed: 21,
-        ),
+        )),
         super(repaint: model);
 
   final StageModel model;
   final Scene scene;
   final Rect animal;
   final Size size;
-  final List<Blade> _blades;
+  final Grass _grass;
 
   /// A cloud of dust one pixel wide; only its strength changes.
   late final Shader _puff = RadialGradient(
@@ -83,7 +83,7 @@ class ForegroundPainter extends CustomPainter {
     for (final bit in model.bits) {
       _paintBit(canvas, bit);
     }
-    paintBlades(canvas, _blades, model, animal);
+    _grass.paint(canvas, model, animal);
   }
 
   void _paintBit(Canvas canvas, Bit bit) {

@@ -1,4 +1,6 @@
 import 'dart:math';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -21,6 +23,19 @@ class Blade {
   /// Where it is in its own swaying.
   final double phase;
   final Color color;
+
+  /// Where its tip and its belly are now, blown aside by the voice of the
+  /// animal at [animal].
+  (Offset tip, Offset belly) bent(StageModel model, Rect animal) {
+    final away = (root.dx - animal.center.dx) / (animal.width * 1.4);
+    final idle = model.calm
+        ? 0.0
+        : sin(model.time * 1.7 + phase + root.dx * .012) * .10;
+    final push = model.wind * max(.2, .95 - away.abs() * .35);
+    final bend = idle + (away >= 0 ? push : -push);
+    final tip = root + Offset(bend * tall, -tall * (1 - bend.abs() * .28));
+    return (tip, Offset.lerp(root, tip, .55)! + Offset(-bend * tall * .20, 0));
+  }
 }
 
 /// Grows blades along the lower edge of [ground], about [apart] from each
@@ -49,37 +64,69 @@ List<Blade> growBlades(
   ];
 }
 
-/// Paints [blades]; the voice of the animal at [animal] blows them aside.
-void paintBlades(
-  Canvas canvas,
-  List<Blade> blades,
-  StageModel model,
-  Rect animal,
-) {
-  final middle = animal.center.dx, reach = animal.width * 1.4;
-  final paint = Paint();
-  for (final blade in blades) {
-    final root = blade.root, tall = blade.tall, wide = blade.wide;
-    final away = (root.dx - middle) / reach;
-    final idle = model.calm
-        ? 0.0
-        : sin(model.time * 1.7 + blade.phase + root.dx * .012) * .10;
-    final push = model.wind * max(.2, .95 - away.abs() * .35);
-    final bend = idle + (away >= 0 ? push : -push);
-    final tip =
-        root + Offset(bend * tall, -tall * (1 - bend.abs() * .28));
-    final middleOfBlade =
-        Offset.lerp(root, tip, .55)! + Offset(-bend * tall * .20, 0);
-    canvas.drawPath(
-      Path()
-        ..moveTo(root.dx - wide, root.dy)
-        ..quadraticBezierTo(
-            middleOfBlade.dx - wide * .5, middleOfBlade.dy, tip.dx, tip.dy)
-        ..quadraticBezierTo(middleOfBlade.dx + wide * .7, middleOfBlade.dy,
-            root.dx + wide, root.dy)
-        ..close(),
-      paint..color = blade.color,
+/// The blades as one mesh: drawn one by one they cost a weak phone more than
+/// the animal does.
+class Grass {
+  Grass(this.blades) {
+    for (var blade = 0; blade < blades.length; blade++) {
+      final first = blade * _corners;
+      _colors.fillRange(
+        first,
+        first + _corners,
+        blades[blade].color.toARGB32(),
+      );
+      for (var i = 0; i < _corners - 2; i++) {
+        _triangles.setAll((blade * (_corners - 2) + i) * 3, [
+          first + i,
+          first + i + 1,
+          first + i + 2,
+        ]);
+      }
+    }
+  }
+
+  /// Pieces of each edge; more would not look rounder.
+  static const int _steps = 5;
+
+  /// Left and right by turns from the root up, and the tip.
+  static const int _corners = _steps * 2 + 1;
+
+  final List<Blade> blades;
+  late final Float32List _at = Float32List(blades.length * _corners * 2);
+  late final Int32List _colors = Int32List(blades.length * _corners);
+  late final Uint16List _triangles = Uint16List(
+    blades.length * (_corners - 2) * 3,
+  );
+
+  /// The voice of the animal at [animal] blows the blades aside.
+  void paint(Canvas canvas, StageModel model, Rect animal) {
+    if (blades.isEmpty) return;
+    var i = 0;
+    for (final blade in blades) {
+      final (tip, belly) = blade.bent(model, animal);
+      final root = blade.root, wide = blade.wide;
+      for (var step = 0; step < _steps; step++) {
+        final up = step / _steps, down = 1 - up;
+        final a = down * down, b = 2 * up * down, c = up * up;
+        final y = a * root.dy + b * belly.dy + c * tip.dy;
+        _at[i++] =
+            a * (root.dx - wide) + b * (belly.dx - wide * .5) + c * tip.dx;
+        _at[i++] = y;
+        _at[i++] =
+            a * (root.dx + wide) + b * (belly.dx + wide * .7) + c * tip.dx;
+        _at[i++] = y;
+      }
+      _at[i++] = tip.dx;
+      _at[i++] = tip.dy;
+    }
+    final mesh = ui.Vertices.raw(
+      VertexMode.triangles,
+      _at,
+      colors: _colors,
+      indices: _triangles,
     );
+    canvas.drawVertices(mesh, BlendMode.dst, Paint());
+    mesh.dispose();
   }
 }
 
@@ -103,7 +150,7 @@ void paintBush(
       final sway = model.calm
           ? 0.0
           : sin(model.time * 1.5 + at + row * 2) * .03 +
-              model.wind * .22 * side.sign;
+                model.wind * .22 * side.sign;
       final angle = side * 1.25 + sway;
       final long = tall * (1.02 - near * .42) * (1 - side.abs() * .22);
       final from = root + Offset(side * wide * .30, tall * (.06 + near * .06));
@@ -114,10 +161,18 @@ void paintBush(
         ..drawPath(
           Path()
             ..moveTo(from.dx, from.dy)
-            ..quadraticBezierTo(belly.dx + across.dx * 1.6,
-                belly.dy + across.dy * 1.6, tip.dx, tip.dy)
-            ..quadraticBezierTo(belly.dx - across.dx * 1.6,
-                belly.dy - across.dy * 1.6, from.dx, from.dy),
+            ..quadraticBezierTo(
+              belly.dx + across.dx * 1.6,
+              belly.dy + across.dy * 1.6,
+              tip.dx,
+              tip.dy,
+            )
+            ..quadraticBezierTo(
+              belly.dx - across.dx * 1.6,
+              belly.dy - across.dy * 1.6,
+              from.dx,
+              from.dy,
+            ),
           paint..color = Color.lerp(color, Colors.black, at.isOdd ? .10 : 0)!,
         )
         ..drawLine(

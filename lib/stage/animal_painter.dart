@@ -107,7 +107,8 @@ class AnimalPainter extends CustomPainter {
       TileMode.clamp,
       TileMode.clamp,
       Matrix4.identity().storage,
-      filterQuality: FilterQuality.medium,
+      // It is shown larger than it is; better filters would change nothing.
+      filterQuality: FilterQuality.low,
     );
     canvas.drawVertices(mesh, BlendMode.srcOver, Paint()..shader = skin);
     mesh.dispose();
