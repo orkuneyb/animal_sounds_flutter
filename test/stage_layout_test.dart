@@ -4,28 +4,12 @@ import 'package:animal_sounds_flutter/stage/stage_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The size of the screen and what the system bars cover.
-const screens = [
-  (Size(320, 480), EdgeInsets.only(top: 24)),
-  (Size(320, 480), EdgeInsets.only(top: 24, bottom: 48)),
-  (Size(320, 568), EdgeInsets.only(top: 24, bottom: 48)),
-  (Size(360, 640), EdgeInsets.only(top: 24, bottom: 48)),
-  (Size(360, 800), EdgeInsets.only(top: 40, bottom: 16)),
-  (Size(411, 914), EdgeInsets.only(top: 48, bottom: 24)),
-  (Size(480, 320), EdgeInsets.only(top: 24)),
-  (Size(568, 320), EdgeInsets.only(top: 24, right: 48)),
-  (Size(640, 360), EdgeInsets.only(top: 24, left: 40, bottom: 16)),
-  (Size(914, 411), EdgeInsets.only(left: 48, bottom: 24)),
-  (Size(600, 600), EdgeInsets.only(top: 24, bottom: 24)),
-  (Size(600, 1024), EdgeInsets.only(top: 24, bottom: 48)),
-  (Size(800, 1280), EdgeInsets.only(top: 24, bottom: 48)),
-  (Size(1280, 800), EdgeInsets.only(top: 24, bottom: 48)),
-];
+import 'screen_sizes.dart';
 
 void main() {
   final boxes = [for (final a in AnimalRepository.animals) boxOf(a)];
 
-  for (final (size, padding) in screens) {
+  for (final (size, padding) in screenSizes) {
     for (final direction in TextDirection.values) {
       test('$size with $padding, ${direction.name}', () {
         final safe = padding.deflateRect(Offset.zero & size);
@@ -81,11 +65,11 @@ void main() {
   test('the fact gives way before the animal gets small', () {
     StageLayout on((Size, EdgeInsets) screen) => StageLayout(
         screen.$1, screen.$2, boxes.first, TextDirection.ltr);
-    expect(on(screens[3]).fact, isNotNull);
-    expect(on(screens[8]).fact, isNotNull);
-    expect(on(screens[1]).fact, isNotNull);
+    expect(on(screenSizes[3]).fact, isNotNull);
+    expect(on(screenSizes[8]).fact, isNotNull);
+    expect(on(screenSizes[1]).fact, isNotNull);
     // Half of a split screen.
-    expect(on((const Size(320, 420), screens[1].$2)).fact, isNull);
+    expect(on((const Size(320, 420), screenSizes[1].$2)).fact, isNull);
   });
 
   test('from right to left everything is mirrored', () {
