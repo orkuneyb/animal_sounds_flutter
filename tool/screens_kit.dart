@@ -41,7 +41,8 @@ Future<void> loadScreenFonts(String language) async {
 }
 
 /// Shows [page] and writes it to build/screens/[name]-[language].png.
-/// [then] can press something before the picture is taken.
+/// [then] can press something before the picture is taken. [painted] are the
+/// pictures that no Image widget shows, because a painter draws them.
 Future<void> takeScreen(
   WidgetTester tester,
   String name,
@@ -51,6 +52,7 @@ Future<void> takeScreen(
   double height = 760,
   double pixelRatio = 2,
   Future<void> Function()? then,
+  Iterable<String> painted = const [],
 }) async {
   FakeAudio.install();
   final border = GlobalKey();
@@ -60,6 +62,9 @@ Future<void> takeScreen(
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate().toList()) {
       await precacheImage((element.widget as Image).image, element);
+    }
+    for (final asset in painted) {
+      await precacheImage(AssetImage(asset), border.currentContext!);
     }
   });
   await tester.pump(const Duration(milliseconds: 600));

@@ -87,7 +87,9 @@ class _ProfileTabState extends State<ProfileTab>
       pinned: true,
       backgroundColor: const Color(0xFFFF7043),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
+        // Beside the arrow back to the map.
+        titlePadding: EdgeInsetsDirectional.only(
+            start: Navigator.canPop(context) ? 56 : 20, bottom: 16),
         title: Text(
           'profile_greeting'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

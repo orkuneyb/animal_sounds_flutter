@@ -1,6 +1,6 @@
 import 'dart:ui' show Display, PlatformDispatcher;
 
-import 'package:animal_sounds_flutter/pages/main_navigation_page.dart';
+import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
@@ -392,7 +392,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
             widget.showParentAlert(context);
             _refreshReminders();
           });
-          return const MainNavigationPage();
+          return const MapPage();
         },
         '/settingsPage': (context) => const SettingsPage(),
       },

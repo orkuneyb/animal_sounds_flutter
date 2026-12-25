@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'screen_sizes.dart';
+
 /// What the planet shows has to be what the finger and the sign mean.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,8 +20,8 @@ void main() {
   const size = Size(360, 640);
 
   Future<ByteData> paint(PlanetModel planet, TextDirection direction,
-      {double Function(int home)? found}) async {
-    final pictures = PlanetPictures(), stamps = PlanetStamps(1);
+      {double Function(int home)? found, Size size = size}) async {
+    final pictures = PlanetPictures(), stamps = PlanetStamps(size, 1);
     final painter = PlanetPainter(
       model: planet,
       place: MapLayout(size, EdgeInsets.zero, direction, banner: true),
@@ -55,6 +57,19 @@ void main() {
       reason: '$reason: $seen instead of $wanted',
     );
   }
+
+  test('sky and ground leave no hole on any screen', () async {
+    for (final (screen, _) in screenSizes) {
+      final planet = PlanetModel(start: 2.4);
+      final data = await paint(planet, TextDirection.ltr, size: screen);
+      var holes = 0;
+      for (var i = 3; i < data.lengthInBytes; i += 4) {
+        if (data.getUint8(i) != 255) holes++;
+      }
+      expect(holes, 0, reason: '$screen');
+      planet.dispose();
+    }
+  });
 
   for (final direction in TextDirection.values) {
     test('the ground has the colour of the home it belongs to, '

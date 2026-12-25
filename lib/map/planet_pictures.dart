@@ -59,8 +59,8 @@ class PlanetPictures extends ChangeNotifier {
 /// Small shapes that are drawn many times: made once as pictures, because a
 /// picture is much cheaper to repeat than its outline.
 class PlanetStamps {
-  /// Sharp on a screen with this many pixels to a point.
-  PlanetStamps(double pixels)
+  /// Sharp on a [screen] with this many [pixels] to a point.
+  PlanetStamps(Size screen, double pixels)
       : paw = _stamp(Size.square(24 * pixels), (canvas, size) {
           canvas.drawPath(
             pawPath((Offset.zero & size).deflate(1)),
@@ -81,11 +81,37 @@ class PlanetStamps {
                   const [0, .5, 1],
                 ),
             );
+        }),
+        cloud = _stamp(
+            Size(1, cloudHeight) * screen.shortestSide * .32 * pixels,
+            (canvas, size) {
+          canvas
+            ..scale(size.width / 4.4)
+            ..translate(2.2, 1.8)
+            ..drawPath(_cloud, Paint()..color = const Color(0xCCFFFFFF));
         });
+
+  static final Path _cloud = Path.combine(
+    PathOperation.union,
+    Path()
+      ..addRRect(RRect.fromRectAndRadius(
+          const Rect.fromLTRB(-2.1, -.6, 2.1, .6), const Radius.circular(.6))),
+    Path.combine(
+      PathOperation.union,
+      Path()
+        ..addOval(Rect.fromCircle(center: const Offset(-.7, -.5), radius: .85)),
+      Path()
+        ..addOval(Rect.fromCircle(center: const Offset(.5, -.7), radius: 1.1)),
+    ),
+  );
+
+  /// Of the picture of a cloud, as a share of its width.
+  static const double cloudHeight = 2.5 / 4.4;
 
   /// White, to be coloured.
   final ui.Image paw;
   final ui.Image shadow;
+  final ui.Image cloud;
 
   static ui.Image _stamp(Size size, void Function(Canvas, Size) draw) {
     final recorder = ui.PictureRecorder();
@@ -99,5 +125,6 @@ class PlanetStamps {
   void dispose() {
     paw.dispose();
     shadow.dispose();
+    cloud.dispose();
   }
 }

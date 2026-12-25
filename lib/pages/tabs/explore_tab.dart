@@ -108,7 +108,9 @@ class _ExploreTabState extends State<ExploreTab>
       pinned: true,
       backgroundColor: AppColors.primary,
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
+        // Beside the arrow back to the map.
+        titlePadding: EdgeInsetsDirectional.only(
+            start: Navigator.canPop(context) ? 56 : 20, bottom: 16),
         title: Text(
           'tab_explore'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

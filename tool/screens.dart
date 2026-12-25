@@ -1,9 +1,12 @@
+import 'package:animal_sounds_flutter/map/planet_pictures.dart';
+import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/collection_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
@@ -25,7 +28,11 @@ void main() {
   Animal named(String name) =>
       AnimalRepository.animals.firstWhere((animal) => animal.name == name);
   final pages = <String, Widget Function()>{
-    'home': () => const AnimalsTab(),
+    // A light home, a dark one, and the longest name.
+    'map-house': () => const MapPage(),
+    'map-jungle': () => const MapPage(start: 6),
+    'map-ice': () => const MapPage(start: 11),
+    'animals': () => const AnimalsTab(),
     'collection': () => const CollectionPage(),
     // On the ground, under water and on a branch.
     'stage-lion': () => StagePage(animal: named('lion')),
@@ -35,7 +42,16 @@ void main() {
   };
   for (final MapEntry(key: name, value: page) in pages.entries) {
     testWidgets(name, (tester) async {
-      await takeScreen(tester, name, page(), language: language);
+      await takeScreen(
+        tester,
+        name,
+        page(),
+        language: language,
+        painted: [
+          if (name.startsWith('map-'))
+            for (final home in walk) ...PlanetPictures.of(home),
+        ],
+      );
     });
   }
 }

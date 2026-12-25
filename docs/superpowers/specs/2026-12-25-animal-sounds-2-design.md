@@ -60,7 +60,7 @@ Play kendi uygulamalarımızın tanıtımını da reklam sayıyor ve sayfa baş�
 
 **Resim işi.** Savan hazır; 11 alanın arka planı ve saklanma yerleri Gemini'de üretilecek. Yaklaşık 17 resimde dal, su veya kaya çizili (baykuş, papağan, yunus, kuğu gibi). Bu yüzden sahnede üç hareket türü olur: yerde duran, konan, yüzen veya uçan.
 
-**Akıcılık.** Örnek, yayın derlemesiyle 2 çekirdekli, 2 GB bellekli Android 16 emülatöründe harita, sahne ve yaşam alanında 60 kare/sn verdi. Ekran kartı kapatılıp çizim işlemciye bırakılınca sıradan bir resim listesi 23-26, sahne ve yaşam alanı 30-32, harita 12-18, albüm 4 kare/sn verdi. Gerçek zayıf telefonda ölçülmedi. Bu yüzden gezegenin zemini ve albümdeki çıkartmalar bir kez çizilip resim olarak saklanır, haritanın hedefi listenin hızıdır, resimler gerektikçe yüklenir.
+**Akıcılık.** Örnek, yayın derlemesiyle 2 çekirdekli, 2 GB bellekli Android 16 emülatöründe harita, sahne ve yaşam alanında 60 kare/sn verdi. Ekran kartı kapatılıp çizim işlemciye bırakılınca sıradan bir resim listesi 23-26, sahne ve yaşam alanı 30-32, harita 12-18, albüm 4 kare/sn verdi. Gerçek zayıf telefonda ölçülmedi. Bu yüzden gezegenin zemini tek bir ağ olarak çizilir, albümdeki çıkartmalar bir kez çizilip resim olarak saklanır, haritanın hedefi listenin hızıdır, resimler gerektikçe yüklenir. Uygulamanın kendisinde (25 Aralık, `tool/speed.dart`) ekran kartıyla liste, harita ve sahne 60; kartsız liste 42-44, harita 30-35, sahne 33-35 kare/sn verdi.
 
 ## Aşamalar
 

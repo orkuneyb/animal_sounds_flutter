@@ -111,7 +111,9 @@ class _GamesTabState extends State<GamesTab>
       pinned: true,
       backgroundColor: const Color(0xFF7B68EE),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
+        // Beside the arrow back to the map.
+        titlePadding: EdgeInsetsDirectional.only(
+            start: Navigator.canPop(context) ? 56 : 20, bottom: 16),
         title: Text(
           'tab_games'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

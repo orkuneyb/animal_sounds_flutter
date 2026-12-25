@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/tabs/animals_tab.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
@@ -27,6 +28,7 @@ void main() {
     'animal info': AnimalInfoPage(animal: animal),
     'favourites': const FavoritesPage(),
     'quiz start': const QuizStartPage(),
+    'map': const MapPage(),
   };
 
   setUpAll(loadAppFonts);
@@ -112,6 +114,9 @@ void main() {
         await close(tester);
       }
     });
+
+    // The map has no list; map_layout_test tells how the planet grows.
+    if (name == 'map') continue;
 
     testWidgets('the $name page keeps no room for a banner without ads',
         (tester) async {

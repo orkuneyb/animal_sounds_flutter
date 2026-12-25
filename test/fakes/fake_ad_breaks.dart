@@ -12,6 +12,7 @@ class FakeAdBreaks implements AdBreaks {
 
   /// How many breaks were offered.
   int offered = 0;
+  bool _open = false;
   VoidCallback? _then;
 
   @override
@@ -21,15 +22,17 @@ class FakeAdBreaks implements AdBreaks {
   void gameFinished() => games++;
 
   @override
-  bool get adOpens => _then != null;
+  bool get adOpens => _open;
 
   @override
   void take({VoidCallback? then}) {
     offered++;
+    _open = hold;
     hold ? _then = then : then?.call();
   }
 
   void close() {
+    _open = false;
     _then?.call();
     _then = null;
   }

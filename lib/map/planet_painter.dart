@@ -34,19 +34,10 @@ class PlanetPainter extends CustomPainter {
 
   final PlanetGround _ground;
 
-  static final Path _cloud = Path.combine(
-    PathOperation.union,
-    Path()
-      ..addRRect(RRect.fromRectAndRadius(
-          const Rect.fromLTRB(-2.1, -.6, 2.1, .6), const Radius.circular(.6))),
-    Path.combine(
-      PathOperation.union,
-      Path()..addOval(Rect.fromCircle(center: const Offset(-.7, -.5), radius: .85)),
-      Path()..addOval(Rect.fromCircle(center: const Offset(.5, -.7), radius: 1.1)),
-    ),
-  );
-
   final Paint _picture = Paint()..filterQuality = FilterQuality.medium;
+
+  /// For what is drawn about as large as it is.
+  final Paint _large = Paint()..filterQuality = FilterQuality.low;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -73,6 +64,12 @@ class PlanetPainter extends CustomPainter {
     final sky = Color.lerp(here.sky, next.sky, mix)!;
     final haze = Color.lerp(here.haze, next.haze, mix)!;
     final horizon = place.horizon + 24;
+    // Nothing is painted twice: below its edge the ground covers all.
+    final half = size.width / 2, far = place.radius * place.radius;
+    final end = half < place.radius
+        ? place.centre.dy - sqrt(far - half * half) + 2
+        : size.height;
+    final bottom = max(end, horizon);
     canvas.drawVertices(
       ui.Vertices(
         VertexMode.triangleStrip,
@@ -81,8 +78,8 @@ class PlanetPainter extends CustomPainter {
           Offset(size.width, 0),
           Offset(0, horizon),
           Offset(size.width, horizon),
-          Offset(0, size.height),
-          Offset(size.width, size.height),
+          Offset(0, bottom),
+          Offset(size.width, bottom),
         ],
         colors: [sky, sky, haze, haze, haze, haze],
       ),
@@ -91,19 +88,21 @@ class PlanetPainter extends CustomPainter {
     );
 
     // Clouds drift at their own pace, slower than the ground.
-    final white = Paint()..color = Colors.white.withValues(alpha: .80);
+    final whole = Offset.zero &
+        Size(stamps.cloud.width.toDouble(), stamps.cloud.height.toDouble());
     for (var i = 0; i < 7; i++) {
       final angle = (i - 3) * .30 -
           place.way * (model.turn * MapLayout.slice * .45 % .30) +
           sin(model.time * .05 + i) * .02;
       final far = place.radius + size.height * (.30 + .09 * (i % 3));
-      canvas
-        ..save()
-        ..translate(place.centre.dx + sin(angle) * far,
-            place.centre.dy - cos(angle) * far)
-        ..scale(size.shortestSide * (.055 + .018 * (i % 2)))
-        ..drawPath(_cloud, white)
-        ..restore();
+      final middle =
+          place.centre + Offset(sin(angle), -cos(angle)) * far;
+      final wide = size.shortestSide * (.24 + .08 * (i % 2));
+      final cloud = Rect.fromCenter(
+          center: middle, width: wide, height: wide * PlanetStamps.cloudHeight);
+      if (cloud.overlaps(Offset.zero & size)) {
+        canvas.drawImageRect(stamps.cloud, whole, cloud, _large);
+      }
     }
   }
 
@@ -117,7 +116,7 @@ class PlanetPainter extends CustomPainter {
           Offset.zero & Size(land.width.toDouble(), land.height.toDouble()),
           Rect.fromLTRB(-land.width * scale / 2, -land.height * scale,
               land.width * scale / 2, 0),
-          _picture,
+          _large,
         );
       });
     }

@@ -60,7 +60,7 @@ class PlanetGround {
       (.84, .60, (at) => _blend(at, (l) => l.shade)),
       // The earth below.
       (.60, .57, (_) => const Color(0xFF8A5526)),
-      (.57, .10, (_) => const Color(0xFF9C6531)),
+      (.57, 0, (_) => const Color(0xFF9C6531)),
     ];
     final at = <Offset>[], colors = <Color>[], triangles = <int>[];
     for (final (outer, inner, colorAt) in rings) {

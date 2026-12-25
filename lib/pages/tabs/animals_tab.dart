@@ -136,11 +136,13 @@ class _AnimalsTabState extends State<AnimalsTab>
 
   Widget _buildHeader() {
     final adsRemoved = context.watch<PurchaseProvider>().adsRemoved;
+    final fromMap = Navigator.canPop(context);
     return Padding(
-      padding:
-          EdgeInsets.fromLTRB(20, 12, 12, adsRemoved ? 8 : PageBanner.gap),
+      padding: EdgeInsetsDirectional.fromSTEB(
+          fromMap ? 4 : 20, 12, 12, adsRemoved ? 8 : PageBanner.gap),
       child: Row(
         children: [
+          if (fromMap) const BackButton(color: AppColors.ink),
           Expanded(
             child: _searchOpen
                 ? TextField(
