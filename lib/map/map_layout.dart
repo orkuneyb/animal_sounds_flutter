@@ -8,7 +8,8 @@ import 'walk.dart';
 /// from the horizon down; the homes stand on the horizon, and nothing to tap
 /// comes near the banner.
 class MapLayout {
-  /// For a screen of this [size], whose system bars cover the [padding].
+  /// For a screen of this [size], whose system bars cover the [padding]. In a
+  /// window that is too low there is no [banner], even if one is asked for.
   MapLayout(
     this.size,
     EdgeInsets padding,
@@ -80,11 +81,11 @@ class MapLayout {
     search = way > 0 ? left : right;
     settings = way > 0 ? right : left;
 
-    if (!withBanner) {
+    final between = right.left - left.right >= _banner.width + 2 * clearance;
+    if (!withBanner || safe.height < (between ? 240 : 380)) {
       banner = null;
       return left.bottom + 8;
     }
-    final between = right.left - left.right >= _banner.width + 2 * clearance;
     final ad = banner = Rect.fromLTWH(
       safe.center.dx - _banner.width / 2,
       between
@@ -114,7 +115,8 @@ class MapLayout {
     final widest = size.width * (size.shortestSide >= 600 ? .92 : 1.30);
     final board = min(_grown(94, 52, 190), max(44.0, room * .32));
     var gap = min(widest * .125, room * .13);
-    final most = room - board - gap;
+    // The least is for a window that is too low for all of this.
+    final most = max(24.0, room - board - gap);
     // Homes much further apart than their drawings are high look lost.
     radius = min(widest, most * 1.25 / (.84 * slice));
     gap = min(gap, radius * .125);

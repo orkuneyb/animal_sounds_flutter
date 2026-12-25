@@ -59,6 +59,31 @@ void main() {
     }
   }
 
+  // Next to another app a window can be as low as 220.
+  for (final width in [320.0, 411.0, 640.0]) {
+    for (var height = 220.0; height < 480; height += 10) {
+      test('a window of $width x $height keeps a planet and its buttons', () {
+        const padding = EdgeInsets.only(top: 24);
+        final place = MapLayout(
+            Size(width, height), padding, TextDirection.ltr, banner: true);
+        expect(place.radius, greaterThan(60));
+        expect(place.land.height, greaterThan(12));
+        for (final item in place.shelf) {
+          expect(item.shortestSide, greaterThanOrEqualTo(48));
+          expect(item.bottom, lessThanOrEqualTo(height));
+        }
+        if (height >= 240) {
+          expect(place.sign.bottom, lessThan(place.shelfTop));
+        }
+        // The planet comes before the ad.
+        if (place.banner != null) {
+          expect(place.land.height, greaterThan(height * .1));
+          expect(place.radius, greaterThan(100));
+        }
+      });
+    }
+  }
+
   test('on a wide screen the banner stands between the corner buttons', () {
     for (final (size, padding) in screenSizes) {
       final place = MapLayout(size, padding, TextDirection.ltr, banner: true);

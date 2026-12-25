@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -75,7 +76,9 @@ class PlanetStamps {
     final recorder = ui.PictureRecorder();
     draw(Canvas(recorder), size);
     final picture = recorder.endRecording();
-    final image = picture.toImageSync(size.width.ceil(), size.height.ceil());
+    // The window may have no size yet right after the start.
+    final image = picture.toImageSync(
+        max(1, size.width.ceil()), max(1, size.height.ceil()));
     picture.dispose();
     return image;
   }

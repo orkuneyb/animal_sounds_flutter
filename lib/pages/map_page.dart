@@ -38,6 +38,10 @@ class _MapPageState extends State<MapPage>
   late final PlanetModel _planet = PlanetModel(start: widget.start.toDouble());
   final PlanetPictures _pictures = PlanetPictures();
   PlanetStamps? _stamps;
+
+  /// The short side of the window and its pixels to a point, which the
+  /// [_stamps] were made for.
+  (double, double)? _stampedFor;
   late final Ticker _ticker = createTicker(_tick);
   Duration _lastTick = Duration.zero;
 
@@ -52,8 +56,7 @@ class _MapPageState extends State<MapPage>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _planet.calm = MediaQuery.disableAnimationsOf(context);
-    _stamps ??= PlanetStamps(
-        MediaQuery.sizeOf(context), MediaQuery.devicePixelRatioOf(context));
+    _stamp();
     _loadPictures();
   }
 
@@ -64,6 +67,16 @@ class _MapPageState extends State<MapPage>
     _pictures.dispose();
     _stamps?.dispose();
     super.dispose();
+  }
+
+  /// Makes the stamps, and makes them anew when a foldable is opened.
+  void _stamp() {
+    final screen = MediaQuery.sizeOf(context);
+    final pixels = MediaQuery.devicePixelRatioOf(context);
+    if (_stampedFor == (screen.shortestSide, pixels)) return;
+    _stampedFor = (screen.shortestSide, pixels);
+    _stamps?.dispose();
+    _stamps = PlanetStamps(screen, pixels);
   }
 
   void _tick(Duration now) {

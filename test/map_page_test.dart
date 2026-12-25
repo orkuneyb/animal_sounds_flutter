@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:animal_sounds_flutter/map/map_layout.dart';
 import 'package:animal_sounds_flutter/map/planet_model.dart';
+import 'package:animal_sounds_flutter/map/planet_painter.dart';
+import 'package:animal_sounds_flutter/map/planet_pictures.dart';
 import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
@@ -184,6 +186,37 @@ void main() {
     await tester.tapAt(_land(0));
     await settle(tester);
     expect(find.byType(AnimalHomePage), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('a window without a size at the start is drawn once it has one',
+      (tester) async {
+    await pumpPage(tester, const MapPage(),
+        language: 'en-US', width: 0, height: 0);
+    expect(tester.takeException(), isNull);
+    tester.view.physicalSize = _screen * 2;
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ErrorWidget), findsNothing);
+    expect(find.byType(HomeSign), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('prints and clouds are as sharp as the screen, also a new one',
+      (tester) async {
+    PlanetStamps stamps() => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((paint) => paint.painter)
+        .whereType<PlanetPainter>()
+        .single
+        .stamps;
+    await open(tester);
+    final before = stamps().cloud.width;
+    // A foldable is opened.
+    tester.view.physicalSize = _screen * 4;
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(stamps().cloud.width, closeTo(before * 2, 2));
     await close(tester);
   });
 

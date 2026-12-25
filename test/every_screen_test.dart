@@ -66,32 +66,61 @@ void main() {
     () => const CreditsPage(),
   ];
 
-  for (final page in pages) {
-    testWidgets('${page().runtimeType} holds on every screen', (tester) async {
-      final problems = <String>{};
-      for (final language in languages) {
-        for (final screen in screens) {
-          for (final adsRemoved in [true, false]) {
-            await pumpPage(tester, page(),
-                language: language,
-                width: screen.width,
-                height: screen.height,
-                systemBar: 48,
-                devicePixelRatio: 1,
-                adsRemoved: adsRemoved);
-            await scrollThrough(tester);
-            for (Object? e = tester.takeException();
-                e != null;
-                e = tester.takeException()) {
-              problems.add('$language ${screen.width.round()}x'
-                  '${screen.height.round()}: ${'$e'.split('\n').first}');
-            }
+  Future<Set<String>> problemsOf(
+    WidgetTester tester,
+    Widget Function() page, {
+    required List<String> languages,
+    required List<Size> screens,
+    required double systemBar,
+  }) async {
+    final problems = <String>{};
+    for (final language in languages) {
+      for (final screen in screens) {
+        for (final adsRemoved in [true, false]) {
+          await pumpPage(tester, page(),
+              language: language,
+              width: screen.width,
+              height: screen.height,
+              systemBar: systemBar,
+              devicePixelRatio: 1,
+              adsRemoved: adsRemoved);
+          await scrollThrough(tester);
+          for (Object? e = tester.takeException();
+              e != null;
+              e = tester.takeException()) {
+            problems.add('$language ${screen.width.round()}x'
+                '${screen.height.round()}: ${'$e'.split('\n').first}');
           }
         }
       }
-      expect(problems, isEmpty);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(minutes: 1));
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+    return problems;
+  }
+
+  for (final page in pages) {
+    testWidgets('${page().runtimeType} holds on every screen', (tester) async {
+      expect(
+        await problemsOf(tester, page,
+            languages: languages, screens: screens, systemBar: 48),
+        isEmpty,
+      );
+    });
+
+    // Android lets a window be as low as 220.
+    testWidgets('${page().runtimeType} holds next to another app',
+        (tester) async {
+      expect(
+        await problemsOf(tester, page,
+            languages: ['de-DE'],
+            screens: const [
+              Size(360, 220), Size(360, 260), Size(360, 320), Size(411, 400), //
+              Size(640, 220),
+            ],
+            systemBar: 0),
+        isEmpty,
+      );
     });
   }
 }

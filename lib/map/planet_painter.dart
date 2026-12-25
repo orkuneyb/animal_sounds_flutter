@@ -42,6 +42,8 @@ class PlanetPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Right after the start the window may have no size yet.
+    if (size.isEmpty) return;
     _paintSky(canvas, size);
     canvas
       ..save()
@@ -71,22 +73,20 @@ class PlanetPainter extends CustomPainter {
         ? place.centre.dy - sqrt(far - half * half) + 2
         : size.height;
     final bottom = max(end, horizon);
-    canvas.drawVertices(
-      ui.Vertices(
-        VertexMode.triangleStrip,
-        [
-          Offset.zero,
-          Offset(size.width, 0),
-          Offset(0, horizon),
-          Offset(size.width, horizon),
-          Offset(0, bottom),
-          Offset(size.width, bottom),
-        ],
-        colors: [sky, sky, haze, haze, haze, haze],
-      ),
-      BlendMode.dst,
-      Paint(),
+    final air = ui.Vertices(
+      VertexMode.triangleStrip,
+      [
+        Offset.zero,
+        Offset(size.width, 0),
+        Offset(0, horizon),
+        Offset(size.width, horizon),
+        Offset(0, bottom),
+        Offset(size.width, bottom),
+      ],
+      colors: [sky, sky, haze, haze, haze, haze],
     );
+    canvas.drawVertices(air, BlendMode.dst, Paint());
+    air.dispose();
 
     // Clouds drift at their own pace, slower than the ground.
     final whole = Offset.zero &
