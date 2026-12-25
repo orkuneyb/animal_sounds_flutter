@@ -1,0 +1,79 @@
+# Animal Sounds 2.0 tasarımı
+
+Tarih: 25 Aralık 2026. Görev: ANSO-006, 1. adım. Durum: 25 Aralık'ta onaylandı; Play, mağaza metni ve yayın ayrıca sorulur. Örnek ekranlar `docs/play-store/2.0-ornek/` klasöründe, örnek proje yerel `design/2.0-ornek` dalında.
+
+## Fikir
+
+Çocuk evinin önünden bir patikaya çıkar ve hayvanların yaşadığı yerlere yürür. Bir yere girer, çalıların arkasına bakar, bulduğu hayvan sahnede canlanır ve albüme çıkartma olarak yapışır. Araç Sesleri'nden harita, canlı sahne, dolan koleksiyon ve büyük düğme fikri alınır; ada, asfalt, levha, garaj, oyunlar ve yazı tipi alınmaz. Bu uygulamanın dili tahta tabela, kütük dilimi, pati izi ve doğa renkleridir.
+
+| Ekran | Ne yapar |
+|---|---|
+| Harita | 12 yaşam alanı, evden uzağa: ev, çiftlik, şehir, çayır, göl, orman, yağmur ormanı, savan, çöl, deniz, dağlar, buzullar. Altta Bugün, Oyunlar, Albüm |
+| Yaşam alanı | Durak durak gezilir. Bulunan hayvan açıkta ve adıyla, bulunmayan çalı arkasında ve patiyle durur |
+| Sahne | Pati düğmesi ses çalar. Hayvan nefes alır, zıplar, sesin gücüyle büyür; otlar yatar, toz ve yaprak uçar. Azaltılmış harekette hayvan durur, yalnızca bir ışık halkası parlar |
+| Albüm | Her alana bir sayfa. Bulunan hayvan beyaz kenarlı çıkartma, bulunmayan yalnızca kenar çizgisi |
+
+**Harita: Gezegen (karar).** Parmakla döndürülen küçük bir dünya; her seferinde tek ve büyük bir alan görünür. Öbür seçenek (aşağı kaydırılan patika) Araç Sesleri'nin haritasına daha yakındı; Play birbirine çok benzeyen uygulamaları ihlal örneği sayıyor.
+
+**Ormanda 36, şehirde 4 hayvan.** Haritada her alan aynı büyüklüktedir. İçeride bir durakta en çok 6 hayvan vardır: orman 6 durak, savan 3, şehir 1. `AnimalHome` değerleri değişmez, çünkü haftalık görevler onları okur.
+
+## Bugünkü özelliklerin yeri
+
+| Bugün | 2.0'da |
+|---|---|
+| Hayvan listesi, gruplar, arama | Harita ve yaşam alanları; arama sol üstte, boşken 153 hayvanın listesi |
+| Hayvan bilgisi, boyama, ses kaydı, favori | Sahnede kitap, palet, mikrofon, kalp. Sayfaları ve cihazın sesli okuması aynı |
+| Quiz, sesi tahmin et, karşılaştırma | Oyunlar. Kuralları ve rekorları aynı |
+| Günlük keşif, seri, haftalık görev | Bugün |
+| Koleksiyon, favoriler, boyama galerisi, başarılar | Albüm: alan sayfaları, Sevdiklerim, Resimlerim, Rozetler |
+| Ebeveyn paneli, bildirimler, ayarlar, reklam kaldırma, paylaşma, kaynaklar | Sağ üstteki çark. Ebeveyn kapısının bugün durduğu her yerde durur |
+| Puan daveti, Animal Match kartı | Bugün sayfasının sonu. Gösterilme koşulları aynı, davet ebeveyn panelinde de kalır |
+
+**Kalkan tek şey (karar):** alttaki dört sekme. Yerini harita ve alt raf alır, içindekiler kaybolmaz. Ödüllü düğmeler (quizde ipucu, ek can, iki kat puan; Rozetler'de ipucu) kalır.
+
+## Kayıtlar
+
+- Hayvanın `animal_repository.dart` içindeki sırası kayıtlı kimliktir, değişmez.
+- Bütün kayıtlar aynı anahtarla okunur: favoriler, keşifler, seri, başarılar, haftalık görev, quiz ve oyun rekorları, istatistik, puan daveti, tanıtım kartı, bildirim ayarları, boyama dosyaları, `remove_ads` hakkı. Taşıma ve silme yok.
+- Albüm `animal_discoveries` kaydından dolar: sesi dinlenmiş **veya** bilgisi açılmış hayvan bulunmuş sayılır. 1.7.2 kullanıcısı boş albümle karşılaşmaz. Başarılar bugünkü kuralla (ikisi birden) sayılmaya devam eder.
+
+## Reklam
+
+Günlük kullanıcı başına reklam geliri bugünkünden düşük olmamalı (rakamlar portföy oturumunda).
+
+| Biçim | Nerede | Kurallar |
+|---|---|---|
+| Bant | Harita, yaşam alanı, albüm, Bugün, Oyunlar listesi, hayvan bilgisi, favoriler, quiz başlangıcı | Ekranda tek bant, yeri baştan ayrılmış, içeriğin üstünde yüzmez, düğmelerden belirgin uzak. Haritada üstte, gökyüzünün önünde: orada dokunulacak bir şey yok, üç büyük düğme altta |
+| Tam ekran | Yaşam alanından haritaya dönüş, oyun sonu ekranından çıkış | 10 hayvan sahnesi veya 2 biten oyun; iki reklam arasında en az 3 dakika. Bugünkü yeri (her 15. hayvanda, sesten hemen önce) kalkar. Açılışta, çıkarken ve oyun sürerken asla |
+| Ödüllü | Quizde üç düğme, Rozetler'de ipucu | Yalnızca isteyen basar; izlemeyen hiçbir hayvanı kaybetmez, duygusal baskı yok |
+
+Play kendi uygulamalarımızın tanıtımını da reklam sayıyor ve sayfa başına tek reklam yerine izin veriyor: Bugün'de Animal Match kartı görünürken bant görünmez, ödüllü düğmesi olan Rozetler'de bant yoktur. Sahnede ve süren oyunda bant yok: çocuk pati düğmesine art arda basar, yanlış tıklama AdMob hesabını riske atar. Sayılar tek dosyada durur; çocuk etiketi ve G sınırı aynı kalır. `remove_ads` alan hiçbirini görmez; satın alma yolu çarkın içindedir. Kaynak: Play answer/9893335, AdMob answer/6201362 ve 6275345.
+
+## Ölçümler
+
+| Konu | Sonuç |
+|---|---|
+| 153 resim, PNG'den WebP'ye (kalite 90) | 34,1 MB'tan 7,0 MB'a; paket 110,2 MB'tan yaklaşık 88 MB'a (yeni manzaralar +5) |
+| Aslan 512 pikselden büyüyünce | Küçük telefon 1,9 kat, net sayılır; uzun telefon 2,7 kat, yumuşak; tablet 3,5 kat, bulanık |
+
+512 piksel sahneye yetmiyor. Aslan, zebra, baykuş, yunus ve fil Gemini'de yeniden çizdirilip 1024 piksele indirildi. Çizim aynı kaldı (iç kısımda ortalama fark 255'te 2-4), kenarlar temizlendi, dosya ortalama 107 KB; zebranın kuyruğu kaydı, yunusun birkaç damlasında mor kalıntı var. 153'ü için paket yaklaşık 98 MB olur; kullanıcı sonucu görmeden 153'üne geçilmez.
+
+**Resim işi.** Savan hazır; 11 alanın arka planı ve saklanma yerleri Gemini'de üretilecek. Yaklaşık 17 resimde dal, su veya kaya çizili (baykuş, papağan, yunus, kuğu gibi). Bu yüzden sahnede üç hareket türü olur: yerde duran, konan, yüzen veya uçan. Örnekteki hareket yalnızca aslana göre ayarlandı.
+
+**Akıcılık.** Örnek, yayın derlemesiyle 2 çekirdekli, 2 GB bellekli Android 16 emülatöründe harita, sahne ve yaşam alanında 60 kare/sn verdi, haritada test bandı varken de. İşlemci yaklaşık 9 kat yavaşlatılınca sıradan bir resim listesi 16-18, harita 12-16, sahne 14, albüm 3 verdi. Gerçek zayıf telefonda ölçülmedi. Üç şart çıktı: çıkartmalar bir kez çizilip resim olarak saklanır; gezegenin zemini her karede yeniden çizilmez; resimler açılışta topluca değil, gerektikçe yüklenir.
+
+## Aşamalar
+
+İş uzun ömürlü ayrı bir dalda yürür; 1.7.x düzeltmeleri `master`'dan çıkabilir. Akıcılık 2. ve 3. aşamadan sonra uygulamanın kendisinde yeniden ölçülür.
+
+| Aşama | Testler |
+|---|---|
+| 1. WebP ve ortak görünüm (tabela, kütük, pati) | 153 resim açılıyor ve kenarları aynı; bugünkü testler geçiyor; paket boyutu |
+| 2. Sahne, ses sayfasının yerine | Dinleme kaydı, başarı ve görev sayımı aynı; sahnede reklam çağrısı yok; eski kayıttaki sayaç sorun çıkarmıyor; azaltılmış hareket; üç hareket türü |
+| 3. Yaşam alanı ve harita | 153 hayvanın her biri tam bir durakta; durakta en çok 6; dokunulan hayvan açılıyor; sağdan sola düzen; tam ekran reklamın sayacı ve 3 dakikası; bant sonradan gelince hiçbir düğme kaymıyor |
+| 4. Albüm, Bugün, Oyunlar, çark | 1.7.2'den alınmış kayıtla açılışta favori, boyama, seri, başarı, istatistik ve satın alma yerinde; bugünkü her sayfaya bir yol var |
+| 5. Yayın öncesi | 1.7.2 üstüne güncelleme; 8 dil, 360x640, 640x360, tablet; zayıf telefonda akıcılık; mağaza görselleri yeniden |
+
+## 2.1 için oyun fikirleri
+
+**İz sürme:** pati izlerini takip et, sahibini bul. **Çalıda kim var:** ses bir çalıdan gelir, doğru çalıya dokununca hayvan çıkar. **Kim ne yer:** yiyeceği doğru hayvana sürükle (bilgisi kodda hazır). **Evine götür:** kaybolan hayvanı kendi alanına taşı. **Gece feneri:** karanlıkta sesini duyduğun hayvanı bul.
