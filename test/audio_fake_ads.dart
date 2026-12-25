@@ -17,6 +17,7 @@ class FakeAds {
   /// Ids of the ads requested, shown and disposed, in order.
   final List<int> interstitials = [];
   final List<int> rewarded = [];
+  final List<int> banners = [];
   final List<int> shown = [];
   final List<int> disposed = [];
 
@@ -54,6 +55,8 @@ class FakeAds {
       case 'loadRewardedAd':
         if (broken) throw PlatformException(code: 'broken');
         rewarded.add(id());
+      case 'loadBannerAd':
+        banners.add(id());
       case 'showAdWithoutView':
         if (gone) throw PlatformException(code: 'AdShowError');
         shown.add(id());

@@ -180,6 +180,15 @@ class PurchaseProvider extends ChangeNotifier {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final purchase in purchases) {
+      if (purchase.productID.isEmpty) {
+        // Google Play reports a failed or cancelled attempt without naming the
+        // product. It only ends the waiting; it never grants anything.
+        if (purchase.status == PurchaseStatus.error ||
+            purchase.status == PurchaseStatus.canceled) {
+          _purchasePending = false;
+        }
+        continue;
+      }
       if (purchase.productID != productId) continue;
       switch (purchase.status) {
         case PurchaseStatus.pending:
