@@ -61,3 +61,11 @@
 ### 6. Close the phase
 
 - All tests, pictures in Turkish, Arabic and Hindi, speed of the album with and without a graphics card, size of the bundle, secret scan, push, report.
+
+## Result (25 December 2026)
+
+- 1233 tests pass, no error or warning from `flutter analyze`.
+- Every page can be reached from the map (`test/ways_test.dart`), a complete record of 1.7.2 opens with everything in its place (`test/upgrade_test.dart`).
+- The bundle has 87.1 MB (87.0 after phase 3, 110 before 2.0).
+- Speed on the emulator: the album is as fast as the plain list of animals, 49 to 51 against 47 to 50 frames a second with the graphics card and 27 to 32 against 26 to 28 without it (there the rests between two swipes still counted). The sample of the album had 4 without the card. The computer was busy during the first of the two: pages without any change since phase 3 gave 53 to 56 instead of 60.
+- Not measured: a real weak phone.

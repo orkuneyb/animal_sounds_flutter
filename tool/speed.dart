@@ -121,10 +121,15 @@ Future<void> _measure(
     return (sorted[sorted.length ~/ 2] / 1000).toStringAsFixed(1);
   }
 
-  final seconds = (end(frames.last) - end(frames.first)) / 1e6;
-  debugPrint('SPEED $name: ${((frames.length - 1) / seconds).toStringAsFixed(1)}'
+  // A list that came to rest draws nothing until the next swipe.
+  final gaps = [
+    for (var i = 1; i < frames.length; i++) end(frames[i]) - end(frames[i - 1]),
+  ].where((gap) => gap < 250000).toList();
+  final seconds = gaps.fold(0, (sum, gap) => sum + gap) / 1e6;
+  debugPrint('SPEED $name: ${(gaps.length / seconds).toStringAsFixed(1)}'
       ' frames a second, dart ${middle((f) => f.buildDuration)} ms,'
-      ' drawing ${middle((f) => f.rasterDuration)} ms');
+      ' drawing ${middle((f) => f.rasterDuration)} ms,'
+      ' ${frames.length - 1 - gaps.length} rests');
 }
 
 Future<void> _run() async {
