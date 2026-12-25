@@ -88,7 +88,8 @@ class PaperRow extends StatelessWidget {
       );
 }
 
-/// A row that is switched on and off.
+/// A row with a switch. Only the switch itself is for a finger: its words are
+/// read, and may be touched by a child, without asking for a permission.
 class PaperSwitch extends StatelessWidget {
   const PaperSwitch(
     this.icon, {
@@ -107,11 +108,12 @@ class PaperSwitch extends StatelessWidget {
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(BuildContext context) => SwitchListTile(
-        secondary: Icon(icon, size: 28, color: color),
-        title: Text(title, style: inkText(17)),
-        subtitle: Text(text, style: readText(14)),
-        value: value,
-        onChanged: onChanged,
+  Widget build(BuildContext context) => MergeSemantics(
+        child: ListTile(
+          leading: Icon(icon, size: 28, color: color),
+          title: Text(title, style: inkText(17)),
+          subtitle: Text(text, style: readText(14)),
+          trailing: Switch(value: value, onChanged: onChanged),
+        ),
       );
 }

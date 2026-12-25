@@ -236,6 +236,12 @@ void main() {
   });
 
   group('the page of the day', () {
+    testWidgets('writes a streak of none, too', (tester) async {
+      await open(tester, const DailyDiscoveryPage(), saved: {'x': 1});
+      expect(find.text('0 ${'streak_days'.tr()}'), findsOneWidget);
+      await close(tester);
+    });
+
     testWidgets('shows the animal and lets the day be ticked off',
         (tester) async {
       await open(tester, const DailyDiscoveryPage(), saved: {'x': 1});

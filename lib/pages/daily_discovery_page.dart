@@ -172,7 +172,7 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                   onTap: daily.completeDailyDiscovery,
                 ),
           const SizedBox(height: 22),
-          WeekPrints(daily),
+          WeekPrints(daily, evenNone: true),
         ],
       ),
     );

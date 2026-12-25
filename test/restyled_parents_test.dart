@@ -95,6 +95,35 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('switch a reminder with the switch only, not with its words',
+        (tester) async {
+      await open(tester, const SettingsPage());
+      FakePhone.asked.clear();
+      for (final words in ['daily_reminder', 'streak_reminder']) {
+        await tester.tap(find.text(words.tr()));
+        await tester.tap(find.text('${words}_desc'.tr()));
+        await tester.pumpAndSettle();
+      }
+      expect(FakePhone.asked, isEmpty, reason: 'no question about a permission');
+      for (final it in tester.widgetList<Switch>(find.byType(Switch))) {
+        expect(it.value, isFalse);
+      }
+      await close(tester);
+    });
+
+    testWidgets('leave the title of the time its width in large letters',
+        (tester) async {
+      await pumpPage(tester, const SettingsPage(),
+          language: 'en-US',
+          width: 320,
+          height: 2400,
+          devicePixelRatio: 1,
+          textScale: 1.5);
+      expect(tester.getSize(find.text('reminder_time'.tr())).width,
+          greaterThanOrEqualTo(90));
+      await close(tester);
+    });
+
     testWidgets('ask for the time only while the reminder is on',
         (tester) async {
       await open(tester, const SettingsPage());

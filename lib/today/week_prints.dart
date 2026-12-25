@@ -9,9 +9,12 @@ import '../providers/daily_provider.dart';
 /// A print for each of the last seven days: orange when the animal of that
 /// day was visited, faint when it was not. Today has a ring until then.
 class WeekPrints extends StatelessWidget {
-  const WeekPrints(this.daily, {super.key});
+  const WeekPrints(this.daily, {super.key, this.evenNone = false});
 
   final DailyProvider daily;
+
+  /// Whether a streak of 0 days is written, too.
+  final bool evenNone;
 
   static const _days = [
     'day_mon', 'day_tue', 'day_wed', 'day_thu', 'day_fri', 'day_sat', 'day_sun',
@@ -32,7 +35,7 @@ class WeekPrints extends StatelessWidget {
                 ),
             ],
           ),
-          if (daily.currentStreak > 0) ...[
+          if (evenNone || daily.currentStreak > 0) ...[
             const SizedBox(height: 8),
             Text(
               '${daily.currentStreak} ${'streak_days'.tr()}',
