@@ -1,15 +1,18 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/colors/colors.dart';
+import '../utils/parent_gate_wait.dart';
 import '../utils/styles.dart';
 
 /// A math-question gate to prevent children from accessing parent settings.
 ///
 /// Shows a random addition or subtraction question with 4 answer choices.
-/// On correct answer the [onSuccess] callback fires.
+/// On correct answer the [onSuccess] callback fires. After a wrong one no answer
+/// can be given for a while, see [ParentGateWait].
 /// Can be shown as a dialog via [ParentGateWidget.showAsDialog] or embedded
 /// directly in the widget tree.
 class ParentGateWidget extends StatefulWidget {
@@ -67,7 +70,10 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
   late bool _isAddition;
   late int _correctAnswer;
   late List<int> _options;
-  bool _wrongAnswer = false;
+
+  /// What is left of the wait after a wrong answer, zero if there is none.
+  int _secondsLeft = 0;
+  Timer? _waitTimer;
 
   late AnimationController _shakeController;
   late Animation<double> _shakeAnimation;
@@ -91,10 +97,12 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
       curve: Curves.easeInOut,
     ));
     _generateQuestion();
+    _readWait();
   }
 
   @override
   void dispose() {
+    _waitTimer?.cancel();
     _shakeController.dispose();
     super.dispose();
   }
@@ -121,14 +129,31 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
     }
 
     _options = [_correctAnswer, ...wrongAnswers]..shuffle(_random);
-    _wrongAnswer = false;
+  }
+
+  /// Reads what is left of the wait, and again when the next second begins.
+  void _readWait() {
+    _waitTimer?.cancel();
+    final left = ParentGateWait.shared.left.inMicroseconds;
+    _secondsLeft = (left / Duration.microsecondsPerSecond).ceil();
+    if (_secondsLeft == 0) return;
+    final toNext = left - (_secondsLeft - 1) * Duration.microsecondsPerSecond;
+    _waitTimer = Timer(
+      Duration(milliseconds: (toNext / 1000).ceil()),
+      () => setState(_readWait),
+    );
   }
 
   void _onOptionSelected(int value) {
+    final wait = ParentGateWait.shared;
+    // A second finger can come before the buttons are drawn as closed.
+    if (wait.left > Duration.zero) return;
     if (value == _correctAnswer) {
+      wait.rightAnswer();
       widget.onSuccess();
     } else {
-      setState(() => _wrongAnswer = true);
+      wait.wrongAnswer();
+      setState(_readWait);
       _shakeController.forward(from: 0).then((_) {
         setState(() {
           _generateQuestion();
@@ -142,6 +167,8 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
     final questionText = _isAddition
         ? '$_operand1 + $_operand2 = ?'
         : '$_operand1 - $_operand2 = ?';
+    final waiting = _secondsLeft > 0;
+    final wrongStyle = AppTextStyles.bodySmall.copyWith(color: AppColors.error);
 
     return AnimatedBuilder(
       animation: _shakeAnimation,
@@ -189,7 +216,7 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                 color: AppColors.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: _wrongAnswer
+                  color: waiting
                       ? AppColors.error.withOpacity(0.5)
                       : AppColors.outlineVariant,
                 ),
@@ -206,14 +233,23 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
                 ),
               ),
             ),
-            if (_wrongAnswer) ...[
+            if (waiting) ...[
               const SizedBox(height: 8),
-              Text(
-                'parent_gate_wrong'.tr(),
-                style: AppTextStyles.bodySmall.copyWith(
-                  color: AppColors.error,
-                ),
-                textAlign: TextAlign.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(
+                    'parent_gate_wrong'.tr(),
+                    style: wrongStyle,
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    '${_secondsLeft ~/ 60}:'
+                    '${'${_secondsLeft % 60}'.padLeft(2, '0')}',
+                    style: wrongStyle.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ],
               ),
             ],
             const SizedBox(height: 20),
@@ -231,7 +267,7 @@ class _ParentGateWidgetState extends State<ParentGateWidget>
               ),
               children: _options.map((option) {
                 return OutlinedButton(
-                  onPressed: () => _onOptionSelected(option),
+                  onPressed: waiting ? null : () => _onOptionSelected(option),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.onSurface,
                     side: const BorderSide(color: AppColors.outlineVariant),
