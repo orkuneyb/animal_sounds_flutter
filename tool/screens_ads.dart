@@ -42,6 +42,7 @@ void main() {
   };
 
   setUpAll(() => loadScreenFonts(language));
+  // ignore: invalid_use_of_visible_for_testing_member
   tearDown(() => AdService().resetEntitlementForTesting());
 
   for (final MapEntry(key: size, value: screen) in screens.entries) {
