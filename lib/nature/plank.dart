@@ -7,12 +7,45 @@ import 'tones.dart';
 /// The end of a board that is cut to an arrow, in the reading direction.
 enum PlankEnd { none, start, end }
 
+/// What a board is made of, or painted with.
+enum Wood {
+  /// The brown of every sign.
+  plain(Tones.plankLight, Tones.plank, Tones.plankDark, Tones.bark),
+
+  /// Painted green: the button that goes on.
+  green(Color(0xFF47832F), Tones.leafDark, Color(0xFF245A1C),
+      Color(0xFF16390F));
+
+  const Wood(this._light, this._base, this._dark, this.edge);
+
+  final Color _light, _base, _dark;
+
+  /// The lower side, which lies in the shade.
+  final Color edge;
+
+  /// How far down the light from above reaches: letters begin below it.
+  static const double _shine = .22;
+
+  Gradient get _paint => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [_light, _base, _dark],
+        stops: const [0, _shine, 1],
+      );
+
+  /// The colour of the board at [down], from 0 at the top to 1.
+  Color at(double down) => down < _shine
+      ? Color.lerp(_light, _base, down / _shine)!
+      : Color.lerp(_base, _dark, (down - _shine) / (1 - _shine))!;
+}
+
 /// A board sawn by hand with [child] on it.
 class Plank extends StatelessWidget {
   const Plank({
     super.key,
     required this.child,
     this.seed = 1,
+    this.wood = Wood.plain,
     this.point = PlankEnd.none,
     this.nails = true,
     this.padding = const EdgeInsets.symmetric(horizontal: 26, vertical: 9),
@@ -22,6 +55,7 @@ class Plank extends StatelessWidget {
 
   /// Boards with another seed are sawn a little differently.
   final int seed;
+  final Wood wood;
   final PlankEnd point;
   final bool nails;
   final EdgeInsetsGeometry padding;
@@ -33,6 +67,7 @@ class Plank extends StatelessWidget {
     return CustomPaint(
       painter: PlankPainter(
         seed: seed,
+        wood: wood,
         tip: point == PlankEnd.none ? 0 : (towardsRight ? 1 : -1),
         nails: nails,
       ),
@@ -65,9 +100,15 @@ class PlankSign extends StatelessWidget {
 
 /// Paints the board: shadow, lower edge, wood, grain and two nails.
 class PlankPainter extends CustomPainter {
-  const PlankPainter({this.seed = 1, this.tip = 0, this.nails = true});
+  const PlankPainter({
+    this.seed = 1,
+    this.wood = Wood.plain,
+    this.tip = 0,
+    this.nails = true,
+  });
 
   final int seed;
+  final Wood wood;
 
   /// The side that is cut to an arrow: -1 left, 1 right, 0 none.
   final int tip;
@@ -111,16 +152,10 @@ class PlankPainter extends CustomPainter {
     final path = _shape(size), h = size.height;
     canvas
       ..drawPath(path.shift(Offset(0, h * .13)), Paint()..color = Tones.shadow)
-      ..drawPath(path.shift(Offset(0, h * .075)), Paint()..color = Tones.bark)
+      ..drawPath(path.shift(Offset(0, h * .075)), Paint()..color = wood.edge)
       ..drawPath(
         path,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Tones.plankLight, Tones.plank, Tones.plankDark],
-            stops: [0, .4, 1],
-          ).createShader(Offset.zero & size),
+        Paint()..shader = wood._paint.createShader(Offset.zero & size),
       )
       ..save()
       ..clipPath(path);
@@ -167,5 +202,8 @@ class PlankPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PlankPainter old) =>
-      old.seed != seed || old.tip != tip || old.nails != nails;
+      old.seed != seed ||
+      old.wood != wood ||
+      old.tip != tip ||
+      old.nails != nails;
 }

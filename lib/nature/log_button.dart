@@ -25,7 +25,9 @@ class LogButton extends StatelessWidget {
 
   /// Read by screen readers.
   final String label;
-  final VoidCallback onTap;
+
+  /// Without it the sign on the slice is faint.
+  final VoidCallback? onTap;
   final Color color;
 
   static const double _leastTarget = 48;
@@ -41,7 +43,11 @@ class LogButton extends StatelessWidget {
               painter: const LogPainter(),
               child: SizedBox.square(
                 dimension: size,
-                child: Icon(icon, size: size * .54, color: color),
+                child: Icon(icon,
+                    size: size * .54,
+                    color: onTap == null
+                        ? color.withValues(alpha: .30)
+                        : color),
               ),
             ),
           ),

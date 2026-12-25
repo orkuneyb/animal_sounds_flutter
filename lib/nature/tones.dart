@@ -23,6 +23,9 @@ abstract final class Tones {
   static const Color leafDark = Color(0xFF2F6E25);
   static const Color berry = Color(0xFFD8352F);
 
+  /// For what is wrong or cannot be taken back, also in small letters.
+  static const Color berryDark = Color(0xFFA8241F);
+
   /// The shadow of a thing that stands on the ground.
   static const Color shadow = Color(0x40201005);
 }

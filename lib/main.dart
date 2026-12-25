@@ -1,5 +1,7 @@
 import 'dart:ui' show Display, PlatformDispatcher;
 
+import 'package:animal_sounds_flutter/nature/question.dart';
+import 'package:animal_sounds_flutter/nature/theme.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
@@ -20,9 +22,7 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/status_bar.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -126,29 +126,17 @@ class MyApp extends StatelessWidget {
     if (!show || !context.mounted) return;
 
     AnalyticsService().reminderOfferShown();
-    final accepted = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text('parent_alert_title'.tr()),
-        content: SingleChildScrollView(
-          child: Text('parent_alert_content'.tr()),
-        ),
-        actions: [
-          TextButton(
-            child: Text('reminder_offer_decline'.tr()),
-            onPressed: () => Navigator.pop(context, false),
-          ),
-          FilledButton(
-            child: Text('reminder_offer_accept'.tr()),
-            onPressed: () => Navigator.pop(context, true),
-          ),
-        ],
-      ),
+    final accepted = await askOnPaper(
+      context,
+      title: 'parent_alert_title'.tr(),
+      text: 'parent_alert_content'.tr(),
+      no: 'reminder_offer_decline'.tr(),
+      yes: 'reminder_offer_accept'.tr(),
+      mustAnswer: true,
     );
     await prefs.setBool('reminder_offer_shown', true);
 
-    if (accepted != true) {
+    if (!accepted) {
       AnalyticsService().reminderOfferDeclined();
       return;
     }
@@ -190,94 +178,6 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: _AppWithDependencies(showParentAlert: showParentAlert),
-    );
-  }
-
-  /// Builds the Material 3 [ThemeData] from the app color system.
-  static ThemeData _buildTheme() {
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: AppColors.lightColorScheme,
-      textTheme: AppTextStyles.textTheme,
-
-      // Scaffold
-      scaffoldBackgroundColor: AppColors.surface,
-
-      // AppBar
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.onPrimary,
-        elevation: 0,
-        titleTextStyle: AppTextStyles.headingSmall.copyWith(
-          color: AppColors.onPrimary,
-        ),
-      ),
-
-      // Bottom Navigation Bar
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: AppColors.surfaceContainerLow,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.onSurfaceVariant,
-        type: BottomNavigationBarType.fixed,
-        elevation: 2,
-      ),
-
-      // Cards
-      cardTheme: CardThemeData(
-        color: AppColors.surfaceContainerLowest,
-        elevation: 1,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        clipBehavior: Clip.antiAlias,
-      ),
-
-      // Elevated Buttons
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.onPrimary,
-          elevation: 2,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: AppTextStyles.bodyLarge.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-
-      // Floating Action Button
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.secondary,
-        foregroundColor: AppColors.onSecondary,
-        elevation: 4,
-      ),
-
-      // Icon theme
-      iconTheme: const IconThemeData(
-        color: AppColors.onSurfaceVariant,
-        size: 24,
-      ),
-
-      // Dialog
-      dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surfaceContainerLowest,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        titleTextStyle: AppTextStyles.headingSmall.copyWith(
-          color: AppColors.onSurface,
-        ),
-      ),
-
-      // Divider
-      dividerTheme: const DividerThemeData(
-        color: AppColors.outlineVariant,
-        thickness: 1,
-      ),
     );
   }
 }
@@ -377,7 +277,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       locale: context.locale,
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => "app_name".tr(),
-      theme: MyApp._buildTheme(),
+      theme: natureTheme(),
       builder: withDarkStatusBar,
       initialRoute: "/homePage",
       routes: {

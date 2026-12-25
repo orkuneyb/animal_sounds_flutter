@@ -10,7 +10,8 @@ class Pressable extends StatefulWidget {
     this.semanticLabel,
   });
 
-  final VoidCallback onTap;
+  /// Without it nothing happens and nothing squeezes.
+  final VoidCallback? onTap;
   final Widget child;
 
   /// Read by screen readers instead of the visual content.
@@ -29,15 +30,17 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
+    final enabled = widget.onTap != null;
     return Semantics(
       button: true,
+      enabled: enabled,
       label: widget.semanticLabel,
       excludeSemantics: widget.semanticLabel != null,
       // Leaving out what is inside also leaves out its tap.
       onTap: widget.semanticLabel != null ? widget.onTap : null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => _set(true),
+        onTapDown: enabled ? (_) => _set(true) : null,
         onTapCancel: () => _set(false),
         onTapUp: (_) => _set(false),
         onTap: widget.onTap,

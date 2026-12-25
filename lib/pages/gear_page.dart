@@ -139,8 +139,7 @@ class _WithoutAds extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'promo_body'.tr(),
-              style: inkText(15, color: KraftPaper.ink)
-                  .copyWith(fontWeight: FontWeight.w700),
+              style: readText(15),
             ),
             const SizedBox(height: 12),
             Align(

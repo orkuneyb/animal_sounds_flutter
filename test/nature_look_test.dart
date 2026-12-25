@@ -13,12 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'layout_harness.dart';
-
-/// How much two colours stand out from each other, from 1 to 21 (WCAG 2).
-double contrast(Color a, Color b) {
-  final light = [a.computeLuminance(), b.computeLuminance()]..sort();
-  return (light[1] + .05) / (light[0] + .05);
-}
+import 'look.dart';
 
 Future<void> pumpAlone(
   WidgetTester tester,
@@ -78,7 +73,7 @@ void main() {
   });
 
   test('carved letters stand out from the wood', () {
-    expect(contrast(Tones.carved, Tones.plank), greaterThan(4));
+    expect(contrast(Tones.carved, Tones.plank), greaterThanOrEqualTo(4.5));
   });
 
   for (final language in languages) {

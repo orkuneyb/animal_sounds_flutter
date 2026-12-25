@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../widgets/pressable.dart';
 import 'tones.dart';
 
 /// The kraft paper of the explorer's notebook: the album and the Today page.
@@ -14,7 +15,7 @@ class KraftPaper extends StatelessWidget {
   static const Color pencil = Color(0xFF9A6A36);
 
   /// For small letters: dark enough to be read on the paper.
-  static const Color ink = Color(0xFF6A421D);
+  static const Color ink = Color(0xFF613A18);
 
   /// A shape that is not filled in yet.
   static const Color faint = Color(0xFFCBA06A);
@@ -102,7 +103,7 @@ class SheetPainter extends CustomPainter {
 
   static const Color color = Color(0xFFFFF6E0);
 
-  Path _torn(Size size) {
+  static Path _torn(Size size, int seed) {
     final random = Random(seed);
     double rough() => random.nextDouble() * 2.6;
     const step = 22.0;
@@ -127,12 +128,16 @@ class SheetPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = _torn(size);
+    final path = _torn(size, seed);
     canvas
       ..drawPath(
           path.shift(const Offset(1, 3)), Paint()..color = Tones.shadow)
       ..drawPath(path, Paint()..color = color);
-    for (final x in [11.0, size.width - 11]) {
+    _paintNails(canvas, size.width);
+  }
+
+  static void _paintNails(Canvas canvas, double width) {
+    for (final x in [11.0, width - 11]) {
       canvas
         ..drawCircle(
             Offset(x, 11), 3.4, Paint()..color = const Color(0x66301808))
@@ -144,6 +149,109 @@ class SheetPainter extends CustomPainter {
   bool shouldRepaint(SheetPainter old) => old.seed != seed;
 }
 
+/// The outline of a [PaperSheet] for the windows of Material: the theme gives
+/// it to all of them.
+class TornPaper extends ShapeBorder {
+  const TornPaper({this.seed = 6, this.untilEdge = false});
+
+  final int seed;
+
+  /// The sheet goes on below the edge of the screen.
+  final bool untilEdge;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
+    final size =
+        untilEdge ? Size(rect.width, rect.height + 8) : rect.size;
+    final torn = SheetPainter._torn(size, seed).shift(rect.topLeft);
+    return untilEdge
+        ? Path.combine(PathOperation.intersect, torn, Path()..addRect(rect))
+        : torn;
+  }
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      getOuterPath(rect, textDirection: textDirection);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    canvas
+      ..save()
+      ..translate(rect.left, rect.top);
+    SheetPainter._paintNails(canvas, rect.width);
+    canvas.restore();
+  }
+
+  @override
+  ShapeBorder scale(double t) => this;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TornPaper && other.seed == seed && other.untilEdge == untilEdge;
+
+  @override
+  int get hashCode => Object.hash(seed, untilEdge);
+}
+
+/// A small card cut out of the same paper, without nails: for things that
+/// stand in rows. With [onTap] it can be pressed.
+class PaperTile extends StatelessWidget {
+  const PaperTile({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.label,
+    this.color = SheetPainter.color,
+    this.edge,
+    this.padding = const EdgeInsets.all(5),
+  });
+
+  static const double radius = 14;
+
+  final Widget child;
+  final VoidCallback? onTap;
+
+  /// Read by screen readers in place of what is on the tile.
+  final String? label;
+  final Color color;
+
+  /// The colour of a line around it.
+  final Color? edge;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final tile = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: const [
+          BoxShadow(color: Tones.shadow, offset: Offset(0, 3)),
+        ],
+      ),
+      foregroundDecoration: edge == null
+          ? null
+          : BoxDecoration(
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: edge!, width: 3),
+            ),
+      child: child,
+    );
+    return onTap == null
+        ? tile
+        : Pressable(semanticLabel: label, onTap: onTap, child: tile);
+  }
+}
+
 /// Words written on paper.
 TextStyle inkText(double size, {Color color = Tones.bark}) =>
     carvedText(size, color: color, relief: false);
+
+/// Whole sentences on paper: thinner letters with more room between the lines.
+TextStyle readText(double size, {Color color = KraftPaper.ink}) =>
+    inkText(size, color: color)
+        .copyWith(fontWeight: FontWeight.w700, height: 1.35);

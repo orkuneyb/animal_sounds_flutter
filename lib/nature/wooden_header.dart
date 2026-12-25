@@ -6,12 +6,15 @@ import 'plank.dart';
 /// The top of every page behind the map: the way back, the name of the page
 /// on a board and, if there is one, a last thing at the end.
 class WoodenHeader extends StatelessWidget {
-  const WoodenHeader(this.title, {super.key, this.end});
+  const WoodenHeader(this.title, {super.key, this.end, this.onBack});
 
   final String title;
 
   /// As wide as the button at most; the name stays in the middle.
   final Widget? end;
+
+  /// Instead of just closing the page.
+  final VoidCallback? onBack;
 
   /// The width of the button on a screen of this [size].
   static double buttonOn(Size size) =>
@@ -30,7 +33,7 @@ class WoodenHeader extends StatelessWidget {
               size: button,
               icon: Icons.arrow_back_rounded,
               label: MaterialLocalizations.of(context).backButtonTooltip,
-              onTap: () => Navigator.pop(context),
+              onTap: onBack ?? () => Navigator.pop(context),
             ),
             const SizedBox(width: 8),
             Expanded(
