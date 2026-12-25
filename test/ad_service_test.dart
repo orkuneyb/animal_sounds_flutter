@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/services/ad_units.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -23,13 +24,26 @@ void main() {
   // The unit of another app shows ads just as well, but they are counted there.
   test('every unit belongs to this app', () {
     const publisher = 'ca-app-pub-2856437880287416';
-    expect(AdService.bannerAdUnitId, '$publisher/7483594187');
-    expect(AdService.interstitialAdUnitId, '$publisher/4857430848');
-    expect(AdService.rewardedAdUnitId, '$publisher/7546758304');
+    expect(AdUnits.own.banner, '$publisher/7483594187');
+    expect(AdUnits.own.interstitial, '$publisher/4857430848');
+    expect(AdUnits.own.rewarded, '$publisher/7546758304');
     expect(
       File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
       contains('$publisher~1011182034'),
     );
+  });
+
+  // A tap on an ad of our own while we try the app out could cost the account.
+  test('a build for trying out shows the sample ads of Google', () {
+    // A test is a debug build.
+    expect(AdUnits.current, AdUnits.samples);
+    for (final unit in [
+      AdUnits.samples.banner,
+      AdUnits.samples.interstitial,
+      AdUnits.samples.rewarded,
+    ]) {
+      expect(unit, startsWith('ca-app-pub-3940256099942544/'));
+    }
   });
 
   test('an ad with a reward is asked for by the pages that offer one', () {

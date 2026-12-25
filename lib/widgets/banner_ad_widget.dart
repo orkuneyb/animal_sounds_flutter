@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/purchase_provider.dart';
 import '../services/ad_service.dart';
+import '../services/ad_units.dart';
 
 /// The banner of every page that shows one.
 ///
@@ -78,7 +79,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget>
     if (!mounted) return;
 
     _bannerAd = BannerAd(
-      adUnitId: AdService.bannerAdUnitId,
+      adUnitId: AdUnits.current.banner,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(

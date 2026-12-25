@@ -2,19 +2,9 @@ import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ad_units.dart';
+
 class AdService {
-  static String get bannerAdUnitId {
-    return 'ca-app-pub-2856437880287416/7483594187';
-  }
-
-  static String get interstitialAdUnitId {
-    return 'ca-app-pub-2856437880287416/4857430848';
-  }
-
-  static String get rewardedAdUnitId {
-    return 'ca-app-pub-2856437880287416/7546758304';
-  }
-
   static final AdService _instance = AdService._internal();
 
   factory AdService() {
@@ -108,7 +98,7 @@ class AdService {
         if (!await ensureAdsEnabled()) return false;
         await initialize();
         await InterstitialAd.load(
-          adUnitId: interstitialAdUnitId,
+          adUnitId: AdUnits.current.interstitial,
           request: const AdRequest(),
           adLoadCallback: InterstitialAdLoadCallback(
             onAdLoaded: (ad) => slot.loaded(ad, clock()),
@@ -162,7 +152,7 @@ class AdService {
         if (!await ensureAdsEnabled()) return false;
         await initialize();
         await RewardedAd.load(
-          adUnitId: rewardedAdUnitId,
+          adUnitId: AdUnits.current.rewarded,
           request: const AdRequest(),
           rewardedAdLoadCallback: RewardedAdLoadCallback(
             onAdLoaded: (ad) {
