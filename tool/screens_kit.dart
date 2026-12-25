@@ -67,7 +67,12 @@ Future<void> takeScreen(
       await precacheImage(AssetImage(asset), border.currentContext!);
     }
   });
-  await tester.pump(const Duration(milliseconds: 600));
+  // The stickers of the album load their pictures themselves.
+  for (var i = 0; i < 12; i++) {
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 40)));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
   final target =
       border.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {

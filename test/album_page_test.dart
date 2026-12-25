@@ -114,6 +114,28 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a home with few animals fills its page with large stickers',
+      (tester) async {
+    for (final (size, wide) in const [
+      (Size(360, 720), 130),
+      (Size(800, 1280), 200),
+      (Size(1280, 800), 130),
+    ]) {
+      await open(tester, size: size, adsRemoved: false);
+      expect(stickers(tester), hasLength(6));
+      for (final element in find.byType(Sticker).evaluate()) {
+        final place = tester.getRect(find.byWidget(element.widget));
+        expect(place.width, greaterThan(wide), reason: '$size');
+        // The name is below it.
+        expect(place.bottom + place.height * .15,
+            lessThan(tester.getRect(find.byType(PageView)).bottom),
+            reason: '$size');
+      }
+      await close(tester);
+      AdService().resetEntitlementForTesting();
+    }
+  });
+
   testWidgets('a found animal opens its stage among those of its home',
       (tester) async {
     await open(tester, saved: record(heard: ['cat']));

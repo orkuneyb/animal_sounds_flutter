@@ -10,6 +10,7 @@ import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/stage/scene.dart';
 import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
+import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -323,10 +324,7 @@ class _AnimalTile extends StatelessWidget {
               ),
               SizedBox(
                 height: 32,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(animal.name.tr(), style: inkText(18)),
-                ),
+                child: FittedName(animal.name.tr(), style: inkText(18)),
               ),
             ],
           ),

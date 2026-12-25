@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:animal_sounds_flutter/album/album_doors.dart';
 import 'package:animal_sounds_flutter/album/index_tabs.dart';
 import 'package:animal_sounds_flutter/album/sticker.dart';
@@ -13,6 +15,7 @@ import 'package:animal_sounds_flutter/pages/favorites_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
+import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -131,12 +134,10 @@ class _AlbumPageState extends State<AlbumPage> {
     return LayoutBuilder(
       builder: (context, room) {
         final wide = (size.shortestSide * .28).clamp(88.0, 190.0);
-        final columns = (room.maxWidth / wide).floor().clamp(2, 8);
         return GridView.builder(
           key: PageStorageKey(home),
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns, childAspectRatio: .80),
+          padding: _edge,
+          gridDelegate: _placesFor(animals.length, room.biggest, wide),
           itemCount: animals.length,
           itemBuilder: (context, i) {
             final found = discovery.isFound(animals[i].index);
@@ -151,6 +152,24 @@ class _AlbumPageState extends State<AlbumPage> {
         );
       },
     );
+  }
+
+  static const _edge = EdgeInsets.fromLTRB(8, 4, 8, 16);
+
+  /// A home with few animals gets large stickers, as long as all [count] can
+  /// be seen at once. Otherwise as many stand in a row as fit, each [wide].
+  static SliverGridDelegate _placesFor(int count, Size room, double wide) {
+    final most = (room.width / wide).floor().clamp(2, 8);
+    final inner = _edge.deflateSize(room);
+    for (var columns = 2; columns < most; columns++) {
+      final width = inner.width / columns;
+      final height = inner.height / (count / columns).ceil();
+      if (height < width) continue;
+      return SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns, mainAxisExtent: min(height, width * 1.25));
+    }
+    return SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: most, childAspectRatio: .80);
   }
 
   static int _stopOf(AnimalHome home, Animal animal) =>
@@ -175,7 +194,7 @@ class _AlbumPlace extends StatelessWidget {
         onTap: onTap,
         child: LayoutBuilder(
           builder: (context, room) {
-            final line = (room.maxHeight * .18).clamp(18.0, 40.0);
+            final line = (room.maxHeight * .20).clamp(18.0, 40.0);
             return Column(
               children: [
                 Expanded(child: Sticker(animal: animal, found: found)),
@@ -184,14 +203,11 @@ class _AlbumPlace extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: found
-                        ? FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(animal.name.tr(),
-                                style: inkText(line * .70)),
-                          )
+                        ? FittedName(animal.name.tr(),
+                            style: inkText(line * .64))
                         : Center(
                             child: CustomPaint(
-                              size: Size.square(line * .60),
+                              size: Size.square(line * .55),
                               painter: const PawPainter(KraftPaper.pencil),
                             ),
                           ),
