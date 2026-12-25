@@ -92,6 +92,9 @@ void main() {
     await tester.pump();
 
     expect(find.text('purchase_pending'), findsOneWidget);
+    // Nobody pays twice.
+    expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull);
   });
 
   testWidgets('restore with nothing found shows restore_nothing_found',

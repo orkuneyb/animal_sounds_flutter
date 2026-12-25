@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'audio_fakes.dart';
+import 'fakes/fake_phone.dart';
 import 'layout_harness.dart';
 import 'look.dart';
 import 'moments.dart';
@@ -15,6 +16,7 @@ void main() {
   setUp(() {
     FakeAudio.install();
     FakeAds.install();
+    FakePhone.install();
   });
   tearDown(() => AdService().resetEntitlementForTesting());
 
@@ -35,7 +37,8 @@ void main() {
             devicePixelRatio: 1,
             textScale: textScale,
             adsRemoved: !moment.ads,
-            saved: moment.saved);
+            saved: moment.saved,
+            store: moment.store?.call());
         await moment.reach(tester);
         final gone = [
           for (final text in tester.widgetList<Text>(find.byType(Text)))

@@ -10,26 +10,33 @@ import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
+import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
+import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
+import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/pages/weekly_challenge_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
+import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
+
+import 'fakes/fake_purchase_store.dart';
 
 /// What a page shows only after something was done on it: an answer, a result,
 /// a window. [reach] gets there from the fresh page.
 class Moment {
   const Moment(this.name, this.page, this.reach,
-      {this.ads = true, this.saved});
+      {this.ads = true, this.saved, this.store});
 
   final String name;
   final Widget Function() page;
@@ -40,6 +47,9 @@ class Moment {
 
   /// What the app remembers, in place of what a well-used one does.
   final Map<String, Object>? saved;
+
+  /// Where the ads can be removed.
+  final FakePurchaseStore Function()? store;
 }
 
 /// All of them. moments_look_test.dart looks at each, and
@@ -133,7 +143,50 @@ final moments = <Moment>[
   }),
   Moment('day-open', DailyDiscoveryPage.new, (tester) => _wait(tester, 12),
       saved: const {'first_launch': false}),
+  Moment('settings-reminder', SettingsPage.new, (tester) async {
+    await _tap(tester, find.byType(Switch).first);
+  }),
+  Moment('settings-time', SettingsPage.new, (tester) async {
+    await _tap(tester, find.byType(Switch).first);
+    await _tap(tester, find.text('reminder_time'.tr()));
+  }),
+  Moment('parents-new', ParentDashboardPage.new, _wait,
+      saved: const {'first_launch': false}),
+  Moment('parents-reset', ParentDashboardPage.new,
+      (tester) => _tap(tester, find.text('dashboard_reset_stats'.tr()))),
+  Moment('buy-price', RemoveAdsPage.new, _openShop, store: _shop),
+  Moment('buy-waiting', RemoveAdsPage.new, (tester) async {
+    (await _openShop(tester)).emit([
+      ownedPurchase(status: PurchaseStatus.pending),
+    ]);
+    await _wait(tester);
+  }, store: _shop),
+  Moment('buy-failed', RemoveAdsPage.new, (tester) async {
+    (await _openShop(tester)).emit([
+      ownedPurchase(status: PurchaseStatus.error),
+    ]);
+    await _wait(tester);
+  }, store: _shop),
+  Moment('buy-nothing-found', RemoveAdsPage.new, (tester) async {
+    await _openShop(tester);
+    await _tap(tester, find.text('restore_purchases'.tr()));
+  }, store: _shop),
+  Moment('buy-done', RemoveAdsPage.new, _wait, ads: false),
 ];
+
+late FakePurchaseStore _openedShop;
+
+FakePurchaseStore _shop() =>
+    _openedShop = FakePurchaseStore()..product = removeAdsProduct();
+
+/// Waits for the price.
+Future<FakePurchaseStore> _openShop(WidgetTester tester) async {
+  final purchases =
+      tester.element(find.byType(RemoveAdsPage)).read<PurchaseProvider>();
+  await tester.runAsync(purchases.initialize);
+  await _wait(tester);
+  return _openedShop;
+}
 
 Widget _paintingPage() => ColoringPage(
     animal: AnimalRepository.animals.firstWhere((a) => a.name == 'lion'));

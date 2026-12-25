@@ -138,6 +138,8 @@ List<String> namelessButtons(WidgetTester tester) {
   void look(SemanticsNode node) {
     final data = node.getSemanticsData();
     if (data.hasAction(SemanticsAction.tap) &&
+        // Its row is read out and pressed in its place.
+        !node.isMergedIntoParent &&
         !data.flagsCollection.isTextField &&
         '${data.label}${data.value}${data.tooltip}'.trim().isEmpty) {
       nameless.add('nothing to read out for $node');

@@ -1,5 +1,5 @@
 import 'package:animal_sounds_flutter/models/animal.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
+import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:flutter/material.dart';
 
@@ -29,9 +29,9 @@ class MatchingPair extends StatelessWidget {
         height: 52,
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: AppColors.primaryContainer,
+          color: Tones.heartwood,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Colors.white, width: 2),
+          border: Border.all(color: Tones.plankDark, width: 2),
         ),
         child: AnimalPicture(
           Animal.pictureOf('red_panda'),

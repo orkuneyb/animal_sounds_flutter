@@ -40,6 +40,7 @@ void main() {
           top: size == 'low' ? 0 : 24,
           ads: moment.ads,
           saved: moment.saved,
+          store: moment.store?.call(),
           then: () => moment.reach(tester),
           file: 'build/screens-look/$language/${moment.name}-$size.png',
         );

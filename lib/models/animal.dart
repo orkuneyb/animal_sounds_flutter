@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-
 import '../services/sound_library.dart';
-import '../utils/colors/colors.dart';
 import 'animal_traits.dart';
 
 /// One animal: its picture, sound, translation keys and picture facts.
@@ -47,7 +44,4 @@ class Animal {
   String get diet => '${name}_diet';
   List<String> get funFacts =>
       ['${name}_fun_fact_1', '${name}_fun_fact_2', '${name}_fun_fact_3'];
-
-  /// The animal's own soft background colour, the same on every screen.
-  Color get color => AppColors.cardColors[index % AppColors.cardColors.length];
 }

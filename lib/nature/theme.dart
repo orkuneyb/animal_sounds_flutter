@@ -43,6 +43,8 @@ ThemeData natureTheme() {
       style: FilledButton.styleFrom(
         backgroundColor: Tones.leafDark,
         foregroundColor: Colors.white,
+        disabledBackgroundColor: FillBar.groove,
+        disabledForegroundColor: KraftPaper.ink,
         minimumSize: least,
         padding: inset,
         shape: round,
@@ -80,6 +82,15 @@ ThemeData natureTheme() {
       linearTrackColor: FillBar.groove,
       circularTrackColor: FillBar.groove,
     ),
+    sliderTheme: const SliderThemeData(
+      activeTrackColor: Tones.leafDark,
+      inactiveTrackColor: FillBar.groove,
+      thumbColor: Tones.leafDark,
+      overlayColor: Color(0x222F6E25),
+      trackHeight: 8,
+      trackShape: RoundedRectSliderTrackShape(),
+      thumbShape: RoundSliderThumbShape(enabledThumbRadius: 12, elevation: 0),
+    ),
     dialogTheme: DialogThemeData(
       backgroundColor: SheetPainter.color,
       elevation: 0,
@@ -105,6 +116,10 @@ ThemeData natureTheme() {
       backgroundColor: SheetPainter.color,
       elevation: 0,
       shape: const TornPaper(),
+      helpTextStyle: inkText(16),
+      hourMinuteTextStyle: inkText(44),
+      dialTextStyle: inkText(16),
+      dayPeriodTextStyle: inkText(16),
       dialBackgroundColor: Tones.heartwood,
       dialHandColor: Tones.leafDark,
       hourMinuteColor: WidgetStateColor.resolveWith((states) =>

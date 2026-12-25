@@ -1,7 +1,7 @@
+import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/paper_rows.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
-import 'package:animal_sounds_flutter/utils/colors/colors.dart';
-import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -28,68 +28,34 @@ class MoreAppsCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
+  Widget build(BuildContext context) => PaperRows(seed: 2, children: [
+        InkWell(
           onTap: () => _open(context),
+          borderRadius: BorderRadius.circular(PaperTile.radius),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Row(
               children: [
                 const MatchingPair(),
-                const SizedBox(width: 16),
-                Expanded(child: _buildTexts()),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('animal_match_name'.tr(), style: inkText(17)),
+                      const SizedBox(height: 2),
+                      Text('animal_match_desc'.tr(), style: readText(15)),
+                      const SizedBox(height: 4),
+                      Text('more_apps_note'.tr(), style: readText(14)),
+                    ],
+                  ),
+                ),
                 const SizedBox(width: 8),
                 const Icon(Icons.open_in_new_rounded,
-                    size: 20, color: AppColors.outline),
+                    size: 22, color: KraftPaper.ink),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildTexts() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'animal_match_name'.tr(),
-          style: AppTextStyles.bodyLarge.copyWith(
-            fontWeight: FontWeight.w700,
-            color: AppColors.onSurface,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          'animal_match_desc'.tr(),
-          style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.onSurface,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'more_apps_note'.tr(),
-          style: AppTextStyles.bodySmall.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
-  }
+      ]);
 }

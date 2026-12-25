@@ -16,11 +16,6 @@ void main() {
   setUpAll(loadAppFonts);
   setUp(FakeAudio.install);
 
-  /// Pages that still wear the old look. The list only gets shorter.
-  const stillOld = {
-    'SettingsPage', 'ParentDashboardPage', 'RemoveAdsPage', 'CreditsPage', //
-  };
-
   /// These stand in a landscape instead of on paper.
   const landscapes = {'MapPage', 'AnimalHomePage', 'StagePage', 'GamesPage'};
 
@@ -61,9 +56,7 @@ void main() {
     final name = '${page().runtimeType}';
     testWidgets('$name is made of wood and paper', (tester) async {
       final wrong = await wrongWith(tester, page);
-      stillOld.contains(name)
-          ? expect(wrong, isNotEmpty, reason: '$name is done: off the list')
-          : expect(wrong, isEmpty);
+      expect(wrong, isEmpty);
     });
   }
 
@@ -81,9 +74,6 @@ void main() {
 
     /// Files that still use the old colours. The list only gets shorter.
     const old = {
-      'animal.dart', //
-      'settings.dart', 'parent_dashboard_page.dart', 'remove_ads_page.dart',
-      'credits_page.dart', 'more_apps_card.dart', 'matching_pair.dart', //
       'achievement_unlock_dialog.dart',
       'parent_gate_widget.dart', 'promo_card.dart', 'rating_invite_card.dart',
       'recorder_sheet.dart',
@@ -97,7 +87,7 @@ void main() {
     test('windows and messages of their own', () {
       expect(filesWith('AlertDialog(').difference(old), {'question.dart'});
       expect(filesWith(RegExp(r'[^a-zA-Z]SnackBar\('))
-          .difference({...old, 'link_failed_message.dart'}), {'note.dart'});
+          .difference(old), {'note.dart'});
       expect(filesWith('AppBar(').difference(old), isEmpty);
     });
   });

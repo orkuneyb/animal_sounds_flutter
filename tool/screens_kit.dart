@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../test/audio_fakes.dart';
+import '../test/fakes/fake_phone.dart';
 import '../test/layout_harness.dart';
 
 /// Takes pictures of pages without a phone, to look at them in several
@@ -62,8 +64,10 @@ Future<void> takeScreen(
   DateTime Function() clock = DateTime.now,
   String? file,
   bool ads = false,
+  PurchaseStore? store,
 }) async {
   FakeAudio.install();
+  FakePhone.install();
   final inside = GlobalKey();
   await pumpPage(
     tester,
@@ -83,6 +87,7 @@ Future<void> takeScreen(
     saved: saved,
     clock: clock,
     adsRemoved: !ads,
+    store: store,
   );
   await then?.call();
   await tester.runAsync(() async {
