@@ -68,10 +68,11 @@ class _StickerState extends State<Sticker> with SingleTickerProviderStateMixin {
     final side = _side(widget.animal, _size);
     final width =
         AnimalPicture.decodeWidth(side, MediaQuery.devicePixelRatioOf(context));
+    // A picture that is there at once lets go of [_stream] right away.
     _stream = ResizeImage.resizeIfNeeded(
             width, null, AssetImage(widget.animal.imagePath))
-        .resolve(createLocalImageConfiguration(context))
-      ..addListener(_listener);
+        .resolve(createLocalImageConfiguration(context));
+    _stream!.addListener(_listener);
   }
 
   void _take(ImageInfo info, bool synchronous) {

@@ -65,9 +65,10 @@ void main() {
   });
 
   group('on the page', () {
-    late ByteData png;
-    setUpAll(() async => png =
-        (await (await square()).toByteData(format: ui.ImageByteFormat.png))!);
+    late _Pictures pictures;
+    setUpAll(() async => pictures = _Pictures(
+        (await (await square()).toByteData(format: ui.ImageByteFormat.png))!));
+    setUp(() => imageCache.clear());
 
     Future<void> show(WidgetTester tester,
         {required bool found,
@@ -79,7 +80,7 @@ void main() {
           home: MediaQuery(
             data: MediaQueryData(disableAnimations: still),
             child: DefaultAssetBundle(
-              bundle: _Pictures(png),
+              bundle: pictures,
               child: Center(
                 child: SizedBox.square(
                   dimension: side,
@@ -137,6 +138,17 @@ void main() {
       await show(tester, found: false, still: true);
       await show(tester, found: true, still: true);
       expect(scaleOn(tester), 1);
+    });
+
+    testWidgets('it does not hold on to the picture it was made from',
+        (tester) async {
+      await show(tester, found: true);
+      expect(imageCache.liveImageCount, 0);
+      // Now the picture is known and there at once.
+      await tester.pumpWidget(const SizedBox());
+      await show(tester, found: true);
+      expect(imageOn(tester).width, 60);
+      expect(imageCache.liveImageCount, 0);
     });
 
     testWidgets('its picture is let go with the page', (tester) async {
