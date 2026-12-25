@@ -16,7 +16,6 @@ import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
-import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
@@ -301,10 +300,8 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Sync the remove-ads entitlement with Google Play, then pre-load a
-      // rewarded ad (a no-op once ads are removed).
+      // Sync the remove-ads entitlement with Google Play.
       context.read<PurchaseProvider>().initialize();
-      AdService().loadRewardedAd();
     });
   }
 

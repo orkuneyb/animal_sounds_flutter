@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -18,6 +20,32 @@ void main() {
       );
     });
   });
+  // The unit of another app shows ads just as well, but they are counted there.
+  test('every unit belongs to this app', () {
+    const publisher = 'ca-app-pub-2856437880287416';
+    expect(AdService.bannerAdUnitId, '$publisher/7483594187');
+    expect(AdService.interstitialAdUnitId, '$publisher/4857430848');
+    expect(AdService.rewardedAdUnitId, '$publisher/7546758304');
+    expect(
+      File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
+      contains('$publisher~1011182034'),
+    );
+  });
+
+  test('an ad with a reward is asked for by the pages that offer one', () {
+    final asking = [
+      for (final file in Directory('lib').listSync(recursive: true))
+        if (file is File &&
+            file.path.endsWith('.dart') &&
+            file.readAsStringSync().contains('loadRewardedAd()'))
+          file.uri.pathSegments.last,
+    ];
+    expect(asking, unorderedEquals([
+      'achievements_page.dart', 'quiz_page.dart', //
+      'rewarded_ad_button.dart', 'ad_service.dart',
+    ]));
+  });
+
   group('ads disabled', () {
     tearDown(() => AdService().resetEntitlementForTesting());
 

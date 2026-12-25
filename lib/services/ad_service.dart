@@ -12,7 +12,7 @@ class AdService {
   }
 
   static String get rewardedAdUnitId {
-    return 'ca-app-pub-2856437880287416/2822074889';
+    return 'ca-app-pub-2856437880287416/7546758304';
   }
 
   static final AdService _instance = AdService._internal();
@@ -156,7 +156,8 @@ class AdService {
   // Rewarded Ad
   // -------------------------------------------------------------------------
 
-  /// Loads a rewarded ad. Call this early so the ad is ready when needed.
+  /// Loads a rewarded ad. Only the pages that offer one ask for it, when they
+  /// open: asked for at every start of the app, most were never shown.
   /// Does nothing while one is loading or waiting to be shown.
   Future<void> loadRewardedAd() => _rewarded.load(clock(), (slot) async {
         if (!await ensureAdsEnabled()) return false;
