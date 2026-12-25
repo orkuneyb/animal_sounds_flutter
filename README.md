@@ -12,7 +12,10 @@ A feature-rich educational Flutter application designed to help children (ages 2
 - **153 Animals** - Every one with a sound and playback controls (nearly 100 recordings, the others AI-generated and credited as such)
 - **Animal Info Pages** - Descriptions, size, weight, lifespan, habitat, diet, fun facts
 - **Text-to-Speech** - All content is narrated in every supported language
-- **Category Filtering** - Browse by Farm, Wild, Birds, Water, Tiny
+- **Planet Map** - A small planet turned by a finger, with the 12 homes of the animals on it
+- **Homes** - A walk through each home; animals hide until a child taps them, and stay out once found
+- **Stage** - The animal stands in its landscape and moves to its own voice
+- **Search** - All animals in one list, by name or by group (Farm, Wild, Birds, Water, Tiny)
 
 ### Games & Activities
 - **Quiz Mode** - 5-question quizzes with hints, extra lives, and double score (rewarded ads)
@@ -23,21 +26,21 @@ A feature-rich educational Flutter application designed to help children (ages 2
 
 ### Engagement & Progression
 - **Daily Animal Discovery** - A new animal to discover every day with streak tracking
-- **Animal Collection** - Track progress discovering all 153 animals
+- **Sticker Album** - A page for each home; every animal found becomes a sticker
 - **20 Achievements** - Badges across 5 categories with confetti celebrations
 - **Weekly Challenges** - 3 rotating challenges per week
 - **Local Notifications** - Daily reminders and streak alerts
 
 ### Monetization
-- **Banner Ads** - Non-intrusive banner placement
-- **Interstitial Ads** - Shown after every 15 sound plays
-- **Rewarded Ads** - Optional ads for quiz hints, extra lives, double score, fun facts, achievement hints
+- **Banner Ads** - One per page, with its place kept from the start; none on the stage or in a running game
+- **Interstitial Ads** - Only on the way back to the map or out of a finished game, at least 3 minutes apart
+- **Rewarded Ads** - Optional ads for quiz hints, extra lives, double score and hints for badges
 
 ### Other
 - **Parent Dashboard** - Math-gated usage statistics and learning progress
 - **8 Languages** - English, Turkish, Russian, Portuguese, Hindi, Spanish, Arabic, German
 - **Offline Support** - All features work without internet
-- **Material 3 Design** - Modern, child-friendly UI with bottom tab navigation
+- **Natural Look** - Wooden signs, log slices and paw prints instead of tabs and menus
 
 ## Screenshots
 
@@ -70,19 +73,25 @@ lib/
   main.dart                    # App entry, providers, theme
   models/                      # Data models (Animal, Achievement, Discovery, etc.)
   pages/
-    main_navigation_page.dart  # Bottom tab navigation
-    tabs/                      # 4 tab pages (Animals, Explore, Games, Profile)
+    map_page.dart              # The planet with the 12 homes; every way starts here
+    animal_home_page.dart      # A walk through one home
     stage_page.dart            # An animal in its landscape, moved by its own voice
+    album_page.dart            # The stickers of the animals that were found
+    today_page.dart            # Animal of the day and the week
+    games_page.dart            # The four games
+    animal_list_page.dart      # All animals, with search
+    gear_page.dart             # Everything for parents
     animal_info_page.dart      # Detailed animal information
     quiz_page.dart             # Quiz with rewarded ad integration
     sound_guess_game_page.dart # Endless sound guessing game
     compare_page.dart          # Side-by-side animal comparison
     coloring_page.dart         # Finger painting canvas
-    collection_page.dart       # Discovery progress grid
     daily_discovery_page.dart  # Daily animal with streak
     weekly_challenge_page.dart # Weekly challenges
     parent_dashboard_page.dart # Usage statistics
     gallery_page.dart          # Saved paintings
+  map/ home/ stage/ album/     # What the pages of the same name are drawn from
+  today/ games/ nature/        # and the wooden parts they share
   providers/                   # State management (Provider + ChangeNotifier)
   repositories/                # Data sources (animals, categories, quiz questions)
   services/                    # Ad service, notification service, audio recorder

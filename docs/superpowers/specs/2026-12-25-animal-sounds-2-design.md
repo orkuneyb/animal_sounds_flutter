@@ -11,7 +11,7 @@ Tarih: 25 Aralık 2026. Görev: ANSO-006, 1. adım. Durum: 25 Aralık'ta onaylan
 | Harita | 12 yaşam alanı, evden uzağa: ev, çiftlik, şehir, çayır, göl, orman, yağmur ormanı, savan, çöl, deniz, dağlar, buzullar. Altta Bugün, Oyunlar, Albüm |
 | Yaşam alanı | Durak durak gezilir. Bulunan hayvan açıkta ve adıyla, bulunmayan çalı arkasında ve patiyle durur |
 | Sahne | Pati düğmesi ses çalar. Hayvan nefes alır, zıplar, sesin gücüyle büyür; otlar yatar, toz ve yaprak uçar. Azaltılmış harekette hayvan durur, yalnızca bir ışık halkası parlar |
-| Albüm | Her alana bir sayfa. Bulunan hayvan beyaz kenarlı çıkartma, bulunmayan yalnızca kenar çizgisi |
+| Albüm | Her alana bir sayfa. Bulunan hayvan beyaz kenarlı çıkartma, bulunmayan yalnızca kenar çizgisi. Çıkartma sahneyi, çizgi hayvanın saklandığı durağı açar |
 
 **Harita: Gezegen (karar).** Parmakla döndürülen küçük bir dünya; her seferinde tek ve büyük bir alan görünür. Öbür seçenek (aşağı kaydırılan patika) Araç Sesleri'nin haritasına daha yakındı; Play birbirine çok benzeyen uygulamaları ihlal örneği sayıyor.
 
@@ -27,7 +27,7 @@ Tarih: 25 Aralık 2026. Görev: ANSO-006, 1. adım. Durum: 25 Aralık'ta onaylan
 | Günlük keşif, seri, haftalık görev | Bugün |
 | Koleksiyon, favoriler, boyama galerisi, başarılar | Albüm: alan sayfaları, Sevdiklerim, Resimlerim, Rozetler |
 | Ebeveyn paneli, bildirimler, ayarlar, reklam kaldırma, paylaşma, kaynaklar | Sağ üstteki çark. Ebeveyn kapısının bugün durduğu her yerde durur |
-| Puan daveti, Animal Match kartı | Bugün sayfasının sonu. Gösterilme koşulları aynı, davet ebeveyn panelinde de kalır |
+| Puan daveti, Animal Match kartı | Bugün sayfasında, günün hayvanının altında. Gösterilme koşulları aynı; kart ancak yarısı ekranda göründüğünde gösterilmiş sayılır. Davet ebeveyn panelinde de kalır |
 
 **Kalkan tek şey (karar):** alttaki dört sekme. Yerini harita ve alt raf alır. Ödüllü düğmeler (quizde ipucu, ek can, iki kat puan; Rozetler'de ipucu) kalır.
 
