@@ -117,7 +117,11 @@ class AdService {
       onAdClosed?.call();
       return;
     }
+    // A failure may be reported twice, by the callback and by [show].
+    var finished = false;
     void finish(InterstitialAd ad) {
+      if (finished) return;
+      finished = true;
       ad.dispose();
       onAdClosed?.call();
     }
@@ -198,7 +202,11 @@ class AdService {
       onAdNotReady?.call();
       return;
     }
+    // A failure may be reported twice, by the callback and by [show].
+    var finished = false;
     void notShown(RewardedAd ad) {
+      if (finished) return;
+      finished = true;
       ad.dispose();
       loadRewardedAd();
       onAdNotReady?.call();

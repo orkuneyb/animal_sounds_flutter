@@ -131,6 +131,8 @@ void main() {
         'search_history': ['kedi'],
         'animal_sound_level': 0.4,
         'ads_removed': adsRemoved,
+        // Google Play did not confirm the purchase once, so far.
+        'ads_removed_miss_count': 1,
       };
 
   Future<Map<String, Object?>> stored() async {

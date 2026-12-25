@@ -115,6 +115,32 @@ void main() {
     expect(sdk.rewarded, hasLength(2));
   });
 
+  // Closing twice would take the child back two pages.
+  test('an ad that reports its failure twice ends only once', () async {
+    final ads = AdService();
+    await ads.createInterstitialAd();
+    final interstitial = sdk.interstitials.last;
+    await sdk.loaded(interstitial);
+    await ads.loadRewardedAd();
+    final rewarded = sdk.rewarded.last;
+    await sdk.loaded(rewarded);
+    sdk.gone = true;
+
+    var closed = 0, notReady = 0;
+    ads.showInterstitialAd(onAdClosed: () => closed++);
+    await sdk.failedToShow(interstitial);
+    await pumpEventQueue();
+    expect(closed, 1);
+
+    ads.showRewardedAd(
+      onReward: (_) => fail('nothing was watched'),
+      onAdNotReady: () => notReady++,
+    );
+    await sdk.failedToShow(rewarded);
+    await pumpEventQueue();
+    expect(notReady, 1);
+  });
+
   for (final (name, load) in [
     ('interstitial', () => AdService().createInterstitialAd()),
     ('rewarded', () => AdService().loadRewardedAd()),
