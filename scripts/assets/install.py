@@ -55,7 +55,7 @@ def main() -> int:
     photo_sources = load(PHOTO_OUT / "sources.json", {})
     for name in photos:
         source = photo_sources[name]
-        shutil.copyfile(PHOTO_OUT / f"{name}.png", ROOT / "assets" / "animal_images" / f"{name}.png")
+        shutil.copyfile(PHOTO_OUT / f"{name}.png", ROOT / "art" / "animal_images" / f"{name}.png")
         entries[(name, "image")] = {
             "animal": name, "kind": "image",
             "author": source["author"], "license": short_licence(source["license"]),

@@ -5,7 +5,7 @@ Usage (from the project root):
 
 For every animal in docs/animal-art/animals.json that is already in the app
 (it has an app_index) and passed quality control, copies its picture from
-docs/animal-art/final/ over assets/animal_images/<id>.png. The id, the saved
+docs/animal-art/final/ over art/animal_images/<id>.png. The id, the saved
 index and the sound stay as they are. Photo credits of replaced pictures are
 removed from the credit files, because the photo is no longer shipped; sound
 credits are kept. Animals that are new to the app, or whose drawing still
@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ART = ROOT / "docs" / "animal-art"
-IMAGES = ROOT / "assets" / "animal_images"
+IMAGES = ROOT / "art" / "animal_images"
 CREDIT_FILES = [ROOT / "docs" / "credits" / "credits.json", ROOT / "assets" / "credits.json"]
 
 

@@ -119,7 +119,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         asked = re.fullmatch(r"/(image|sound|old)/([a-z_]+)", path)
         row = next((r for r in animals() if asked and r["id"] == asked[2]), None)
         if row and asked[1] == "image":
-            return self.send(200, (ROOT / "assets" / "animal_images" / f"{row['id']}.png").read_bytes(), "image/png")
+            return self.send(200, (ROOT / "art" / "animal_images" / f"{row['id']}.png").read_bytes(), "image/png")
         if row and asked[1] == "sound":
             return self.send(200, (ROOT / "assets" / "animal_sounds" / f"{row['id']}.mp3").read_bytes(), "audio/mpeg")
         if row and asked[1] == "old" and row["replaced"]:

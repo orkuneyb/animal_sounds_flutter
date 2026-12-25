@@ -39,7 +39,7 @@ def main() -> int:
             "category": a["category"],
             "scientific_name": a["scientific_name"],
             "name_confidence": a["identification_confidence"],
-            "image": f"assets/animal_images/{a['id']}.png",
+            "image": f"art/animal_images/{a['id']}.png",
             "expected_file": f"{a['id']}.mp3",
             "pilot": a["id"] in PILOT,
             "sources_to_try": SOURCES["birds" if a["category"] == "birds" else "other"],

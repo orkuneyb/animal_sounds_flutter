@@ -25,7 +25,7 @@ RAW = ROOT / "build" / "store_assets" / "raw"
 OUT = ROOT / "docs" / "store-assets"
 TMP = ROOT / "build" / "store_assets" / "html"
 FONTS = ROOT / "assets" / "google_fonts"
-IMAGES = ROOT / "assets" / "animal_images"
+IMAGES = ROOT / "art" / "animal_images"
 COPY = json.loads((pathlib.Path(__file__).with_name("copy.json")).read_text(encoding="utf-8"))
 FAMILY = "'Nunito','Nirmala UI','Dubai','Segoe UI',sans-serif"
 

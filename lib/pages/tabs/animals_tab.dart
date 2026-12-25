@@ -250,7 +250,7 @@ class _AnimalsTabState extends State<AnimalsTab>
               child: SizedBox.square(
                 dimension: 52,
                 child: AnimalPicture(
-                  'assets/animal_images/${_groupMascots[group]}.png',
+                  Animal.pictureOf(_groupMascots[group]!),
                   shownWidth: 52,
                 ),
               ),

@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:flutter/material.dart';
@@ -32,8 +33,8 @@ class MatchingPair extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.white, width: 2),
         ),
-        child: const AnimalPicture(
-          'assets/animal_images/red_panda.png',
+        child: AnimalPicture(
+          Animal.pictureOf('red_panda'),
           shownWidth: 32,
         ),
       ),

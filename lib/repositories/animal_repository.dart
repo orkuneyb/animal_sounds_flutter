@@ -4,10 +4,10 @@ import '../models/animal_traits.dart';
 /// Every animal in the app.
 ///
 /// To add one: append a line at the END (never reorder; the position is the
-/// saved id), add `assets/animal_images/<name>.png` (and
-/// `assets/animal_sounds/<name>.mp3` once its sound exists; until then the
-/// animal is shown without a play button), and add its texts to the eight files in
-/// `assets/translations`. Counts, groups, challenges and the collection
+/// saved id), add the drawing `art/animal_images/<name>.png` and run
+/// `python scripts/art/webp.py <name>`, add `assets/animal_sounds/<name>.mp3`
+/// once its sound exists (until then the animal is shown without a play
+/// button), and add its texts to the eight files in `assets/translations`. Counts, groups, challenges and the collection
 /// follow this list automatically.
 class AnimalRepository {
   static final List<Animal> animals = _build([

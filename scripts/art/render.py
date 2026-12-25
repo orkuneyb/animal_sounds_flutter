@@ -6,7 +6,7 @@ Usage (from the project root):
     python scripts/art/render.py --preview  # also writes build/art/sheet.png
 
 Reads  scripts/art/svg/<name>.svg   (viewBox 0 0 100 100, transparent)
-Writes assets/animal_images/<name>.png (640x640, transparent)
+Writes art/animal_images/<name>.png (640x640, transparent)
 """
 import pathlib
 import subprocess
@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SVG = ROOT / "scripts" / "art" / "svg"
-OUT = ROOT / "assets" / "animal_images"
+OUT = ROOT / "art" / "animal_images"
 TMP = ROOT / "build" / "art"
 SIZE = 640
 CHROME = [

@@ -117,7 +117,7 @@ def main() -> int:
                          dither=Image.Dither.FLOYDSTEINBERG).save(target, optimize=True)
         records[name] = {
             "animal": name,
-            "image": f"assets/animal_images/{name}.png",
+            "image": f"art/animal_images/{name}.png",
             "source_page": candidate["page"],
             "file_url": candidate["url"],
             "author": candidate["author"],

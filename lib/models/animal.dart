@@ -27,7 +27,11 @@ class Animal {
     required this.bigness,
   });
 
-  String get imagePath => 'assets/animal_images/$name.png';
+  /// The picture of the animal called [name]. The only place that knows where
+  /// pictures lie; see scripts/art/webp.py for where they come from.
+  static String pictureOf(String name) => 'assets/animal_images/$name.webp';
+
+  String get imagePath => pictureOf(name);
   String get soundPath => 'assets/animal_sounds/$name.mp3';
 
   /// False while the animal's sound has not been added yet. Screens then

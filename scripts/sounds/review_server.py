@@ -7,7 +7,7 @@ The page lists every animal of animal-sound-research/sounds_manifest.json
 with its picture, its sound and its source. A decision made on the page
 (approved / rejected / research again / pending, with an optional note) is
 saved in animal-sound-research/reviews.json. The server listens on
-127.0.0.1 only, reads pictures from assets/animal_images and sounds from the
+127.0.0.1 only, reads pictures from art/animal_images and sounds from the
 research folder, and writes nothing but reviews.json.
 """
 import datetime
@@ -55,7 +55,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(200, json.dumps(rows, ensure_ascii=False).encode("utf-8"), "application/json")
         image = re.fullmatch(r"/image/([a-z_]+)\.png", path)
         if image:
-            target = ROOT / "assets" / "animal_images" / f"{image.group(1)}.png"
+            target = ROOT / "art" / "animal_images" / f"{image.group(1)}.png"
             if target.is_file():
                 return self.send(200, target.read_bytes(), "image/png")
         sound = re.fullmatch(r"/sound/(processed|needs-review)/([a-z_]+)\.mp3", path)

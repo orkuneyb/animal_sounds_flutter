@@ -64,7 +64,7 @@ void main() {
           final needed = box.shortestSide * ratio;
           if (provider is! ResizeImage) {
             // Decoded in full only when about that many pixels are shown.
-            expect(box.width * ratio, greaterThan(512 - 32));
+            expect(box.width * ratio, greaterThan(AnimalPicture.fileWidth - 32));
             continue;
           }
           expect(provider.width, greaterThanOrEqualTo(needed.floor()));

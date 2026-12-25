@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/quiz_question.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +27,7 @@ class QuizRepository {
             "animal_names.wolf".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/lion.png",
+        imagePath: Animal.pictureOf('lion'),
         soundPath: "assets/animal_sounds/lion.mp3",
       ),
       QuizQuestion(
@@ -41,7 +42,7 @@ class QuizRepository {
             "animal_names.bear".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/elephant.png",
+        imagePath: Animal.pictureOf('elephant'),
         soundPath: "assets/animal_sounds/elephant.mp3",
       ),
       QuizQuestion(
@@ -70,7 +71,7 @@ class QuizRepository {
             "animal_names.penguin".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/rooster.png",
+        imagePath: Animal.pictureOf('rooster'),
         soundPath: "assets/animal_sounds/rooster.mp3",
       ),
       QuizQuestion(
@@ -85,7 +86,7 @@ class QuizRepository {
             "animal_names.wolf".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/dog.png",
+        imagePath: Animal.pictureOf('dog'),
         soundPath: "assets/animal_sounds/dog.mp3",
       ),
       QuizQuestion(
@@ -100,7 +101,7 @@ class QuizRepository {
             "animal_names.kangaroo".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/monkey.png",
+        imagePath: Animal.pictureOf('monkey'),
         soundPath: "assets/animal_sounds/monkey.mp3",
       ),
       QuizQuestion(
@@ -115,7 +116,7 @@ class QuizRepository {
             "animal_names.whale".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/crocodile.png",
+        imagePath: Animal.pictureOf('crocodile'),
         soundPath: "assets/animal_sounds/crocodile.mp3",
       ),
       QuizQuestion(
@@ -130,7 +131,7 @@ class QuizRepository {
             "animal_names.snake".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/dolphin.png",
+        imagePath: Animal.pictureOf('dolphin'),
         soundPath: "assets/animal_sounds/dolphin.mp3",
       ),
       QuizQuestion(
@@ -145,7 +146,7 @@ class QuizRepository {
             "animal_names.horse".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/giraffe.png",
+        imagePath: Animal.pictureOf('giraffe'),
         soundPath: "assets/animal_sounds/giraffe.mp3",
       ),
       QuizQuestion(
@@ -160,7 +161,7 @@ class QuizRepository {
             "animal_names.penguin".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/bee.png",
+        imagePath: Animal.pictureOf('bee'),
         soundPath: "assets/animal_sounds/bee.mp3",
       ),
       QuizQuestion(
@@ -175,7 +176,7 @@ class QuizRepository {
             "animal_facts.giraffe_diet".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/lion.png",
+        imagePath: Animal.pictureOf('lion'),
         soundPath: "assets/animal_sounds/lion.mp3",
       ),
       QuizQuestion(
@@ -190,7 +191,7 @@ class QuizRepository {
             "animal_facts.snake_fact".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/elephant.png",
+        imagePath: Animal.pictureOf('elephant'),
       ),
       QuizQuestion(
         id: 13,
@@ -204,7 +205,7 @@ class QuizRepository {
             "animal_facts.bear_habitat".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/giraffe.png",
+        imagePath: Animal.pictureOf('giraffe'),
       ),
       QuizQuestion(
         id: 14,
@@ -218,7 +219,7 @@ class QuizRepository {
             "animal_facts.bee_fact".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/dolphin.png",
+        imagePath: Animal.pictureOf('dolphin'),
       ),
       QuizQuestion(
         id: 15,
@@ -232,7 +233,7 @@ class QuizRepository {
             "animal_facts.snake_diet".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/monkey.png",
+        imagePath: Animal.pictureOf('monkey'),
       ),
       QuizQuestion(
         id: 16,
@@ -246,7 +247,7 @@ class QuizRepository {
             "animal_facts.elephant_fact2".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/crocodile.png",
+        imagePath: Animal.pictureOf('crocodile'),
       ),
       QuizQuestion(
         id: 17,
@@ -260,7 +261,7 @@ class QuizRepository {
             "animal_facts.cheetah_pattern".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/zebra.png",
+        imagePath: Animal.pictureOf('zebra'),
       ),
       QuizQuestion(
         id: 18,
@@ -274,7 +275,7 @@ class QuizRepository {
             "animal_facts.bear_diet".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/koala.png",
+        imagePath: Animal.pictureOf('koala'),
       ),
       QuizQuestion(
         id: 19,
@@ -288,7 +289,7 @@ class QuizRepository {
             "animal_facts.monkey_ability".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/kangaroo.png",
+        imagePath: Animal.pictureOf('kangaroo'),
       ),
       QuizQuestion(
         id: 20,
@@ -302,7 +303,7 @@ class QuizRepository {
             "animal_facts.dolphin_adaptation".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/camel.png",
+        imagePath: Animal.pictureOf('camel'),
       ),
       QuizQuestion(
         id: 21,
@@ -316,7 +317,7 @@ class QuizRepository {
             "animal_facts.rooster_activity".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/owl.png",
+        imagePath: Animal.pictureOf('owl'),
       ),
       QuizQuestion(
         id: 22,
@@ -330,7 +331,7 @@ class QuizRepository {
             "animal_facts.frog_fact".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/bee.png",
+        imagePath: Animal.pictureOf('bee'),
       ),
       QuizQuestion(
         id: 23,
@@ -344,7 +345,7 @@ class QuizRepository {
             "animal_facts.pig_ability".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/horse.png",
+        imagePath: Animal.pictureOf('horse'),
       ),
       QuizQuestion(
         id: 24,
@@ -358,7 +359,7 @@ class QuizRepository {
             "animal_facts.wolf_feature".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/cheetah.png",
+        imagePath: Animal.pictureOf('cheetah'),
       ),
       QuizQuestion(
         id: 25,
@@ -372,7 +373,7 @@ class QuizRepository {
             "animal_facts.crocodile_size".tr(),
           ],
         ),
-        imagePath: "assets/animal_images/whale.png",
+        imagePath: Animal.pictureOf('whale'),
       ),
       QuizQuestion(
         id: 26,

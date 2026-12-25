@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// An animal picture for grids and lists, decoded at the size it is shown.
 ///
-/// The files are 512 x 512, one megabyte each once decoded. Decoding them
+/// The files are [fileWidth] wide and high, one megabyte each once decoded. Decoding them
 /// smaller lets a long grid stay in memory without losing sharpness.
 class AnimalPicture extends StatelessWidget {
   const AnimalPicture(
@@ -18,7 +18,8 @@ class AnimalPicture extends StatelessWidget {
   final double shownWidth;
   final ImageErrorWidgetBuilder? errorBuilder;
 
-  static const _fileWidth = 512;
+  /// How wide the shipped files are; test/pictures_test.dart holds them to it.
+  static const fileWidth = 512;
 
   /// Widths are rounded up to this step, so that slightly different boxes
   /// share one decoded picture.
@@ -29,7 +30,7 @@ class AnimalPicture extends StatelessWidget {
   @visibleForTesting
   static int? decodeWidth(double shownWidth, double pixelRatio) {
     final width = (shownWidth * pixelRatio / _step).ceil() * _step;
-    return width < _fileWidth ? width : null;
+    return width < fileWidth ? width : null;
   }
 
   @override
