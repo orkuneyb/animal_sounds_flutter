@@ -2,8 +2,8 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/utils/colors/colors.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
-import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
+import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -50,7 +50,7 @@ class MoreAppsCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const _MatchingPair(),
+                const MatchingPair(),
                 const SizedBox(width: 16),
                 Expanded(child: _buildTexts()),
                 const SizedBox(width: 8),
@@ -90,45 +90,6 @@ class MoreAppsCard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Two cards with the same animal, as in the memory game.
-class _MatchingPair extends StatelessWidget {
-  const _MatchingPair();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 68,
-      height: 64,
-      child: Stack(
-        children: [
-          Positioned(left: 0, top: 0, child: _card(-0.12)),
-          Positioned(right: 0, bottom: 0, child: _card(0.12)),
-        ],
-      ),
-    );
-  }
-
-  Widget _card(double angle) {
-    return Transform.rotate(
-      angle: angle,
-      child: Container(
-        width: 44,
-        height: 52,
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: AppColors.primaryContainer,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Colors.white, width: 2),
-        ),
-        child: const AnimalPicture(
-          'assets/animal_images/red_panda.png',
-          shownWidth: 32,
-        ),
-      ),
     );
   }
 }

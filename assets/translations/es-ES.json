@@ -791,6 +791,10 @@
     "animal_match_name": "Parejas Animales",
     "animal_match_desc": "Juego de memoria con los mismos animales 3D",
     "more_apps_note": "Hecho por DevOrk, como esta app. Se abre en Google Play.",
+    "vehicle_sounds_name": "Sonidos de Vehículos",
+    "vehicle_sounds_desc": "64 vehículos para escuchar y 5 minijuegos",
+    "app_promo_label": "Anuncio",
+    "app_promo_title": "¿Ya conoce nuestra otra aplicación?",
     "dashboard_reset_confirm_title": "Reiniciar Estadísticas",
     "dashboard_reset_confirm_message": "Todas las estadísticas de uso serán eliminadas. ¿Estás seguro?",
 

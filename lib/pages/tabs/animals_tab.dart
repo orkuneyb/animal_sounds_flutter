@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/pages/animal_sound_page.dart';
@@ -13,12 +11,12 @@ import 'package:animal_sounds_flutter/utils/search_text.dart';
 import 'package:animal_sounds_flutter/utils/styles.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
+import 'package:animal_sounds_flutter/widgets/keep_place.dart';
 import 'package:animal_sounds_flutter/widgets/page_appears.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderSliver;
 import 'package:provider/provider.dart';
 
 /// The picture shown on each group tile.
@@ -65,18 +63,11 @@ class _AnimalsTabState extends State<AnimalsTab>
     if (_visibleAnimals.isEmpty) return;
     final invite = context.read<RatingInviteProvider>();
     final wasOpen = invite.isOpenAt(_place);
-    final scrolled = _scroll.hasClients ? max(0.0, _scroll.offset) : 0.0;
-    invite.pageAppears(_place, listAtTop: scrolled == 0);
+    final atTop = !_scroll.hasClients || _scroll.offset <= 0;
+    invite.pageAppears(_place, listAtTop: atTop);
     final isOpen = invite.isOpenAt(_place);
-    if (scrolled == 0 || wasOpen == isOpen) return;
-    if (isOpen) {
-      _gridNumber++;
-    } else {
-      // It is taken away above animals that must not move.
-      final card = _inviteKey.currentContext?.findRenderObject() as RenderSliver?;
-      final height = card?.geometry?.scrollExtent ?? 0;
-      _scroll.position.correctBy(-min(height, scrolled));
-    }
+    if (!wasOpen && isOpen && !atTop) _gridNumber++;
+    if (wasOpen && !isOpen) keepPlaceWithout(_inviteKey, _scroll);
   }
 
   @override

@@ -66,9 +66,13 @@ no-op. Events and parameters:
 | `notification_permission` | `granted` (bool) | after the system prompt |
 | `rewarded_ad_watched` | `placement` | `RewardedAdButton` reward callback |
 | `parent_dashboard_opened` | — | after the parent gate passes |
-| `review_prompted` | `automatic` (bool) | `ReviewService` |
+| `review_prompted` | `automatic` (bool) | `ReviewService`, up to 1.7.1 |
+| `rating_invite_shown` | `count` | `RatingInviteProvider`, since 1.7.2 |
+| `rating_invite_action` | `action` (`rate`, `later`) | `RatingInviteCard`, since 1.7.2 |
 | `share_tapped` | — | parent dashboard |
 | `more_apps_tapped` | `app` | parent dashboard, since 1.7.1 |
+| `promo_shown` | `app` | `PromoProvider`, since 1.7.2 |
+| `promo_action` | `app`, `action` (`open`, `close`) | `PromoProvider`, since 1.7.2 |
 
 Firebase's automatic `first_open`, `app_remove` and `session_start` events
 give the funnel without extra code.

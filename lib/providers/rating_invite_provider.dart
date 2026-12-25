@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:animal_sounds_flutter/models/promo_record.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:flutter/foundation.dart';
@@ -45,6 +46,16 @@ class RatingInviteRecord {
     );
   }
 
+  /// The saved record, or null before the first one was saved.
+  static RatingInviteRecord? saved(SharedPreferences prefs) {
+    final json = prefs.getString(_key);
+    return json == null
+        ? null
+        : RatingInviteRecord.fromJson(jsonDecode(json) as Map<String, dynamic>);
+  }
+
+  static const String _key = 'rating_invite';
+
   /// On how many different days the app must have been opened.
   static const int daysNeeded = 3;
 
@@ -75,17 +86,18 @@ class RatingInviteRecord {
   RatingInviteRecord openedOn(DateTime now) {
     final day = DateTime.utc(now.year, now.month, now.day);
     final last = lastDayOpened;
-    if (daysOpened >= daysNeeded) return this;
+    if (openedOnEnoughDays) return this;
     if (last != null && !day.isAfter(last)) return this;
     return _with(daysOpened: daysOpened + 1, lastDayOpened: day);
   }
 
+  bool get openedOnEnoughDays => daysOpened >= daysNeeded;
+
   /// Whether the days and the waiting time allow an invitation. A clock that
   /// was turned back lies before [lastShown] and allows none.
   bool isDue(DateTime now) {
-    final last = lastShown;
-    if (closed || daysOpened < daysNeeded) return false;
-    return last == null || now.difference(last) >= Duration(days: waitDays);
+    if (closed || !openedOnEnoughDays) return false;
+    return daysHavePassed(waitDays, since: lastShown, now: now);
   }
 
   RatingInviteRecord shown(DateTime now) {
@@ -131,6 +143,9 @@ class RatingInviteRecord {
         'waitDays': waitDays,
         'closed': closed,
       };
+
+  void save(SharedPreferences prefs) =>
+      prefs.setString(_key, jsonEncode(toJson()));
 }
 
 /// The pages that have room for the invitation.
@@ -152,8 +167,6 @@ class RatingInviteProvider extends ChangeNotifier {
   /// children do here, and many of them never finish a game.
   static const int soundsNeeded = 5;
 
-  static const String _key = 'rating_invite';
-
   /// Written by versions up to 1.7.1 when they asked for Google's review card.
   static const String _googleCardKey = 'review_last_prompt';
 
@@ -172,8 +185,7 @@ class RatingInviteProvider extends ChangeNotifier {
   bool _shownThisLaunch = false;
   RatingInvitePlace? _openPlace;
 
-  /// When the invitation was last on the screen. Other cards that come now and
-  /// then keep their distance from it.
+  /// When the invitation was last on the screen.
   DateTime? get lastShown => _record.lastShown;
 
   /// Whether the invitation stands on [place] now.
@@ -181,23 +193,22 @@ class RatingInviteProvider extends ChangeNotifier {
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString(_key);
     final askedAt = prefs.getInt(_googleCardKey);
-    final record = saved != null
-        ? RatingInviteRecord.fromJson(jsonDecode(saved) as Map<String, dynamic>)
-        : RatingInviteRecord.fromOlderVersion(
-            appOpens: prefs.getInt(_appOpensKey) ?? 0,
-            googleCardAskedAt: askedAt == null
-                ? null
-                : DateTime.fromMillisecondsSinceEpoch(askedAt),
-          );
+    final record = RatingInviteRecord.saved(prefs) ??
+        RatingInviteRecord.fromOlderVersion(
+          appOpens: prefs.getInt(_appOpensKey) ?? 0,
+          googleCardAskedAt: askedAt == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(askedAt),
+        );
     _prefs = prefs;
     _save(record.openedOn(_now()));
   }
 
   void _save(RatingInviteRecord record) {
     _record = record;
-    _prefs?.setString(_key, jsonEncode(record.toJson()));
+    final prefs = _prefs;
+    if (prefs != null) record.save(prefs);
   }
 
   /// A quiz, a game or a painting was finished. The invitation may stand on
@@ -223,7 +234,8 @@ class RatingInviteProvider extends ChangeNotifier {
     if (place == RatingInvitePlace.animalsTab) _somethingFinished = false;
 
     // Only the Play Store has a page for this app.
-    if (_prefs == null || defaultTargetPlatform != TargetPlatform.android) {
+    final prefs = _prefs;
+    if (prefs == null || defaultTargetPlatform != TargetPlatform.android) {
       return;
     }
     if (AdService().fullScreenAdShown) {
@@ -235,6 +247,8 @@ class RatingInviteProvider extends ChangeNotifier {
     final record = _record.openedOn(now);
     if (!identical(record, _record)) _save(record);
     if (!goodMoment || _shownThisLaunch || !record.isDue(now)) return;
+    final promo = PromoRecord.saved(prefs).lastShown;
+    if (!daysHavePassed(daysBetweenCards, since: promo, now: now)) return;
 
     _shownThisLaunch = true;
     _openPlace = place;

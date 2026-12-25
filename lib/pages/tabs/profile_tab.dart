@@ -87,7 +87,7 @@ class _ProfileTabState extends State<ProfileTab>
       pinned: true,
       backgroundColor: const Color(0xFFFF7043),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
+        titlePadding: const EdgeInsetsDirectional.only(start: 20, bottom: 16),
         title: Text(
           'profile_greeting'.tr(),
           style: AppTextStyles.headingSmall.copyWith(

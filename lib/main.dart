@@ -12,6 +12,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/providers/progress_wiring.dart';
+import 'package:animal_sounds_flutter/providers/promo_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
@@ -185,6 +186,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => GameProvider()),
         ChangeNotifierProvider(create: (_) => ColoringProvider()),
         ChangeNotifierProvider(create: (_) => RatingInviteProvider()),
+        ChangeNotifierProvider(create: (_) => PromoProvider()),
         ChangeNotifierProvider<PurchaseProvider>(
           create: (_) => purchaseProvider ?? PurchaseProvider(),
         ),
