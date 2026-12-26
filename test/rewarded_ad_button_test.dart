@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,7 @@ void main() {
     expect(find.text('watch_ad_hint'), findsNothing);
     expect(find.byIcon(Icons.play_circle_filled_rounded), findsNothing);
 
+    await tester.pump(AfterRest.rest);
     await tester.tap(find.byType(GestureDetector).first);
     await tester.pump();
 

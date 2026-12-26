@@ -141,8 +141,6 @@ class _QuizPageState extends State<QuizPage> {
                             ? _buildSideBySide(room.maxHeight)
                             : _buildUpright(room.maxHeight),
                       ),
-                      // Extra life option (after wrong answer)
-                      if (_showExtraLifeOption) _buildExtraLife(),
                     ],
                   ),
                 ),
@@ -182,7 +180,8 @@ class _QuizPageState extends State<QuizPage> {
             child: _buildScroll([
               _buildQuestion(
                   beside: false, picture: (height * .30).clamp(72, 260)),
-              if (_hintOffered) ...[const SizedBox(height: 12), _buildHint()],
+              const SizedBox(height: 12),
+              _buildAdPlace(),
             ]),
           ),
           const SizedBox(width: 16),
@@ -204,8 +203,47 @@ class _QuizPageState extends State<QuizPage> {
   /// Only before answering.
   bool get _hintOffered => !_isAnswered && !_hintUsed;
 
+  /// The one place of the page that a reward for an ad comes from, below the
+  /// question: the hint, and another chance after a wrong answer. It is kept
+  /// free while there is neither. If the answers moved up instead, the next
+  /// hint would come to lie where a child has just tapped one.
+  Widget _buildAdPlace() => KeyedSubtree(
+        key: _adPlace,
+        child: _showExtraLifeOption
+            ? _buildExtraLife()
+            : Visibility(
+                visible: _hintOffered,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: _buildHint(),
+              ),
+      );
+
+  final GlobalKey _adPlace = GlobalKey();
+
+  /// Another chance is offered for a few seconds only: on a low screen its
+  /// place may have been scrolled away.
+  void _showAdPlace() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        final place = _adPlace.currentContext;
+        if (place == null || !place.mounted) return;
+        Scrollable.ensureVisible(
+          place,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          duration: const Duration(milliseconds: 250),
+        ).then((_) {
+          if (!place.mounted) return null;
+          return Scrollable.ensureVisible(
+            place,
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+            duration: const Duration(milliseconds: 250),
+          );
+        });
+      });
+
   Widget _buildHint() => Center(
         child: RewardedAdButton(
+          key: const ValueKey('hint'),
           rewardDescription: 'watch_ad_hint'.tr(),
           placement: 'quiz_hint',
           onAdStarted: _onAdStarted,
@@ -214,9 +252,9 @@ class _QuizPageState extends State<QuizPage> {
         ),
       );
 
-  Widget _buildExtraLife() => Padding(
-        padding: const EdgeInsets.only(top: 8, bottom: 12),
+  Widget _buildExtraLife() => Center(
         child: RewardedAdButton(
+          key: const ValueKey('extra life'),
           rewardDescription: 'watch_ad_extra_life'.tr(),
           placement: 'quiz_extra_life',
           onAdStarted: _onAdStarted,
@@ -238,10 +276,7 @@ class _QuizPageState extends State<QuizPage> {
 
     return Column(
       children: [
-        if (hint && _hintOffered) ...[
-          _buildHint(),
-          const SizedBox(height: 14),
-        ],
+        if (hint) ...[_buildAdPlace(), const SizedBox(height: 14)],
         for (final (i, option) in question.options.indexed)
           Padding(
             padding: EdgeInsets.only(top: i == 0 ? 0 : 9),
@@ -343,6 +378,7 @@ class _QuizPageState extends State<QuizPage> {
       setState(() {
         _showExtraLifeOption = true;
       });
+      _showAdPlace();
 
       // Auto-advance after delay if user doesn't use extra life
       _advanceAfter(const Duration(seconds: 4));

@@ -5,6 +5,7 @@ import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -148,36 +149,39 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
         ? RewardedAdButton.premiumLabelKey(widget.placement).tr()
         : widget.rewardDescription;
     final onTap = premium ? _grantPremium : (_isLoading ? null : _onTap);
-    return widget.compact
-        ? Tooltip(
-            message: label,
-            excludeFromSemantics: true,
-            child: Pressable(
-              semanticLabel: label,
-              onTap: onTap,
-              child: SizedBox(
-                width: premium ? 56 : 76,
-                height: 50,
-                child: Plank(
-                  seed: 8,
-                  wood: Wood.blue,
-                  nails: false,
-                  padding: EdgeInsets.zero,
-                  child: Center(child: _buildSigns(premium)),
+    // It may have come up under a finger that meant something else.
+    return AfterRest(
+      child: widget.compact
+          ? Tooltip(
+              message: label,
+              excludeFromSemantics: true,
+              child: Pressable(
+                semanticLabel: label,
+                onTap: onTap,
+                child: SizedBox(
+                  width: premium ? 56 : 76,
+                  height: 50,
+                  child: Plank(
+                    seed: 8,
+                    wood: Wood.blue,
+                    nails: false,
+                    padding: EdgeInsets.zero,
+                    child: Center(child: _buildSigns(premium)),
+                  ),
                 ),
               ),
+            )
+          : BoardButton(
+              label: label,
+              leading: _buildSigns(premium),
+              size: 16,
+              lines: 2,
+              wide: false,
+              wood: Wood.blue,
+              seed: 8,
+              onTap: onTap,
             ),
-          )
-        : BoardButton(
-            label: label,
-            leading: _buildSigns(premium),
-            size: 16,
-            lines: 2,
-            wide: false,
-            wood: Wood.blue,
-            seed: 8,
-            onTap: onTap,
-          );
+    );
   }
 
   Widget _buildSigns(bool premium) => _isLoading && !premium

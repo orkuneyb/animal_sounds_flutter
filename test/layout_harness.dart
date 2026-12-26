@@ -123,7 +123,7 @@ class _AppBundle extends CachingAssetBundle {
 /// [adsRemoved] is null as long as that is not known; [store] sells the removal.
 /// [clock] tells the day, its animal, the week and the cards that come now and
 /// then what time it is.
-/// [breaks] notes the breaks for a full-screen ad.
+/// [breaks] notes the breaks for a full-screen ad, [observer] the pages.
 /// [systemBar] is what the navigation bar of the system covers at the bottom.
 Future<void> pumpPage(
   WidgetTester tester,
@@ -140,6 +140,7 @@ Future<void> pumpPage(
   String? credits,
   DateTime Function() clock = DateTime.now,
   AdBreaks? breaks,
+  NavigatorObserver? observer,
 }) async {
   tester.view.devicePixelRatio = devicePixelRatio;
   tester.view.physicalSize = Size(width, height) * devicePixelRatio;
@@ -184,6 +185,7 @@ Future<void> pumpPage(
         child: Builder(
           builder: (context) => MaterialApp(
             debugShowCheckedModeBanner: false,
+            navigatorObservers: [?observer],
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
