@@ -121,7 +121,6 @@
     "result_correct_answers": "{total} sorudan {count} tanesini doğru bildiniz",
     "result_success_rate": "Başarı oranınız yüzde {percent}",
     "finish": "Bitir",
-    "achievements": "Başarılar",
     "high_score": "En Yüksek Skor",
     "play_again": "Tekrar Oyna",
     "quiz_welcome": "Hayvan Bilgi Yarışması",
@@ -647,7 +646,7 @@
     "streak_reminder_desc": "Serin bitmeden hatırlatma al",
     "streak_reminder_body": "Serini bozma! Devam etmek için uygulamayı aç.",
 
-    "achievement_unlocked": "Başarım Kilidi Açıldı!",
+    "achievement_unlocked": "Yeni rozet!",
     "achievement_great_job": "Harika!",
 
     "achievement_first_sound_title": "İlk Ses",
@@ -866,7 +865,7 @@
     "game_coloring": "Boyama",
     "game_coloring_desc": "Hayvanlar\u0131 boya!",
 
-    "achievements_title": "Ba\u015far\u0131mlar",
+    "achievements_title": "Rozetler",
 
     "weekly_challenges": "Haftal\u0131k G\u00f6revler",
     "favorites_title": "Favorilerim",

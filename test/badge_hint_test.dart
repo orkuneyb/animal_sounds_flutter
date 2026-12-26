@@ -11,7 +11,9 @@ import 'package:provider/provider.dart';
 import 'layout_harness.dart';
 import 'quiz_harness.dart';
 
-/// The hint of a badge is the only reward for an ad outside the quiz.
+/// The hint of a badge is the only reward for an ad outside the quiz. One
+/// button at the head of the page gives it, for the next badge that has none:
+/// a child who scrolls past twenty badges does not touch it by chance.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -45,14 +47,17 @@ void main() {
   }
 
   Future<void> tapFirst(WidgetTester tester) async {
-    await tester.tap(button.first);
+    await tester.pump(AfterRest.rest);
+    await tester.pump();
+    await tester.tap(button);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  testWidgets('an ad seen to its end tells how to get this badge only',
+  testWidgets('an ad seen to its end tells how to get the first badge only',
       (tester) async {
     await open(tester);
+    expect(button, findsOneWidget);
     expect(find.text(hintOf(tester, 0)), findsNothing);
     await tapFirst(tester);
     expect(ads.shown, hasLength(1));
@@ -63,6 +68,40 @@ void main() {
     await tester.pump();
     expect(find.text(hintOf(tester, 0)), findsOneWidget);
     expect(find.text(hintOf(tester, 1)), findsNothing);
+
+    // The next one is for the next badge, and the button did not move.
+    await tapFirst(tester);
+    await ads.earnReward();
+    await ads.close();
+    await tester.pump();
+    expect(ads.shown, hasLength(2));
+    expect(find.text(hintOf(tester, 0)), findsOneWidget);
+    expect(find.text(hintOf(tester, 1)), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('every hint comes into view, and the last ends the button',
+      (tester) async {
+    await open(tester, adsRemoved: true);
+    final place = tester.getRect(button);
+    final all = tester
+        .element(find.byType(AchievementsPage))
+        .read<AchievementProvider>()
+        .achievements;
+    final secrets = all.where((badge) => !badge.isUnlocked).length;
+    for (var i = 0; i < secrets; i++) {
+      // For a badge further down the page moves on to it.
+      if (i < 3) expect(tester.getRect(button), place, reason: '$i');
+      if (i >= 3) await tester.ensureVisible(button);
+      await tapFirst(tester);
+      await tester.pump(const Duration(milliseconds: 400));
+      final row = tester.getRect(find.text(hintOf(tester,
+          all.indexOf(all.where((badge) => !badge.isUnlocked).elementAt(i)))));
+      expect(row.bottom, lessThan(915), reason: 'the hint can be read');
+    }
+    await tester.pump(const Duration(seconds: 1));
+    expect(button, findsNothing);
+    expect(find.text('???'), findsNothing);
     await close(tester);
   });
 

@@ -121,7 +121,6 @@
     "result_correct_answers": "أجبت {count} إجابة صحيحة من أصل {total} سؤال",
     "result_success_rate": "نسبة نجاحك هي {percent} بالمئة",
     "finish": "إنهاء",
-    "achievements": "الإنجازات",
     "high_score": "أعلى نتيجة",
     "play_again": "العب مرة أخرى",
     "quiz_welcome": "لعبة اختبار الحيوانات",

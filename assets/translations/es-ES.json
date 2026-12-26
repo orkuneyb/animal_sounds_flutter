@@ -121,7 +121,6 @@
     "result_correct_answers": "Acertaste {count} respuestas de {total} preguntas",
     "result_success_rate": "Tu tasa de aciertos es del {percent} por ciento",
     "finish": "Terminar",
-    "achievements": "Logros",
     "high_score": "Mejor Puntuación",
     "play_again": "Jugar de Nuevo",
     "quiz_welcome": "Juego de Prueba de Animales",

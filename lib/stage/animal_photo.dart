@@ -11,9 +11,9 @@ import 'stage_facts.dart';
 /// A printed photo of an animal: a white rim, a little crooked. [below] is
 /// written on the rim.
 class PhotoPrint extends StatelessWidget {
-  const PhotoPrint(Animal this.animal, {super.key, this.below = const []})
-      : blank = null,
-        fills = false;
+  const PhotoPrint(Animal this.animal,
+      {super.key, this.below = const [], this.fills = false})
+      : blank = null;
 
   /// Not an animal in its landscape: [blank] stands in place of the photo.
   const PhotoPrint.blank(Widget this.blank,
@@ -42,7 +42,9 @@ class PhotoPrint extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               fills
-                  ? Expanded(child: SizedBox.expand(child: blank))
+                  ? Expanded(
+                      child: SizedBox.expand(
+                          child: blank ?? AnimalPhoto(animal!)))
                   : AspectRatio(
                       aspectRatio: 1.32,
                       child: blank ?? AnimalPhoto(animal!)),

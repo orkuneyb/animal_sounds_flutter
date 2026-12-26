@@ -121,7 +121,6 @@
     "result_correct_answers": "Du hast {count} von {total} Fragen richtig beantwortet",
     "result_success_rate": "Deine Erfolgsquote beträgt {percent} Prozent",
     "finish": "Fertig",
-    "achievements": "Erfolge",
     "high_score": "Highscore",
     "play_again": "Nochmal spielen",
     "quiz_welcome": "Tier-Quiz-Spiel",

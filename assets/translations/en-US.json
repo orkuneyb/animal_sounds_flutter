@@ -121,7 +121,6 @@
     "result_correct_answers": "You got {count} correct answers out of {total} questions",
     "result_success_rate": "Your success rate is {percent} percent",
     "finish": "Finish",
-    "achievements": "Achievements",
     "high_score": "High Score",
     "play_again": "Play Again",
     "quiz_welcome": "Animal Quiz Game",

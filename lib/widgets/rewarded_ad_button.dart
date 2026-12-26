@@ -2,12 +2,10 @@ import 'package:animal_sounds_flutter/nature/board_button.dart';
 import 'package:animal_sounds_flutter/nature/note.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
-import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/widgets/after_rest.dart';
-import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +14,8 @@ import 'package:provider/provider.dart';
 /// and delivers a reward upon completion.
 ///
 /// A blue board everywhere, so that a child learns what it means: the signs
-/// for a film and a gift, and what the gift is. Handles loading state and
+/// for a film and a gift, and in words that it is an ad and what the gift is.
+/// There is none without the words: nobody opens an ad without knowing it. Handles loading state and
 /// error feedback automatically.
 ///
 /// When the parent owns the remove-ads purchase ([PurchaseProvider.adsRemoved])
@@ -43,9 +42,6 @@ class RewardedAdButton extends StatefulWidget {
   /// (e.g. 'quiz_hint'). Never localized.
   final String placement;
 
-  /// Only the signs, for places without room for words.
-  final bool compact;
-
   const RewardedAdButton({
     Key? key,
     required this.rewardDescription,
@@ -53,7 +49,6 @@ class RewardedAdButton extends StatefulWidget {
     required this.onRewardEarned,
     this.onAdStarted,
     this.onAdFinished,
-    this.compact = false,
   }) : super(key: key);
 
   /// Translation key of the label shown in premium mode for [placement].
@@ -113,8 +108,11 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
       onAdNotReady: () {
         if (mounted) {
           setState(() => _isLoading = false);
-          showNote(context, 'ad_not_ready'.tr(),
-              icon: Icons.hourglass_top_rounded);
+          showNote(
+            context,
+            'ad_not_ready'.tr(),
+            icon: Icons.hourglass_top_rounded,
+          );
           // Try loading again for next attempt
           _adService.loadRewardedAd();
         }
@@ -139,8 +137,11 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
   /// A page that has more to say about the reward does so in place of this.
   void _thank() {
     if (!mounted) return;
-    showNote(context, 'ad_reward_received'.tr(),
-        icon: Icons.card_giftcard_rounded);
+    showNote(
+      context,
+      'ad_reward_received'.tr(),
+      icon: Icons.card_giftcard_rounded,
+    );
   }
 
   @override
@@ -152,40 +153,18 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
     final onTap = premium ? _grantPremium : (_isLoading ? null : _onTap);
     // It may have come up under a finger that meant something else.
     return AfterRest(
-      child: widget.compact
-          ? Tooltip(
-              message: label,
-              excludeFromSemantics: true,
-              child: Pressable(
-                semanticLabel: label,
-                onTap: onTap,
-                child: Container(
-                  width: premium ? Touch.least : 80,
-                  height: Touch.least,
-                  padding: BoardButton.room,
-                  child: Plank(
-                    seed: 8,
-                    wood: Wood.blue,
-                    nails: false,
-                    rim: true,
-                    padding: EdgeInsets.zero,
-                    child: Center(child: _buildSigns(premium)),
-                  ),
-                ),
-              ),
-            )
-          : BoardButton(
-              label: label,
-              leading: _buildSigns(premium),
-              size: 16,
-              lines: 2,
-              wide: false,
-              // Nothing draws a child to an ad.
-              stirs: false,
-              wood: Wood.blue,
-              seed: 8,
-              onTap: onTap,
-            ),
+      child: BoardButton(
+        label: label,
+        leading: _buildSigns(premium),
+        size: 16,
+        lines: 3,
+        wide: false,
+        // Nothing draws a child to an ad.
+        stirs: false,
+        wood: Wood.blue,
+        seed: 8,
+        onTap: onTap,
+      ),
     );
   }
 
@@ -193,20 +172,27 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
       ? const SizedBox.square(
           dimension: 22,
           child: CircularProgressIndicator(
-              strokeWidth: 3,
-              color: Tones.carved,
-              backgroundColor: Colors.transparent),
+            strokeWidth: 3,
+            color: Tones.carved,
+            backgroundColor: Colors.transparent,
+          ),
         )
       : Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (!premium) ...[
-              const Icon(Icons.play_circle_filled_rounded,
-                  color: Tones.carved, size: 24),
+              const Icon(
+                Icons.play_circle_filled_rounded,
+                color: Tones.carved,
+                size: 24,
+              ),
               const SizedBox(width: 4),
             ],
-            const Icon(Icons.card_giftcard_rounded,
-                color: Tones.carved, size: 20),
+            const Icon(
+              Icons.card_giftcard_rounded,
+              color: Tones.carved,
+              size: 20,
+            ),
           ],
         );
 }

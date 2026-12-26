@@ -27,6 +27,46 @@ class _AchievementsPageState extends State<AchievementsPage> {
   /// Tracks which locked achievements have had their hint revealed via ad.
   final Set<String> _revealedHints = {};
 
+  /// The badge that got its hint last; it is brought into view.
+  final GlobalKey _latest = GlobalKey();
+  String? _latestId;
+
+  /// The next badge that is locked and still a secret.
+  Achievement? _nextSecret(List<Achievement> badges) => badges
+      .where((badge) => !badge.isUnlocked && !_revealedHints.contains(badge.id))
+      .firstOrNull;
+
+  /// One button for all badges, at the head of the page: with one on each, a
+  /// child who scrolls would touch an ad by chance.
+  List<Widget> _buildHint(List<Achievement> badges) {
+    if (_nextSecret(badges) == null) return const [];
+    return [
+      const SizedBox(height: 14),
+      Center(
+        child: RewardedAdButton(
+          rewardDescription: 'watch_ad_achievement_hint'.tr(),
+          placement: 'achievement_hint',
+          onRewardEarned: (_) => _reveal(),
+        ),
+      ),
+    ];
+  }
+
+  void _reveal() {
+    final next = _nextSecret(context.read<AchievementProvider>().achievements);
+    if (next == null) return;
+    setState(() => _revealedHints.add(_latestId = next.id));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final row = _latest.currentContext;
+      if (row == null || !row.mounted) return;
+      Scrollable.ensureVisible(
+        row,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: const Duration(milliseconds: 300),
+      );
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -37,7 +77,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
   Widget build(BuildContext context) {
     final badges = context.watch<AchievementProvider>().achievements;
     return PaperPage(
-      title: 'achievements'.tr(),
+      title: 'achievements_title'.tr(),
       child: LayoutBuilder(
         builder: (context, room) {
           final columns = room.maxWidth > 700 ? 2 : 1;
@@ -45,6 +85,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
             width: columns == 2 ? 1000 : 620,
             children: [
               _buildCount(badges),
+              ..._buildHint(badges),
               for (var first = 0; first < badges.length; first += columns) ...[
                 const SizedBox(height: 14),
                 IntrinsicHeight(
@@ -100,61 +141,43 @@ class _AchievementsPageState extends State<AchievementsPage> {
   Widget _buildBadge(Achievement badge) {
     final revealed = _revealedHints.contains(badge.id);
     final what = badge.description.tr(args: ['${badge.maxProgress}']);
-    // The title of a badge needs the width of a small phone.
-    final below = MediaQuery.sizeOf(context).width < 360;
-    final hint = badge.isUnlocked || revealed
-        ? null
-        : RewardedAdButton(
-            compact: true,
-            rewardDescription: 'watch_ad_achievement_hint'.tr(),
-            placement: 'achievement_hint',
-            onRewardEarned: (_) => setState(() => _revealedHints.add(badge.id)),
-          );
     return PaperTile(
-      key: ValueKey(badge.id),
+      key: badge.id == _latestId ? _latest : ValueKey(badge.id),
       padding: const EdgeInsets.all(12),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Medal(badge),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    WholeWords(badge.title.tr(), style: inkText(17)),
-                    Text(
-                      badge.isUnlocked
-                          ? what
-                          : revealed
-                          ? '${'achievement_hint_prefix'.tr()}$what'
-                          : '???',
-                      style: readText(14),
-                    ),
-                    if (!badge.isUnlocked && badge.maxProgress > 1) ...[
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Expanded(child: FillBar(badge.progressPercent)),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${badge.progress}/${badge.maxProgress}',
-                            style: inkText(13, color: KraftPaper.ink),
-                          ),
-                        ],
+          Medal(badge),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WholeWords(badge.title.tr(), style: inkText(17)),
+                Text(
+                  badge.isUnlocked
+                      ? what
+                      : revealed
+                      ? '${'achievement_hint_prefix'.tr()}$what'
+                      : '???',
+                  style: readText(14),
+                ),
+                if (!badge.isUnlocked && badge.maxProgress > 1) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Expanded(child: FillBar(badge.progressPercent)),
+                      const SizedBox(width: 8),
+                      Text(
+                        '${badge.progress}/${badge.maxProgress}',
+                        style: inkText(13, color: KraftPaper.ink),
                       ),
                     ],
-                  ],
-                ),
-              ),
-              if (hint != null && !below) ...[const SizedBox(width: 10), hint],
-            ],
+                  ),
+                ],
+              ],
+            ),
           ),
-          if (hint != null && below) ...[const SizedBox(height: 10), hint],
         ],
       ),
     );

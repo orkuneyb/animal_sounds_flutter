@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
+import '../front/filled_animal.dart';
 import '../games/animal_chooser.dart';
 import '../models/animal.dart';
 import '../nature/board_button.dart';
@@ -12,6 +13,7 @@ import '../nature/paper_page.dart';
 import '../nature/tones.dart';
 import '../nature/touch.dart';
 import '../nature/wooden_header.dart';
+import '../repositories/animal_repository.dart';
 import '../services/name_reader.dart';
 import '../services/sound_player.dart';
 import '../stage/animal_photo.dart';
@@ -114,15 +116,16 @@ class _ComparePageState extends State<ComparePage> {
             ),
       child: LayoutBuilder(
         builder: (context, room) {
+          if (left == null || right == null) {
+            return _buildChoosing(room.biggest);
+          }
           // The photos stand next to the bars where the screen is low.
           final wide = room.maxWidth > 600 && room.maxWidth > room.maxHeight;
           final animals = _buildAnimals();
-          final facts = left == null || right == null
-              ? null
-              : _Comparison(left, right, key: _comparisonKey);
+          final facts = _Comparison(left, right, key: _comparisonKey);
           return PaperScroll(
-            width: wide && facts != null ? 1000 : 620,
-            children: wide && facts != null
+            width: wide ? 1000 : 620,
+            children: wide
                 ? [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,10 +138,49 @@ class _ComparePageState extends State<ComparePage> {
                   ]
                 : [
                     animals,
-                    if (facts != null) ...[const SizedBox(height: 18), facts],
+                    const SizedBox(height: 18),
+                    facts,
                   ],
           );
         },
+      ),
+    );
+  }
+
+  /// Until both animals are there the two places for them fill the page: there
+  /// is nothing else to do.
+  Widget _buildChoosing(Size room) {
+    final beside = room.width > room.height || room.height < 420;
+    final places = [
+      for (final left in const [true, false])
+        Expanded(
+          child: Padding(
+            // They stand a little crooked.
+            padding: const EdgeInsets.all(5),
+            child: _Place(
+              animal: left ? _left : _right,
+              guest: left ? 'elephant' : 'mouse',
+              color: left
+                  ? ComparisonBarWidget.first
+                  : ComparisonBarWidget.second,
+              fills: true,
+              onTap: () => _selectAnimal(left),
+            ),
+          ),
+        ),
+    ];
+    return Center(
+      child: ConstrainedBox(
+        constraints: beside
+            ? const BoxConstraints(maxWidth: 1080, maxHeight: 560)
+            : const BoxConstraints(maxWidth: 620),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: Flex(
+            direction: beside ? Axis.horizontal : Axis.vertical,
+            children: [places.first, const _Versus(), places.last],
+          ),
+        ),
       ),
     );
   }
@@ -200,9 +242,17 @@ class _Place extends StatelessWidget {
     required this.animal,
     required this.color,
     required this.onTap,
+    this.guest,
+    this.fills = false,
   });
 
   final Animal? animal;
+
+  /// The name of the one that waits here, pale, until another is chosen.
+  final String? guest;
+
+  /// Takes all the height it is given.
+  final bool fills;
   final Color color;
   final VoidCallback onTap;
 
@@ -231,19 +281,46 @@ class _Place extends StatelessWidget {
         semanticLabel: name,
         onTap: onTap,
         child: animal == null
-            ? PhotoPrint.blank(
-                const ColoredBox(
-                  color: Color(0xFFF1E0BC),
-                  child: Center(
-                    child: Icon(Icons.add_rounded, size: 56, color: Tones.plank),
-                  ),
-                ),
-                below: below,
-              )
-            : PhotoPrint(animal, below: below),
+            ? PhotoPrint.blank(_buildEmpty(), below: below, fills: fills)
+            : PhotoPrint(animal, below: below, fills: fills),
       ),
     );
   }
+
+  Widget _buildEmpty() => ColoredBox(
+        color: const Color(0xFFF1E0BC),
+        child: Stack(
+          children: [
+            if (guest case final name?)
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: FilledAnimal(
+                    AnimalRepository.animals
+                        .firstWhere((animal) => animal.name == name),
+                    pale: true,
+                  ),
+                ),
+              ),
+            const Positioned.fill(
+              child: Padding(
+                padding: EdgeInsets.all(8),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  // Beside the animal and not on it.
+                  alignment: AlignmentDirectional.bottomEnd,
+                  child: CircleAvatar(
+                    radius: 30,
+                    backgroundColor: Tones.paw,
+                    foregroundColor: Colors.white,
+                    child: Icon(Icons.add_rounded, size: 50),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
 }
 
 /// One against the other.

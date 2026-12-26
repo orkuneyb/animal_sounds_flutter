@@ -121,7 +121,6 @@
     "result_correct_answers": "Ты ответил правильно на {count} из {total} вопросов",
     "result_success_rate": "Твой процент правильных ответов — {percent} процентов",
     "finish": "Завершить",
-    "achievements": "Достижения",
     "high_score": "Лучший результат",
     "play_again": "Играть снова",
     "quiz_welcome": "Викторина о животных",
