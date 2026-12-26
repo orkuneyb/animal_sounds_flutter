@@ -109,13 +109,25 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 
 | Ara | Koşul |
 |---|---|
-| Hayvanlar sayfasında tur sonu | Son reklamdan beri 15 ses |
+| Hayvanlar sayfasında tur sonundan sonra | Son turdan ve reklamdan beri 15 ses |
 | Alt düğmeler arasında geçiş, yaşam alanından veya sahneden dönüş | 10 ses |
 | Oyun sonundan çıkış, biten boyamadan sonra ilerlemek | Toplam 2 biten oyun veya boyama, ya da 10 ses |
 
 Hepsinde son reklamdan ve açılıştan beri en az 3 dakika. Her reklam iki sayacı da sıfırlar. Bir saniye içinde aynı karta dokunmak bir ses sayılır.
 
-Tur sonu dokunuşun üstüne açılmaz: son sesin ve adın bitmesi ve bir saniye hiç dokunulmaması beklenir. Sonra bir saniyelik tur sonu kartı gelir: bir hayvan el sallar, altında turda dinlenen hayvanlar durur, dokunma alınmaz. Reklam hazır değilse kart da çıkmaz ve sayaç kalır. Öbür aralarda da reklam doğrudan dokunuşla açılmaz, önce aynı kart gelir (`breakThen`); yalnızca oyun sonundan çıkışta bugünkü gibi hemen açılır. Google'ın kuralları tam ekran reklamı doğal aralara bağlıyor ve bir işin ortasında çıkanı yasaklıyor (AdMob answer/6201362, Play answer/12271244), sık dokunulan uygulamada reklamdan önce kısa bekleme öneriyor (AdMob answer/6201350). 15 sesin bir tur, kartın da tur sonu ekranı olması bu yüzden; risk azalır, sıfır olmaz. Yer içi ara tek sabitle kapanır.
+**Tur sonu** reklamın değil oyunun parçasıdır (`lib/front/round_card.dart`). 15 ses ve 3 dakika dolunca herkese çıkar: reklamı kaldırmış olana, internetsize ve reklamı hazır olmayana da. En sık 3 dakikada bir gelir. Son sesin ve adın bitmesi ve bir saniye hiç dokunulmaması beklenir. Ekranda üç yıldız, el sallayan bir hayvan ve turda dinlenen hayvanlar (en çok 10) vardır; cihazın sesi "Harika!" der, ad okuma kapalıysa ses yoktur. İlk saniyede dokunma almaz, en az 1,5 saniye görünür; sonra dokununca veya 4 saniyede kendiliğinden kapanır. Çocuk aynı kaydırma yerinde devam eder.
+
+Reklam yalnızca bu ekranın arkasından, hazırsa ve parmak 0,8 saniyedir ekrana değmiyorsa gelir; durmadan dokunan çocuğa gelmez, sayacı kalır. Öbür aralarda da reklam doğrudan dokunuşla açılmaz, önce kısa bir mola kartı gelir (`breakThen`). Yalnızca oyun sonundan çıkışta bugünkü gibi hemen açılır. `AdBreaks.roundAds` tek sabittir: kapatılınca tur sonu reklamı ve tur sonu ekranı birlikte kalkar; istenirse ekran `rounds` ile reklamsız bırakılır.
+
+**Google'ın kuralları** (sayfalar 26 Aralık 2026'da okundu; yorum bizimdir, kesin hüküm değildir):
+
+| Sayfa | Bizi ilgilendiren |
+|---|---|
+| [AdMob 6201362](https://support.google.com/admob/answer/6201362) | Tam ekran reklam doğal aralarda olmalı: sayfalar, aşamalar veya bölümler arasında. Kullanıcıyı şaşırtmamalı, her iki işlemden sonra birden çok gelmemeli |
+| [AdMob 6201350](https://support.google.com/admob/answer/6201350) | Sık dokunulan uygulamada içerik bitince reklamdan önce kısa bir bekleme öneriliyor; reklam önceden yüklenmeli |
+| [Play 12271244](https://support.google.com/googleplay/android-developer/answer/12271244) | Kullanıcı bir işin ortasındayken beklenmedik tam ekran reklam yasak. Puan ekranı veya bölüm sonundan sonra gelene izin var |
+
+Yorumumuz: turun kendisi bir aşama, sonu da puan ekranı gibi bir aşama sonu olduğu için bu düzen kurallara aynı sayfanın ortasında açılan bir reklamdan daha yakın. Çocuk aynı sayfada kaldığı için risk sıfır değil. Google itiraz ederse `roundAds` kapatılır, öbür aralar kalır.
 
 Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakta. Boyama tuvalinde ve sahnede bant yok.
 
@@ -123,7 +135,8 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 
 | Konu | Sonuç |
 |---|---|
-| Parmağın kalkmasından sesin başlamasına | Ekran kartlı emülatörde 41-76 ms. 2 çekirdekli, ekran kartsız emülatörde 97-311 ms; orada soğuk açılıştan sonraki ilk dokunuş 97-257 ms. 100 ms hedefi zayıf emülatörde tutmuyor, telefonda ölçülmedi |
+| Parmağın değmesinden sesin başlamasına | Ekran kartlı emülatörde 60 ms süren dokunuşta 109-134 ms, 100 ms sürende 162-195 ms. Ses kalkan parmakla başlar, yoksa kaydırma ses çalardı |
+| Parmağın kalkmasından sesin başlamasına | Ekran kartlı emülatörde 41-95 ms. 2 çekirdekli, ekran kartsız emülatörde 97-311 ms; orada soğuk açılıştan sonraki ilk dokunuş 97-257 ms. 100 ms hedefi zayıf emülatörde tutmuyor, telefonda ölçülmedi |
 | Ekran kartsız, 2 çekirdek, 2 GB: hayvanlar sayfasını kaydırma, hayvan çağırma, boyama seçme | Üç ölçümde saniyede 53-57, 50-55, 51-58 kare. Eski liste 59. Ölçümler birbirinden %5 kadar sapıyor |
 | Ekran kartlı emülatörde aynı sayfalar | 58-60 kare |
 | Ekran kartsız emülatörde yeni boyama | 60 çizgi sonra 51-52 kare, uzadıkça yavaşlamıyor. Katmansız çizime geçmeden önce 33-35'ti |
@@ -138,9 +151,11 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 | 1.7.2 | 1 | 2 |
 | `feat/2.0`, haritaya dönen | 1 | 2 |
 | `feat/2.0`, sahneden hiç çıkmayan | 0 | 0 |
-| Yeni düzen, yalnızca dinleyen | 1 | 3 |
+| Yeni düzen, 7 veya 12 saniyede bir dinleyen | 1 | 3 |
 | Yeni düzen, 1.7.2'deki gibi 17 saniyede bir dinleyen | 1 | 2 |
 | Yeni düzen, dinleyen ve boyayan | 1 | 2 |
+| Yeni düzen, yalnızca boyayan | 1 | 3 |
+| Yeni düzen, yalnızca oynayan | 1 | 2 |
 | Yeni düzen, hiç durmadan basan | 0 | 0 |
 
 **Dokunma kuralı taraması** (360x800, Türkçe; kural: en az 64 dp, araları en az 12 dp, kalın beyaz kenar). Yeni ekranlar kurala uyuyor. B durağında düzeltilecekler:
