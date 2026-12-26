@@ -652,8 +652,8 @@
     "animal_names.crocodile"
    ],
    "said": "Timsah!",
-   "reading": "take-a",
-   "seconds": 0.81
+   "reading": "take-b",
+   "seconds": 0.74
   },
   "crocodile_fun_fact_1": {
    "keys": [
@@ -3813,8 +3813,8 @@
     "chinchilla"
    ],
    "said": "Şinşilla!",
-   "reading": "take-b",
-   "seconds": 0.92
+   "reading": "08",
+   "seconds": 0.85
   },
   "chinchilla_fun_fact_1": {
    "keys": [

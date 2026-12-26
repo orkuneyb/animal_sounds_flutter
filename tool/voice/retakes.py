@@ -7,9 +7,9 @@ retakes.py <language> choose
     Cuts the readings that are there, listens to every take and to the clip in
     use, and keeps the best of them. What was replaced goes to clips-old.
 
-A take counts only if Whisper understands it. Among those the one is best whose
-tone moves most without leaving the height of the other names. That is a
-measure, not an ear.
+The words come first: only the takes Whisper understands best are left. Among
+those the one is best whose tone moves most without leaving the height of the
+other names. That is a measure, not an ear.
 """
 import json
 import shutil
@@ -61,11 +61,14 @@ def choose(language):
     rest = np.zeros(8000, '<f4')
     chosen = {}
     for name, files in takes.items():
-        files = [folder / f'clips/{name}.wav', *files]
+        used, old = folder / f'clips/{name}.wav', folder / f'clips-old/{name}.wav'
+        first = old if old.exists() else used
+        files = [first, *files]
         sounds = [load(f, 16000) for f in files]
         heard = ears.texts([np.concatenate([rest, x, rest]) for x in sounds], language)
         said = line[name][2]
         best, rows = None, []
+        clearest = max(alike(h, said) for h in heard)
         for file, x, h in zip(files, sounds, heard):
             found = alike(h, said)
             high, wide, _ = tone(x) if line[name][4] == 'name' else (usual, 6, 0)
@@ -74,14 +77,13 @@ def choose(language):
                      - max(0, abs(12 * np.log2(high / usual)) - 5) / 6
                      - 2 * max(0, took - (.55 + size * .1)) - 2 * max(0, .4 - took))
             rows.append((round(score, 2), file.stem, round(found, 2), h, high, wide, round(took, 2)))
-            if best is None or score > best[0] + .1:
+            if found > clearest - .02 and (best is None or score > best[0] + .1):
                 best = (score, file, found)
-        if best[1] != files[0]:
-            (folder / 'clips-old').mkdir(exist_ok=True)
-            old = folder / f'clips-old/{name}.wav'
-            if not old.exists():
-                shutil.copyfile(files[0], old)
-            shutil.copyfile(best[1], files[0])
+        if best[1] != first and not old.exists():
+            old.parent.mkdir(exist_ok=True)
+            shutil.copyfile(used, old)
+        if best[1] != used:
+            shutil.copyfile(best[1], used)
         chosen[name] = {'file': best[1].stem, 'rows': rows}
         print(f"{'?' if best[2] < .75 else ' '} {name} {said} <- {best[1].stem}")
         for row in rows:
