@@ -120,7 +120,7 @@ class _RoundCardState extends State<RoundCard>
   @override
   void dispose() {
     _clock.cancel();
-    _reader.stop();
+    _reader.dispose();
     _wave.dispose();
     super.dispose();
   }

@@ -22,6 +22,7 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
+import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/utils/picture_cache.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/badge_sign.dart';
@@ -211,6 +212,8 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // The first animal says its name without waiting for the list.
+    Voices.prepare(context.locale.languageCode);
     if (!_dependenciesWired) {
       _dependenciesWired = true;
       _wireDependencies();

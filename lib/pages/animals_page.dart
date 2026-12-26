@@ -98,7 +98,7 @@ class _AnimalsPageState extends State<AnimalsPage>
     _quiet?.cancel();
     _drum?.cancel();
     _ticker.dispose();
-    _reader.stop();
+    _reader.dispose();
     _player.dispose();
     _model.dispose();
     super.dispose();

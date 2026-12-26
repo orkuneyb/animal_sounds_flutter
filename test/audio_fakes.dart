@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 // Part of audioplayers itself; only needed to reset it between tests.
@@ -6,6 +8,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:audioplayers_platform_interface/src/global_audioplayers_platform.dart';
 // ignore: depend_on_referenced_packages
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
+import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,21 +37,66 @@ class FakeAudio {
   /// When set, sounds take until this completes to load.
   Completer<void>? slowLoad;
 
-  /// File names of the sounds playing right now.
+  /// File names of the sounds playing right now, without the voice.
   List<String> get playing => [
         for (final player in _players.values)
-          if (player.playing) player.fileName,
+          if (player.playing && player.text == null) player.fileName,
       ];
+
+  /// How many texts were read by the voice of the device, for want of a
+  /// recording.
+  int byDevice = 0;
+
+  /// The install that the running test looks at.
+  static FakeAudio? current;
+
+  /// The recorded voice reaches the end of what it reads.
+  void finishRecording() {
+    for (final player in _players.values.toList()) {
+      if (!player.playing || player.text == null) continue;
+      player.playing = false;
+      player.events?.success({'event': 'audio.onComplete'});
+    }
+  }
+
+  /// The text of the recording at [url], or null for any other sound.
+  static (String, String)? _readBy(String url) {
+    final voice = RegExp(r'voice/(\w+)/(.+)\.ogg$').firstMatch(url);
+    if (voice == null) return null;
+    final language = voice[1]!;
+    final file = Uri.decodeComponent(voice[2]!);
+    final text = _indexes[language]!
+        .entries
+        .firstWhere((entry) => entry.value == file)
+        .key;
+    return (language, text);
+  }
+
+  /// The recordings of every language of the app; none where there is no
+  /// folder.
+  static final Map<String, Map<String, String>> _indexes = {
+    for (final language in const [
+      'tr', 'en', 'de', 'es', 'pt', 'ru', 'ar', 'hi', //
+    ])
+      language: _read(File('assets/voice/$language/index.json')),
+  };
+
+  static Map<String, String> _read(File file) => file.existsSync()
+      ? (jsonDecode(file.readAsStringSync()) as Map).cast<String, String>()
+      : const {};
 
   /// Volume of the sound playing now.
   double get volume =>
-      _players.values.singleWhere((player) => player.playing).volume;
+      _players.values
+          .singleWhere((player) => player.playing && player.text == null)
+          .volume;
 
   static TestDefaultBinaryMessenger get _messenger =>
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
   static FakeAudio install() {
-    final audio = FakeAudio._();
+    final audio = current = FakeAudio._();
+    Voices.setForTest(_indexes);
     AudioLogger.logLevel = AudioLogLevel.none;
     AudioCache.instance = _FakeCache(audio);
     // The plugin starts once per platform object and keeps that future. One
@@ -74,6 +122,7 @@ class FakeAudio {
           audio._language = call.arguments as String;
         }
         if (call.method == 'speak') {
+          audio.byDevice++;
           audio.spokenIn.add(audio._language);
           final arguments = call.arguments;
           audio.spoken.add(arguments is Map
@@ -97,7 +146,8 @@ class FakeAudio {
 
   /// The sound playing now reaches its end.
   void finish() {
-    final player = _players.values.singleWhere((player) => player.playing);
+    final player = _players.values
+        .singleWhere((player) => player.playing && player.text == null);
     player.playing = false;
     player.events?.success({'event': 'audio.onComplete'});
   }
@@ -126,14 +176,24 @@ class FakeAudio {
     final player = _players[id]!;
     switch (call.method) {
       case 'setSourceUrl':
-        player.fileName = (arguments['url'] as String).split('/').last;
+        final url = arguments['url'] as String;
+        player.fileName = url.split('/').last;
+        final read = _readBy(url);
+        player.language = read?.$1;
+        player.text = read?.$2;
         player.events?.success({'event': 'audio.onPrepared', 'value': true});
       case 'setVolume':
         player.volume = arguments['volume'] as double;
       case 'resume':
         player.playing = true;
-        started.add(player.fileName);
+        if (player.text case final text?) {
+          spoken.add(text);
+          spokenIn.add(player.language);
+        } else {
+          started.add(player.fileName);
+        }
       case 'stop' || 'release' || 'dispose':
+        if (player.playing && player.text != null) speechStops++;
         player.playing = false;
     }
     return null;
@@ -145,6 +205,9 @@ class _FakePlayer {
   String fileName = '';
   double volume = 1;
   bool playing = false;
+
+  /// What it reads and in which language, when it plays a recording.
+  String? text, language;
 }
 
 class _FakeCache extends AudioCache {

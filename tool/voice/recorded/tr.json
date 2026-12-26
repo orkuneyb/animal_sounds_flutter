@@ -1,0 +1,5717 @@
+{
+ "made with": "OpenSpeaker, text to speech; no person was recorded",
+ "voice": "elevenlabs_Hr3W7yWIljG9YBJn39oK",
+ "readings": {
+  "01": {
+   "task": "01d7bb17-20a2-47bf-a6dc-3f0a91f9e8db",
+   "credits": 3026
+  },
+  "02": {
+   "task": "8e2b6ab9-092a-46c7-b8da-5901e0749a0c",
+   "credits": 3102
+  },
+  "03": {
+   "task": "8a0a18ec-d706-483d-a618-9f0bca5ac44e",
+   "credits": 3130
+  },
+  "04": {
+   "task": "cc8f18fb-cffe-4b06-b6c6-1cb4b9feb95d",
+   "credits": 3096
+  },
+  "05": {
+   "task": "fa640f54-e4c2-417c-aaa0-2c2d8296dd4d",
+   "credits": 3074
+  },
+  "06": {
+   "task": "30567dd4-b0c6-4de8-b84e-c12969d2a970",
+   "credits": 3030
+  },
+  "07": {
+   "task": "90d5e2eb-126f-42c5-83fa-1927aadf5772",
+   "credits": 3125
+  },
+  "08": {
+   "task": "2e7facb6-5ff3-41e5-b2e9-986049885c7f",
+   "credits": 3085
+  },
+  "09": {
+   "task": "d58cc3cd-de4c-4496-83b0-81743f1f50ae",
+   "credits": 3004
+  },
+  "10": {
+   "task": "49cb39ba-9cad-4f6a-86ea-59a611b6eb09",
+   "credits": 2862
+  },
+  "take-a": {
+   "task": "cc497ea0-87c1-4c8c-85f8-401a425a16fd",
+   "credits": 1753
+  },
+  "take-b": {
+   "task": "c0f4861f-41ea-4a0c-8d3e-c2594f4ddae7",
+   "credits": 1574
+  }
+ },
+ "clips": {
+  "lion": {
+   "keys": [
+    "lion",
+    "animal_names.lion"
+   ],
+   "said": "Aslan!",
+   "reading": "take-a",
+   "seconds": 0.68
+  },
+  "lion_fun_fact_1": {
+   "keys": [
+    "lion_fun_fact_1"
+   ],
+   "said": "Erkek aslanların yelesi on altı santimetreye kadar uzayabilir.",
+   "reading": "01",
+   "seconds": 4.01
+  },
+  "lion_fun_fact_2": {
+   "keys": [
+    "lion_fun_fact_2"
+   ],
+   "said": "Dişi aslanlar, avların yüzde seksen beş ila doksanını yakalar.",
+   "reading": "01",
+   "seconds": 4.06
+  },
+  "lion_fun_fact_3": {
+   "keys": [
+    "lion_fun_fact_3"
+   ],
+   "said": "Kükreme sesleri sekiz kilometre uzaklıktan duyulabilir.",
+   "reading": "01",
+   "seconds": 3.6
+  },
+  "elephant": {
+   "keys": [
+    "elephant",
+    "animal_names.elephant"
+   ],
+   "said": "Fil!",
+   "reading": "take-b",
+   "seconds": 0.52
+  },
+  "elephant_fun_fact_1": {
+   "keys": [
+    "elephant_fun_fact_1"
+   ],
+   "said": "Hortumumda kırk binden fazla kas bulunur ve bu hortumla bir pirinç tanesini bile alabilirim.",
+   "reading": "01",
+   "seconds": 5.33
+  },
+  "elephant_fun_fact_2": {
+   "keys": [
+    "elephant_fun_fact_2"
+   ],
+   "said": "Derim iki buçuk santimetre kalınlığında olmasına rağmen dokunmaya karşı çok hassastır ve bir sineğin konduğunu bile hissedebilirim.",
+   "reading": "01",
+   "seconds": 7.64
+  },
+  "elephant_fun_fact_3": {
+   "keys": [
+    "elephant_fun_fact_3"
+   ],
+   "said": "Hamilelik sürem yirmi iki ay ile tüm kara hayvanları arasında en uzun olanıdır.",
+   "reading": "01",
+   "seconds": 5.06
+  },
+  "tiger": {
+   "keys": [
+    "tiger",
+    "animal_names.tiger"
+   ],
+   "said": "Kaplan!",
+   "reading": "01",
+   "seconds": 0.64
+  },
+  "tiger_fun_fact_1": {
+   "keys": [
+    "tiger_fun_fact_1"
+   ],
+   "said": "Her kaplanın çizgi deseni parmak izi gibi benzersizdir ve bu desenler karda bile fark edilmeden avlanmamı sağlar.",
+   "reading": "01",
+   "seconds": 7.0
+  },
+  "tiger_fun_fact_2": {
+   "keys": [
+    "tiger_fun_fact_2"
+   ],
+   "said": "Altı metre uzunluğa kadar sıçrayabilir ve saatte on beş ila yirmi kilometre hızla yüzebilirim.",
+   "reading": "01",
+   "seconds": 6.19
+  },
+  "tiger_fun_fact_3": {
+   "keys": [
+    "tiger_fun_fact_3"
+   ],
+   "said": "Kükrememin sesi üç kilometre uzaklıktan duyulabilir ve bu ses rakiplerimi korkutmak için kullanılır.",
+   "reading": "01",
+   "seconds": 7.29
+  },
+  "dog": {
+   "keys": [
+    "dog",
+    "animal_names.dog"
+   ],
+   "said": "Köpek!",
+   "reading": "take-a",
+   "seconds": 0.65
+  },
+  "dog_fun_fact_1": {
+   "keys": [
+    "dog_fun_fact_1"
+   ],
+   "said": "İnsanların duygularını çok iyi anlarım. Bazılarımız yaklaşık bin kelime öğrenebilir.",
+   "reading": "01",
+   "seconds": 5.17
+  },
+  "dog_fun_fact_2": {
+   "keys": [
+    "dog_fun_fact_2"
+   ],
+   "said": "Burnumda üç yüz milyon koku alma reseptörü var, insanlarda sadece altı milyon. İki litre suya atılan bir küp şekerin kokusunu bile alabilirim.",
+   "reading": "01",
+   "seconds": 9.15
+  },
+  "dog_fun_fact_3": {
+   "keys": [
+    "dog_fun_fact_3"
+   ],
+   "said": "Ter bezlerim patilerimde bulunur ve koşarken iz bırakmamın nedeni budur. Serinlemek için dilimi çıkararak soluk alırım.",
+   "reading": "01",
+   "seconds": 7.66
+  },
+  "cat": {
+   "keys": [
+    "cat",
+    "animal_names.cat"
+   ],
+   "said": "Kedi!",
+   "reading": "01",
+   "seconds": 0.97
+  },
+  "cat_fun_fact_1": {
+   "keys": [
+    "cat_fun_fact_1"
+   ],
+   "said": "Otuz iki farklı kas kullanarak kulaklarımı yüz seksen derece döndürebilirim ve düşerken her zaman ayaklarımın üzerine inebilirim.",
+   "reading": "01",
+   "seconds": 7.35
+  },
+  "cat_fun_fact_2": {
+   "keys": [
+    "cat_fun_fact_2"
+   ],
+   "said": "Loş ışıkta insanlardan yaklaşık altı kat daha iyi görürüm. Gözlerimdeki özel bir tabaka bana yardım eder. Bıyıklarım kapı aralığından geçip geçemeyeceğimi anlamama yardımcı olur.",
+   "reading": "01",
+   "seconds": 10.89
+  },
+  "cat_fun_fact_3": {
+   "keys": [
+    "cat_fun_fact_3"
+   ],
+   "said": "Mırlamanın hem kendimi hem de yakınımdaki canlıları iyileştirici etkisi vardır. Mırlama sesi yirmi ila yüz kırk hertz arasındadır ve kemik ile kas iyileşmesini hızlandırır.",
+   "reading": "01",
+   "seconds": 10.72
+  },
+  "cow": {
+   "keys": [
+    "cow",
+    "animal_names.cow"
+   ],
+   "said": "İnek!",
+   "reading": "01",
+   "seconds": 0.57
+  },
+  "cow_fun_fact_1": {
+   "keys": [
+    "cow_fun_fact_1"
+   ],
+   "said": "Midem dört bölmelidir ve günde yaklaşık kırk bin kez çiğneme hareketi yaparım.",
+   "reading": "01",
+   "seconds": 4.51
+  },
+  "cow_fun_fact_2": {
+   "keys": [
+    "cow_fun_fact_2"
+   ],
+   "said": "Günde yirmi beş ila otuz litre süt üretebilirim.",
+   "reading": "01",
+   "seconds": 2.63
+  },
+  "cow_fun_fact_3": {
+   "keys": [
+    "cow_fun_fact_3"
+   ],
+   "said": "Merdiven çıkmak benim için kolaydır ama inmek zordur.",
+   "reading": "01",
+   "seconds": 3.35
+  },
+  "horse": {
+   "keys": [
+    "horse",
+    "animal_names.horse"
+   ],
+   "said": "At!",
+   "reading": "take-b",
+   "seconds": 0.49
+  },
+  "horse_fun_fact_1": {
+   "keys": [
+    "horse_fun_fact_1"
+   ],
+   "said": "Neredeyse her yanımı, yaklaşık üç yüz elli dereceyi görebilirim ve ayakta uyuyabilirim.",
+   "reading": "01",
+   "seconds": 5.17
+  },
+  "horse_fun_fact_2": {
+   "keys": [
+    "horse_fun_fact_2"
+   ],
+   "said": "Saatte seksen sekiz kilometre hıza ulaşabilirim.",
+   "reading": "01",
+   "seconds": 3.06
+  },
+  "horse_fun_fact_3": {
+   "keys": [
+    "horse_fun_fact_3"
+   ],
+   "said": "Duygularımı kulaklarımın pozisyonuyla gösteririm.",
+   "reading": "01",
+   "seconds": 3.06
+  },
+  "rooster": {
+   "keys": [
+    "rooster",
+    "animal_names.rooster"
+   ],
+   "said": "Horoz!",
+   "reading": "02",
+   "seconds": 0.76
+  },
+  "rooster_fun_fact_1": {
+   "keys": [
+    "rooster_fun_fact_1"
+   ],
+   "said": "Gün doğumundan önce ötmeye başlarım.",
+   "reading": "02",
+   "seconds": 2.17
+  },
+  "rooster_fun_fact_2": {
+   "keys": [
+    "rooster_fun_fact_2"
+   ],
+   "said": "Sürüyü tehlikelere karşı korurum.",
+   "reading": "02",
+   "seconds": 2.25
+  },
+  "rooster_fun_fact_3": {
+   "keys": [
+    "rooster_fun_fact_3"
+   ],
+   "said": "On beş farklı ses çıkarabilirim.",
+   "reading": "02",
+   "seconds": 2.15
+  },
+  "duck": {
+   "keys": [
+    "duck",
+    "animal_names.duck"
+   ],
+   "said": "Ördek!",
+   "reading": "02",
+   "seconds": 0.73
+  },
+  "duck_fun_fact_1": {
+   "keys": [
+    "duck_fun_fact_1"
+   ],
+   "said": "Tüylerim su geçirmez.",
+   "reading": "02",
+   "seconds": 1.62
+  },
+  "duck_fun_fact_2": {
+   "keys": [
+    "duck_fun_fact_2"
+   ],
+   "said": "Bir gözüm gökyüzünü, diğeri yeri görebilir.",
+   "reading": "02",
+   "seconds": 3.1
+  },
+  "duck_fun_fact_3": {
+   "keys": [
+    "duck_fun_fact_3"
+   ],
+   "said": "Suda uyuyabilirim.",
+   "reading": "02",
+   "seconds": 1.21
+  },
+  "pig": {
+   "keys": [
+    "pig",
+    "animal_names.pig"
+   ],
+   "said": "Domuz!",
+   "reading": "02",
+   "seconds": 0.65
+  },
+  "pig_fun_fact_1": {
+   "keys": [
+    "pig_fun_fact_1"
+   ],
+   "said": "Burnumla yedi metre derinlikte yiyecek bulabilirim.",
+   "reading": "02",
+   "seconds": 2.82
+  },
+  "pig_fun_fact_2": {
+   "keys": [
+    "pig_fun_fact_2"
+   ],
+   "said": "Köpekler gibi eğitilebilirim ve basit komutları öğrenebilirim.",
+   "reading": "02",
+   "seconds": 3.38
+  },
+  "pig_fun_fact_3": {
+   "keys": [
+    "pig_fun_fact_3"
+   ],
+   "said": "Çamura yuvarlanmam vücut ısımı dengeler ve güneş yanığından korur.",
+   "reading": "02",
+   "seconds": 4.19
+  },
+  "sheep": {
+   "keys": [
+    "sheep",
+    "animal_names.sheep"
+   ],
+   "said": "Koyun!",
+   "reading": "02",
+   "seconds": 0.53
+  },
+  "sheep_fun_fact_1": {
+   "keys": [
+    "sheep_fun_fact_1"
+   ],
+   "said": "Üç yüzden fazla koyun ırkı vardır.",
+   "reading": "02",
+   "seconds": 2.26
+  },
+  "sheep_fun_fact_2": {
+   "keys": [
+    "sheep_fun_fact_2"
+   ],
+   "said": "İnsanları ve diğer koyunları yüzlerinden tanıyabilirim.",
+   "reading": "02",
+   "seconds": 3.18
+  },
+  "sheep_fun_fact_3": {
+   "keys": [
+    "sheep_fun_fact_3"
+   ],
+   "said": "Yünüm hiç durmadan uzar, bu yüzden yılda bir kez kırkılırım.",
+   "reading": "02",
+   "seconds": 3.6
+  },
+  "monkey": {
+   "keys": [
+    "monkey",
+    "animal_names.monkey"
+   ],
+   "said": "Maymun!",
+   "reading": "02",
+   "seconds": 0.66
+  },
+  "monkey_fun_fact_1": {
+   "keys": [
+    "monkey_fun_fact_1"
+   ],
+   "said": "Bazı türlerim aletler kullanabilir.",
+   "reading": "02",
+   "seconds": 2.41
+  },
+  "monkey_fun_fact_2": {
+   "keys": [
+    "monkey_fun_fact_2"
+   ],
+   "said": "Kırktan fazla ses çıkarabilirim.",
+   "reading": "02",
+   "seconds": 1.93
+  },
+  "monkey_fun_fact_3": {
+   "keys": [
+    "monkey_fun_fact_3"
+   ],
+   "said": "Yüz ifadelerimle duygularımı gösterebilirim.",
+   "reading": "02",
+   "seconds": 2.44
+  },
+  "gorilla": {
+   "keys": [
+    "gorilla",
+    "animal_names.gorilla"
+   ],
+   "said": "Goril!",
+   "reading": "02",
+   "seconds": 0.49
+  },
+  "gorilla_fun_fact_1": {
+   "keys": [
+    "gorilla_fun_fact_1"
+   ],
+   "said": "DNA'mız insanlarınkiyle yüzde doksan sekiz benzerdir.",
+   "reading": "02",
+   "seconds": 3.81
+  },
+  "gorilla_fun_fact_2": {
+   "keys": [
+    "gorilla_fun_fact_2"
+   ],
+   "said": "Günde yaklaşık on sekiz kilo yaprak ve bitki yiyebilirim.",
+   "reading": "02",
+   "seconds": 3.29
+  },
+  "gorilla_fun_fact_3": {
+   "keys": [
+    "gorilla_fun_fact_3"
+   ],
+   "said": "İşaret dili öğrenebilir ve binden fazla kelime kullanabilirim.",
+   "reading": "02",
+   "seconds": 3.69
+  },
+  "penguin": {
+   "keys": [
+    "penguin",
+    "animal_names.penguin"
+   ],
+   "said": "Penguen!",
+   "reading": "02",
+   "seconds": 0.72
+  },
+  "penguin_fun_fact_1": {
+   "keys": [
+    "penguin_fun_fact_1"
+   ],
+   "said": "Suda saatte otuz altı kilometre hıza ulaşabilirim.",
+   "reading": "02",
+   "seconds": 3.02
+  },
+  "penguin_fun_fact_2": {
+   "keys": [
+    "penguin_fun_fact_2"
+   ],
+   "said": "Beş yüz metre derinliğe dalabilirim.",
+   "reading": "02",
+   "seconds": 1.96
+  },
+  "penguin_fun_fact_3": {
+   "keys": [
+    "penguin_fun_fact_3"
+   ],
+   "said": "Eşimle ömür boyu birlikte kalırım.",
+   "reading": "02",
+   "seconds": 2.02
+  },
+  "dolphin": {
+   "keys": [
+    "dolphin",
+    "animal_names.dolphin"
+   ],
+   "said": "Yunus!",
+   "reading": "02",
+   "seconds": 0.68
+  },
+  "dolphin_fun_fact_1": {
+   "keys": [
+    "dolphin_fun_fact_1"
+   ],
+   "said": "Beynimin iki yarısı ayrı ayrı uyur, böylece her zaman uyanık kalırım.",
+   "reading": "02",
+   "seconds": 4.13
+  },
+  "dolphin_fun_fact_2": {
+   "keys": [
+    "dolphin_fun_fact_2"
+   ],
+   "said": "Ekolokasyon ile iki yüz metre ötedeki nesneleri algılayabilirim.",
+   "reading": "02",
+   "seconds": 3.74
+  },
+  "dolphin_fun_fact_3": {
+   "keys": [
+    "dolphin_fun_fact_3"
+   ],
+   "said": "Her yunusun kendine özgü bir ıslığı vardır, bu bizim ismimiz gibidir.",
+   "reading": "02",
+   "seconds": 4.42
+  },
+  "whale": {
+   "keys": [
+    "whale",
+    "animal_names.whale"
+   ],
+   "said": "Balina!",
+   "reading": "02",
+   "seconds": 0.64
+  },
+  "whale_fun_fact_1": {
+   "keys": [
+    "whale_fun_fact_1"
+   ],
+   "said": "Şarkılarım sekiz yüz kilometre uzaklıktan duyulabilir.",
+   "reading": "02",
+   "seconds": 3.19
+  },
+  "whale_fun_fact_2": {
+   "keys": [
+    "whale_fun_fact_2"
+   ],
+   "said": "Tek nefeste iki saat su altında kalabilirim.",
+   "reading": "02",
+   "seconds": 2.56
+  },
+  "whale_fun_fact_3": {
+   "keys": [
+    "whale_fun_fact_3"
+   ],
+   "said": "Kalbim bir dakikada sadece dört ila sekiz kez atar.",
+   "reading": "02",
+   "seconds": 3.6
+  },
+  "zebra": {
+   "keys": [
+    "zebra",
+    "animal_names.zebra"
+   ],
+   "said": "Zebra!",
+   "reading": "02",
+   "seconds": 0.66
+  },
+  "zebra_fun_fact_1": {
+   "keys": [
+    "zebra_fun_fact_1"
+   ],
+   "said": "Çizgilerim sinekleri uzak tutar ve vücut ısımı dengeler.",
+   "reading": "02",
+   "seconds": 3.71
+  },
+  "zebra_fun_fact_2": {
+   "keys": [
+    "zebra_fun_fact_2"
+   ],
+   "said": "Doğar doğmaz ayağa kalkıp koşabilirim.",
+   "reading": "02",
+   "seconds": 2.4
+  },
+  "zebra_fun_fact_3": {
+   "keys": [
+    "zebra_fun_fact_3"
+   ],
+   "said": "Üç yüz elli derece görüş açım vardır.",
+   "reading": "02",
+   "seconds": 2.48
+  },
+  "giraffe": {
+   "keys": [
+    "giraffe",
+    "animal_names.giraffe"
+   ],
+   "said": "Zürafa!",
+   "reading": "02",
+   "seconds": 1.03
+  },
+  "giraffe_fun_fact_1": {
+   "keys": [
+    "giraffe_fun_fact_1"
+   ],
+   "said": "Dilim elli santimetre uzunluğundadır ve morumsu siyah renktedir.",
+   "reading": "02",
+   "seconds": 4.18
+  },
+  "giraffe_fun_fact_2": {
+   "keys": [
+    "giraffe_fun_fact_2"
+   ],
+   "said": "Kalbim on bir kilo ağırlığındadır ve çok güçlüdür.",
+   "reading": "02",
+   "seconds": 3.21
+  },
+  "giraffe_fun_fact_3": {
+   "keys": [
+    "giraffe_fun_fact_3"
+   ],
+   "said": "Günde sadece otuz dakika uyurum.",
+   "reading": "02",
+   "seconds": 2.06
+  },
+  "crocodile": {
+   "keys": [
+    "crocodile",
+    "animal_names.crocodile"
+   ],
+   "said": "Timsah!",
+   "reading": "take-a",
+   "seconds": 0.81
+  },
+  "crocodile_fun_fact_1": {
+   "keys": [
+    "crocodile_fun_fact_1"
+   ],
+   "said": "Çenemi kapatma gücüm üç bin kilodur ama açma gücüm çok zayıftır.",
+   "reading": "02",
+   "seconds": 3.58
+  },
+  "crocodile_fun_fact_2": {
+   "keys": [
+    "crocodile_fun_fact_2"
+   ],
+   "said": "Bir yıl yemek yemeden yaşayabilirim.",
+   "reading": "02",
+   "seconds": 1.92
+  },
+  "crocodile_fun_fact_3": {
+   "keys": [
+    "crocodile_fun_fact_3"
+   ],
+   "said": "Kalbim dört odacıklıdır, bu özellik kuşlarda ve memelilerde vardır.",
+   "reading": "02",
+   "seconds": 4.03
+  },
+  "snake": {
+   "keys": [
+    "snake",
+    "animal_names.snake"
+   ],
+   "said": "Yılan!",
+   "reading": "02",
+   "seconds": 0.54
+  },
+  "snake_fun_fact_1": {
+   "keys": [
+    "snake_fun_fact_1"
+   ],
+   "said": "Derim yılda üç ila altı kez değişir.",
+   "reading": "02",
+   "seconds": 2.37
+  },
+  "snake_fun_fact_2": {
+   "keys": [
+    "snake_fun_fact_2"
+   ],
+   "said": "Çenemi normal boyutunun üç dört katı açabilirim.",
+   "reading": "02",
+   "seconds": 2.78
+  },
+  "snake_fun_fact_3": {
+   "keys": [
+    "snake_fun_fact_3"
+   ],
+   "said": "Dilimle koku alır ve ısı değişimlerini algılarım.",
+   "reading": "02",
+   "seconds": 3.07
+  },
+  "owl": {
+   "keys": [
+    "owl",
+    "animal_names.owl"
+   ],
+   "said": "Baykuş!",
+   "reading": "02",
+   "seconds": 0.8
+  },
+  "owl_fun_fact_1": {
+   "keys": [
+    "owl_fun_fact_1"
+   ],
+   "said": "Başımı iki yüz yetmiş derece döndürebilirim.",
+   "reading": "02",
+   "seconds": 2.4
+  },
+  "owl_fun_fact_2": {
+   "keys": [
+    "owl_fun_fact_2"
+   ],
+   "said": "Gözlerim kafatasıma sabitlenmiştir, hareket etmez.",
+   "reading": "02",
+   "seconds": 3.27
+  },
+  "owl_fun_fact_3": {
+   "keys": [
+    "owl_fun_fact_3"
+   ],
+   "said": "Kanatlarım özel tüylerle kaplıdır, bu yüzden sessizce uçarım.",
+   "reading": "02",
+   "seconds": 4.14
+  },
+  "frog": {
+   "keys": [
+    "frog",
+    "animal_names.frog"
+   ],
+   "said": "Kurbağa!",
+   "reading": "take-b",
+   "seconds": 0.81
+  },
+  "frog_fun_fact_1": {
+   "keys": [
+    "frog_fun_fact_1"
+   ],
+   "said": "Yapışkan dilimin uzunluğu vücudumun yaklaşık üçte biri kadardır.",
+   "reading": "02",
+   "seconds": 3.95
+  },
+  "frog_fun_fact_2": {
+   "keys": [
+    "frog_fun_fact_2"
+   ],
+   "said": "Derim üzerinden nefes alabilirim.",
+   "reading": "02",
+   "seconds": 2.08
+  },
+  "frog_fun_fact_3": {
+   "keys": [
+    "frog_fun_fact_3"
+   ],
+   "said": "Kendi boyumun yirmi katı uzağa zıplayabilirim.",
+   "reading": "02",
+   "seconds": 2.75
+  },
+  "bee": {
+   "keys": [
+    "bee",
+    "animal_names.bee"
+   ],
+   "said": "Arı!",
+   "reading": "02",
+   "seconds": 0.55
+  },
+  "bee_fun_fact_1": {
+   "keys": [
+    "bee_fun_fact_1"
+   ],
+   "said": "Saniyede iki yüz kez kanat çırparım.",
+   "reading": "02",
+   "seconds": 2.17
+  },
+  "bee_fun_fact_2": {
+   "keys": [
+    "bee_fun_fact_2"
+   ],
+   "said": "Dans ederek diğer arılara çiçeklerin yerini tarif ederim.",
+   "reading": "02",
+   "seconds": 3.15
+  },
+  "bee_fun_fact_3": {
+   "keys": [
+    "bee_fun_fact_3"
+   ],
+   "said": "Kız kardeşlerimle birlikte bir kilo bal yapmak için yaklaşık dört milyon çiçeği ziyaret ederiz.",
+   "reading": "02",
+   "seconds": 5.45
+  },
+  "bear": {
+   "keys": [
+    "bear",
+    "animal_names.bear"
+   ],
+   "said": "Ayı!",
+   "reading": "take-a",
+   "seconds": 0.53
+  },
+  "bear_fun_fact_1": {
+   "keys": [
+    "bear_fun_fact_1"
+   ],
+   "said": "Burnum köpeklerinkinden bile daha iyi koku alır.",
+   "reading": "03",
+   "seconds": 2.62
+  },
+  "bear_fun_fact_2": {
+   "keys": [
+    "bear_fun_fact_2"
+   ],
+   "said": "Saatte elli altı kilometre hızla koşabilirim.",
+   "reading": "03",
+   "seconds": 2.86
+  },
+  "bear_fun_fact_3": {
+   "keys": [
+    "bear_fun_fact_3"
+   ],
+   "said": "Altı ay boyunca hiç yemek yemeden yaşayabilirim.",
+   "reading": "03",
+   "seconds": 2.85
+  },
+  "wolf": {
+   "keys": [
+    "wolf",
+    "animal_names.wolf"
+   ],
+   "said": "Kurt!",
+   "reading": "take-b",
+   "seconds": 0.58
+  },
+  "wolf_fun_fact_1": {
+   "keys": [
+    "wolf_fun_fact_1"
+   ],
+   "said": "Ulumam on kilometre uzaklıktan duyulabilir.",
+   "reading": "03",
+   "seconds": 2.71
+  },
+  "wolf_fun_fact_2": {
+   "keys": [
+    "wolf_fun_fact_2"
+   ],
+   "said": "Bir ısırığımın gücü bin beş yüz pe se ı’dır.",
+   "reading": "03",
+   "seconds": 2.63
+  },
+  "wolf_fun_fact_3": {
+   "keys": [
+    "wolf_fun_fact_3"
+   ],
+   "said": "Günde yirmi kilometre yol kat edebilirim.",
+   "reading": "03",
+   "seconds": 2.29
+  },
+  "koala": {
+   "keys": [
+    "koala",
+    "animal_names.koala"
+   ],
+   "said": "Koala!",
+   "reading": "take-a",
+   "seconds": 0.64
+  },
+  "koala_fun_fact_1": {
+   "keys": [
+    "koala_fun_fact_1"
+   ],
+   "said": "Günde yirmi ila yirmi iki saat uyurum.",
+   "reading": "03",
+   "seconds": 2.54
+  },
+  "koala_fun_fact_2": {
+   "keys": [
+    "koala_fun_fact_2"
+   ],
+   "said": "Parmak izlerim insanlarınkine benzer.",
+   "reading": "03",
+   "seconds": 2.42
+  },
+  "koala_fun_fact_3": {
+   "keys": [
+    "koala_fun_fact_3"
+   ],
+   "said": "Günde bir kilo okaliptüs yaprağı yerim.",
+   "reading": "03",
+   "seconds": 2.15
+  },
+  "kangaroo": {
+   "keys": [
+    "kangaroo",
+    "animal_names.kangaroo"
+   ],
+   "said": "Kanguru!",
+   "reading": "03",
+   "seconds": 0.7
+  },
+  "kangaroo_fun_fact_1": {
+   "keys": [
+    "kangaroo_fun_fact_1"
+   ],
+   "said": "Tek seferde sekiz metre uzağa zıplayabilirim.",
+   "reading": "03",
+   "seconds": 2.62
+  },
+  "kangaroo_fun_fact_2": {
+   "keys": [
+    "kangaroo_fun_fact_2"
+   ],
+   "said": "Saatte yetmiş kilometre hıza ulaşabilirim.",
+   "reading": "03",
+   "seconds": 2.5
+  },
+  "kangaroo_fun_fact_3": {
+   "keys": [
+    "kangaroo_fun_fact_3"
+   ],
+   "said": "Kuyruğumu üçüncü bacak gibi kullanırım.",
+   "reading": "03",
+   "seconds": 2.29
+  },
+  "camel": {
+   "keys": [
+    "camel",
+    "animal_names.camel"
+   ],
+   "said": "Deve!",
+   "reading": "take-a",
+   "seconds": 0.54
+  },
+  "camel_fun_fact_1": {
+   "keys": [
+    "camel_fun_fact_1"
+   ],
+   "said": "Su içmeden on beş gün yaşayabilirim.",
+   "reading": "03",
+   "seconds": 2.33
+  },
+  "camel_fun_fact_2": {
+   "keys": [
+    "camel_fun_fact_2"
+   ],
+   "said": "On dakikada yüz litre su içebilirim.",
+   "reading": "03",
+   "seconds": 2.41
+  },
+  "camel_fun_fact_3": {
+   "keys": [
+    "camel_fun_fact_3"
+   ],
+   "said": "Kirpiklerim çift sıralıdır ve kum fırtınalarından korur.",
+   "reading": "03",
+   "seconds": 3.98
+  },
+  "cheetah": {
+   "keys": [
+    "cheetah",
+    "animal_names.cheetah"
+   ],
+   "said": "Çita!",
+   "reading": "take-a",
+   "seconds": 0.56
+  },
+  "cheetah_fun_fact_1": {
+   "keys": [
+    "cheetah_fun_fact_1"
+   ],
+   "said": "Saatte yüz on iki kilometre hıza üç saniyede ulaşabilirim.",
+   "reading": "03",
+   "seconds": 3.56
+  },
+  "cheetah_fun_fact_2": {
+   "keys": [
+    "cheetah_fun_fact_2"
+   ],
+   "said": "Pençelerimi yalnızca yarısına kadar içeri çekebilirim.",
+   "reading": "03",
+   "seconds": 3.14
+  },
+  "cheetah_fun_fact_3": {
+   "keys": [
+    "cheetah_fun_fact_3"
+   ],
+   "said": "En yüksek hızımla yalnızca yirmi ila otuz saniye koşabilirim, sonra dinlenmem gerekir.",
+   "reading": "03",
+   "seconds": 5.42
+  },
+  "fox": {
+   "keys": [
+    "fox",
+    "animal_names.fox"
+   ],
+   "said": "Tilki!",
+   "reading": "03",
+   "seconds": 0.63
+  },
+  "fox_fun_fact_1": {
+   "keys": [
+    "fox_fun_fact_1"
+   ],
+   "said": "Yirmi sekiz farklı ses çıkarabilirim.",
+   "reading": "03",
+   "seconds": 2.15
+  },
+  "fox_fun_fact_2": {
+   "keys": [
+    "fox_fun_fact_2"
+   ],
+   "said": "Dünyanın manyetik alanını algılayabilirim.",
+   "reading": "03",
+   "seconds": 2.5
+  },
+  "fox_fun_fact_3": {
+   "keys": [
+    "fox_fun_fact_3"
+   ],
+   "said": "Üç metre yüksekliğe zıplayabilirim.",
+   "reading": "03",
+   "seconds": 2.04
+  },
+  "goat": {
+   "keys": [
+    "goat"
+   ],
+   "said": "Keçi!",
+   "reading": "03",
+   "seconds": 0.64
+  },
+  "goat_fun_fact_1": {
+   "keys": [
+    "goat_fun_fact_1"
+   ],
+   "said": "Göz bebeklerim dikdörtgen şeklindedir.",
+   "reading": "03",
+   "seconds": 2.27
+  },
+  "goat_fun_fact_2": {
+   "keys": [
+    "goat_fun_fact_2"
+   ],
+   "said": "Dik kayalara bile kolayca tırmanırım.",
+   "reading": "03",
+   "seconds": 2.08
+  },
+  "goat_fun_fact_3": {
+   "keys": [
+    "goat_fun_fact_3"
+   ],
+   "said": "Yavruma oğlak denir.",
+   "reading": "03",
+   "seconds": 1.38
+  },
+  "donkey": {
+   "keys": [
+    "donkey"
+   ],
+   "said": "Eşek!",
+   "reading": "03",
+   "seconds": 0.7
+  },
+  "donkey_fun_fact_1": {
+   "keys": [
+    "donkey_fun_fact_1"
+   ],
+   "said": "Uzun kulaklarım uzaktaki sesleri duymamı sağlar.",
+   "reading": "03",
+   "seconds": 2.87
+  },
+  "donkey_fun_fact_2": {
+   "keys": [
+    "donkey_fun_fact_2"
+   ],
+   "said": "Hafızam çok güçlüdür, arkadaşlarımı yıllarca unutmam.",
+   "reading": "03",
+   "seconds": 3.6
+  },
+  "donkey_fun_fact_3": {
+   "keys": [
+    "donkey_fun_fact_3"
+   ],
+   "said": "Anırmam çok uzaklardan duyulabilir.",
+   "reading": "03",
+   "seconds": 2.21
+  },
+  "chicken": {
+   "keys": [
+    "chicken"
+   ],
+   "said": "Tavuk!",
+   "reading": "take-a",
+   "seconds": 0.56
+  },
+  "chicken_fun_fact_1": {
+   "keys": [
+    "chicken_fun_fact_1"
+   ],
+   "said": "Bir kuşum ama ancak kısa mesafe uçabilirim.",
+   "reading": "03",
+   "seconds": 3.13
+  },
+  "chicken_fun_fact_2": {
+   "keys": [
+    "chicken_fun_fact_2"
+   ],
+   "said": "Civcivlerimle onlar daha yumurtadayken konuşurum.",
+   "reading": "03",
+   "seconds": 2.96
+  },
+  "chicken_fun_fact_3": {
+   "keys": [
+    "chicken_fun_fact_3",
+    "sparrow_fun_fact_2"
+   ],
+   "said": "Tüylerimi temiz tutmak için toz banyosu yaparım.",
+   "reading": "03",
+   "seconds": 2.69
+  },
+  "turkey": {
+   "keys": [
+    "turkey"
+   ],
+   "said": "Hindi!",
+   "reading": "03",
+   "seconds": 0.71
+  },
+  "turkey_fun_fact_1": {
+   "keys": [
+    "turkey_fun_fact_1"
+   ],
+   "said": "Benim gibi yabani hindiler kısa mesafe uçabilir.",
+   "reading": "03",
+   "seconds": 3.08
+  },
+  "turkey_fun_fact_2": {
+   "keys": [
+    "turkey_fun_fact_2"
+   ],
+   "said": "Glu glu sesini yalnızca erkek hindiler çıkarır.",
+   "reading": "03",
+   "seconds": 2.88
+  },
+  "turkey_fun_fact_3": {
+   "keys": [
+    "turkey_fun_fact_3"
+   ],
+   "said": "Doğada geceleri ağaçların üstünde uyurum.",
+   "reading": "03",
+   "seconds": 2.48
+  },
+  "goose": {
+   "keys": [
+    "goose"
+   ],
+   "said": "Kaz!",
+   "reading": "03",
+   "seconds": 0.54
+  },
+  "goose_fun_fact_1": {
+   "keys": [
+    "goose_fun_fact_1",
+    "crane_fun_fact_3"
+   ],
+   "said": "Arkadaşlarımla gökyüzünde V harfi şeklinde uçarız.",
+   "reading": "03",
+   "seconds": 3.35
+  },
+  "goose_fun_fact_2": {
+   "keys": [
+    "goose_fun_fact_2"
+   ],
+   "said": "İyi bir bekçiyim, yabancı görünce yüksek sesle bağırırım.",
+   "reading": "03",
+   "seconds": 3.71
+  },
+  "goose_fun_fact_3": {
+   "keys": [
+    "goose_fun_fact_3"
+   ],
+   "said": "Yavrularım yumurtadan çıktıktan bir gün sonra yüzebilir.",
+   "reading": "03",
+   "seconds": 3.37
+  },
+  "parrot": {
+   "keys": [
+    "parrot"
+   ],
+   "said": "Papağan!",
+   "reading": "take-a",
+   "seconds": 0.68
+  },
+  "parrot_fun_fact_1": {
+   "keys": [
+    "parrot_fun_fact_1"
+   ],
+   "said": "Duyduğum sözleri ve sesleri taklit edebilirim.",
+   "reading": "03",
+   "seconds": 2.48
+  },
+  "parrot_fun_fact_2": {
+   "keys": [
+    "parrot_fun_fact_2"
+   ],
+   "said": "Yiyeceğimi ayağımla, tıpkı bir el gibi tutarım.",
+   "reading": "03",
+   "seconds": 2.82
+  },
+  "parrot_fun_fact_3": {
+   "keys": [
+    "parrot_fun_fact_3"
+   ],
+   "said": "Ayak parmaklarımın ikisi öne, ikisi arkaya bakar.",
+   "reading": "03",
+   "seconds": 3.31
+  },
+  "eagle": {
+   "keys": [
+    "eagle"
+   ],
+   "said": "Kartal!",
+   "reading": "take-a",
+   "seconds": 0.75
+  },
+  "eagle_fun_fact_1": {
+   "keys": [
+    "eagle_fun_fact_1"
+   ],
+   "said": "Gözlerim çok keskindir, yüksekten küçücük şeyleri görürüm.",
+   "reading": "03",
+   "seconds": 3.58
+  },
+  "eagle_fun_fact_2": {
+   "keys": [
+    "eagle_fun_fact_2"
+   ],
+   "said": "Kocaman yuvamı yüksek ağaçlara ya da kayalıklara yaparım.",
+   "reading": "03",
+   "seconds": 3.2
+  },
+  "eagle_fun_fact_3": {
+   "keys": [
+    "eagle_fun_fact_3"
+   ],
+   "said": "Kanat çırpmadan uzun süre süzülebilirim.",
+   "reading": "03",
+   "seconds": 2.35
+  },
+  "crow": {
+   "keys": [
+    "crow"
+   ],
+   "said": "Karga!",
+   "reading": "take-a",
+   "seconds": 0.81
+  },
+  "crow_fun_fact_1": {
+   "keys": [
+    "crow_fun_fact_1"
+   ],
+   "said": "Çok zekiyim, çubukları alet gibi kullanabilirim.",
+   "reading": "03",
+   "seconds": 3.0
+  },
+  "crow_fun_fact_2": {
+   "keys": [
+    "crow_fun_fact_2"
+   ],
+   "said": "İnsanların yüzlerini hatırlayabilirim.",
+   "reading": "03",
+   "seconds": 2.35
+  },
+  "crow_fun_fact_3": {
+   "keys": [
+    "crow_fun_fact_3"
+   ],
+   "said": "Yiyeceklerimi sonra yemek için saklarım.",
+   "reading": "03",
+   "seconds": 2.21
+  },
+  "seagull": {
+   "keys": [
+    "seagull"
+   ],
+   "said": "Martı!",
+   "reading": "03",
+   "seconds": 0.69
+  },
+  "seagull_fun_fact_1": {
+   "keys": [
+    "seagull_fun_fact_1"
+   ],
+   "said": "Tuzlu deniz suyunu içebilirim.",
+   "reading": "03",
+   "seconds": 1.66
+  },
+  "seagull_fun_fact_2": {
+   "keys": [
+    "seagull_fun_fact_2"
+   ],
+   "said": "Solucanlar yukarı çıksın diye çimlerde ayaklarımı vururum.",
+   "reading": "03",
+   "seconds": 3.22
+  },
+  "seagull_fun_fact_3": {
+   "keys": [
+    "seagull_fun_fact_3"
+   ],
+   "said": "Neredeyse hiç kanat çırpmadan rüzgârda süzülebilirim.",
+   "reading": "03",
+   "seconds": 3.03
+  },
+  "cuckoo": {
+   "keys": [
+    "cuckoo"
+   ],
+   "said": "Guguk Kuşu!",
+   "reading": "03",
+   "seconds": 1.05
+  },
+  "cuckoo_fun_fact_1": {
+   "keys": [
+    "cuckoo_fun_fact_1"
+   ],
+   "said": "Adım ötüşümden gelir. Guguk!",
+   "reading": "03",
+   "seconds": 2.9
+  },
+  "cuckoo_fun_fact_2": {
+   "keys": [
+    "cuckoo_fun_fact_2"
+   ],
+   "said": "Guguklu saatler benim sesimi taklit eder.",
+   "reading": "03",
+   "seconds": 3.15
+  },
+  "cuckoo_fun_fact_3": {
+   "keys": [
+    "cuckoo_fun_fact_3"
+   ],
+   "said": "Kışın sıcak Afrika'ya uçar, ilkbaharda geri dönerim.",
+   "reading": "03",
+   "seconds": 3.83
+  },
+  "peacock": {
+   "keys": [
+    "peacock"
+   ],
+   "said": "Tavus Kuşu!",
+   "reading": "04",
+   "seconds": 0.83
+  },
+  "peacock_fun_fact_1": {
+   "keys": [
+    "peacock_fun_fact_1"
+   ],
+   "said": "Uzun, renkli kuyruk tüyleri yalnızca biz erkeklerde olur.",
+   "reading": "04",
+   "seconds": 3.37
+  },
+  "peacock_fun_fact_2": {
+   "keys": [
+    "peacock_fun_fact_2"
+   ],
+   "said": "Kuyruk tüylerimde göze benzeyen desenler vardır.",
+   "reading": "04",
+   "seconds": 2.71
+  },
+  "peacock_fun_fact_3": {
+   "keys": [
+    "peacock_fun_fact_3"
+   ],
+   "said": "Uzun kuyruğuma rağmen uçabilirim.",
+   "reading": "04",
+   "seconds": 1.87
+  },
+  "pigeon": {
+   "keys": [
+    "pigeon"
+   ],
+   "said": "Güvercin!",
+   "reading": "04",
+   "seconds": 0.73
+  },
+  "pigeon_fun_fact_1": {
+   "keys": [
+    "pigeon_fun_fact_1"
+   ],
+   "said": "Çok uzaklardan bile evimin yolunu bulabilirim.",
+   "reading": "04",
+   "seconds": 2.44
+  },
+  "pigeon_fun_fact_2": {
+   "keys": [
+    "pigeon_fun_fact_2"
+   ],
+   "said": "Eskiden insanlar benimle mektup gönderirdi.",
+   "reading": "04",
+   "seconds": 2.58
+  },
+  "pigeon_fun_fact_3": {
+   "keys": [
+    "pigeon_fun_fact_3"
+   ],
+   "said": "Yürürken başımı ileri geri sallarım.",
+   "reading": "04",
+   "seconds": 2.1
+  },
+  "swan": {
+   "keys": [
+    "swan"
+   ],
+   "said": "Kuğu!",
+   "reading": "04",
+   "seconds": 1.47
+  },
+  "swan_fun_fact_1": {
+   "keys": [
+    "swan_fun_fact_1"
+   ],
+   "said": "Aynı eşle yıllarca birlikte kalırım.",
+   "reading": "04",
+   "seconds": 2.49
+  },
+  "swan_fun_fact_2": {
+   "keys": [
+    "swan_fun_fact_2"
+   ],
+   "said": "Yavrularım beyaz değil, gri ve pofuduktur.",
+   "reading": "04",
+   "seconds": 3.25
+  },
+  "swan_fun_fact_3": {
+   "keys": [
+    "swan_fun_fact_3"
+   ],
+   "said": "Yüzerken yavrularımı sırtımda taşırım.",
+   "reading": "04",
+   "seconds": 2.47
+  },
+  "hyena": {
+   "keys": [
+    "hyena"
+   ],
+   "said": "Sırtlan!",
+   "reading": "04",
+   "seconds": 0.8
+  },
+  "hyena_fun_fact_1": {
+   "keys": [
+    "hyena_fun_fact_1"
+   ],
+   "said": "Sesim tıpkı kıkırdamaya benzer.",
+   "reading": "04",
+   "seconds": 2.04
+  },
+  "hyena_fun_fact_2": {
+   "keys": [
+    "hyena_fun_fact_2"
+   ],
+   "said": "Ailemizde liderler dişilerdir.",
+   "reading": "04",
+   "seconds": 2.22
+  },
+  "hyena_fun_fact_3": {
+   "keys": [
+    "hyena_fun_fact_3"
+   ],
+   "said": "Klan denen kalabalık bir ailede yaşarım.",
+   "reading": "04",
+   "seconds": 2.46
+  },
+  "deer": {
+   "keys": [
+    "deer"
+   ],
+   "said": "Geyik!",
+   "reading": "04",
+   "seconds": 0.8
+  },
+  "deer_fun_fact_1": {
+   "keys": [
+    "deer_fun_fact_1"
+   ],
+   "said": "Baba geyiklerin boynuzları her yıl yeniden çıkar.",
+   "reading": "04",
+   "seconds": 2.81
+  },
+  "deer_fun_fact_2": {
+   "keys": [
+    "deer_fun_fact_2"
+   ],
+   "said": "Yavruyken saklanmama yardım eden beyaz beneklerim olur.",
+   "reading": "04",
+   "seconds": 3.23
+  },
+  "deer_fun_fact_3": {
+   "keys": [
+    "deer_fun_fact_3"
+   ],
+   "said": "Başımı oynatmadan kulaklarımı sese doğru çevirebilirim.",
+   "reading": "04",
+   "seconds": 3.07
+  },
+  "panda": {
+   "keys": [
+    "panda"
+   ],
+   "said": "Panda!",
+   "reading": "04",
+   "seconds": 0.64
+  },
+  "panda_fun_fact_1": {
+   "keys": [
+    "panda_fun_fact_1"
+   ],
+   "said": "Günümün çoğunu bambu yiyerek geçiririm.",
+   "reading": "04",
+   "seconds": 2.25
+  },
+  "panda_fun_fact_2": {
+   "keys": [
+    "panda_fun_fact_2"
+   ],
+   "said": "Doğduğumda minicik ve pembe olurum.",
+   "reading": "04",
+   "seconds": 2.14
+  },
+  "panda_fun_fact_3": {
+   "keys": [
+    "panda_fun_fact_3"
+   ],
+   "said": "Bambuyu tutmak için özel bir başparmağım var.",
+   "reading": "04",
+   "seconds": 2.85
+  },
+  "seal": {
+   "keys": [
+    "seal"
+   ],
+   "said": "Fok!",
+   "reading": "04",
+   "seconds": 0.53
+  },
+  "seal_fun_fact_1": {
+   "keys": [
+    "seal_fun_fact_1"
+   ],
+   "said": "Kalın yağ tabakam beni soğuk suda sıcak tutar.",
+   "reading": "04",
+   "seconds": 2.89
+  },
+  "seal_fun_fact_2": {
+   "keys": [
+    "seal_fun_fact_2"
+   ],
+   "said": "Bıyıklarım karanlık suda balık bulmama yardım eder.",
+   "reading": "04",
+   "seconds": 3.27
+  },
+  "seal_fun_fact_3": {
+   "keys": [
+    "seal_fun_fact_3"
+   ],
+   "said": "Suyun içinde uyuyabilirim.",
+   "reading": "04",
+   "seconds": 1.52
+  },
+  "cricket": {
+   "keys": [
+    "cricket"
+   ],
+   "said": "Cırcır Böceği!",
+   "reading": "04",
+   "seconds": 1.24
+  },
+  "cricket_fun_fact_1": {
+   "keys": [
+    "cricket_fun_fact_1"
+   ],
+   "said": "Kanatlarımı birbirine sürterek şarkı söylerim.",
+   "reading": "04",
+   "seconds": 3.0
+  },
+  "cricket_fun_fact_2": {
+   "keys": [
+    "cricket_fun_fact_2",
+    "katydid_fun_fact_2"
+   ],
+   "said": "Kulaklarım ön bacaklarımdadır.",
+   "reading": "04",
+   "seconds": 1.77
+  },
+  "cricket_fun_fact_3": {
+   "keys": [
+    "cricket_fun_fact_3"
+   ],
+   "said": "Hava sıcakken daha hızlı öterim.",
+   "reading": "04",
+   "seconds": 2.1
+  },
+  "mouse": {
+   "keys": [
+    "mouse"
+   ],
+   "said": "Fare!",
+   "reading": "04",
+   "seconds": 0.68
+  },
+  "mouse_fun_fact_1": {
+   "keys": [
+    "mouse_fun_fact_1"
+   ],
+   "said": "Karanlıkta yolumu bıyıklarımla bulurum.",
+   "reading": "04",
+   "seconds": 2.14
+  },
+  "mouse_fun_fact_2": {
+   "keys": [
+    "mouse_fun_fact_2"
+   ],
+   "said": "Çok küçük deliklerden bile geçebilirim.",
+   "reading": "04",
+   "seconds": 2.22
+  },
+  "mouse_fun_fact_3": {
+   "keys": [
+    "mouse_fun_fact_3"
+   ],
+   "said": "İnsanların duyamayacağı kadar ince sesle şarkı söylerim.",
+   "reading": "04",
+   "seconds": 3.28
+  },
+  "squirrel": {
+   "keys": [
+    "squirrel"
+   ],
+   "said": "Sincap!",
+   "reading": "04",
+   "seconds": 0.71
+  },
+  "squirrel_fun_fact_1": {
+   "keys": [
+    "squirrel_fun_fact_1"
+   ],
+   "said": "Gömüp unuttuğum fındıklar yeni ağaçlara dönüşebilir.",
+   "reading": "04",
+   "seconds": 2.96
+  },
+  "squirrel_fun_fact_2": {
+   "keys": [
+    "squirrel_fun_fact_2"
+   ],
+   "said": "Gür kuyruğum dengede durmamı sağlar ve beni sıcak tutar.",
+   "reading": "04",
+   "seconds": 3.65
+  },
+  "squirrel_fun_fact_3": {
+   "keys": [
+    "squirrel_fun_fact_3",
+    "red_panda_fun_fact_3",
+    "coati_fun_fact_3"
+   ],
+   "said": "Ağaçtan baş aşağı inebilirim.",
+   "reading": "04",
+   "seconds": 1.85
+  },
+  "rhinoceros": {
+   "keys": [
+    "rhinoceros"
+   ],
+   "said": "Gergedan!",
+   "reading": "take-b",
+   "seconds": 0.79
+  },
+  "rhinoceros_fun_fact_1": {
+   "keys": [
+    "rhinoceros_fun_fact_1"
+   ],
+   "said": "Boynuzum, senin tırnaklarınla aynı maddeden yapılmıştır.",
+   "reading": "04",
+   "seconds": 3.78
+  },
+  "rhinoceros_fun_fact_2": {
+   "keys": [
+    "rhinoceros_fun_fact_2"
+   ],
+   "said": "Derimi serin tutmak için çamurda yuvarlanmayı çok severim.",
+   "reading": "04",
+   "seconds": 3.75
+  },
+  "rhinoceros_fun_fact_3": {
+   "keys": [
+    "rhinoceros_fun_fact_3"
+   ],
+   "said": "Gözlerim pek iyi görmez ama çok iyi duyar ve koku alırım.",
+   "reading": "04",
+   "seconds": 4.11
+  },
+  "hippopotamus": {
+   "keys": [
+    "hippopotamus"
+   ],
+   "said": "Su aygırı!",
+   "reading": "01",
+   "seconds": 0.94
+  },
+  "hippopotamus_fun_fact_1": {
+   "keys": [
+    "hippopotamus_fun_fact_1"
+   ],
+   "said": "Gözlerim, kulaklarım ve burnum başımın üstündedir; böylece sudan dışarıyı görebilirim.",
+   "reading": "01",
+   "seconds": 5.83
+  },
+  "hippopotamus_fun_fact_2": {
+   "keys": [
+    "hippopotamus_fun_fact_2"
+   ],
+   "said": "Geceleri sudan çıkıp ot yerim.",
+   "reading": "01",
+   "seconds": 1.89
+  },
+  "hippopotamus_fun_fact_3": {
+   "keys": [
+    "hippopotamus_fun_fact_3"
+   ],
+   "said": "Suya dalarken burnumu ve kulaklarımı kapatabilirim.",
+   "reading": "01",
+   "seconds": 3.44
+  },
+  "sea_turtle": {
+   "keys": [
+    "sea_turtle"
+   ],
+   "said": "Deniz kaplumbağası!",
+   "reading": "04",
+   "seconds": 1.44
+  },
+  "sea_turtle_fun_fact_1": {
+   "keys": [
+    "sea_turtle_fun_fact_1"
+   ],
+   "said": "Yumurtalarımı bırakmak için doğduğum kumsala geri dönerim.",
+   "reading": "04",
+   "seconds": 3.12
+  },
+  "sea_turtle_fun_fact_2": {
+   "keys": [
+    "sea_turtle_fun_fact_2"
+   ],
+   "said": "Yavrularım kumda yumurtadan çıkar ve hemen denize koşar.",
+   "reading": "04",
+   "seconds": 3.85
+  },
+  "sea_turtle_fun_fact_3": {
+   "keys": [
+    "sea_turtle_fun_fact_3"
+   ],
+   "said": "Suyun altında nefesimi çok uzun süre tutabilirim.",
+   "reading": "04",
+   "seconds": 2.88
+  },
+  "clownfish": {
+   "keys": [
+    "clownfish"
+   ],
+   "said": "Palyaço balığı!",
+   "reading": "04",
+   "seconds": 1.39
+  },
+  "clownfish_fun_fact_1": {
+   "keys": [
+    "clownfish_fun_fact_1"
+   ],
+   "said": "Derimdeki kaygan tabaka, deniz şakayığının beni yakmasını önler.",
+   "reading": "04",
+   "seconds": 4.46
+  },
+  "clownfish_fun_fact_2": {
+   "keys": [
+    "clownfish_fun_fact_2"
+   ],
+   "said": "Baba palyaço balıkları, yavrular çıkana kadar yumurtaları korur.",
+   "reading": "04",
+   "seconds": 4.36
+  },
+  "clownfish_fun_fact_3": {
+   "keys": [
+    "clownfish_fun_fact_3"
+   ],
+   "said": "Deniz şakayığı evimi tertemiz tutarım.",
+   "reading": "04",
+   "seconds": 2.63
+  },
+  "shark": {
+   "keys": [
+    "shark"
+   ],
+   "said": "Köpekbalığı!",
+   "reading": "04",
+   "seconds": 1.22
+  },
+  "shark_fun_fact_1": {
+   "keys": [
+    "shark_fun_fact_1"
+   ],
+   "said": "İskeletim, senin kulakların gibi yumuşak kıkırdaktan yapılmıştır.",
+   "reading": "04",
+   "seconds": 4.29
+  },
+  "shark_fun_fact_2": {
+   "keys": [
+    "shark_fun_fact_2"
+   ],
+   "said": "Hayatım boyunca yeni dişlerim çıkmaya devam eder.",
+   "reading": "04",
+   "seconds": 3.56
+  },
+  "shark_fun_fact_3": {
+   "keys": [
+    "shark_fun_fact_3"
+   ],
+   "said": "Köpekbalıkları, dinozorlardan bile önce denizlerde yüzüyordu.",
+   "reading": "04",
+   "seconds": 4.41
+  },
+  "starfish": {
+   "keys": [
+    "starfish"
+   ],
+   "said": "Denizyıldızı!",
+   "reading": "04",
+   "seconds": 0.99
+  },
+  "starfish_fun_fact_1": {
+   "keys": [
+    "starfish_fun_fact_1"
+   ],
+   "said": "Bir kolum koparsa yerine yenisini çıkarabilirim.",
+   "reading": "04",
+   "seconds": 3.1
+  },
+  "starfish_fun_fact_2": {
+   "keys": [
+    "starfish_fun_fact_2"
+   ],
+   "said": "Kollarımın altındaki yüzlerce minik ayakla yürürüm.",
+   "reading": "04",
+   "seconds": 3.23
+  },
+  "starfish_fun_fact_3": {
+   "keys": [
+    "starfish_fun_fact_3"
+   ],
+   "said": "Her kolumun ucunda minik bir gözüm vardır.",
+   "reading": "04",
+   "seconds": 2.39
+  },
+  "seahorse": {
+   "keys": [
+    "seahorse"
+   ],
+   "said": "Denizatı!",
+   "reading": "04",
+   "seconds": 0.95
+  },
+  "seahorse_fun_fact_1": {
+   "keys": [
+    "seahorse_fun_fact_1"
+   ],
+   "said": "Baba denizatları yavruları karınlarındaki kesede taşır.",
+   "reading": "04",
+   "seconds": 3.15
+  },
+  "seahorse_fun_fact_2": {
+   "keys": [
+    "seahorse_fun_fact_2"
+   ],
+   "said": "Kıvrık kuyruğumla deniz bitkilerine tutunurum.",
+   "reading": "04",
+   "seconds": 2.42
+  },
+  "seahorse_fun_fact_3": {
+   "keys": [
+    "seahorse_fun_fact_3"
+   ],
+   "said": "Dik durarak yüzerim.",
+   "reading": "04",
+   "seconds": 1.32
+  },
+  "stork": {
+   "keys": [
+    "stork"
+   ],
+   "said": "Leylek!",
+   "reading": "take-b",
+   "seconds": 0.77
+  },
+  "stork_fun_fact_1": {
+   "keys": [
+    "stork_fun_fact_1"
+   ],
+   "said": "Selam vermek için gagamı tak tak diye şaklatırım.",
+   "reading": "05",
+   "seconds": 2.87
+  },
+  "stork_fun_fact_2": {
+   "keys": [
+    "stork_fun_fact_2"
+   ],
+   "said": "Her yıl aynı yuvama geri dönerim.",
+   "reading": "05",
+   "seconds": 2.23
+  },
+  "stork_fun_fact_3": {
+   "keys": [
+    "stork_fun_fact_3"
+   ],
+   "said": "Her sonbahar sıcak Afrika'ya doğru çok uzun bir yol uçarım.",
+   "reading": "05",
+   "seconds": 3.67
+  },
+  "canary": {
+   "keys": [
+    "canary"
+   ],
+   "said": "Kanarya!",
+   "reading": "05",
+   "seconds": 0.9
+  },
+  "canary_fun_fact_1": {
+   "keys": [
+    "canary_fun_fact_1"
+   ],
+   "said": "Adımı, ailemin geldiği Kanarya Adaları'ndan aldım.",
+   "reading": "05",
+   "seconds": 3.23
+  },
+  "canary_fun_fact_2": {
+   "keys": [
+    "canary_fun_fact_2"
+   ],
+   "said": "En uzun ve en güzel şarkıları baba kanaryalar söyler.",
+   "reading": "05",
+   "seconds": 3.56
+  },
+  "canary_fun_fact_3": {
+   "keys": [
+    "canary_fun_fact_3"
+   ],
+   "said": "Doğada yaşayan akrabalarım yeşilimsi sarı renktedir.",
+   "reading": "05",
+   "seconds": 3.38
+  },
+  "woodpecker": {
+   "keys": [
+    "woodpecker"
+   ],
+   "said": "Ağaçkakan!",
+   "reading": "05",
+   "seconds": 0.93
+  },
+  "woodpecker_fun_fact_1": {
+   "keys": [
+    "woodpecker_fun_fact_1"
+   ],
+   "said": "Uzun ve yapışkan dilimle böcekleri ağacın içinden çıkarırım.",
+   "reading": "05",
+   "seconds": 3.66
+  },
+  "woodpecker_fun_fact_2": {
+   "keys": [
+    "woodpecker_fun_fact_2"
+   ],
+   "said": "Diğer ağaçkakanlara haber yollamak için ağaçlara davul gibi vururum.",
+   "reading": "05",
+   "seconds": 4.2
+  },
+  "woodpecker_fun_fact_3": {
+   "keys": [
+    "woodpecker_fun_fact_3"
+   ],
+   "said": "Sert kuyruk tüylerim ağaç gövdesinde durmama yardım eder.",
+   "reading": "05",
+   "seconds": 3.52
+  },
+  "flamingo": {
+   "keys": [
+    "flamingo"
+   ],
+   "said": "Flamingo!",
+   "reading": "05",
+   "seconds": 0.78
+  },
+  "flamingo_fun_fact_1": {
+   "keys": [
+    "flamingo_fun_fact_1"
+   ],
+   "said": "Tüylerimi pembe yapan şey yediğim yiyeceklerdir.",
+   "reading": "05",
+   "seconds": 2.85
+  },
+  "flamingo_fun_fact_2": {
+   "keys": [
+    "flamingo_fun_fact_2"
+   ],
+   "said": "Yavruyken gri ve pofuduk olurum.",
+   "reading": "05",
+   "seconds": 2.19
+  },
+  "flamingo_fun_fact_3": {
+   "keys": [
+    "flamingo_fun_fact_3"
+   ],
+   "said": "Çoğu zaman tek bacağımın üstünde dinlenirim.",
+   "reading": "05",
+   "seconds": 2.26
+  },
+  "kingfisher": {
+   "keys": [
+    "kingfisher"
+   ],
+   "said": "Yalıçapkını!",
+   "reading": "05",
+   "seconds": 1.03
+  },
+  "kingfisher_fun_fact_1": {
+   "keys": [
+    "kingfisher_fun_fact_1"
+   ],
+   "said": "Balık yakalamak için suya baş aşağı dalarım.",
+   "reading": "05",
+   "seconds": 2.65
+  },
+  "kingfisher_fun_fact_2": {
+   "keys": [
+    "kingfisher_fun_fact_2"
+   ],
+   "said": "Bir dalda kıpırdamadan durup suyu izlerim.",
+   "reading": "05",
+   "seconds": 2.52
+  },
+  "kingfisher_fun_fact_3": {
+   "keys": [
+    "kingfisher_fun_fact_3"
+   ],
+   "said": "Yuvamı nehir kıyısındaki toprağa tünel kazarak yaparım.",
+   "reading": "05",
+   "seconds": 3.31
+  },
+  "rabbit": {
+   "keys": [
+    "rabbit"
+   ],
+   "said": "Tavşan!",
+   "reading": "05",
+   "seconds": 0.83
+  },
+  "rabbit_fun_fact_1": {
+   "keys": [
+    "rabbit_fun_fact_1"
+   ],
+   "said": "Dişlerim hiç durmadan uzar.",
+   "reading": "05",
+   "seconds": 1.92
+  },
+  "rabbit_fun_fact_2": {
+   "keys": [
+    "rabbit_fun_fact_2"
+   ],
+   "said": "Mutlu olduğumda havaya zıplayıp dönerim.",
+   "reading": "05",
+   "seconds": 2.77
+  },
+  "rabbit_fun_fact_3": {
+   "keys": [
+    "rabbit_fun_fact_3"
+   ],
+   "said": "Uzun kulaklarımı çevirerek her yönden gelen sesleri duyabilirim.",
+   "reading": "05",
+   "seconds": 4.01
+  },
+  "chameleon": {
+   "keys": [
+    "chameleon"
+   ],
+   "said": "Bukalemun!",
+   "reading": "05",
+   "seconds": 0.92
+  },
+  "chameleon_fun_fact_1": {
+   "keys": [
+    "chameleon_fun_fact_1"
+   ],
+   "said": "İki gözümü ayrı ayrı yönlere çevirebilirim.",
+   "reading": "05",
+   "seconds": 2.62
+  },
+  "chameleon_fun_fact_2": {
+   "keys": [
+    "chameleon_fun_fact_2"
+   ],
+   "said": "Yapışkan dilim böcekleri yakalamak için çok hızlı fırlar.",
+   "reading": "05",
+   "seconds": 3.34
+  },
+  "chameleon_fun_fact_3": {
+   "keys": [
+    "chameleon_fun_fact_3"
+   ],
+   "said": "Renklerim ruh halime ve havanın sıcaklığına göre değişebilir.",
+   "reading": "05",
+   "seconds": 3.8
+  },
+  "iguana": {
+   "keys": [
+    "iguana"
+   ],
+   "said": "İguana!",
+   "reading": "05",
+   "seconds": 0.9
+  },
+  "iguana_fun_fact_1": {
+   "keys": [
+    "iguana_fun_fact_1"
+   ],
+   "said": "Çok iyi bir yüzücüyüm; uzun kuyruğumla kürek çekerim.",
+   "reading": "05",
+   "seconds": 3.65
+  },
+  "iguana_fun_fact_2": {
+   "keys": [
+    "iguana_fun_fact_2"
+   ],
+   "said": "Güneşlenerek vücudumu ısıtırım.",
+   "reading": "05",
+   "seconds": 2.05
+  },
+  "iguana_fun_fact_3": {
+   "keys": [
+    "iguana_fun_fact_3"
+   ],
+   "said": "Sırtım boyunca bir sıra dikenim vardır.",
+   "reading": "05",
+   "seconds": 2.53
+  },
+  "tortoise": {
+   "keys": [
+    "tortoise"
+   ],
+   "said": "Kara kaplumbağası!",
+   "reading": "05",
+   "seconds": 1.42
+  },
+  "tortoise_fun_fact_1": {
+   "keys": [
+    "tortoise_fun_fact_1"
+   ],
+   "said": "Kabuğum vücudumun bir parçasıdır; ona dokunulduğunu hissederim.",
+   "reading": "05",
+   "seconds": 3.9
+  },
+  "tortoise_fun_fact_2": {
+   "keys": [
+    "tortoise_fun_fact_2"
+   ],
+   "said": "Dişim yoktur; bitkileri sert gagamla koparırım.",
+   "reading": "05",
+   "seconds": 3.33
+  },
+  "tortoise_fun_fact_3": {
+   "keys": [
+    "tortoise_fun_fact_3"
+   ],
+   "said": "Yavaş yürürüm ama çok uzun yıllar yaşayabilirim.",
+   "reading": "05",
+   "seconds": 2.87
+  },
+  "poison_dart_frog": {
+   "keys": [
+    "poison_dart_frog"
+   ],
+   "said": "Ok zehri kurbağası!",
+   "reading": "05",
+   "seconds": 1.43
+  },
+  "poison_dart_frog_fun_fact_1": {
+   "keys": [
+    "poison_dart_frog_fun_fact_1"
+   ],
+   "said": "Parlak renklerim diğer hayvanlara şunu söyler: lütfen beni rahat bırak.",
+   "reading": "05",
+   "seconds": 4.51
+  },
+  "poison_dart_frog_fun_fact_2": {
+   "keys": [
+    "poison_dart_frog_fun_fact_2"
+   ],
+   "said": "Babalarımız iribaşları sırtlarında suya taşır.",
+   "reading": "05",
+   "seconds": 2.93
+  },
+  "poison_dart_frog_fun_fact_3": {
+   "keys": [
+    "poison_dart_frog_fun_fact_3"
+   ],
+   "said": "Ancak bir ataş kadar büyüğüm.",
+   "reading": "05",
+   "seconds": 1.95
+  },
+  "salamander": {
+   "keys": [
+    "salamander"
+   ],
+   "said": "Semender!",
+   "reading": "05",
+   "seconds": 0.88
+  },
+  "salamander_fun_fact_1": {
+   "keys": [
+    "salamander_fun_fact_1"
+   ],
+   "said": "Her ateş semenderinin benek deseni kendine özgüdür.",
+   "reading": "05",
+   "seconds": 3.05
+  },
+  "salamander_fun_fact_2": {
+   "keys": [
+    "salamander_fun_fact_2"
+   ],
+   "said": "Yağmurlu gecelerde dışarı çıkmayı severim.",
+   "reading": "05",
+   "seconds": 2.36
+  },
+  "salamander_fun_fact_3": {
+   "keys": [
+    "salamander_fun_fact_3"
+   ],
+   "said": "Yavruyken suda yaşar ve solungaçlarla nefes alırım.",
+   "reading": "05",
+   "seconds": 3.13
+  },
+  "bearded_dragon": {
+   "keys": [
+    "bearded_dragon"
+   ],
+   "said": "Sakallı ejder!",
+   "reading": "05",
+   "seconds": 1.19
+  },
+  "bearded_dragon_fun_fact_1": {
+   "keys": [
+    "bearded_dragon_fun_fact_1"
+   ],
+   "said": "Çenemin altındaki dikenli sakalımı kabartabilirim.",
+   "reading": "05",
+   "seconds": 3.14
+  },
+  "bearded_dragon_fun_fact_2": {
+   "keys": [
+    "bearded_dragon_fun_fact_2"
+   ],
+   "said": "Selam verir gibi bir kolumu yavaşça sallarım.",
+   "reading": "05",
+   "seconds": 2.9
+  },
+  "bearded_dragon_fun_fact_3": {
+   "keys": [
+    "bearded_dragon_fun_fact_3"
+   ],
+   "said": "Vücudumu ısıtmak için güneşte yatarım.",
+   "reading": "05",
+   "seconds": 2.31
+  },
+  "ladybug": {
+   "keys": [
+    "ladybug"
+   ],
+   "said": "Uğur böceği!",
+   "reading": "05",
+   "seconds": 1.32
+  },
+  "ladybug_fun_fact_1": {
+   "keys": [
+    "ladybug_fun_fact_1"
+   ],
+   "said": "Kanatlarım kırmızı kanat örtülerimin altında saklıdır.",
+   "reading": "05",
+   "seconds": 3.17
+  },
+  "ladybug_fun_fact_2": {
+   "keys": [
+    "ladybug_fun_fact_2"
+   ],
+   "said": "Bitkilere zarar veren minik böcekleri yiyerek bahçelere yardım ederim.",
+   "reading": "05",
+   "seconds": 4.38
+  },
+  "ladybug_fun_fact_3": {
+   "keys": [
+    "ladybug_fun_fact_3"
+   ],
+   "said": "Kışın pek çok arkadaşımla sokulup birlikte uyurum.",
+   "reading": "05",
+   "seconds": 3.04
+  },
+  "butterfly": {
+   "keys": [
+    "butterfly"
+   ],
+   "said": "Kelebek!",
+   "reading": "take-a",
+   "seconds": 0.77
+  },
+  "butterfly_fun_fact_1": {
+   "keys": [
+    "butterfly_fun_fact_1"
+   ],
+   "said": "Tat almak için ayaklarımı kullanırım.",
+   "reading": "05",
+   "seconds": 2.03
+  },
+  "butterfly_fun_fact_2": {
+   "keys": [
+    "butterfly_fun_fact_2"
+   ],
+   "said": "Kanatlarım çıkmadan önce bir tırtıldım.",
+   "reading": "05",
+   "seconds": 2.16
+  },
+  "butterfly_fun_fact_3": {
+   "keys": [
+    "butterfly_fun_fact_3"
+   ],
+   "said": "Çiçek özünü pipete benzeyen uzun dilimle içerim.",
+   "reading": "05",
+   "seconds": 2.85
+  },
+  "grasshopper": {
+   "keys": [
+    "grasshopper"
+   ],
+   "said": "Çekirge!",
+   "reading": "05",
+   "seconds": 0.75
+  },
+  "grasshopper_fun_fact_1": {
+   "keys": [
+    "grasshopper_fun_fact_1"
+   ],
+   "said": "Vücut uzunluğumun yaklaşık yirmi katı kadar uzağa zıplayabilirim.",
+   "reading": "05",
+   "seconds": 3.57
+  },
+  "grasshopper_fun_fact_2": {
+   "keys": [
+    "grasshopper_fun_fact_2"
+   ],
+   "said": "Güçlü arka bacaklarım küçük yaylar gibi çalışır.",
+   "reading": "05",
+   "seconds": 2.82
+  },
+  "grasshopper_fun_fact_3": {
+   "keys": [
+    "grasshopper_fun_fact_3"
+   ],
+   "said": "Yeşil ya da kahverengi rengim beni otların arasında gizler.",
+   "reading": "05",
+   "seconds": 3.48
+  },
+  "ant": {
+   "keys": [
+    "ant"
+   ],
+   "said": "Karınca!",
+   "reading": "06",
+   "seconds": 0.81
+  },
+  "ant_fun_fact_1": {
+   "keys": [
+    "ant_fun_fact_1"
+   ],
+   "said": "Kendimden kat kat ağır şeyleri taşıyabilirim.",
+   "reading": "06",
+   "seconds": 2.7
+  },
+  "ant_fun_fact_2": {
+   "keys": [
+    "ant_fun_fact_2"
+   ],
+   "said": "Arkadaşlarım yiyeceği bulsun diye yola koku izi bırakırım.",
+   "reading": "06",
+   "seconds": 3.47
+  },
+  "ant_fun_fact_3": {
+   "keys": [
+    "ant_fun_fact_3"
+   ],
+   "said": "Her karınca ailesinde yumurtlayan bir kraliçe vardır.",
+   "reading": "06",
+   "seconds": 3.49
+  },
+  "dragonfly": {
+   "keys": [
+    "dragonfly"
+   ],
+   "said": "Yusufçuk!",
+   "reading": "06",
+   "seconds": 0.82
+  },
+  "dragonfly_fun_fact_1": {
+   "keys": [
+    "dragonfly_fun_fact_1"
+   ],
+   "said": "İleri, geri uçabilir, havada olduğum yerde durabilirim.",
+   "reading": "06",
+   "seconds": 3.72
+  },
+  "dragonfly_fun_fact_2": {
+   "keys": [
+    "dragonfly_fun_fact_2"
+   ],
+   "said": "Kocaman gözlerim neredeyse her yanımı görür.",
+   "reading": "06",
+   "seconds": 2.69
+  },
+  "dragonfly_fun_fact_3": {
+   "keys": [
+    "dragonfly_fun_fact_3"
+   ],
+   "said": "Yavruyken suyun altında yaşarım.",
+   "reading": "06",
+   "seconds": 2.02
+  },
+  "tarantula": {
+   "keys": [
+    "tarantula"
+   ],
+   "said": "Tarantula!",
+   "reading": "06",
+   "seconds": 0.86
+  },
+  "tarantula_fun_fact_1": {
+   "keys": [
+    "tarantula_fun_fact_1"
+   ],
+   "said": "Sekiz bacağım ve sekiz gözüm vardır.",
+   "reading": "06",
+   "seconds": 2.31
+  },
+  "tarantula_fun_fact_2": {
+   "keys": [
+    "tarantula_fun_fact_2"
+   ],
+   "said": "Çevremi bacaklarımdaki minik tüylerle hissederim.",
+   "reading": "06",
+   "seconds": 2.75
+  },
+  "tarantula_fun_fact_3": {
+   "keys": [
+    "tarantula_fun_fact_3"
+   ],
+   "said": "Büyümek için eski derimi değiştiririm.",
+   "reading": "06",
+   "seconds": 2.27
+  },
+  "rhinoceros_beetle": {
+   "keys": [
+    "rhinoceros_beetle"
+   ],
+   "said": "Gergedan böceği!",
+   "reading": "06",
+   "seconds": 1.24
+  },
+  "rhinoceros_beetle_fun_fact_1": {
+   "keys": [
+    "rhinoceros_beetle_fun_fact_1"
+   ],
+   "said": "Büyük boynuz yalnızca baba böceklerde olur.",
+   "reading": "06",
+   "seconds": 2.62
+  },
+  "rhinoceros_beetle_fun_fact_2": {
+   "keys": [
+    "rhinoceros_beetle_fun_fact_2"
+   ],
+   "said": "Kendimden kat kat ağır şeyleri kaldırabilirim.",
+   "reading": "06",
+   "seconds": 2.69
+  },
+  "rhinoceros_beetle_fun_fact_3": {
+   "keys": [
+    "rhinoceros_beetle_fun_fact_3"
+   ],
+   "said": "Uysalım: ne ısırırım ne sokarım.",
+   "reading": "06",
+   "seconds": 2.51
+  },
+  "praying_mantis": {
+   "keys": [
+    "praying_mantis"
+   ],
+   "said": "Peygamberdevesi!",
+   "reading": "06",
+   "seconds": 1.23
+  },
+  "praying_mantis_fun_fact_1": {
+   "keys": [
+    "praying_mantis_fun_fact_1"
+   ],
+   "said": "Başımı çevirip arkama bakabilirim.",
+   "reading": "06",
+   "seconds": 1.88
+  },
+  "praying_mantis_fun_fact_2": {
+   "keys": [
+    "praying_mantis_fun_fact_2"
+   ],
+   "said": "Beş gözüm vardır: ikisi büyük, üçü minicik.",
+   "reading": "06",
+   "seconds": 3.15
+  },
+  "praying_mantis_fun_fact_3": {
+   "keys": [
+    "praying_mantis_fun_fact_3"
+   ],
+   "said": "Yeşil ya da kahverengi rengim beni yaprakların arasında gizler.",
+   "reading": "06",
+   "seconds": 3.66
+  },
+  "centipede": {
+   "keys": [
+    "centipede"
+   ],
+   "said": "Çıyan!",
+   "reading": "06",
+   "seconds": 0.6
+  },
+  "centipede_fun_fact_1": {
+   "keys": [
+    "centipede_fun_fact_1"
+   ],
+   "said": "Vücudumun her bölümünde bir çift bacak bulunur.",
+   "reading": "06",
+   "seconds": 3.1
+  },
+  "centipede_fun_fact_2": {
+   "keys": [
+    "centipede_fun_fact_2"
+   ],
+   "said": "Bir sürü bacağımla çok hızlı koşabilirim.",
+   "reading": "06",
+   "seconds": 2.46
+  },
+  "centipede_fun_fact_3": {
+   "keys": [
+    "centipede_fun_fact_3"
+   ],
+   "said": "Gece ortaya çıkar, gündüz dinlenirim.",
+   "reading": "06",
+   "seconds": 2.64
+  },
+  "llama": {
+   "keys": [
+    "llama"
+   ],
+   "said": "Lama!",
+   "reading": "06",
+   "seconds": 0.55
+  },
+  "llama_fun_fact_1": {
+   "keys": [
+    "llama_fun_fact_1"
+   ],
+   "said": "Arkadaşlarımla hafifçe mırıldanarak konuşurum.",
+   "reading": "06",
+   "seconds": 2.89
+  },
+  "llama_fun_fact_2": {
+   "keys": [
+    "llama_fun_fact_2"
+   ],
+   "said": "Kalın yünüm beni soğuk dağlarda sıcak tutar.",
+   "reading": "06",
+   "seconds": 2.87
+  },
+  "llama_fun_fact_3": {
+   "keys": [
+    "llama_fun_fact_3"
+   ],
+   "said": "Devenin akrabasıyım ama hörgücüm yoktur.",
+   "reading": "06",
+   "seconds": 2.92
+  },
+  "alpaca": {
+   "keys": [
+    "alpaca"
+   ],
+   "said": "Alpaka!",
+   "reading": "06",
+   "seconds": 0.94
+  },
+  "alpaca_fun_fact_1": {
+   "keys": [
+    "alpaca_fun_fact_1"
+   ],
+   "said": "Yünümden sıcacık kazaklar ve battaniyeler yapılır.",
+   "reading": "06",
+   "seconds": 3.01
+  },
+  "alpaca_fun_fact_2": {
+   "keys": [
+    "alpaca_fun_fact_2"
+   ],
+   "said": "Sürü hâlinde yaşarım, yalnız kalmayı sevmem.",
+   "reading": "06",
+   "seconds": 2.93
+  },
+  "alpaca_fun_fact_3": {
+   "keys": [
+    "alpaca_fun_fact_3"
+   ],
+   "said": "Akrabam lamadan daha küçüğüm.",
+   "reading": "06",
+   "seconds": 2.1
+  },
+  "bison": {
+   "keys": [
+    "bison"
+   ],
+   "said": "Bizon!",
+   "reading": "06",
+   "seconds": 0.62
+  },
+  "bison_fun_fact_1": {
+   "keys": [
+    "bison_fun_fact_1"
+   ],
+   "said": "Kuzey Amerika'nın en büyük kara hayvanıyım.",
+   "reading": "06",
+   "seconds": 2.57
+  },
+  "bison_fun_fact_2": {
+   "keys": [
+    "bison_fun_fact_2"
+   ],
+   "said": "Çok iri olsam da çok hızlı koşabilirim.",
+   "reading": "06",
+   "seconds": 2.56
+  },
+  "bison_fun_fact_3": {
+   "keys": [
+    "bison_fun_fact_3"
+   ],
+   "said": "Ot bulmak için karı kocaman başımla kenara iterim.",
+   "reading": "06",
+   "seconds": 3.33
+  },
+  "gazelle": {
+   "keys": [
+    "gazelle"
+   ],
+   "said": "Ceylan!",
+   "reading": "06",
+   "seconds": 0.69
+  },
+  "gazelle_fun_fact_1": {
+   "keys": [
+    "gazelle_fun_fact_1"
+   ],
+   "said": "Dört ayağımla aynı anda havaya yükseğe sıçrayabilirim.",
+   "reading": "06",
+   "seconds": 3.05
+  },
+  "gazelle_fun_fact_2": {
+   "keys": [
+    "gazelle_fun_fact_2"
+   ],
+   "said": "Uzun süre su içmeden durabilirim, çünkü suyu bitkilerden alırım.",
+   "reading": "06",
+   "seconds": 3.99
+  },
+  "gazelle_fun_fact_3": {
+   "keys": [
+    "gazelle_fun_fact_3"
+   ],
+   "said": "Sürü hâlinde yaşarım ve birbirimizi kollarız.",
+   "reading": "06",
+   "seconds": 3.1
+  },
+  "wild_boar": {
+   "keys": [
+    "wild_boar"
+   ],
+   "said": "Yaban domuzu!",
+   "reading": "06",
+   "seconds": 1.31
+  },
+  "wild_boar_fun_fact_1": {
+   "keys": [
+    "wild_boar_fun_fact_1"
+   ],
+   "said": "Çiftlik domuzunun yabani akrabasıyım.",
+   "reading": "06",
+   "seconds": 2.67
+  },
+  "wild_boar_fun_fact_2": {
+   "keys": [
+    "wild_boar_fun_fact_2"
+   ],
+   "said": "Yavrularımın saklanmalarına yardım eden çizgileri vardır.",
+   "reading": "06",
+   "seconds": 3.56
+  },
+  "wild_boar_fun_fact_3": {
+   "keys": [
+    "wild_boar_fun_fact_3"
+   ],
+   "said": "Serinlemek için çamurda yuvarlanmaya bayılırım.",
+   "reading": "06",
+   "seconds": 3.21
+  },
+  "hedgehog": {
+   "keys": [
+    "hedgehog"
+   ],
+   "said": "Kirpi!",
+   "reading": "take-b",
+   "seconds": 0.66
+  },
+  "hedgehog_fun_fact_1": {
+   "keys": [
+    "hedgehog_fun_fact_1"
+   ],
+   "said": "Korktuğumda dikenli bir top gibi kıvrılırım.",
+   "reading": "06",
+   "seconds": 2.67
+  },
+  "hedgehog_fun_fact_2": {
+   "keys": [
+    "hedgehog_fun_fact_2"
+   ],
+   "said": "Sırtımda binlerce diken vardır.",
+   "reading": "06",
+   "seconds": 2.1
+  },
+  "hedgehog_fun_fact_3": {
+   "keys": [
+    "hedgehog_fun_fact_3"
+   ],
+   "said": "Soğuk yerlerde bütün kış uyurum.",
+   "reading": "06",
+   "seconds": 2.02
+  },
+  "raccoon": {
+   "keys": [
+    "raccoon"
+   ],
+   "said": "Rakun!",
+   "reading": "06",
+   "seconds": 0.81
+  },
+  "raccoon_fun_fact_1": {
+   "keys": [
+    "raccoon_fun_fact_1"
+   ],
+   "said": "Ön patilerim küçük eller gibi çalışır.",
+   "reading": "06",
+   "seconds": 2.23
+  },
+  "raccoon_fun_fact_2": {
+   "keys": [
+    "raccoon_fun_fact_2"
+   ],
+   "said": "Gece uyanık olurum, gündüz uyurum.",
+   "reading": "06",
+   "seconds": 2.15
+  },
+  "raccoon_fun_fact_3": {
+   "keys": [
+    "raccoon_fun_fact_3"
+   ],
+   "said": "Tırmanmada ve yüzmede çok iyiyim.",
+   "reading": "06",
+   "seconds": 1.92
+  },
+  "chimpanzee": {
+   "keys": [
+    "chimpanzee"
+   ],
+   "said": "Şempanze!",
+   "reading": "06",
+   "seconds": 0.94
+  },
+  "chimpanzee_fun_fact_1": {
+   "keys": [
+    "chimpanzee_fun_fact_1"
+   ],
+   "said": "Termitleri çıkarmak için dalları alet gibi kullanırım.",
+   "reading": "06",
+   "seconds": 3.1
+  },
+  "chimpanzee_fun_fact_2": {
+   "keys": [
+    "chimpanzee_fun_fact_2"
+   ],
+   "said": "Her gece uyumak için ağaçta yapraklardan yeni bir yuva yaparım.",
+   "reading": "06",
+   "seconds": 3.56
+  },
+  "chimpanzee_fun_fact_3": {
+   "keys": [
+    "chimpanzee_fun_fact_3"
+   ],
+   "said": "Arkadaşlarıma sarılarak merhaba derim.",
+   "reading": "06",
+   "seconds": 2.86
+  },
+  "gibbon": {
+   "keys": [
+    "gibbon"
+   ],
+   "said": "Gibon!",
+   "reading": "06",
+   "seconds": 0.61
+  },
+  "gibbon_fun_fact_1": {
+   "keys": [
+    "gibbon_fun_fact_1"
+   ],
+   "said": "Her sabah ailemle birlikte yüksek sesle şarkı söylerim.",
+   "reading": "06",
+   "seconds": 3.76
+  },
+  "gibbon_fun_fact_2": {
+   "keys": [
+    "gibbon_fun_fact_2"
+   ],
+   "said": "Kollarım bacaklarımdan çok daha uzundur.",
+   "reading": "06",
+   "seconds": 2.54
+  },
+  "gibbon_fun_fact_3": {
+   "keys": [
+    "gibbon_fun_fact_3"
+   ],
+   "said": "Ben bir insansı maymunum, bu yüzden kuyruğum yoktur.",
+   "reading": "06",
+   "seconds": 3.47
+  },
+  "walrus": {
+   "keys": [
+    "walrus"
+   ],
+   "said": "Mors!",
+   "reading": "06",
+   "seconds": 0.93
+  },
+  "walrus_fun_fact_1": {
+   "keys": [
+    "walrus_fun_fact_1"
+   ],
+   "said": "Uzun dişlerimi kendimi buzun üstüne çekmek için kullanırım.",
+   "reading": "06",
+   "seconds": 3.48
+  },
+  "walrus_fun_fact_2": {
+   "keys": [
+    "walrus_fun_fact_2"
+   ],
+   "said": "Bıyıklarım deniz dibindeki midyeleri bulmama yardım eder.",
+   "reading": "06",
+   "seconds": 3.42
+  },
+  "walrus_fun_fact_3": {
+   "keys": [
+    "walrus_fun_fact_3"
+   ],
+   "said": "Kalın yağ tabakam beni buz gibi suda sıcak tutar.",
+   "reading": "06",
+   "seconds": 3.31
+  },
+  "otter": {
+   "keys": [
+    "otter"
+   ],
+   "said": "Su samuru!",
+   "reading": "07",
+   "seconds": 0.98
+  },
+  "otter_fun_fact_1": {
+   "keys": [
+    "otter_fun_fact_1"
+   ],
+   "said": "Sık kürküm beni soğuk suda sıcak tutar.",
+   "reading": "07",
+   "seconds": 2.52
+  },
+  "otter_fun_fact_2": {
+   "keys": [
+    "otter_fun_fact_2"
+   ],
+   "said": "Perdeli ayaklarım yüzmeme yardım eder.",
+   "reading": "07",
+   "seconds": 2.33
+  },
+  "otter_fun_fact_3": {
+   "keys": [
+    "otter_fun_fact_3"
+   ],
+   "said": "Çamurlu ve karlı yamaçlardan kaymaya bayılırım.",
+   "reading": "07",
+   "seconds": 2.76
+  },
+  "moose": {
+   "keys": [
+    "moose"
+   ],
+   "said": "Sığın!",
+   "reading": "take-b",
+   "seconds": 0.66
+  },
+  "moose_fun_fact_1": {
+   "keys": [
+    "moose_fun_fact_1"
+   ],
+   "said": "Baba sığınların büyük küreklere benzeyen geniş boynuzları vardır.",
+   "reading": "07",
+   "seconds": 3.65
+  },
+  "moose_fun_fact_2": {
+   "keys": [
+    "moose_fun_fact_2"
+   ],
+   "said": "Çok iyi yüzerim ve su bitkilerini yemek için dalabilirim.",
+   "reading": "07",
+   "seconds": 3.29
+  },
+  "moose_fun_fact_3": {
+   "keys": [
+    "moose_fun_fact_3"
+   ],
+   "said": "Uzun bacaklarım derin karda yürümeme yardım eder.",
+   "reading": "07",
+   "seconds": 2.96
+  },
+  "skunk": {
+   "keys": [
+    "skunk"
+   ],
+   "said": "Kokarca!",
+   "reading": "07",
+   "seconds": 0.82
+  },
+  "skunk_fun_fact_1": {
+   "keys": [
+    "skunk_fun_fact_1"
+   ],
+   "said": "Korktuğumda çok kötü kokan bir sıvı fışkırtırım.",
+   "reading": "07",
+   "seconds": 2.67
+  },
+  "skunk_fun_fact_2": {
+   "keys": [
+    "skunk_fun_fact_2"
+   ],
+   "said": "Fışkırtmadan önce uyarmak için ayaklarımı yere vururum.",
+   "reading": "07",
+   "seconds": 3.03
+  },
+  "skunk_fun_fact_3": {
+   "keys": [
+    "skunk_fun_fact_3"
+   ],
+   "said": "Gece yiyecek aramaya çıkarım.",
+   "reading": "07",
+   "seconds": 1.82
+  },
+  "beaver": {
+   "keys": [
+    "beaver"
+   ],
+   "said": "Kunduz!",
+   "reading": "take-a",
+   "seconds": 0.76
+  },
+  "beaver_fun_fact_1": {
+   "keys": [
+    "beaver_fun_fact_1"
+   ],
+   "said": "Ön dişlerim hiç durmadan uzar.",
+   "reading": "07",
+   "seconds": 2.1
+  },
+  "beaver_fun_fact_2": {
+   "keys": [
+    "beaver_fun_fact_2"
+   ],
+   "said": "Ailemi uyarmak için yassı kuyruğumu suya vururum.",
+   "reading": "07",
+   "seconds": 3.0
+  },
+  "beaver_fun_fact_3": {
+   "keys": [
+    "beaver_fun_fact_3"
+   ],
+   "said": "Evimin kapısı suyun altındadır.",
+   "reading": "07",
+   "seconds": 2.04
+  },
+  "porcupine": {
+   "keys": [
+    "porcupine"
+   ],
+   "said": "Oklu kirpi!",
+   "reading": "07",
+   "seconds": 0.99
+  },
+  "porcupine_fun_fact_1": {
+   "keys": [
+    "porcupine_fun_fact_1"
+   ],
+   "said": "Oklarım aslında çok kalın ve sert tüylerdir.",
+   "reading": "07",
+   "seconds": 2.9
+  },
+  "porcupine_fun_fact_2": {
+   "keys": [
+    "porcupine_fun_fact_2"
+   ],
+   "said": "Oklarımı fırlatamam; bu sadece bir masal.",
+   "reading": "07",
+   "seconds": 3.19
+  },
+  "porcupine_fun_fact_3": {
+   "keys": [
+    "porcupine_fun_fact_3",
+    "hamster_fun_fact_2"
+   ],
+   "said": "Ön dişlerim hiç durmadan uzar, bu yüzden kemirmeyi severim.",
+   "reading": "07",
+   "seconds": 3.95
+  },
+  "armadillo": {
+   "keys": [
+    "armadillo"
+   ],
+   "said": "Armadillo!",
+   "reading": "07",
+   "seconds": 0.89
+  },
+  "armadillo_fun_fact_1": {
+   "keys": [
+    "armadillo_fun_fact_1"
+   ],
+   "said": "Adım İspanyolcada küçük zırhlı demektir.",
+   "reading": "07",
+   "seconds": 2.63
+  },
+  "armadillo_fun_fact_2": {
+   "keys": [
+    "armadillo_fun_fact_2"
+   ],
+   "said": "Çok iyi kazarım ve yuvamda uyurum.",
+   "reading": "07",
+   "seconds": 2.07
+  },
+  "armadillo_fun_fact_3": {
+   "keys": [
+    "armadillo_fun_fact_3"
+   ],
+   "said": "Burnum o kadar iyidir ki toprağın altındaki böcekleri koklarım.",
+   "reading": "07",
+   "seconds": 3.37
+  },
+  "opossum": {
+   "keys": [
+    "opossum"
+   ],
+   "said": "Opossum!",
+   "reading": "01",
+   "seconds": 0.92
+  },
+  "opossum_fun_fact_1": {
+   "keys": [
+    "opossum_fun_fact_1"
+   ],
+   "said": "Amerika Birleşik Devletleri ve Kanada'da yaşayan tek keseli hayvan benim.",
+   "reading": "01",
+   "seconds": 4.09
+  },
+  "opossum_fun_fact_2": {
+   "keys": [
+    "opossum_fun_fact_2"
+   ],
+   "said": "Korkunca hiç kıpırdamadan yerde yatarım.",
+   "reading": "01",
+   "seconds": 2.42
+  },
+  "opossum_fun_fact_3": {
+   "keys": [
+    "opossum_fun_fact_3"
+   ],
+   "said": "Yavrularım büyüyünce sırtıma binip gezerler.",
+   "reading": "01",
+   "seconds": 2.69
+  },
+  "fennec_fox": {
+   "keys": [
+    "fennec_fox"
+   ],
+   "said": "Çöl tilkisi!",
+   "reading": "07",
+   "seconds": 0.98
+  },
+  "fennec_fox_fun_fact_1": {
+   "keys": [
+    "fennec_fox_fun_fact_1"
+   ],
+   "said": "Dünyanın en küçük tilkisi benim.",
+   "reading": "07",
+   "seconds": 2.04
+  },
+  "fennec_fox_fun_fact_2": {
+   "keys": [
+    "fennec_fox_fun_fact_2"
+   ],
+   "said": "Tüylü patilerim beni sıcak kumdan korur.",
+   "reading": "07",
+   "seconds": 2.34
+  },
+  "fennec_fox_fun_fact_3": {
+   "keys": [
+    "fennec_fox_fun_fact_3"
+   ],
+   "said": "Gündüz serin yuvamda uyur, gece uyanırım.",
+   "reading": "07",
+   "seconds": 2.52
+  },
+  "magpie": {
+   "keys": [
+    "magpie"
+   ],
+   "said": "Saksağan!",
+   "reading": "07",
+   "seconds": 0.81
+  },
+  "magpie_fun_fact_1": {
+   "keys": [
+    "magpie_fun_fact_1"
+   ],
+   "said": "Aynada kendimi tanıyabilirim.",
+   "reading": "07",
+   "seconds": 1.68
+  },
+  "magpie_fun_fact_2": {
+   "keys": [
+    "magpie_fun_fact_2"
+   ],
+   "said": "Siyah tüylerim güneşte mavi ve yeşil parlar.",
+   "reading": "07",
+   "seconds": 2.71
+  },
+  "magpie_fun_fact_3": {
+   "keys": [
+    "magpie_fun_fact_3"
+   ],
+   "said": "Üstü çatılı kocaman bir yuva yaparım.",
+   "reading": "07",
+   "seconds": 2.06
+  },
+  "sparrow": {
+   "keys": [
+    "sparrow"
+   ],
+   "said": "Serçe!",
+   "reading": "take-a",
+   "seconds": 0.69
+  },
+  "sparrow_fun_fact_1": {
+   "keys": [
+    "sparrow_fun_fact_1"
+   ],
+   "said": "İnsanların yakınında yaşamayı çok severim.",
+   "reading": "07",
+   "seconds": 2.33
+  },
+  "sparrow_fun_fact_3": {
+   "keys": [
+    "sparrow_fun_fact_3"
+   ],
+   "said": "Yerde yürümek yerine zıplayarak ilerlerim.",
+   "reading": "07",
+   "seconds": 2.58
+  },
+  "nightingale": {
+   "keys": [
+    "nightingale"
+   ],
+   "said": "Bülbül!",
+   "reading": "07",
+   "seconds": 0.66
+  },
+  "nightingale_fun_fact_1": {
+   "keys": [
+    "nightingale_fun_fact_1"
+   ],
+   "said": "Gündüz olduğu gibi gece de öterim.",
+   "reading": "07",
+   "seconds": 1.98
+  },
+  "nightingale_fun_fact_2": {
+   "keys": [
+    "nightingale_fun_fact_2"
+   ],
+   "said": "Yüzden fazla farklı melodi bilirim.",
+   "reading": "07",
+   "seconds": 2.11
+  },
+  "nightingale_fun_fact_3": {
+   "keys": [
+    "nightingale_fun_fact_3"
+   ],
+   "said": "Kışı geçirmek için sıcak Afrika'ya uçarım.",
+   "reading": "07",
+   "seconds": 2.48
+  },
+  "crane": {
+   "keys": [
+    "crane"
+   ],
+   "said": "Turna!",
+   "reading": "take-a",
+   "seconds": 0.67
+  },
+  "crane_fun_fact_1": {
+   "keys": [
+    "crane_fun_fact_1"
+   ],
+   "said": "Zıplayıp kanat çırparak dans ederim.",
+   "reading": "07",
+   "seconds": 2.25
+  },
+  "crane_fun_fact_2": {
+   "keys": [
+    "crane_fun_fact_2"
+   ],
+   "said": "Borazan gibi gür sesim çok uzaklardan duyulur.",
+   "reading": "07",
+   "seconds": 2.81
+  },
+  "hoopoe": {
+   "keys": [
+    "hoopoe"
+   ],
+   "said": "İbibik!",
+   "reading": "07",
+   "seconds": 0.69
+  },
+  "hoopoe_fun_fact_1": {
+   "keys": [
+    "hoopoe_fun_fact_1"
+   ],
+   "said": "Adım ötüşüme benzer. İbib, ibib, ibib!",
+   "reading": "07",
+   "seconds": 3.29
+  },
+  "hoopoe_fun_fact_2": {
+   "keys": [
+    "hoopoe_fun_fact_2"
+   ],
+   "said": "Tepeliğimi yelpaze gibi açabilirim.",
+   "reading": "07",
+   "seconds": 2.12
+  },
+  "hoopoe_fun_fact_3": {
+   "keys": [
+    "hoopoe_fun_fact_3"
+   ],
+   "said": "Uzun gagamı toprağa sokarak böcek ararım.",
+   "reading": "07",
+   "seconds": 2.44
+  },
+  "pheasant": {
+   "keys": [
+    "pheasant"
+   ],
+   "said": "Sülün!",
+   "reading": "take-a",
+   "seconds": 0.57
+  },
+  "pheasant_fun_fact_1": {
+   "keys": [
+    "pheasant_fun_fact_1"
+   ],
+   "said": "Baba sülünler rengârenk, anne sülünler kahverengidir.",
+   "reading": "07",
+   "seconds": 3.58
+  },
+  "pheasant_fun_fact_2": {
+   "keys": [
+    "pheasant_fun_fact_2"
+   ],
+   "said": "Uçmaktan çok koşmayı severim.",
+   "reading": "07",
+   "seconds": 1.83
+  },
+  "pheasant_fun_fact_3": {
+   "keys": [
+    "pheasant_fun_fact_3"
+   ],
+   "said": "Geceleri ağaçların üstünde uyurum.",
+   "reading": "07",
+   "seconds": 2.0
+  },
+  "leopard": {
+   "keys": [
+    "leopard"
+   ],
+   "said": "Leopar!",
+   "reading": "07",
+   "seconds": 0.73
+  },
+  "leopard_fun_fact_1": {
+   "keys": [
+    "leopard_fun_fact_1"
+   ],
+   "said": "Çok iyi tırmanırım ve ağaç dallarında dinlenmeyi severim.",
+   "reading": "07",
+   "seconds": 3.21
+  },
+  "leopard_fun_fact_2": {
+   "keys": [
+    "leopard_fun_fact_2"
+   ],
+   "said": "Beneklerim güle benzediği için onlara rozet denir.",
+   "reading": "07",
+   "seconds": 3.15
+  },
+  "leopard_fun_fact_3": {
+   "keys": [
+    "leopard_fun_fact_3"
+   ],
+   "said": "Hiçbir leoparın benekleri bir diğerininkiyle aynı değildir.",
+   "reading": "07",
+   "seconds": 3.23
+  },
+  "jaguar": {
+   "keys": [
+    "jaguar"
+   ],
+   "said": "Jaguar!",
+   "reading": "07",
+   "seconds": 0.78
+  },
+  "jaguar_fun_fact_1": {
+   "keys": [
+    "jaguar_fun_fact_1"
+   ],
+   "said": "Amerika kıtasının en büyük kedisi benim.",
+   "reading": "07",
+   "seconds": 2.41
+  },
+  "jaguar_fun_fact_2": {
+   "keys": [
+    "jaguar_fun_fact_2"
+   ],
+   "said": "İri beneklerimin içinde küçük noktalar vardır.",
+   "reading": "07",
+   "seconds": 2.88
+  },
+  "jaguar_fun_fact_3": {
+   "keys": [
+    "jaguar_fun_fact_3"
+   ],
+   "said": "Birçok kedinin aksine yüzmeyi çok severim.",
+   "reading": "07",
+   "seconds": 2.66
+  },
+  "lynx": {
+   "keys": [
+    "lynx"
+   ],
+   "said": "Vaşak!",
+   "reading": "take-b",
+   "seconds": 0.69
+  },
+  "lynx_fun_fact_1": {
+   "keys": [
+    "lynx_fun_fact_1"
+   ],
+   "said": "İri tüylü patilerim kar ayakkabısı gibi iş görür.",
+   "reading": "07",
+   "seconds": 3.06
+  },
+  "lynx_fun_fact_2": {
+   "keys": [
+    "lynx_fun_fact_2"
+   ],
+   "said": "Gözlerim ve kulaklarım çok keskindir.",
+   "reading": "07",
+   "seconds": 2.12
+  },
+  "lynx_fun_fact_3": {
+   "keys": [
+    "lynx_fun_fact_3"
+   ],
+   "said": "Kısa kuyruğumun ucu siyahtır.",
+   "reading": "07",
+   "seconds": 1.74
+  },
+  "puma": {
+   "keys": [
+    "puma"
+   ],
+   "said": "Puma!",
+   "reading": "take-b",
+   "seconds": 0.56
+  },
+  "puma_fun_fact_1": {
+   "keys": [
+    "puma_fun_fact_1"
+   ],
+   "said": "Bana dağ aslanı da derler.",
+   "reading": "07",
+   "seconds": 1.66
+  },
+  "puma_fun_fact_2": {
+   "keys": [
+    "puma_fun_fact_2"
+   ],
+   "said": "Kükreyemem ama ev kedisi gibi mırlayabilirim.",
+   "reading": "07",
+   "seconds": 2.54
+  },
+  "puma_fun_fact_3": {
+   "keys": [
+    "puma_fun_fact_3"
+   ],
+   "said": "Güçlü arka bacaklarım sayesinde zıplama şampiyonuyum.",
+   "reading": "07",
+   "seconds": 3.07
+  },
+  "snow_leopard": {
+   "keys": [
+    "snow_leopard"
+   ],
+   "said": "Kar leoparı!",
+   "reading": "07",
+   "seconds": 0.96
+  },
+  "snow_leopard_fun_fact_1": {
+   "keys": [
+    "snow_leopard_fun_fact_1"
+   ],
+   "said": "Uzun ve pofuduk kuyruğumu atkı gibi kendime sararım.",
+   "reading": "07",
+   "seconds": 2.91
+  },
+  "snow_leopard_fun_fact_2": {
+   "keys": [
+    "snow_leopard_fun_fact_2"
+   ],
+   "said": "Geniş tüylü patilerim kara batmamı önler.",
+   "reading": "07",
+   "seconds": 2.66
+  },
+  "snow_leopard_fun_fact_3": {
+   "keys": [
+    "snow_leopard_fun_fact_3"
+   ],
+   "said": "Kükreyemem; onun yerine yumuşak bir pufurtu sesi çıkarırım.",
+   "reading": "07",
+   "seconds": 3.71
+  },
+  "polar_bear": {
+   "keys": [
+    "polar_bear"
+   ],
+   "said": "Kutup ayısı!",
+   "reading": "08",
+   "seconds": 0.89
+  },
+  "polar_bear_fun_fact_1": {
+   "keys": [
+    "polar_bear_fun_fact_1"
+   ],
+   "said": "Kürkümün altındaki derim siyahtır.",
+   "reading": "08",
+   "seconds": 2.08
+  },
+  "polar_bear_fun_fact_2": {
+   "keys": [
+    "polar_bear_fun_fact_2"
+   ],
+   "said": "Tüylerim beyaz değildir; cam gibi saydamdır.",
+   "reading": "08",
+   "seconds": 2.92
+  },
+  "polar_bear_fun_fact_3": {
+   "keys": [
+    "polar_bear_fun_fact_3"
+   ],
+   "said": "Çok iyi yüzerim ve saatlerce yüzebilirim.",
+   "reading": "08",
+   "seconds": 2.65
+  },
+  "red_panda": {
+   "keys": [
+    "red_panda"
+   ],
+   "said": "Kızıl panda!",
+   "reading": "08",
+   "seconds": 0.9
+  },
+  "red_panda_fun_fact_1": {
+   "keys": [
+    "red_panda_fun_fact_1"
+   ],
+   "said": "Uyurken gür kuyruğumu battaniye gibi kullanırım.",
+   "reading": "08",
+   "seconds": 3.17
+  },
+  "red_panda_fun_fact_2": {
+   "keys": [
+    "red_panda_fun_fact_2"
+   ],
+   "said": "Günümün çoğunu ağaçların üstünde geçiririm.",
+   "reading": "08",
+   "seconds": 2.46
+  },
+  "meerkat": {
+   "keys": [
+    "meerkat"
+   ],
+   "said": "Mirket!",
+   "reading": "08",
+   "seconds": 0.78
+  },
+  "meerkat_fun_fact_1": {
+   "keys": [
+    "meerkat_fun_fact_1"
+   ],
+   "said": "Diğerleri yemek yerken içimizden biri hep nöbet tutar.",
+   "reading": "08",
+   "seconds": 3.47
+  },
+  "meerkat_fun_fact_2": {
+   "keys": [
+    "meerkat_fun_fact_2"
+   ],
+   "said": "Gözlerimin çevresindeki koyu lekeler güneş gözlüğü gibi iş görür.",
+   "reading": "08",
+   "seconds": 4.45
+  },
+  "meerkat_fun_fact_3": {
+   "keys": [
+    "meerkat_fun_fact_3"
+   ],
+   "said": "Kalabalık ailemle yer altındaki tünellerde yaşarım.",
+   "reading": "08",
+   "seconds": 2.92
+  },
+  "lemur": {
+   "keys": [
+    "lemur"
+   ],
+   "said": "Lemur!",
+   "reading": "take-a",
+   "seconds": 0.65
+  },
+  "lemur_fun_fact_1": {
+   "keys": [
+    "lemur_fun_fact_1"
+   ],
+   "said": "Doğada yalnızca Madagaskar adasında yaşarım.",
+   "reading": "08",
+   "seconds": 2.47
+  },
+  "lemur_fun_fact_2": {
+   "keys": [
+    "lemur_fun_fact_2"
+   ],
+   "said": "Sabahları kollarımı açıp güneşlenmeye bayılırım.",
+   "reading": "08",
+   "seconds": 2.67
+  },
+  "lemur_fun_fact_3": {
+   "keys": [
+    "lemur_fun_fact_3"
+   ],
+   "said": "Arkadaşlarım beni görsün diye kuyruğumu bayrak gibi dik tutarım.",
+   "reading": "08",
+   "seconds": 3.49
+  },
+  "baboon": {
+   "keys": [
+    "baboon"
+   ],
+   "said": "Babun!",
+   "reading": "08",
+   "seconds": 0.53
+  },
+  "baboon_fun_fact_1": {
+   "keys": [
+    "baboon_fun_fact_1"
+   ],
+   "said": "Sürü denen kalabalık bir grupla yaşarım.",
+   "reading": "08",
+   "seconds": 2.35
+  },
+  "baboon_fun_fact_2": {
+   "keys": [
+    "baboon_fun_fact_2"
+   ],
+   "said": "Ağaçlardan çok yerde vakit geçiririm.",
+   "reading": "08",
+   "seconds": 2.33
+  },
+  "baboon_fun_fact_3": {
+   "keys": [
+    "baboon_fun_fact_3"
+   ],
+   "said": "Arkadaşlarımla birbirimizin tüylerini temizleriz.",
+   "reading": "08",
+   "seconds": 2.88
+  },
+  "mandrill": {
+   "keys": [
+    "mandrill"
+   ],
+   "said": "Mandril!",
+   "reading": "08",
+   "seconds": 0.72
+  },
+  "mandrill_fun_fact_1": {
+   "keys": [
+    "mandrill_fun_fact_1"
+   ],
+   "said": "Dünyanın en büyük maymunu benim.",
+   "reading": "08",
+   "seconds": 2.02
+  },
+  "mandrill_fun_fact_2": {
+   "keys": [
+    "mandrill_fun_fact_2"
+   ],
+   "said": "Yanak keselerimde atıştırmalık taşırım.",
+   "reading": "08",
+   "seconds": 2.36
+  },
+  "mandrill_fun_fact_3": {
+   "keys": [
+    "mandrill_fun_fact_3"
+   ],
+   "said": "En parlak renkler baba mandrillerdedir.",
+   "reading": "08",
+   "seconds": 2.67
+  },
+  "orangutan": {
+   "keys": [
+    "orangutan"
+   ],
+   "said": "Orangutan!",
+   "reading": "08",
+   "seconds": 0.9
+  },
+  "orangutan_fun_fact_1": {
+   "keys": [
+    "orangutan_fun_fact_1"
+   ],
+   "said": "Kollarım bacaklarımdan daha uzundur.",
+   "reading": "08",
+   "seconds": 2.25
+  },
+  "orangutan_fun_fact_2": {
+   "keys": [
+    "orangutan_fun_fact_2"
+   ],
+   "said": "Her akşam uyumak için yapraklardan yeni bir yuva yaparım.",
+   "reading": "08",
+   "seconds": 3.29
+  },
+  "orangutan_fun_fact_3": {
+   "keys": [
+    "orangutan_fun_fact_3"
+   ],
+   "said": "Yağmur yağınca büyük bir yaprağı şemsiye gibi kullanırım.",
+   "reading": "08",
+   "seconds": 3.38
+  },
+  "tapir": {
+   "keys": [
+    "tapir"
+   ],
+   "said": "Tapir!",
+   "reading": "08",
+   "seconds": 0.57
+  },
+  "tapir_fun_fact_1": {
+   "keys": [
+    "tapir_fun_fact_1"
+   ],
+   "said": "Burnumu küçük bir hortum gibi kullanıp yaprak koparırım.",
+   "reading": "08",
+   "seconds": 3.04
+  },
+  "tapir_fun_fact_2": {
+   "keys": [
+    "tapir_fun_fact_2"
+   ],
+   "said": "Çok iyi yüzerim.",
+   "reading": "08",
+   "seconds": 1.0
+  },
+  "tapir_fun_fact_3": {
+   "keys": [
+    "tapir_fun_fact_3"
+   ],
+   "said": "Yavruyken karpuz gibi çizgili ve benekli olurum.",
+   "reading": "08",
+   "seconds": 3.05
+  },
+  "ibex": {
+   "keys": [
+    "ibex"
+   ],
+   "said": "Dağ keçisi!",
+   "reading": "08",
+   "seconds": 1.02
+  },
+  "ibex_fun_fact_1": {
+   "keys": [
+    "ibex_fun_fact_1"
+   ],
+   "said": "Baba dağ keçilerinin uzun, kıvrık boynuzları vardır.",
+   "reading": "08",
+   "seconds": 3.35
+  },
+  "ibex_fun_fact_2": {
+   "keys": [
+    "ibex_fun_fact_2"
+   ],
+   "said": "Toynaklarım kayaları tırmanış ayakkabısı gibi kavrar.",
+   "reading": "08",
+   "seconds": 3.17
+  },
+  "ibex_fun_fact_3": {
+   "keys": [
+    "ibex_fun_fact_3"
+   ],
+   "said": "Boynuzlarım hayatım boyunca uzamaya devam eder.",
+   "reading": "08",
+   "seconds": 2.86
+  },
+  "musk_ox": {
+   "keys": [
+    "musk_ox"
+   ],
+   "said": "Misk öküzü!",
+   "reading": "08",
+   "seconds": 0.93
+  },
+  "musk_ox_fun_fact_1": {
+   "keys": [
+    "musk_ox_fun_fact_1"
+   ],
+   "said": "Yumuşak alt yünüm dünyanın en sıcak tutan yünlerinden biridir.",
+   "reading": "08",
+   "seconds": 4.75
+  },
+  "musk_ox_fun_fact_2": {
+   "keys": [
+    "musk_ox_fun_fact_2"
+   ],
+   "said": "Tehlike olunca yavruları ortaya alıp çember oluruz.",
+   "reading": "08",
+   "seconds": 3.46
+  },
+  "musk_ox_fun_fact_3": {
+   "keys": [
+    "musk_ox_fun_fact_3"
+   ],
+   "said": "Yiyecek bulmak için toynaklarımla karı kazarım.",
+   "reading": "08",
+   "seconds": 2.98
+  },
+  "chinchilla": {
+   "keys": [
+    "chinchilla"
+   ],
+   "said": "Şinşilla!",
+   "reading": "take-b",
+   "seconds": 0.92
+  },
+  "chinchilla_fun_fact_1": {
+   "keys": [
+    "chinchilla_fun_fact_1"
+   ],
+   "said": "Kürküm dünyanın en yumuşak kürklerinden biridir.",
+   "reading": "08",
+   "seconds": 3.16
+  },
+  "chinchilla_fun_fact_2": {
+   "keys": [
+    "chinchilla_fun_fact_2"
+   ],
+   "said": "Suyla değil, tozda yuvarlanarak temizlenirim.",
+   "reading": "08",
+   "seconds": 2.95
+  },
+  "chinchilla_fun_fact_3": {
+   "keys": [
+    "chinchilla_fun_fact_3"
+   ],
+   "said": "Kayadan kayaya yükseğe zıplayabilirim.",
+   "reading": "08",
+   "seconds": 2.25
+  },
+  "hamster": {
+   "keys": [
+    "hamster"
+   ],
+   "said": "Hamster!",
+   "reading": "08",
+   "seconds": 0.72
+  },
+  "hamster_fun_fact_1": {
+   "keys": [
+    "hamster_fun_fact_1"
+   ],
+   "said": "Yiyecekleri yanak keselerimde yuvama taşırım.",
+   "reading": "08",
+   "seconds": 2.5
+  },
+  "hamster_fun_fact_3": {
+   "keys": [
+    "hamster_fun_fact_3"
+   ],
+   "said": "Gündüz uyur, gece oynarım.",
+   "reading": "08",
+   "seconds": 1.8
+  },
+  "squirrel_monkey": {
+   "keys": [
+    "squirrel_monkey"
+   ],
+   "said": "Sincap maymunu!",
+   "reading": "08",
+   "seconds": 1.12
+  },
+  "squirrel_monkey_fun_fact_1": {
+   "keys": [
+    "squirrel_monkey_fun_fact_1"
+   ],
+   "said": "Bir sürü arkadaşımla büyük bir grup hâlinde yaşarım.",
+   "reading": "08",
+   "seconds": 3.03
+  },
+  "squirrel_monkey_fun_fact_2": {
+   "keys": [
+    "squirrel_monkey_fun_fact_2"
+   ],
+   "said": "Uzun kuyruğum dallarda dengede durmamı sağlar.",
+   "reading": "08",
+   "seconds": 2.67
+  },
+  "squirrel_monkey_fun_fact_3": {
+   "keys": [
+    "squirrel_monkey_fun_fact_3"
+   ],
+   "said": "Yüzüm beyaz, burnum ve ağzım koyu renklidir.",
+   "reading": "08",
+   "seconds": 3.06
+  },
+  "capuchin": {
+   "keys": [
+    "capuchin"
+   ],
+   "said": "Kapuçin maymunu!",
+   "reading": "08",
+   "seconds": 1.2
+  },
+  "capuchin_fun_fact_1": {
+   "keys": [
+    "capuchin_fun_fact_1"
+   ],
+   "said": "Sert kabuklu yemişleri taşla kırabilirim.",
+   "reading": "08",
+   "seconds": 2.27
+  },
+  "capuchin_fun_fact_2": {
+   "keys": [
+    "capuchin_fun_fact_2"
+   ],
+   "said": "En zeki maymunlardan biriyim.",
+   "reading": "08",
+   "seconds": 1.82
+  },
+  "capuchin_fun_fact_3": {
+   "keys": [
+    "capuchin_fun_fact_3"
+   ],
+   "said": "Kuyruğumla dallara tutunabilirim.",
+   "reading": "08",
+   "seconds": 1.81
+  },
+  "japanese_macaque": {
+   "keys": [
+    "japanese_macaque"
+   ],
+   "said": "Japon makağı!",
+   "reading": "08",
+   "seconds": 1.05
+  },
+  "japanese_macaque_fun_fact_1": {
+   "keys": [
+    "japanese_macaque_fun_fact_1"
+   ],
+   "said": "Kışın sıcak su kaynaklarında ısınırım.",
+   "reading": "08",
+   "seconds": 2.17
+  },
+  "japanese_macaque_fun_fact_2": {
+   "keys": [
+    "japanese_macaque_fun_fact_2"
+   ],
+   "said": "İnsanlar bana kar maymunu da der.",
+   "reading": "08",
+   "seconds": 2.18
+  },
+  "japanese_macaque_fun_fact_3": {
+   "keys": [
+    "japanese_macaque_fun_fact_3"
+   ],
+   "said": "Bazılarımız yiyeceğini yemeden önce suda yıkar.",
+   "reading": "08",
+   "seconds": 2.67
+  },
+  "tarsier": {
+   "keys": [
+    "tarsier"
+   ],
+   "said": "Tarsiyer!",
+   "reading": "08",
+   "seconds": 0.88
+  },
+  "tarsier_fun_fact_1": {
+   "keys": [
+    "tarsier_fun_fact_1"
+   ],
+   "said": "Gözlerimin her biri beynim kadar büyüktür.",
+   "reading": "08",
+   "seconds": 2.52
+  },
+  "tarsier_fun_fact_2": {
+   "keys": [
+    "tarsier_fun_fact_2"
+   ],
+   "said": "Arkama bakmak için başımı çok geriye çevirebilirim.",
+   "reading": "08",
+   "seconds": 2.86
+  },
+  "tarsier_fun_fact_3": {
+   "keys": [
+    "tarsier_fun_fact_3"
+   ],
+   "said": "Kendi boyumun kat kat fazlası kadar uzağa zıplayabilirim.",
+   "reading": "08",
+   "seconds": 3.17
+  },
+  "coati": {
+   "keys": [
+    "coati"
+   ],
+   "said": "Koati!",
+   "reading": "08",
+   "seconds": 0.63
+  },
+  "coati_fun_fact_1": {
+   "keys": [
+    "coati_fun_fact_1"
+   ],
+   "said": "Yürürken uzun kuyruğumu dimdik havada tutarım.",
+   "reading": "08",
+   "seconds": 2.54
+  },
+  "coati_fun_fact_2": {
+   "keys": [
+    "coati_fun_fact_2"
+   ],
+   "said": "Esnek burnumla koklayarak yiyecek bulurum.",
+   "reading": "08",
+   "seconds": 2.4
+  },
+  "african_wild_dog": {
+   "keys": [
+    "african_wild_dog"
+   ],
+   "said": "Afrika yaban köpeği!",
+   "reading": "09",
+   "seconds": 1.45
+  },
+  "african_wild_dog_fun_fact_1": {
+   "keys": [
+    "african_wild_dog_fun_fact_1"
+   ],
+   "said": "Hiçbirimizin kürk deseni bir diğerine benzemez.",
+   "reading": "09",
+   "seconds": 2.78
+  },
+  "african_wild_dog_fun_fact_2": {
+   "keys": [
+    "african_wild_dog_fun_fact_2"
+   ],
+   "said": "Ailemde önce yavrular yemek yer.",
+   "reading": "09",
+   "seconds": 2.42
+  },
+  "african_wild_dog_fun_fact_3": {
+   "keys": [
+    "african_wild_dog_fun_fact_3"
+   ],
+   "said": "Büyük yuvarlak kulaklarım ailemi uzaktan duymamı sağlar.",
+   "reading": "09",
+   "seconds": 3.49
+  },
+  "dingo": {
+   "keys": [
+    "dingo"
+   ],
+   "said": "Dingo!",
+   "reading": "09",
+   "seconds": 0.69
+  },
+  "dingo_fun_fact_1": {
+   "keys": [
+    "dingo_fun_fact_1"
+   ],
+   "said": "Neredeyse hiç havlamam. Onun yerine ulurum.",
+   "reading": "09",
+   "seconds": 2.69
+  },
+  "dingo_fun_fact_2": {
+   "keys": [
+    "dingo_fun_fact_2"
+   ],
+   "said": "Sivri kulaklarım hep dimdik durur.",
+   "reading": "09",
+   "seconds": 2.09
+  },
+  "dingo_fun_fact_3": {
+   "keys": [
+    "dingo_fun_fact_3"
+   ],
+   "said": "Yılda yalnızca bir kez yavrularım olur.",
+   "reading": "09",
+   "seconds": 2.32
+  },
+  "arctic_fox": {
+   "keys": [
+    "arctic_fox"
+   ],
+   "said": "Kutup tilkisi!",
+   "reading": "09",
+   "seconds": 1.04
+  },
+  "arctic_fox_fun_fact_1": {
+   "keys": [
+    "arctic_fox_fun_fact_1"
+   ],
+   "said": "Kürküm kışın beyaz, yazın kahverengi olur.",
+   "reading": "09",
+   "seconds": 2.78
+  },
+  "arctic_fox_fun_fact_2": {
+   "keys": [
+    "arctic_fox_fun_fact_2"
+   ],
+   "said": "Pofuduk kuyruğumu battaniye gibi üstüme sararım.",
+   "reading": "09",
+   "seconds": 2.64
+  },
+  "arctic_fox_fun_fact_3": {
+   "keys": [
+    "arctic_fox_fun_fact_3"
+   ],
+   "said": "Ayak tabanlarımda da kürk vardır.",
+   "reading": "09",
+   "seconds": 2.16
+  },
+  "sand_cat": {
+   "keys": [
+    "sand_cat"
+   ],
+   "said": "Kum kedisi!",
+   "reading": "09",
+   "seconds": 1.02
+  },
+  "sand_cat_fun_fact_1": {
+   "keys": [
+    "sand_cat_fun_fact_1"
+   ],
+   "said": "Patilerimin altındaki tüyler beni sıcak kumdan korur.",
+   "reading": "09",
+   "seconds": 3.86
+  },
+  "sand_cat_fun_fact_2": {
+   "keys": [
+    "sand_cat_fun_fact_2"
+   ],
+   "said": "Uzun süre su içmeden durabilirim, çünkü suyu yediklerimden alırım.",
+   "reading": "09",
+   "seconds": 4.18
+  },
+  "sand_cat_fun_fact_3": {
+   "keys": [
+    "sand_cat_fun_fact_3"
+   ],
+   "said": "Sıcak gündüzleri yuvamda dinlenir, gece dışarı çıkarım.",
+   "reading": "09",
+   "seconds": 3.65
+  },
+  "serval": {
+   "keys": [
+    "serval"
+   ],
+   "said": "Serval!",
+   "reading": "take-a",
+   "seconds": 0.85
+  },
+  "serval_fun_fact_1": {
+   "keys": [
+    "serval_fun_fact_1"
+   ],
+   "said": "Gövdeme göre, kediler arasında en uzun bacaklar bendedir.",
+   "reading": "09",
+   "seconds": 3.92
+  },
+  "serval_fun_fact_2": {
+   "keys": [
+    "serval_fun_fact_2"
+   ],
+   "said": "Büyük kulaklarım otların arasındaki en küçük sesleri duyar.",
+   "reading": "09",
+   "seconds": 3.5
+  },
+  "serval_fun_fact_3": {
+   "keys": [
+    "serval_fun_fact_3"
+   ],
+   "said": "Havaya çok yükseğe zıplayabilirim.",
+   "reading": "09",
+   "seconds": 2.06
+  },
+  "cockatoo": {
+   "keys": [
+    "cockatoo"
+   ],
+   "said": "Kakadu!",
+   "reading": "09",
+   "seconds": 0.69
+  },
+  "cockatoo_fun_fact_1": {
+   "keys": [
+    "cockatoo_fun_fact_1"
+   ],
+   "said": "Heyecanlanınca ya da şaşırınca sorgucumu kaldırırım.",
+   "reading": "09",
+   "seconds": 3.12
+  },
+  "cockatoo_fun_fact_2": {
+   "keys": [
+    "cockatoo_fun_fact_2"
+   ],
+   "said": "Sesleri ve kelimeleri taklit edebilirim.",
+   "reading": "09",
+   "seconds": 2.31
+  },
+  "cockatoo_fun_fact_3": {
+   "keys": [
+    "cockatoo_fun_fact_3"
+   ],
+   "said": "Yiyeceğimi ayağımla el gibi tutarım.",
+   "reading": "09",
+   "seconds": 2.08
+  },
+  "toucan": {
+   "keys": [
+    "toucan"
+   ],
+   "said": "Tukan!",
+   "reading": "take-b",
+   "seconds": 0.61
+  },
+  "toucan_fun_fact_1": {
+   "keys": [
+    "toucan_fun_fact_1"
+   ],
+   "said": "Gagam ağır görünür ama çok hafiftir.",
+   "reading": "09",
+   "seconds": 2.23
+  },
+  "toucan_fun_fact_2": {
+   "keys": [
+    "toucan_fun_fact_2"
+   ],
+   "said": "Hava sıcak olunca gagam serinlememe yardım eder.",
+   "reading": "09",
+   "seconds": 2.94
+  },
+  "toucan_fun_fact_3": {
+   "keys": [
+    "toucan_fun_fact_3"
+   ],
+   "said": "Ağaç kovuğunda uyurum.",
+   "reading": "09",
+   "seconds": 1.36
+  },
+  "budgerigar": {
+   "keys": [
+    "budgerigar"
+   ],
+   "said": "Muhabbet kuşu!",
+   "reading": "09",
+   "seconds": 1.04
+  },
+  "budgerigar_fun_fact_1": {
+   "keys": [
+    "budgerigar_fun_fact_1"
+   ],
+   "said": "Doğada tüylerim yeşil ve sarıdır.",
+   "reading": "09",
+   "seconds": 1.98
+  },
+  "budgerigar_fun_fact_2": {
+   "keys": [
+    "budgerigar_fun_fact_2"
+   ],
+   "said": "Kelimeler söylemeyi öğrenebilirim.",
+   "reading": "09",
+   "seconds": 1.99
+  },
+  "budgerigar_fun_fact_3": {
+   "keys": [
+    "budgerigar_fun_fact_3"
+   ],
+   "said": "Doğada çok büyük sürüler hâlinde uçarım.",
+   "reading": "09",
+   "seconds": 2.31
+  },
+  "starling": {
+   "keys": [
+    "starling"
+   ],
+   "said": "Sığırcık!",
+   "reading": "09",
+   "seconds": 0.77
+  },
+  "starling_fun_fact_1": {
+   "keys": [
+    "starling_fun_fact_1"
+   ],
+   "said": "Başka kuşların ötüşlerini taklit edebilirim.",
+   "reading": "09",
+   "seconds": 2.47
+  },
+  "starling_fun_fact_2": {
+   "keys": [
+    "starling_fun_fact_2"
+   ],
+   "said": "Gökyüzünde dans ediyormuş gibi görünen dev sürüler hâlinde uçarız.",
+   "reading": "09",
+   "seconds": 3.92
+  },
+  "starling_fun_fact_3": {
+   "keys": [
+    "starling_fun_fact_3"
+   ],
+   "said": "Tüylerim güneşte yeşil ve mor parlar.",
+   "reading": "09",
+   "seconds": 2.51
+  },
+  "chaffinch": {
+   "keys": [
+    "chaffinch"
+   ],
+   "said": "İspinoz!",
+   "reading": "09",
+   "seconds": 0.84
+  },
+  "chaffinch_fun_fact_1": {
+   "keys": [
+    "chaffinch_fun_fact_1"
+   ],
+   "said": "Baba ispinozların göğsü pembe, başı mavi gridir.",
+   "reading": "09",
+   "seconds": 3.6
+  },
+  "chaffinch_fun_fact_2": {
+   "keys": [
+    "chaffinch_fun_fact_2"
+   ],
+   "said": "Farklı yerlerdeki ispinozlar biraz farklı şarkılar söyler.",
+   "reading": "09",
+   "seconds": 4.0
+  },
+  "chaffinch_fun_fact_3": {
+   "keys": [
+    "chaffinch_fun_fact_3"
+   ],
+   "said": "Yuvamı yosunla kaplarım, böylece kolay görünmez.",
+   "reading": "09",
+   "seconds": 3.26
+  },
+  "song_thrush": {
+   "keys": [
+    "song_thrush"
+   ],
+   "said": "Ardıç kuşu!",
+   "reading": "09",
+   "seconds": 0.97
+  },
+  "song_thrush_fun_fact_1": {
+   "keys": [
+    "song_thrush_fun_fact_1"
+   ],
+   "said": "Şarkımın her küçük ezgisini iki üç kez tekrarlarım.",
+   "reading": "09",
+   "seconds": 3.19
+  },
+  "song_thrush_fun_fact_2": {
+   "keys": [
+    "song_thrush_fun_fact_2"
+   ],
+   "said": "Salyangoz kabuklarını bir taşa vurarak açarım.",
+   "reading": "09",
+   "seconds": 2.67
+  },
+  "song_thrush_fun_fact_3": {
+   "keys": [
+    "song_thrush_fun_fact_3"
+   ],
+   "said": "Yumurtalarım parlak mavidir ve üzerinde minik siyah benekler vardır.",
+   "reading": "09",
+   "seconds": 4.33
+  },
+  "nightjar": {
+   "keys": [
+    "nightjar"
+   ],
+   "said": "Çobanaldatan!",
+   "reading": "09",
+   "seconds": 1.1
+  },
+  "nightjar_fun_fact_1": {
+   "keys": [
+    "nightjar_fun_fact_1"
+   ],
+   "said": "Tüylerim ağaç kabuğuna benzer, bu yüzden beni görmek çok zordur.",
+   "reading": "09",
+   "seconds": 4.12
+  },
+  "nightjar_fun_fact_2": {
+   "keys": [
+    "nightjar_fun_fact_2"
+   ],
+   "said": "Geniş ağzımla gece kelebeklerini havada yakalarım.",
+   "reading": "09",
+   "seconds": 2.78
+  },
+  "nightjar_fun_fact_3": {
+   "keys": [
+    "nightjar_fun_fact_3"
+   ],
+   "said": "Yuva yapmam. Yumurtalarım doğrudan yerde durur.",
+   "reading": "09",
+   "seconds": 3.25
+  },
+  "pelican": {
+   "keys": [
+    "pelican"
+   ],
+   "said": "Pelikan!",
+   "reading": "09",
+   "seconds": 0.68
+  },
+  "pelican_fun_fact_1": {
+   "keys": [
+    "pelican_fun_fact_1"
+   ],
+   "said": "Gagamdaki keseyi balık ağı gibi kullanırım.",
+   "reading": "09",
+   "seconds": 2.44
+  },
+  "pelican_fun_fact_2": {
+   "keys": [
+    "pelican_fun_fact_2"
+   ],
+   "said": "Yutmadan önce kesemdeki suyu boşaltırım.",
+   "reading": "09",
+   "seconds": 2.37
+  },
+  "pelican_fun_fact_3": {
+   "keys": [
+    "pelican_fun_fact_3"
+   ],
+   "said": "Açık kanatlarım yaklaşık üç metre genişliğindedir.",
+   "reading": "09",
+   "seconds": 2.89
+  },
+  "reindeer": {
+   "keys": [
+    "reindeer"
+   ],
+   "said": "Ren geyiği!",
+   "reading": "09",
+   "seconds": 0.96
+  },
+  "reindeer_fun_fact_1": {
+   "keys": [
+    "reindeer_fun_fact_1"
+   ],
+   "said": "Bizde hem annelerin hem babaların boynuzu olur.",
+   "reading": "09",
+   "seconds": 2.79
+  },
+  "reindeer_fun_fact_2": {
+   "keys": [
+    "reindeer_fun_fact_2"
+   ],
+   "said": "Geniş toynaklarım kar ayakkabısı gibidir.",
+   "reading": "09",
+   "seconds": 2.4
+  },
+  "reindeer_fun_fact_3": {
+   "keys": [
+    "reindeer_fun_fact_3"
+   ],
+   "said": "Gözlerim yazın altın sarısıdır, kışın maviye döner.",
+   "reading": "09",
+   "seconds": 3.53
+  },
+  "okapi": {
+   "keys": [
+    "okapi"
+   ],
+   "said": "Okapi!",
+   "reading": "09",
+   "seconds": 0.75
+  },
+  "okapi_fun_fact_1": {
+   "keys": [
+    "okapi_fun_fact_1"
+   ],
+   "said": "Bacaklarım zebra gibi çizgilidir ama ben zürafanın akrabasıyım.",
+   "reading": "09",
+   "seconds": 4.37
+  },
+  "okapi_fun_fact_2": {
+   "keys": [
+    "okapi_fun_fact_2"
+   ],
+   "said": "Dilim o kadar uzundur ki kendi kulaklarımı temizleyebilirim.",
+   "reading": "09",
+   "seconds": 3.61
+  },
+  "okapi_fun_fact_3": {
+   "keys": [
+    "okapi_fun_fact_3"
+   ],
+   "said": "Çizgilerim, yavrumun karanlık ormanda beni takip etmesine yardım eder.",
+   "reading": "09",
+   "seconds": 4.76
+  },
+  "badger": {
+   "keys": [
+    "badger"
+   ],
+   "said": "Porsuk!",
+   "reading": "10",
+   "seconds": 0.77
+  },
+  "badger_fun_fact_1": {
+   "keys": [
+    "badger_fun_fact_1"
+   ],
+   "said": "Yer altındaki yuvamda pek çok oda ve tünel vardır.",
+   "reading": "10",
+   "seconds": 3.14
+  },
+  "badger_fun_fact_2": {
+   "keys": [
+    "badger_fun_fact_2"
+   ],
+   "said": "Temiz bir yatak için yuvama taze kuru ot taşırım.",
+   "reading": "10",
+   "seconds": 3.41
+  },
+  "badger_fun_fact_3": {
+   "keys": [
+    "badger_fun_fact_3"
+   ],
+   "said": "Porsuk aileleri aynı yuvayı uzun yıllar boyunca kullanabilir.",
+   "reading": "10",
+   "seconds": 3.9
+  },
+  "ostrich": {
+   "keys": [
+    "ostrich"
+   ],
+   "said": "Devekuşu!",
+   "reading": "10",
+   "seconds": 0.97
+  },
+  "ostrich_fun_fact_1": {
+   "keys": [
+    "ostrich_fun_fact_1"
+   ],
+   "said": "Dünyanın en büyük kuşu benim.",
+   "reading": "10",
+   "seconds": 1.79
+  },
+  "ostrich_fun_fact_2": {
+   "keys": [
+    "ostrich_fun_fact_2"
+   ],
+   "said": "Saatte yetmiş kilometre hızla koşabilirim.",
+   "reading": "10",
+   "seconds": 2.58
+  },
+  "ostrich_fun_fact_3": {
+   "keys": [
+    "ostrich_fun_fact_3"
+   ],
+   "said": "Yumurtam bütün kuşlarınkinden büyüktür. Bir kilodan ağır gelir.",
+   "reading": "10",
+   "seconds": 4.08
+  },
+  "emu": {
+   "keys": [
+    "emu"
+   ],
+   "said": "Emu!",
+   "reading": "take-b",
+   "seconds": 0.54
+  },
+  "emu_fun_fact_1": {
+   "keys": [
+    "emu_fun_fact_1"
+   ],
+   "said": "Baba emular kuluçkaya yatar ve yavrulara bakar.",
+   "reading": "01",
+   "seconds": 3.39
+  },
+  "emu_fun_fact_2": {
+   "keys": [
+    "emu_fun_fact_2"
+   ],
+   "said": "Yumurtalarımız koyu yeşildir.",
+   "reading": "01",
+   "seconds": 1.89
+  },
+  "emu_fun_fact_3": {
+   "keys": [
+    "emu_fun_fact_3"
+   ],
+   "said": "Saatte elli kilometre hızla koşabilirim.",
+   "reading": "01",
+   "seconds": 2.45
+  },
+  "kiwi": {
+   "keys": [
+    "kiwi"
+   ],
+   "said": "Kivi!",
+   "reading": "take-a",
+   "seconds": 0.53
+  },
+  "kiwi_fun_fact_1": {
+   "keys": [
+    "kiwi_fun_fact_1"
+   ],
+   "said": "Burun deliklerim uzun gagamın tam ucundadır.",
+   "reading": "10",
+   "seconds": 2.62
+  },
+  "kiwi_fun_fact_2": {
+   "keys": [
+    "kiwi_fun_fact_2"
+   ],
+   "said": "Tüylerim yumuşaktır ve kürke benzer.",
+   "reading": "10",
+   "seconds": 2.43
+  },
+  "kiwi_fun_fact_3": {
+   "keys": [
+    "kiwi_fun_fact_3"
+   ],
+   "said": "Yumurtamız, bu kadar küçük bir kuş için çok büyüktür.",
+   "reading": "10",
+   "seconds": 3.54
+  },
+  "guineafowl": {
+   "keys": [
+    "guineafowl"
+   ],
+   "said": "Beç tavuğu!",
+   "reading": "10",
+   "seconds": 0.85
+  },
+  "guineafowl_fun_fact_1": {
+   "keys": [
+    "guineafowl_fun_fact_1"
+   ],
+   "said": "Gri tüylerim minik beyaz beneklerle kaplıdır.",
+   "reading": "10",
+   "seconds": 2.62
+  },
+  "guineafowl_fun_fact_2": {
+   "keys": [
+    "guineafowl_fun_fact_2"
+   ],
+   "said": "Başımda küçük bir miğfere benzeyen sert bir çıkıntı vardır.",
+   "reading": "10",
+   "seconds": 3.44
+  },
+  "guineafowl_fun_fact_3": {
+   "keys": [
+    "guineafowl_fun_fact_3"
+   ],
+   "said": "Arkadaşlarımı uyarmak için çok yüksek sesle bağırırım.",
+   "reading": "10",
+   "seconds": 3.46
+  },
+  "quail": {
+   "keys": [
+    "quail"
+   ],
+   "said": "Bıldırcın!",
+   "reading": "10",
+   "seconds": 0.81
+  },
+  "quail_fun_fact_1": {
+   "keys": [
+    "quail_fun_fact_1"
+   ],
+   "said": "Yuvamı yere, otların arasına gizlerim.",
+   "reading": "10",
+   "seconds": 2.48
+  },
+  "quail_fun_fact_2": {
+   "keys": [
+    "quail_fun_fact_2"
+   ],
+   "said": "Yavrularım yumurtadan çıktıktan birkaç saat sonra yürüyüp yem yiyebilir.",
+   "reading": "10",
+   "seconds": 4.57
+  },
+  "quail_fun_fact_3": {
+   "keys": [
+    "quail_fun_fact_3"
+   ],
+   "said": "Küçüğüm ama kışı sıcak yerlerde geçirmek için çok uzağa uçarım.",
+   "reading": "10",
+   "seconds": 3.99
+  },
+  "partridge": {
+   "keys": [
+    "partridge"
+   ],
+   "said": "Keklik!",
+   "reading": "10",
+   "seconds": 0.94
+  },
+  "partridge_fun_fact_1": {
+   "keys": [
+    "partridge_fun_fact_1"
+   ],
+   "said": "Gagam ve bacaklarım parlak kırmızıdır.",
+   "reading": "10",
+   "seconds": 2.46
+  },
+  "partridge_fun_fact_2": {
+   "keys": [
+    "partridge_fun_fact_2"
+   ],
+   "said": "Ötüşüm, çuk çuk çukar, diye duyulur.",
+   "reading": "10",
+   "seconds": 2.7
+  },
+  "partridge_fun_fact_3": {
+   "keys": [
+    "partridge_fun_fact_3"
+   ],
+   "said": "Uçmak yerine yokuş yukarı koşmayı tercih ederim.",
+   "reading": "10",
+   "seconds": 2.88
+  },
+  "bustard": {
+   "keys": [
+    "bustard"
+   ],
+   "said": "Toy kuşu!",
+   "reading": "10",
+   "seconds": 0.96
+  },
+  "bustard_fun_fact_1": {
+   "keys": [
+    "bustard_fun_fact_1"
+   ],
+   "said": "Uçabilen en ağır kuşlardan biriyim.",
+   "reading": "10",
+   "seconds": 2.15
+  },
+  "bustard_fun_fact_2": {
+   "keys": [
+    "bustard_fun_fact_2"
+   ],
+   "said": "Baba toy kuşları dans ederken kabarıp büyük beyaz bir topa benzer.",
+   "reading": "10",
+   "seconds": 4.51
+  },
+  "bustard_fun_fact_3": {
+   "keys": [
+    "bustard_fun_fact_3"
+   ],
+   "said": "Baba toy kuşlarının ilkbaharda uzun beyaz bıyıkları çıkar.",
+   "reading": "10",
+   "seconds": 3.88
+  },
+  "peregrine_falcon": {
+   "keys": [
+    "peregrine_falcon"
+   ],
+   "said": "Doğan!",
+   "reading": "10",
+   "seconds": 0.66
+  },
+  "peregrine_falcon_fun_fact_1": {
+   "keys": [
+    "peregrine_falcon_fun_fact_1"
+   ],
+   "said": "Dalışa geçtiğimde saatte üç yüz kilometreden hızlı gidebilirim.",
+   "reading": "10",
+   "seconds": 3.65
+  },
+  "peregrine_falcon_fun_fact_2": {
+   "keys": [
+    "peregrine_falcon_fun_fact_2"
+   ],
+   "said": "Antarktika dışındaki bütün kıtalarda yaşarım.",
+   "reading": "10",
+   "seconds": 2.71
+  },
+  "peregrine_falcon_fun_fact_3": {
+   "keys": [
+    "peregrine_falcon_fun_fact_3"
+   ],
+   "said": "Yüksek kayalıklara, hatta şehirlerdeki yüksek binalara yuva yaparım.",
+   "reading": "10",
+   "seconds": 4.51
+  },
+  "cicada": {
+   "keys": [
+    "cicada"
+   ],
+   "said": "Ağustos böceği!",
+   "reading": "take-b",
+   "seconds": 1.24
+  },
+  "cicada_fun_fact_1": {
+   "keys": [
+    "cicada_fun_fact_1"
+   ],
+   "said": "Dünyanın en yüksek sesli böceklerinden biriyim.",
+   "reading": "10",
+   "seconds": 3.05
+  },
+  "cicada_fun_fact_2": {
+   "keys": [
+    "cicada_fun_fact_2"
+   ],
+   "said": "Yavruyken yıllarca toprağın altında yaşarım.",
+   "reading": "10",
+   "seconds": 3.28
+  },
+  "cicada_fun_fact_3": {
+   "keys": [
+    "cicada_fun_fact_3"
+   ],
+   "said": "Bazı akrabalarım yalnızca on yedi yılda bir ortaya çıkar.",
+   "reading": "10",
+   "seconds": 3.64
+  },
+  "katydid": {
+   "keys": [
+    "katydid"
+   ],
+   "said": "Çalı çekirgesi!",
+   "reading": "10",
+   "seconds": 1.14
+  },
+  "katydid_fun_fact_1": {
+   "keys": [
+    "katydid_fun_fact_1"
+   ],
+   "said": "Yaprağa benzediğim için beni bulmak çok zordur.",
+   "reading": "10",
+   "seconds": 2.77
+  },
+  "katydid_fun_fact_3": {
+   "keys": [
+    "katydid_fun_fact_3"
+   ],
+   "said": "Geceleri kanatlarımı birbirine sürterek şarkı söylerim.",
+   "reading": "10",
+   "seconds": 3.06
+  },
+  "wasp": {
+   "keys": [
+    "wasp"
+   ],
+   "said": "Eşek arısı!",
+   "reading": "10",
+   "seconds": 1.03
+  },
+  "wasp_fun_fact_1": {
+   "keys": [
+    "wasp_fun_fact_1"
+   ],
+   "said": "Yuvamı, odunu çiğneyerek yaptığım kâğıttan kurarım.",
+   "reading": "10",
+   "seconds": 3.29
+  },
+  "wasp_fun_fact_2": {
+   "keys": [
+    "wasp_fun_fact_2"
+   ],
+   "said": "Kışı yalnızca kraliçe uyuyarak geçirir, ilkbaharda yeni bir yuva kurar.",
+   "reading": "10",
+   "seconds": 4.62
+  },
+  "wasp_fun_fact_3": {
+   "keys": [
+    "wasp_fun_fact_3"
+   ],
+   "said": "Bitkileri kemiren böcekleri yakalayarak bahçelere yardım ederim.",
+   "reading": "10",
+   "seconds": 3.65
+  },
+  "stag_beetle": {
+   "keys": [
+    "stag_beetle"
+   ],
+   "said": "Geyik böceği!",
+   "reading": "take-a",
+   "seconds": 0.98
+  },
+  "stag_beetle_fun_fact_1": {
+   "keys": [
+    "stag_beetle_fun_fact_1"
+   ],
+   "said": "Baba geyik böceklerinin geyik boynuzuna benzeyen büyük çeneleri vardır.",
+   "reading": "10",
+   "seconds": 3.94
+  },
+  "stag_beetle_fun_fact_2": {
+   "keys": [
+    "stag_beetle_fun_fact_2"
+   ],
+   "said": "Yavruyken birkaç yıl boyunca yaşlı odunların içinde yaşarım.",
+   "reading": "10",
+   "seconds": 3.4
+  },
+  "stag_beetle_fun_fact_3": {
+   "keys": [
+    "stag_beetle_fun_fact_3"
+   ],
+   "said": "Ilık yaz akşamlarında uçarım.",
+   "reading": "10",
+   "seconds": 1.72
+  },
+  "buffalo": {
+   "keys": [
+    "buffalo"
+   ],
+   "said": "Afrika mandası!",
+   "reading": "10",
+   "seconds": 1.22
+  },
+  "buffalo_fun_fact_1": {
+   "keys": [
+    "buffalo_fun_fact_1"
+   ],
+   "said": "Kalın boynuzlarım ortada bir miğfer gibi birleşir.",
+   "reading": "10",
+   "seconds": 3.03
+  },
+  "buffalo_fun_fact_2": {
+   "keys": [
+    "buffalo_fun_fact_2"
+   ],
+   "said": "Sürüm, yavruları aslanlardan korumak için omuz omuza durur.",
+   "reading": "10",
+   "seconds": 4.22
+  },
+  "buffalo_fun_fact_3": {
+   "keys": [
+    "buffalo_fun_fact_3"
+   ],
+   "said": "Serinlemek için çamurda yuvarlanmayı çok severim.",
+   "reading": "10",
+   "seconds": 3.23
+  },
+  "info_lives-home_farm": {
+   "keys": [
+    "info_lives+home_farm"
+   ],
+   "said": "Nerede yaşarım? Çiftlik!",
+   "reading": "01",
+   "seconds": 1.86
+  },
+  "info_lives-home_house": {
+   "keys": [
+    "info_lives+home_house"
+   ],
+   "said": "Nerede yaşarım? Ev!",
+   "reading": "01",
+   "seconds": 1.85
+  },
+  "info_lives-home_savanna": {
+   "keys": [
+    "info_lives+home_savanna"
+   ],
+   "said": "Nerede yaşarım? Savan!",
+   "reading": "01",
+   "seconds": 1.93
+  },
+  "info_lives-home_forest": {
+   "keys": [
+    "info_lives+home_forest"
+   ],
+   "said": "Nerede yaşarım? Orman!",
+   "reading": "01",
+   "seconds": 1.94
+  },
+  "info_lives-home_jungle": {
+   "keys": [
+    "info_lives+home_jungle"
+   ],
+   "said": "Nerede yaşarım? Yağmur ormanı!",
+   "reading": "01",
+   "seconds": 2.31
+  },
+  "info_lives-home_sea": {
+   "keys": [
+    "info_lives+home_sea"
+   ],
+   "said": "Nerede yaşarım? Deniz!",
+   "reading": "01",
+   "seconds": 1.59
+  },
+  "info_lives-home_ice": {
+   "keys": [
+    "info_lives+home_ice"
+   ],
+   "said": "Nerede yaşarım? Buzullar!",
+   "reading": "02",
+   "seconds": 2.0
+  },
+  "info_lives-home_desert": {
+   "keys": [
+    "info_lives+home_desert"
+   ],
+   "said": "Nerede yaşarım? Çöl!",
+   "reading": "02",
+   "seconds": 1.81
+  },
+  "info_lives-home_lake": {
+   "keys": [
+    "info_lives+home_lake"
+   ],
+   "said": "Nerede yaşarım? Göl!",
+   "reading": "02",
+   "seconds": 1.48
+  },
+  "info_lives-home_mountain": {
+   "keys": [
+    "info_lives+home_mountain"
+   ],
+   "said": "Nerede yaşarım? Dağlar!",
+   "reading": "02",
+   "seconds": 2.08
+  },
+  "info_lives-home_meadow": {
+   "keys": [
+    "info_lives+home_meadow"
+   ],
+   "said": "Nerede yaşarım? Çayır!",
+   "reading": "02",
+   "seconds": 1.72
+  },
+  "info_lives-home_city": {
+   "keys": [
+    "info_lives+home_city"
+   ],
+   "said": "Nerede yaşarım? Şehir!",
+   "reading": "02",
+   "seconds": 1.96
+  },
+  "info_eats-food_grass": {
+   "keys": [
+    "info_eats+food_grass"
+   ],
+   "said": "Ne yerim? Ot!",
+   "reading": "02",
+   "seconds": 1.34
+  },
+  "info_eats-food_plants": {
+   "keys": [
+    "info_eats+food_plants"
+   ],
+   "said": "Ne yerim? Bitkiler!",
+   "reading": "02",
+   "seconds": 1.55
+  },
+  "info_eats-food_meat": {
+   "keys": [
+    "info_eats+food_meat"
+   ],
+   "said": "Ne yerim? Et!",
+   "reading": "02",
+   "seconds": 1.37
+  },
+  "info_eats-food_fish": {
+   "keys": [
+    "info_eats+food_fish"
+   ],
+   "said": "Ne yerim? Balık!",
+   "reading": "02",
+   "seconds": 1.35
+  },
+  "info_eats-food_insects": {
+   "keys": [
+    "info_eats+food_insects"
+   ],
+   "said": "Ne yerim? Böcekler!",
+   "reading": "03",
+   "seconds": 1.83
+  },
+  "info_eats-food_seeds": {
+   "keys": [
+    "info_eats+food_seeds"
+   ],
+   "said": "Ne yerim? Tohumlar!",
+   "reading": "03",
+   "seconds": 1.53
+  },
+  "info_eats-food_fruit": {
+   "keys": [
+    "info_eats+food_fruit"
+   ],
+   "said": "Ne yerim? Meyve!",
+   "reading": "03",
+   "seconds": 1.5
+  },
+  "info_eats-food_nectar": {
+   "keys": [
+    "info_eats+food_nectar"
+   ],
+   "said": "Ne yerim? Çiçek özü!",
+   "reading": "03",
+   "seconds": 1.93
+  },
+  "info_eats-food_everything": {
+   "keys": [
+    "info_eats+food_everything"
+   ],
+   "said": "Ne yerim? Her şey!",
+   "reading": "03",
+   "seconds": 1.45
+  },
+  "info_size-size_smaller": {
+   "keys": [
+    "info_size+size_smaller"
+   ],
+   "said": "Ne kadar büyüğüm? Senden küçük!",
+   "reading": "03",
+   "seconds": 2.22
+  },
+  "info_size-size_same": {
+   "keys": [
+    "info_size+size_same"
+   ],
+   "said": "Ne kadar büyüğüm? Senin kadar!",
+   "reading": "03",
+   "seconds": 2.23
+  },
+  "info_size-size_bigger": {
+   "keys": [
+    "info_size+size_bigger"
+   ],
+   "said": "Ne kadar büyüğüm? Senden büyük!",
+   "reading": "03",
+   "seconds": 2.39
+  },
+  "animal_facts-bear_diet": {
+   "keys": [
+    "animal_facts.bear_diet"
+   ],
+   "said": "Balık, bal ve meyveler.",
+   "reading": "03",
+   "seconds": 1.79
+  },
+  "animal_facts-bear_habitat": {
+   "keys": [
+    "animal_facts.bear_habitat"
+   ],
+   "said": "Ormanlar.",
+   "reading": "03",
+   "seconds": 1.04
+  },
+  "animal_facts-bee_activity": {
+   "keys": [
+    "animal_facts.bee_activity"
+   ],
+   "said": "Gündüz aktiftir.",
+   "reading": "03",
+   "seconds": 1.35
+  },
+  "animal_facts-bee_fact": {
+   "keys": [
+    "animal_facts.bee_fact"
+   ],
+   "said": "Bal yaparlar.",
+   "reading": "04",
+   "seconds": 0.95
+  },
+  "animal_facts-bee_fact2": {
+   "keys": [
+    "animal_facts.bee_fact2"
+   ],
+   "said": "Kraliçe arı günde iki bin yumurta bırakır.",
+   "reading": "04",
+   "seconds": 2.65
+  },
+  "animal_facts-bird_fact": {
+   "keys": [
+    "animal_facts.bird_fact"
+   ],
+   "said": "Yuvalarını dallardan yapar.",
+   "reading": "04",
+   "seconds": 1.69
+  },
+  "animal_facts-camel_adaptation": {
+   "keys": [
+    "animal_facts.camel_adaptation"
+   ],
+   "said": "Uzun süre susuz kalabilir.",
+   "reading": "04",
+   "seconds": 1.77
+  },
+  "animal_facts-cheetah_feature": {
+   "keys": [
+    "animal_facts.cheetah_feature"
+   ],
+   "said": "Dünyanın en hızlı kara hayvanı.",
+   "reading": "04",
+   "seconds": 2.01
+  },
+  "animal_facts-cheetah_pattern": {
+   "keys": [
+    "animal_facts.cheetah_pattern"
+   ],
+   "said": "Diğer çitaları tanımak için.",
+   "reading": "04",
+   "seconds": 1.63
+  },
+  "animal_facts-cow_ability": {
+   "keys": [
+    "animal_facts.cow_ability"
+   ],
+   "said": "Günde kırk kilo ot yiyebilir.",
+   "reading": "04",
+   "seconds": 1.84
+  },
+  "animal_facts-cow_diet": {
+   "keys": [
+    "animal_facts.cow_diet"
+   ],
+   "said": "Ot ve saman.",
+   "reading": "04",
+   "seconds": 0.91
+  },
+  "animal_facts-crocodile_fact": {
+   "keys": [
+    "animal_facts.crocodile_fact"
+   ],
+   "said": "Suda ve karada yaşayabilir.",
+   "reading": "04",
+   "seconds": 1.77
+  },
+  "animal_facts-crocodile_fact2": {
+   "keys": [
+    "animal_facts.crocodile_fact2"
+   ],
+   "said": "Dişlerini sürekli yenileyebilirler.",
+   "reading": "04",
+   "seconds": 2.23
+  },
+  "animal_facts-crocodile_size": {
+   "keys": [
+    "animal_facts.crocodile_size"
+   ],
+   "said": "En büyük sürüngen.",
+   "reading": "05",
+   "seconds": 1.54
+  },
+  "animal_facts-dolphin_adaptation": {
+   "keys": [
+    "animal_facts.dolphin_adaptation"
+   ],
+   "said": "Uzun süre su altında kalabilir.",
+   "reading": "05",
+   "seconds": 1.95
+  },
+  "animal_facts-dolphin_fact": {
+   "keys": [
+    "animal_facts.dolphin_fact"
+   ],
+   "said": "Çok zeki ve sosyal hayvanlardır.",
+   "reading": "05",
+   "seconds": 2.23
+  },
+  "animal_facts-dolphin_habitat": {
+   "keys": [
+    "animal_facts.dolphin_habitat"
+   ],
+   "said": "Okyanuslar.",
+   "reading": "05",
+   "seconds": 1.01
+  },
+  "animal_facts-elephant_ability": {
+   "keys": [
+    "animal_facts.elephant_ability"
+   ],
+   "said": "Hortumla nesneleri kaldırabilir.",
+   "reading": "05",
+   "seconds": 2.12
+  },
+  "animal_facts-elephant_diet": {
+   "keys": [
+    "animal_facts.elephant_diet"
+   ],
+   "said": "Yapraklar, meyveler ve otlar.",
+   "reading": "05",
+   "seconds": 2.62
+  },
+  "animal_facts-elephant_fact": {
+   "keys": [
+    "animal_facts.elephant_fact"
+   ],
+   "said": "Günde on altı saate kadar yemek yer.",
+   "reading": "05",
+   "seconds": 2.44
+  },
+  "animal_facts-elephant_fact2": {
+   "keys": [
+    "animal_facts.elephant_fact2"
+   ],
+   "said": "Hortumlarıyla su içerler.",
+   "reading": "05",
+   "seconds": 1.95
+  },
+  "animal_facts-elephant_size": {
+   "keys": [
+    "animal_facts.elephant_size"
+   ],
+   "said": "Karadaki en büyük hayvan.",
+   "reading": "05",
+   "seconds": 1.46
+  },
+  "animal_facts-frog_fact": {
+   "keys": [
+    "animal_facts.frog_fact"
+   ],
+   "said": "Derisi ile nefes alabilir.",
+   "reading": "06",
+   "seconds": 1.76
+  },
+  "animal_facts-giraffe_ability": {
+   "keys": [
+    "animal_facts.giraffe_ability"
+   ],
+   "said": "Yüksek dallara ulaşabilir.",
+   "reading": "06",
+   "seconds": 1.67
+  },
+  "animal_facts-giraffe_diet": {
+   "keys": [
+    "animal_facts.giraffe_diet"
+   ],
+   "said": "Ağaç yaprakları ve meyveler.",
+   "reading": "06",
+   "seconds": 1.79
+  },
+  "animal_facts-giraffe_fact": {
+   "keys": [
+    "animal_facts.giraffe_fact"
+   ],
+   "said": "En uzun boyunlu hayvandır.",
+   "reading": "06",
+   "seconds": 1.71
+  },
+  "animal_facts-giraffe_habitat": {
+   "keys": [
+    "animal_facts.giraffe_habitat"
+   ],
+   "said": "Afrika savanları.",
+   "reading": "06",
+   "seconds": 1.2
+  },
+  "animal_facts-giraffe_pattern": {
+   "keys": [
+    "animal_facts.giraffe_pattern"
+   ],
+   "said": "Güneşten korunmak için.",
+   "reading": "06",
+   "seconds": 1.5
+  },
+  "animal_facts-giraffe_size": {
+   "keys": [
+    "animal_facts.giraffe_size"
+   ],
+   "said": "En uzun boyunlu hayvan.",
+   "reading": "06",
+   "seconds": 2.04
+  },
+  "animal_facts-horse_ability": {
+   "keys": [
+    "animal_facts.horse_ability"
+   ],
+   "said": "Çok hızlı koşabilir.",
+   "reading": "06",
+   "seconds": 1.33
+  },
+  "animal_facts-kangaroo_ability": {
+   "keys": [
+    "animal_facts.kangaroo_ability"
+   ],
+   "said": "Çok uzağa zıplayabilir.",
+   "reading": "06",
+   "seconds": 1.43
+  },
+  "animal_facts-kangaroo_diet": {
+   "keys": [
+    "animal_facts.kangaroo_diet"
+   ],
+   "said": "Otlar ve yapraklar.",
+   "reading": "06",
+   "seconds": 1.44
+  },
+  "animal_facts-koala_diet": {
+   "keys": [
+    "animal_facts.koala_diet"
+   ],
+   "said": "Sadece okaliptüs yaprakları.",
+   "reading": "06",
+   "seconds": 2.15
+  },
+  "animal_facts-lion_activity": {
+   "keys": [
+    "animal_facts.lion_activity"
+   ],
+   "said": "Gündüz ve gece aktif olabilir.",
+   "reading": "07",
+   "seconds": 1.85
+  },
+  "animal_facts-lion_diet": {
+   "keys": [
+    "animal_facts.lion_diet"
+   ],
+   "said": "Et. Antilop, zebra, bufalo.",
+   "reading": "07",
+   "seconds": 2.62
+  },
+  "animal_facts-lion_feature": {
+   "keys": [
+    "animal_facts.lion_feature"
+   ],
+   "said": "Güçlü pençeleri vardır.",
+   "reading": "07",
+   "seconds": 1.72
+  },
+  "animal_facts-monkey_ability": {
+   "keys": [
+    "animal_facts.monkey_ability"
+   ],
+   "said": "Kuyruğuyla tutunabilir.",
+   "reading": "07",
+   "seconds": 1.45
+  },
+  "animal_facts-monkey_diet": {
+   "keys": [
+    "animal_facts.monkey_diet"
+   ],
+   "said": "Meyveler, yapraklar ve böcekler.",
+   "reading": "07",
+   "seconds": 2.23
+  },
+  "animal_facts-owl_activity": {
+   "keys": [
+    "animal_facts.owl_activity"
+   ],
+   "said": "Geceleri aktiftir.",
+   "reading": "07",
+   "seconds": 1.28
+  },
+  "animal_facts-penguin_adaptation": {
+   "keys": [
+    "animal_facts.penguin_adaptation"
+   ],
+   "said": "Çok soğuk havada yaşayabilir.",
+   "reading": "07",
+   "seconds": 1.73
+  },
+  "animal_facts-penguin_fact2": {
+   "keys": [
+    "animal_facts.penguin_fact2"
+   ],
+   "said": "Kanatlarını yüzgeç olarak kullanırlar.",
+   "reading": "07",
+   "seconds": 2.23
+  },
+  "animal_facts-penguin_habitat": {
+   "keys": [
+    "animal_facts.penguin_habitat"
+   ],
+   "said": "Antarktika.",
+   "reading": "07",
+   "seconds": 0.97
+  },
+  "animal_facts-pig_ability": {
+   "keys": [
+    "animal_facts.pig_ability"
+   ],
+   "said": "Burnuyla yiyecek bulabilir.",
+   "reading": "07",
+   "seconds": 1.59
+  },
+  "animal_facts-polar_bear_adaptation": {
+   "keys": [
+    "animal_facts.polar_bear_adaptation"
+   ],
+   "said": "Kalın kürküyle ısınır.",
+   "reading": "08",
+   "seconds": 1.58
+  },
+  "animal_facts-rooster_activity": {
+   "keys": [
+    "animal_facts.rooster_activity"
+   ],
+   "said": "Güneş doğarken aktiftir.",
+   "reading": "08",
+   "seconds": 1.65
+  },
+  "animal_facts-sheep_ability": {
+   "keys": [
+    "animal_facts.sheep_ability"
+   ],
+   "said": "Kalın yünü ile ısınır.",
+   "reading": "08",
+   "seconds": 1.36
+  },
+  "animal_facts-snake_diet": {
+   "keys": [
+    "animal_facts.snake_diet"
+   ],
+   "said": "Küçük hayvanlar ve kemirgenler.",
+   "reading": "08",
+   "seconds": 2.1
+  },
+  "animal_facts-snake_fact": {
+   "keys": [
+    "animal_facts.snake_fact"
+   ],
+   "said": "Derilerini değiştirirler.",
+   "reading": "08",
+   "seconds": 1.62
+  },
+  "animal_facts-snake_fact2": {
+   "keys": [
+    "animal_facts.snake_fact2"
+   ],
+   "said": "Dilleriyle koku alabilirler.",
+   "reading": "08",
+   "seconds": 1.68
+  },
+  "animal_facts-tiger_feature": {
+   "keys": [
+    "animal_facts.tiger_feature"
+   ],
+   "said": "İyi bir yüzücüdür.",
+   "reading": "08",
+   "seconds": 1.21
+  },
+  "animal_facts-tiger_pattern": {
+   "keys": [
+    "animal_facts.tiger_pattern"
+   ],
+   "said": "Avlanırken gizlenmek için.",
+   "reading": "08",
+   "seconds": 1.73
+  },
+  "animal_facts-whale_size": {
+   "keys": [
+    "animal_facts.whale_size"
+   ],
+   "said": "Dünyanın en büyük hayvanı.",
+   "reading": "08",
+   "seconds": 1.78
+  },
+  "animal_facts-wolf_feature": {
+   "keys": [
+    "animal_facts.wolf_feature"
+   ],
+   "said": "Sürü halinde avlanır.",
+   "reading": "08",
+   "seconds": 1.42
+  },
+  "animal_facts-zebra_pattern": {
+   "keys": [
+    "animal_facts.zebra_pattern"
+   ],
+   "said": "Isıran sinekleri uzak tutmak için.",
+   "reading": "08",
+   "seconds": 1.97
+  },
+  "animal_names-bird": {
+   "keys": [
+    "animal_names.bird"
+   ],
+   "said": "Kuş!",
+   "reading": "take-a",
+   "seconds": 0.52
+  },
+  "quiz_questions-adaptation": {
+   "keys": [
+    "quiz_questions.adaptation"
+   ],
+   "said": "Bu hayvan nasıl uyum sağlamıştır?",
+   "reading": "09",
+   "seconds": 1.89
+  },
+  "quiz_questions-size_comparison": {
+   "keys": [
+    "quiz_questions.size_comparison",
+    "quiz_questions.which_fact_true"
+   ],
+   "said": "Bu hayvan hakkında hangi bilgi doğrudur?",
+   "reading": "09",
+   "seconds": 2.46
+  },
+  "quiz_questions-special_ability": {
+   "keys": [
+    "quiz_questions.special_ability"
+   ],
+   "said": "Bu hayvanın özel yeteneği nedir?",
+   "reading": "09",
+   "seconds": 2.04
+  },
+  "quiz_questions-special_feature": {
+   "keys": [
+    "quiz_questions.special_feature"
+   ],
+   "said": "Bu hayvanın en belirgin özelliği nedir?",
+   "reading": "09",
+   "seconds": 2.42
+  },
+  "quiz_questions-what_does_eat": {
+   "keys": [
+    "quiz_questions.what_does_eat"
+   ],
+   "said": "Bu hayvan ne yer?",
+   "reading": "09",
+   "seconds": 1.18
+  },
+  "quiz_questions-what_is_animal": {
+   "keys": [
+    "quiz_questions.what_is_animal"
+   ],
+   "said": "Bu hayvan nedir?",
+   "reading": "09",
+   "seconds": 1.22
+  },
+  "quiz_questions-when_active": {
+   "keys": [
+    "quiz_questions.when_active"
+   ],
+   "said": "Bu hayvan ne zaman aktiftir?",
+   "reading": "09",
+   "seconds": 1.75
+  },
+  "quiz_questions-where_lives": {
+   "keys": [
+    "quiz_questions.where_lives"
+   ],
+   "said": "Bu hayvan nerede yaşar?",
+   "reading": "09",
+   "seconds": 1.5
+  },
+  "quiz_questions-which_animal_shown": {
+   "keys": [
+    "quiz_questions.which_animal_shown"
+   ],
+   "said": "Resimde gösterilen hayvan hangisidir?",
+   "reading": "09",
+   "seconds": 2.42
+  },
+  "quiz_questions-which_animal_sound": {
+   "keys": [
+    "quiz_questions.which_animal_sound"
+   ],
+   "said": "Bu sesi çıkaran hayvan hangisidir?",
+   "reading": "10",
+   "seconds": 2.08
+  },
+  "quiz_questions-why_pattern": {
+   "keys": [
+    "quiz_questions.why_pattern"
+   ],
+   "said": "Bu hayvanın deseni neden vardır?",
+   "reading": "10",
+   "seconds": 2.0
+  },
+  "quiz_completed": {
+   "keys": [
+    "quiz_completed"
+   ],
+   "said": "Yarışma tamamlandı!",
+   "reading": "10",
+   "seconds": 1.42
+  },
+  "achievement_great_job": {
+   "keys": [
+    "achievement_great_job"
+   ],
+   "said": "Harika!",
+   "reading": "10",
+   "seconds": 0.73
+  },
+  "game_compare_desc": {
+   "keys": [
+    "game_compare_desc"
+   ],
+   "said": "İki hayvanı kıyasla!",
+   "reading": "10",
+   "seconds": 1.64
+  },
+  "quiz_description": {
+   "keys": [
+    "quiz_description"
+   ],
+   "said": "Hayvanları ne kadar iyi tanıyorsun? Hadi test edelim! Toplam beş soru var ve her doğru cevap bir puan.",
+   "reading": "10",
+   "seconds": 6.37
+  },
+  "sound_guess_description": {
+   "keys": [
+    "sound_guess_description"
+   ],
+   "said": "Hayvan sesini dinle ve hangi hayvana ait olduğunu tahmin et!\nArt arda kaç tane doğru bileceksin?",
+   "reading": "10",
+   "seconds": 6.36
+  },
+  "movement_sound": {
+   "keys": [
+    "movement_sound"
+   ],
+   "said": "Hareket sesi.",
+   "reading": "10",
+   "seconds": 0.95
+  },
+  "sound_coming_soon": {
+   "keys": [
+    "sound_coming_soon"
+   ],
+   "said": "Sesi yakında.",
+   "reading": "10",
+   "seconds": 1.04
+  }
+ }
+}

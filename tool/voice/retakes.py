@@ -1,0 +1,97 @@
+"""Reads names again that came out flat or were not understood.
+
+retakes.py <language> write <reading> <lead> <id ...>
+    Writes take-<reading>.json and .txt: before each name stands the [lead], a
+    short question that the name answers, so that it is called and not listed.
+retakes.py <language> choose
+    Cuts the readings that are there, listens to every take and to the clip in
+    use, and keeps the best of them. What was replaced goes to clips-old.
+
+A take counts only if Whisper understands it. Among those the one is best whose
+tone moves most without leaving the height of the other names. That is a
+measure, not an ear.
+"""
+import json
+import shutil
+import sys
+
+import numpy as np
+
+import lines as script
+from audio import RATE, RAW, Ears, encode, envelope, letters, load
+from check import alike
+from cut import cuts_of, levelled, trimmed
+from melody import tone
+
+
+def write(language, reading, lead, wanted):
+    line = {x[0]: x[2] for x in script.lines(language)}
+    ids, said = [], []
+    for name in wanted:
+        ids += ['lead', name, name]
+        said += [lead, line[name], line[name]]
+    folder = RAW / language
+    (folder / f'take-{reading}.json').write_text(json.dumps(ids), encoding='utf-8')
+    (folder / f'take-{reading}.txt').write_text('\n\n'.join(said), encoding='utf-8', newline='\n')
+    print(len(wanted), 'names', len('\n\n'.join(said)), 'letters')
+
+
+def choose(language):
+    folder = RAW / language
+    line = {x[0]: x for x in script.lines(language)}
+    ears = Ears()
+    takes = {}
+    for file in sorted(folder.glob('take-*.json')):
+        reading = file.with_suffix('.mp3')
+        if not reading.exists():
+            continue
+        ids = json.loads(file.read_text(encoding='utf-8'))
+        said = file.with_suffix('.txt').read_text(encoding='utf-8').split('\n\n')
+        sound = load(reading)
+        loud = np.percentile(envelope(sound), 95)
+        cuts, _ = cuts_of(sound, said, ears.words(reading, language))
+        for k, name in enumerate(ids):
+            if name != 'lead':
+                clip = levelled(trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud))
+                where = folder / f'takes/{name}-{file.stem[5:]}-{k}.wav'
+                encode(clip, where, '-c:a', 'pcm_s16le')
+                takes.setdefault(name, []).append(where)
+    melody = json.loads((folder / 'melody.json').read_text(encoding='utf-8'))
+    usual = np.median([v[0] for v in melody.values()])
+    rest = np.zeros(8000, '<f4')
+    chosen = {}
+    for name, files in takes.items():
+        files = [folder / f'clips/{name}.wav', *files]
+        sounds = [load(f, 16000) for f in files]
+        heard = ears.texts([np.concatenate([rest, x, rest]) for x in sounds], language)
+        said = line[name][2]
+        best, rows = None, []
+        for file, x, h in zip(files, sounds, heard):
+            found = alike(h, said)
+            high, wide, _ = tone(x) if line[name][4] == 'name' else (usual, 6, 0)
+            took, size = len(x) / 16000, len(letters(said))
+            score = (4 * min(found, .95) + min(wide, 9) / 9
+                     - max(0, abs(12 * np.log2(high / usual)) - 5) / 6
+                     - 2 * max(0, took - (.55 + size * .1)) - 2 * max(0, .4 - took))
+            rows.append((round(score, 2), file.stem, round(found, 2), h, high, wide, round(took, 2)))
+            if best is None or score > best[0] + .1:
+                best = (score, file, found)
+        if best[1] != files[0]:
+            (folder / 'clips-old').mkdir(exist_ok=True)
+            old = folder / f'clips-old/{name}.wav'
+            if not old.exists():
+                shutil.copyfile(files[0], old)
+            shutil.copyfile(best[1], files[0])
+        chosen[name] = {'file': best[1].stem, 'rows': rows}
+        print(f"{'?' if best[2] < .75 else ' '} {name} {said} <- {best[1].stem}")
+        for row in rows:
+            print('      ', *row)
+    (folder / 'takes.json').write_text(json.dumps(chosen, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    if sys.argv[2] == 'write':
+        write(sys.argv[1], sys.argv[3], sys.argv[4], sys.argv[5:])
+    else:
+        choose(sys.argv[1])

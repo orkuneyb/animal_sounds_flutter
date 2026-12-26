@@ -80,13 +80,16 @@ class FakeAds {
       );
 }
 
-/// The speech engine reaches the end of the text it was given.
-Future<void> finishSpeech() => _messenger.handlePlatformMessage(
-      'flutter_tts',
-      const StandardMethodCodec()
-          .encodeMethodCall(const MethodCall('speak.onComplete')),
-      (_) {},
-    );
+/// What is being read reaches its end, whoever reads it.
+Future<void> finishSpeech() async {
+  FakeAudio.current?.finishRecording();
+  await _messenger.handlePlatformMessage(
+    'flutter_tts',
+    const StandardMethodCodec()
+        .encodeMethodCall(const MethodCall('speak.onComplete')),
+    (_) {},
+  );
+}
 
 class _DiskLoader extends AssetLoader {
   const _DiskLoader();

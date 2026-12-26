@@ -176,7 +176,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
 
   @override
   void dispose() {
-    _reader.stop();
+    _reader.dispose();
     _game.stopSound();
     _pulseController.dispose();
     _scoreController.dispose();

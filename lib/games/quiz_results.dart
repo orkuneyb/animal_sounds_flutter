@@ -11,6 +11,9 @@ import '../widgets/rewarded_ad_button.dart';
 import '../widgets/whole_words.dart';
 import 'score_parts.dart';
 
+/// The share of right answers from which a quiz gets stars and praise.
+const double greatRate = .7;
+
 /// Slides the results of a quiz in on a sheet of paper. It only goes with one
 /// of its buttons or the back button of the system, which counts as
 /// [onFinish]: the child would otherwise be left on a quiz that is over, with
@@ -70,7 +73,7 @@ class _ResultsState extends State<_Results> {
 
   /// Rate and stars always follow the real score, also after doubling.
   double get _rate => widget.score / widget.total;
-  bool get _great => _rate >= 0.7;
+  bool get _great => _rate >= greatRate;
   String get _rateText => 'quiz_result.success_rate'
       .tr(namedArgs: {'percent': (_rate * 100).toStringAsFixed(0)});
 

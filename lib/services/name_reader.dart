@@ -2,18 +2,23 @@ import 'dart:async';
 
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'sound_player.dart';
 import 'sound_stopper.dart';
+import 'voices.dart';
 
-/// Says the name of an animal with the voice of the device.
+/// Reads a text of the app aloud: with the recorded voice, see [Voices], and
+/// with the voice of the device only where there is no recording.
 ///
 /// Not every device has a voice, and not every voice tells when it is done:
-/// [read] ends after [limit] at the latest.
+/// [read] ends after its limit at the latest.
 class NameReader {
   static const Duration limit = Duration(seconds: 4);
 
   /// Who has not begun by then has no voice. The slowest first word measured
   /// came after two seconds.
   static const Duration patience = Duration(seconds: 3);
+
+  final SoundPlayer _player = SoundPlayer();
 
   /// Made anew for every text: the voice tells only the one made last when it
   /// is done, and other pages make their own.
@@ -30,7 +35,6 @@ class NameReader {
     if (!SoundStopper.appOnScreen) return;
     final reading = _reading = Completer<void>();
     SoundStopper.add(stop);
-    _silent = Timer(patience, () => _end(reading));
     unawaited(_say(name, language, reading));
     await reading.future.timeout(limit, onTimeout: () {});
     if (identical(_reading, reading)) stop();
@@ -38,6 +42,20 @@ class NameReader {
 
   Future<void> _say(
       String name, String language, Completer<void> reading) async {
+    final recording = await Voices.recordingOf(name, language);
+    if (reading.isCompleted) return;
+    if (recording != null &&
+        await _player.play(recording) &&
+        await _player.ended) {
+      return _end(reading);
+    }
+    // Stopped, or a recording this device cannot play.
+    if (!reading.isCompleted) await _sayByDevice(name, language, reading);
+  }
+
+  Future<void> _sayByDevice(
+      String name, String language, Completer<void> reading) async {
+    _silent = Timer(patience, () => _end(reading));
     try {
       final voice = _voice = FlutterTts()
         ..setStartHandler(() => _silent?.cancel())
@@ -68,6 +86,14 @@ class NameReader {
     _silent?.cancel();
     SoundStopper.remove(stop);
     _end(reading);
+    _player.stop();
     _voice?.stop().catchError((Object _) {});
+    _voice = null;
+  }
+
+  /// Silent for good; the page calls this when it is left.
+  void dispose() {
+    stop();
+    _player.dispose();
   }
 }

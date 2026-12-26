@@ -107,6 +107,7 @@ class _QuizPageState extends State<QuizPage> {
     _advanceTimer?.cancel();
     SoundStopper.remove(_silence);
     _silence();
+    _reader.dispose();
     _soundPlayer.dispose();
     super.dispose();
   }
@@ -442,15 +443,11 @@ class _QuizPageState extends State<QuizPage> {
   void _showResults() {
     final score = _score;
     final total = questions.length;
-    final successPercent = (score / total * 100).toStringAsFixed(0);
-
+    // The numbers stand on the sheet; who cannot read them hears whether it
+    // went well.
     final textsToRead = [
       'quiz_completed'.tr(),
-      'result_correct_answers'.tr(namedArgs: {
-        'count': '$score',
-        'total': '$total'
-      }),
-      'result_success_rate'.tr(namedArgs: {'percent': successPercent}),
+      if (score / total >= greatRate) 'achievement_great_job'.tr(),
     ];
 
     // An ad that waits comes first, behind the card of a break; then the child

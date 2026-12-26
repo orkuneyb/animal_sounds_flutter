@@ -10,12 +10,11 @@ import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
-import 'package:animal_sounds_flutter/services/sound_stopper.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/short_text.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:provider/provider.dart';
 
 enum GameMode { quiz, soundGuess }
@@ -30,8 +29,7 @@ class QuizStartPage extends StatefulWidget {
 }
 
 class _QuizStartPageState extends State<QuizStartPage> {
-  final FlutterTts flutterTts = FlutterTts();
-  bool _isTtsInitialized = false;
+  final NameReader _reader = NameReader();
 
   GameMode _selectedMode = GameMode.quiz;
 
@@ -46,52 +44,28 @@ class _QuizStartPageState extends State<QuizStartPage> {
   @override
   void initState() {
     super.initState();
-    SoundStopper.add(_silence);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_isTtsInitialized) {
-      _isTtsInitialized = true;
-      _initTts().then((_) => Future<void>.delayed(
-          const Duration(milliseconds: 500), _explain));
-    }
-  }
-
-  Future<void> _initTts() async {
-    await flutterTts.setLanguage(context.locale.languageCode);
-    await flutterTts.setSpeechRate(0.5);
-    await flutterTts.setVolume(1.0);
-    await flutterTts.setPitch(1.0);
+    Future<void>.delayed(const Duration(milliseconds: 500), _explain);
   }
 
   /// Says by itself what the chosen game is about.
   void _explain() {
-    if (mounted &&
-        SoundStopper.appOnScreen &&
-        (ModalRoute.of(context)?.isCurrent ?? true)) {
+    if (mounted && (ModalRoute.of(context)?.isCurrent ?? true)) {
       _speak(_description);
     }
   }
 
-  /// Stops reading when the app is left.
-  void _silence() => flutterTts.stop();
-
-  Future<void> _speak(String text) async {
-    await flutterTts.stop();
-    await flutterTts.speak(text);
-  }
+  void _speak(String text) =>
+      _reader.read(text, context.locale.languageCode,
+          limit: const Duration(seconds: 20));
 
   @override
   void dispose() {
-    SoundStopper.remove(_silence);
-    flutterTts.stop();
+    _reader.dispose();
     super.dispose();
   }
 
   void _navigateToSelectedMode() {
-    _silence();
+    _reader.stop();
     Navigator.push(
       context,
       MaterialPageRoute<void>(

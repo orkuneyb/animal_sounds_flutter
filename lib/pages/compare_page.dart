@@ -57,7 +57,7 @@ class _ComparePageState extends State<ComparePage> {
 
   @override
   void dispose() {
-    _reader.stop();
+    _reader.dispose();
     _sound.dispose();
     super.dispose();
   }

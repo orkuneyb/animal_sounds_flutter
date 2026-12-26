@@ -8,15 +8,14 @@ import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
-import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/today/week_prints.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:provider/provider.dart';
 
 /// The animal of today: its photo, its sound, a fact about it and the button
@@ -39,7 +38,7 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
       if (mounted) setState(() => _isPlayingSound = playing);
     },
   );
-  final FlutterTts _tts = FlutterTts();
+  final NameReader _reader = NameReader();
   bool _isPlayingSound = false;
   bool _isSpeaking = false;
 
@@ -64,28 +63,20 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
 
     _entranceController.forward();
 
-    // However the speech ends, the button goes back. Being stopped is not
-    // listed: _stopSpeech has then put it back already.
-    _tts.setCompletionHandler(_speechEnded);
-    _tts.setErrorHandler((_) => _speechEnded());
-    SoundStopper.add(_stopSpeech);
   }
 
   @override
   void dispose() {
     _entranceController.dispose();
     _sound.dispose();
-    SoundStopper.remove(_stopSpeech);
-    _tts.stop();
+    _reader.dispose();
     super.dispose();
   }
 
   /// Plays the animal's sound; the fact being read aloud stops first.
   Future<void> _playSound(String soundPath) async {
     if (_isPlayingSound) return;
-    await _stopSpeech();
-    // Reading was asked for again in the meantime.
-    if (_isSpeaking) return;
+    _stopSpeech();
     await _sound.play(soundPath);
   }
 
@@ -95,26 +86,16 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
     final language = Localizations.localeOf(context).languageCode;
     setState(() => _isSpeaking = true);
     await _sound.stop();
-    // Left, sent to the background or tapped again in the meantime.
+    // Left, or tapped again in the meantime.
     if (!mounted || !_isSpeaking) return;
-    try {
-      await _tts.setLanguage(language);
-      if (!mounted || !_isSpeaking) return;
-      await _tts.speak(text.tr());
-    } catch (_) {
-      // No speech engine on this device.
-      _speechEnded();
-    }
+    await _reader.read(text.tr(), language,
+        limit: const Duration(seconds: 25));
+    _speechEnded();
   }
 
-  Future<void> _stopSpeech() async {
-    if (!_isSpeaking) return;
+  void _stopSpeech() {
     _speechEnded();
-    try {
-      await _tts.stop();
-    } catch (_) {
-      // Nothing was being said.
-    }
+    _reader.stop();
   }
 
   void _speechEnded() {

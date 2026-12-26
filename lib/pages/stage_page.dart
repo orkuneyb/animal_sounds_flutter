@@ -78,7 +78,7 @@ class _StagePageState extends State<StagePage>
   @override
   void dispose() {
     _ticker.dispose();
-    _reader.stop();
+    _reader.dispose();
     _player.dispose();
     _picture.dispose();
     _model.dispose();

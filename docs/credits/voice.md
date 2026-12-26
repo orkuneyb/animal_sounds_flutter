@@ -1,0 +1,30 @@
+# The voice that reads aloud
+
+Since 2.0 the names, the facts, the quiz and the short notes are read by a recorded voice instead of the voice of the phone. The recordings are made by a machine: text to speech of OpenSpeaker (ElevenLabs voices). No person was recorded, and nothing in the app or the store may say so.
+
+| Language | Voice id at ElevenLabs | State |
+|---|---|---|
+| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 703 recordings |
+| English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded |
+| German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded |
+| Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded |
+| Portuguese | `hMc2b4AO5gqdy7LbEnrV` | chosen, not recorded |
+| Russian | `Vubu6fZDKniKINiVlQNh` | chosen, not recorded |
+| Hindi | `qmnEVKrkUxj0PLZ2phmC` | chosen, not recorded |
+| Arabic | `R5kMoWNNTn84ezIJA53m` | chosen, not recorded |
+
+The voices are named by their id and not by their name: the catalogue has a second Turkish voice of the same name.
+
+`tool/voice/recorded/<language>.json` says for every recording which texts it reads, the words that were given to the voice, the reading it was cut from and its length, and for every reading its task and its price in credits. The long raw readings are not in this repository.
+
+## How a language is recorded
+
+1. `tool/voice/lines.py` collects every text the app reads, from the code and the translations. `tool/voice/spoken/<language>.json` holds the words for texts that cannot be read as they stand: numbers, units, short forms. The text on the screen stays as it is.
+2. `batches.py` writes the readings, up to 2800 letters each. Every animal is called and then tells its facts, so that no name is read from a list.
+3. The readings are made at OpenSpeaker and saved outside the repository.
+4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
+5. `check.py` listens to every clip with Whisper on this computer; `melody.py` measures the tone of the names.
+6. `retakes.py` reads weak names again and keeps the best take.
+7. `export.py` writes the Opus files (one channel, 24 kbit/s) and the index into `assets/voice/<language>`.
+
+A text that is changed afterwards is not found any more and is read by the phone until it is recorded again; `test/voices_test.dart` fails until then.

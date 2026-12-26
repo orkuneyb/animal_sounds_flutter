@@ -69,7 +69,7 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   @override
   void dispose() {
     SoundStopper.remove(_silence);
-    _reader.stop();
+    _reader.dispose();
     _call.dispose();
     _speaking.dispose();
     super.dispose();

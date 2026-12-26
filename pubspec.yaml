@@ -73,5 +73,6 @@ flutter:
     - assets/props/
     - assets/animal_sounds/
     - assets/translations/
+    - assets/voice/tr/
     - assets/google_fonts/
     - assets/

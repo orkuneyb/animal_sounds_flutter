@@ -197,18 +197,23 @@ void main() {
   });
 
   group('speech and sounds', () {
-    testWidgets('the results are read out once, in order', (tester) async {
-      final h = await QuizHarness.pump(tester);
-      await h.finishQuiz(right: 5);
-      expect(h.said, hasLength(1));
-      await finishSpeech();
-      await tester.pump(const Duration(seconds: 1));
-      await finishSpeech();
-      await tester.pump(const Duration(seconds: 1));
-      await finishSpeech();
-      await tester.pump(const Duration(seconds: 1));
-      expect(h.said, hasLength(3));
-      await h.close();
+    testWidgets('the end of the quiz is read out once, with praise if earned',
+        (tester) async {
+      for (final (right, said) in [
+        (5, ['Quiz completed!', 'Great Job!']),
+        (4, ['Quiz completed!', 'Great Job!']),
+        (3, ['Quiz completed!']),
+      ]) {
+        final h = await QuizHarness.pump(tester);
+        await h.finishQuiz(right: right);
+        expect(h.said, said.take(1));
+        for (var i = 0; i < 3; i++) {
+          await finishSpeech();
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect(h.said, said, reason: '$right right');
+        await h.close();
+      }
     });
 
     testWidgets('Play again ends the results of the old quiz', (tester) async {
