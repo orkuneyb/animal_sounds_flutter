@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,6 +19,9 @@ void main() {
 
   /// These stand in a landscape instead of on paper.
   const landscapes = {'MapPage', 'AnimalHomePage', 'StagePage', 'GamesPage'};
+
+  // The pages of phase 7: what a child taps there has a thick white rim.
+  const rims = {'FrontPage', 'AnimalsPage', 'PaintChoicePage', 'PaintPage'};
 
   Future<List<String>> wrongWith(
       WidgetTester tester, Widget Function() page) async {
@@ -37,7 +41,12 @@ void main() {
       void note(String fault) => wrong.add('$language: $fault');
       if (find.byType(AppBar).evaluate().isNotEmpty) note('an app bar');
       if (find.byType(Card).evaluate().isNotEmpty) note('a card of Material');
-      if (find.byType(LogButton).evaluate().isEmpty) note('no button of wood');
+      if (rims.contains(name)) {
+        if (find.byType(TouchFrame).evaluate().isEmpty) note('no white rim');
+      } else if (name != 'GamesPage' &&
+          find.byType(LogButton).evaluate().isEmpty) {
+        note('no button of wood');
+      }
       if (!landscapes.contains(name) &&
           find.byType(KraftPaper).evaluate().isEmpty) {
         note('no paper');

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
+import 'package:animal_sounds_flutter/nature/paper_rows.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
@@ -40,6 +41,12 @@ void main() {
   }
 
   group('the settings', () {
+    /// All switches but the one for the names of the animals.
+    final reminders = find.descendant(
+      of: find.byWidgetPredicate((widget) =>
+          widget is PaperSwitch && widget.title != 'read_names'.tr()),
+      matching: find.byType(Switch),
+    );
     testWidgets('set how loud the app is', (tester) async {
       await open(tester, const SettingsPage());
       final settings =
@@ -68,7 +75,7 @@ void main() {
     testWidgets('switch the reminders on and off', (tester) async {
       await open(tester, const SettingsPage());
       final prefs = await SharedPreferences.getInstance();
-      final switches = find.byType(Switch);
+      final switches = reminders;
       expect(switches, findsNWidgets(2));
       for (final (i, key) in [
         'notification_daily_enabled',
@@ -105,7 +112,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(FakePhone.asked, isEmpty, reason: 'no question about a permission');
-      for (final it in tester.widgetList<Switch>(find.byType(Switch))) {
+      for (final it in tester.widgetList<Switch>(reminders)) {
         expect(it.value, isFalse);
       }
       await close(tester);
@@ -133,7 +140,7 @@ void main() {
       expect(find.byType(TimePickerDialog), findsNothing);
       expect(find.text('10:00 AM'), findsOneWidget);
 
-      await tester.tap(find.byType(Switch).first);
+      await tester.tap(reminders.first);
       await tester.pumpAndSettle();
       await tester.tap(time);
       await tester.pumpAndSettle();

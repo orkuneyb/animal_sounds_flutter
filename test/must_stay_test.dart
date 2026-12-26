@@ -98,6 +98,10 @@ void main() {
       AdService().resetEntitlementForTesting();
     }
     expect(withBanner, {
+      // New in phase 7. The four places of the first page share its banner.
+      'FrontPage',
+      'AnimalsPage',
+      'PaintChoicePage',
       'MapPage',
       'AnimalHomePage',
       'AnimalInfoPage',

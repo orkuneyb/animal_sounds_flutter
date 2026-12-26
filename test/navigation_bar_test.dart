@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
+import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
@@ -109,7 +110,9 @@ void main() {
   }
 
   final pages = <String, Widget Function()>{
-    for (final page in appPages) '${page().runtimeType}': page,
+    for (final page in appPages)
+      // Always stands on the wooden board of the FrontPage.
+      if (page() is! AnimalsPage) '${page().runtimeType}': page,
     for (final home in AnimalHome.values) ...{
       'the map at $home': () => MapPage(start: AnimalHome.values.indexOf(home)),
       'the home $home': () => AnimalHomePage(home),

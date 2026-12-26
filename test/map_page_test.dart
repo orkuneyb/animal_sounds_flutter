@@ -9,7 +9,6 @@ import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
-import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
@@ -144,7 +143,6 @@ void main() {
     'search': (() => find.byIcon(Icons.search_rounded), AnimalListPage),
     'settings': (() => find.byIcon(Icons.settings_rounded), GearPage),
     'today': (() => find.text('today'.tr()), TodayPage),
-    'games': (() => find.text('tab_games'.tr()), GamesPage),
     'album': (() => find.text('album'.tr()), AlbumPage),
   };
   for (final MapEntry(key: name, value: (door, page)) in doors.entries) {

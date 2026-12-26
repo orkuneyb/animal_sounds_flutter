@@ -13,6 +13,7 @@ import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
@@ -59,6 +60,7 @@ Future<void> walk({required int rounds}) async {
     'reminder_offer_shown': true,
     // The finger moves by itself: no ad may ever lie under it.
     'ads_removed': true,
+    'home_hand_seen': true,
     // One home whose animals are all found.
     'animal_discoveries': jsonEncode({
       for (final animal in animalsOf(AnimalHome.ice))
@@ -160,6 +162,8 @@ Future<void> _measure(
     for (var i = 1; i < frames.length; i++)
       start(frames[i]) - start(frames[i - 1]),
   ].where((gap) => gap < 250000).toList();
+  // A page that moves only now and then draws hardly anything.
+  if (gaps.isEmpty) return debugPrint('SPEED $name: at rest');
   // The screen says what it can do (90 a second), a phone may still give the
   // app less (60): the usual gap tells what this page really got.
   final turn = ([...gaps]..sort())[gaps.length ~/ 2];
@@ -236,6 +240,26 @@ Future<void> _run(int rounds) async {
       debugPrint('SPEED round $round: a cache of $size MB');
       await _wait(3);
     }
+    // The first page: all animals, scrolled through and tapped.
+    await _measure('$round animals', null, () async {
+      for (var i = 0; i < 6; i++) {
+        await _drag(const Offset(.5, .75), const Offset(.5, .35));
+        await _wait(1);
+      }
+    });
+    await _measure('$round animals calling', null, () async {
+      for (var i = 0; i < 6; i++) {
+        final card = Offset(i.isEven ? .28 : .72, .55);
+        await _drag(card, card, ms: 60);
+        await _wait(1);
+      }
+    });
+    await _measure('$round uncovering', PaintPage(animal: lion), () async {
+      for (var i = 0; i < 12; i++) {
+        await _drag(Offset(.1, .30 + i * .015), Offset(.9, .36 + i * .015),
+            ms: 500);
+      }
+    });
     await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
@@ -244,8 +268,8 @@ Future<void> _run(int rounds) async {
     });
     // A page of the album after the other, each with new stickers.
     await _measure('$round album', const AlbumPage(start: 5), swipe);
-    await _measure('$round map', null, () => _wait(6));
-    await _measure('$round map turning', null, swipe);
+    await _measure('$round map', const MapPage(), () => _wait(6));
+    await _measure('$round map turning', const MapPage(), swipe);
     await _measure('$round map on its own', const MapPage(start: 5), swipe);
     await _measure('$round home hiding',
         const AnimalHomePage(AnimalHome.jungle), () => _wait(6));
@@ -269,7 +293,7 @@ Future<void> _run(int rounds) async {
       }
     });
   }
-  // The map again, to see how much memory it needs after all that.
+  // The first page again, to see how much memory it needs after all that.
   _navigator.popUntil((route) => route.isFirst);
   debugPrint('SPEED done');
 }

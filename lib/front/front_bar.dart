@@ -33,13 +33,13 @@ class FrontBar extends StatelessWidget {
   final Place open;
   final ValueChanged<Place> onOpen;
 
-  /// The least room between a picture and the edge of the board.
-  static const double _edge = 8;
+  /// The room above the pictures, where a card of the page may end, and below.
+  static const double _above = Touch.gap, _below = 6;
 
   /// How high the board is on a window of this [size], without the bar of the
   /// phone below it.
   static double heightOn(Size size) =>
-      _pictureOn(size) + (size.height < 480 ? 0 : _word) + 2 * _edge;
+      _pictureOn(size) + (size.height < 480 ? 0 : _word) + _above + _below;
 
   static const double _word = 20;
 
@@ -61,7 +61,7 @@ class FrontBar extends StatelessWidget {
             child: SizedBox(
               height: heightOn(size),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: _edge),
+                padding: const EdgeInsets.only(top: _above, bottom: _below),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 720),

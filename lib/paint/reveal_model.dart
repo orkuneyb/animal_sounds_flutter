@@ -46,17 +46,25 @@ class RevealModel extends ChangeNotifier {
 
   bool get touched => _open > 0 || _pieces.isNotEmpty || _mask != null;
 
+  bool _gone = false;
+
   @override
   void dispose() {
+    _gone = true;
     _mask?.dispose();
     super.dispose();
   }
 
   /// Learns from the opacity of [picture] where the animal is.
   Future<void> learn(ui.Image picture) async {
-    final data = await picture.toByteData();
-    if (data == null) return;
-    learnFrom(data, picture.width, picture.height);
+    // Whoever holds the picture may let it go before it was read.
+    final own = picture.clone();
+    try {
+      final data = await own.toByteData();
+      if (data != null && !_gone) learnFrom(data, own.width, own.height);
+    } finally {
+      own.dispose();
+    }
   }
 
   @visibleForTesting

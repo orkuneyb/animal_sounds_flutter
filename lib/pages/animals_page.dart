@@ -83,6 +83,8 @@ class _AnimalsPageState extends State<AnimalsPage>
     _group = PageStorage.maybeOf(context)
         ?.readState(context, identifier: 'group') as AnimalGroup?;
     _showHand();
+    // It reads the saved choices when it is first asked for.
+    context.read<SettingsProvider>();
   }
 
   @override

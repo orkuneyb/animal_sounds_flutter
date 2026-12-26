@@ -4,15 +4,19 @@ import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/daily_discovery_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
@@ -32,6 +36,10 @@ final longNamed =
 /// Every page of the app. A new page belongs in here: the tests that look at
 /// all of them take it from this list.
 final appPages = <Widget Function()>[
+  () => const FrontPage(),
+  () => const AnimalsPage(),
+  () => const PaintChoicePage(),
+  () => PaintPage(animal: longNamed),
   () => const MapPage(start: 5),
   () => const AnimalHomePage(AnimalHome.savanna),
   () => StagePage(animal: longNamed),

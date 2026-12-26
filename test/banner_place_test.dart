@@ -5,8 +5,10 @@ import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
@@ -40,6 +42,8 @@ void main() {
     'favourites': const FavoritesPage(),
     'quiz start': const QuizStartPage(),
     'map': const MapPage(),
+    'first': const FrontPage(),
+    'painting': const PaintChoicePage(),
     'meadow': const AnimalHomePage(AnimalHome.meadow),
   };
 

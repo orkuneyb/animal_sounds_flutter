@@ -8,9 +8,11 @@ import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/favorites_page.dart';
+import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
@@ -159,6 +161,8 @@ void main() {
         '(${adsRemoved ? 'without' : 'with'} ads)', (tester) async {
       final record = saved(adsRemoved: adsRemoved);
       for (final page in const <Widget>[
+        FrontPage(),
+        PaintChoicePage(),
         MapPage(),
         AnimalHomePage(AnimalHome.house),
         AlbumPage(),

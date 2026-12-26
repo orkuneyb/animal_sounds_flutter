@@ -2,7 +2,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
-import 'package:animal_sounds_flutter/pages/coloring_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
@@ -201,7 +201,7 @@ void main() {
 
   for (final (icon, page) in [
     (Icons.menu_book_rounded, AnimalInfoPage),
-    (Icons.palette_rounded, ColoringPage),
+    (Icons.palette_rounded, PaintPage),
   ]) {
     testWidgets('$page opens and the sound ends', (tester) async {
       await open(tester);
