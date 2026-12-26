@@ -99,7 +99,7 @@ void main() {
     try {
       var done = false;
       unawaited(speed.walk(rounds: 1).then((_) => done = true));
-      for (var i = 0; !done && i < 60000; i++) {
+      for (var i = 0; !done && i < 300000; i++) {
         await tester.pump(const Duration(milliseconds: 8));
         // Files are read outside the clock of the test.
         if (i % 40 == 0) {

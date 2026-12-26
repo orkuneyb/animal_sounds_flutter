@@ -314,7 +314,8 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
               child: _finished && _rest.isCompleted
                   ? CallingPicture(
                       model: _call,
-                      child: Image.asset(_animal.imagePath),
+                      child:
+                          Image.asset(_animal.imagePath, fit: BoxFit.fill),
                     )
                   : Stack(
                       fit: StackFit.expand,
@@ -323,7 +324,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
                           child: ColorFiltered(
                             colorFilter: paleAnimal,
                             child: Image.asset(_animal.imagePath,
-                                gaplessPlayback: false),
+                                fit: BoxFit.fill),
                           ),
                         ),
                         if (picture != null)

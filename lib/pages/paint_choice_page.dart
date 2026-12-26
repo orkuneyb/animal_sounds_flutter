@@ -50,8 +50,12 @@ class _PaintChoicePageState extends State<PaintChoicePage> {
                   child: LayoutBuilder(
                     builder: (context, room) {
                       const edge = 14.0;
+                      // Larger cards on a tablet, but always several in a row.
+                      final least = (MediaQuery.sizeOf(context).shortestSide *
+                              .20)
+                          .clamp(124.0, 180.0);
                       final columns =
-                          (room.maxWidth / 124).floor().clamp(2, 9);
+                          (room.maxWidth / least).floor().clamp(2, 9);
                       return GridView.builder(
                         key: const PageStorageKey('paintings'),
                         padding: EdgeInsets.fromLTRB(edge, 4, edge,

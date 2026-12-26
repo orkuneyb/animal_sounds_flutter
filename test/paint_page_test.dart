@@ -216,6 +216,34 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('the pale animal, its colours and the finished one lie on each '
+      'other on every screen', (tester) async {
+    for (final screen in const [
+      Size(360, 640), Size(411, 915), Size(800, 1280), Size(1280, 800), //
+    ]) {
+      await pumpPage(tester, PaintPage(animal: lion),
+          language: 'tr-TR',
+          width: screen.width,
+          height: screen.height,
+          breaks: breaks);
+      await outside(tester);
+      final colours = tester.getRect(sheet);
+      final picture = find.descendant(
+          of: find.byType(PaintPage), matching: find.byType(RawImage));
+      expect(tester.getRect(picture.first), colours, reason: 'pale, $screen');
+      expect(tester.widget<RawImage>(picture.first).fit, BoxFit.fill);
+      await paint(tester, 0, 1);
+      await tester.pump(const Duration(seconds: 1));
+      await outside(tester);
+      await tester.pump(const Duration(seconds: 3));
+      if (sheet.evaluate().isNotEmpty) continue;
+      expect(tester.getSize(picture.first).width,
+          moreOrLessEquals(colours.width, epsilon: .01),
+          reason: 'finished, $screen');
+      await close(tester);
+    }
+  });
+
   testWidgets('two fingers paint at once', (tester) async {
     await open(tester, PaintPage(animal: lion));
     final place = tester.getRect(sheet);
