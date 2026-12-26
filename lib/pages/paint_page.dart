@@ -3,12 +3,12 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:animal_sounds_flutter/front/calling_picture.dart';
-import 'package:animal_sounds_flutter/front/filled_animal.dart';
 import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
+import 'package:animal_sounds_flutter/paint/paint_buttons.dart';
 import 'package:animal_sounds_flutter/paint/pale_picture.dart';
 import 'package:animal_sounds_flutter/paint/reveal_model.dart';
 import 'package:animal_sounds_flutter/paint/reveal_painter.dart';
@@ -23,7 +23,6 @@ import 'package:animal_sounds_flutter/stage/stage_facts.dart';
 import 'package:animal_sounds_flutter/stage/stage_model.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:animal_sounds_flutter/stage/stage_picture.dart';
-import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -320,21 +319,21 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
         child: Row(
           children: [
-            _Tool(
+            PaintButton(
               icon: Icons.arrow_back_rounded,
               label: MaterialLocalizations.of(context).backButtonTooltip,
               ground: Tones.heartwood,
               onTap: () => Navigator.maybePop(context),
             ),
             const Spacer(),
-            _Tool(
+            PaintButton(
               icon: Icons.refresh_rounded,
               label: 'paint_again'.tr(),
               ground: const Color(0xFFBFE3F2),
               onTap: _again,
             ),
             const SizedBox(width: Touch.gap),
-            _RainbowPencil(onTap: _paintFreely),
+            RainbowPencil(onTap: _paintFreely),
           ],
         ),
       );
@@ -419,126 +418,9 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
           PositionedDirectional(
             end: 22,
             bottom: 26,
-            child: _NextAnimal(animal: next, onTap: () => _goOn(next)),
+            child: NextAnimalButton(animal: next, onTap: () => _goOn(next)),
           ),
       ],
     );
   }
-}
-
-class _Tool extends StatelessWidget {
-  const _Tool({
-    required this.icon,
-    required this.label,
-    required this.ground,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color ground;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-        semanticLabel: label,
-        onTap: onTap,
-        child: SizedBox.square(
-          dimension: Touch.least,
-          child: TouchFrame.round(
-            ground: ground,
-            rim: 4,
-            child: Icon(icon, size: 36, color: Tones.bark),
-          ),
-        ),
-      );
-}
-
-/// Leads to the free painting with all its colours.
-class _RainbowPencil extends StatelessWidget {
-  const _RainbowPencil({required this.onTap});
-
-  final VoidCallback onTap;
-
-  static const _colors = [
-    Color(0xFFE53935), Color(0xFFFB8C00), Color(0xFFFDD835), //
-    Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFF8E24AA),
-  ];
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-        semanticLabel: 'paint_free'.tr(),
-        onTap: onTap,
-        child: SizedBox.square(
-          dimension: Touch.least,
-          child: TouchFrame.round(
-            ground: Colors.white,
-            rim: 4,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: SweepGradient(
-                    colors: [..._colors, Color(0xFFE53935)]),
-              ),
-              child: Center(
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: const BoxDecoration(
-                      shape: BoxShape.circle, color: Colors.white),
-                  child: const Icon(Icons.edit_rounded,
-                      size: 28, color: Tones.bark),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-}
-
-/// The one thing to do once an animal is painted: large, and with the picture
-/// of the one that waits.
-class _NextAnimal extends StatelessWidget {
-  const _NextAnimal({required this.animal, required this.onTap});
-
-  final Animal animal;
-  final VoidCallback onTap;
-
-  static const double _side = 112;
-
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 500),
-        curve: Curves.elasticOut,
-        builder: (context, grown, child) =>
-            Transform.scale(scale: grown, child: child),
-        child: Pressable(
-          semanticLabel: '${'next_animal'.tr()}: ${animal.name.tr()}',
-          onTap: onTap,
-          child: SizedBox(
-            width: _side * 1.35,
-            height: _side,
-            child: TouchFrame(
-              ground: Scene.of(animal).look.ground,
-              radius: 28,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(6),
-                      child: FilledAnimal(animal, pale: true),
-                    ),
-                  ),
-                  const Icon(Icons.arrow_forward_rounded,
-                      size: 44, color: Colors.white),
-                  const SizedBox(width: 6),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
 }

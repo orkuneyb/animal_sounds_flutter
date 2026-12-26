@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:animal_sounds_flutter/nature/fill_bar.dart';
+import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/widgets/voice_recorder_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -107,11 +108,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // The letters of a test are squares, so only the widths of the screen count.
-  for (final (width, sideBySide) in [(360.0, false), (800.0, true)]) {
-    testWidgets(
-        'the buttons under a recording are '
-        '${sideBySide ? 'side by side' : 'below each other'} at $width px',
+  for (final width in [320.0, 800.0]) {
+    testWidgets('the buttons under a recording stand apart at $width px',
         (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 800);
@@ -123,19 +121,14 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      final again = tester.getRect(find.widgetWithText(TextButton, 'record_again'));
-      final delete = tester.getRect(find.widgetWithText(TextButton, 'delete'));
+      final again = tester.getRect(find.widgetWithIcon(LogButton, Icons.refresh_rounded));
+      final delete = tester.getRect(find.widgetWithIcon(LogButton, Icons.delete_rounded));
       for (final button in [again, delete]) {
         expect(button.left, greaterThanOrEqualTo(0));
         expect(button.right, lessThanOrEqualTo(width));
       }
-      if (sideBySide) {
-        expect(delete.top, again.top);
-        expect(delete.left, greaterThanOrEqualTo(again.right + 16));
-      } else {
-        expect(delete.top, greaterThanOrEqualTo(again.bottom));
-        expect(delete.center.dx, closeTo(again.center.dx, 0.5));
-      }
+      expect(delete.top, again.top);
+      expect(delete.left, greaterThanOrEqualTo(again.right + 16));
       await close(tester);
     });
   }
@@ -246,7 +239,7 @@ void main() {
     expect(audio.playing.single, startsWith('voice_recording_'));
 
     // Starting over silences it.
-    await tester.tap(find.text('record_again'));
+    await tester.tap(find.byIcon(Icons.refresh_rounded));
     await tester.pump();
     await tester.pump();
     expect(audio.playing, isEmpty);
@@ -273,7 +266,7 @@ void main() {
     await tester.tap(find.text('stop_recording'));
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.text('record_again'));
+    await tester.tap(find.byIcon(Icons.refresh_rounded));
     await tester.pump();
     await tester.pump();
     expect(find.text('mic_permission_denied'), findsNothing,
@@ -320,7 +313,7 @@ void main() {
     await tester.tap(find.text('your_voice'));
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.text('delete'));
+    await tester.tap(find.byIcon(Icons.delete_rounded));
     await tester.pump();
     await tester.pump();
     expect(audio.playing, isEmpty);

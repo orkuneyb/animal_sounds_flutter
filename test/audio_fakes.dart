@@ -18,6 +18,9 @@ class FakeAudio {
   /// Every sound started, in order, by file name.
   final List<String> started = [];
 
+  /// False for a device that cannot speak: nothing begins and nothing ends.
+  bool voice = true;
+
   /// Texts handed to the speech engine, and how often it was stopped.
   final List<String> spoken = [];
   int speechStops = 0;
@@ -76,6 +79,14 @@ class FakeAudio {
           audio.spoken.add(arguments is Map
               ? arguments['text'] as String
               : arguments as String);
+          if (audio.voice) {
+            Future.microtask(() => _messenger.handlePlatformMessage(
+                  'flutter_tts',
+                  const StandardMethodCodec()
+                      .encodeMethodCall(const MethodCall('speak.onStart')),
+                  (_) {},
+                ));
+          }
         }
         if (call.method == 'stop') audio.speechStops++;
         return 1;

@@ -11,10 +11,15 @@ import 'sound_stopper.dart';
 class NameReader {
   static const Duration limit = Duration(seconds: 4);
 
+  /// Who has not begun by then has no voice. The slowest first word measured
+  /// came after two seconds.
+  static const Duration patience = Duration(seconds: 3);
+
   /// Made anew for every text: the voice tells only the one made last when it
   /// is done, and other pages make their own.
   FlutterTts? _voice;
   Completer<void>? _reading;
+  Timer? _silent;
 
   /// Says [name], or a longer text within its own [limit], in the [language]
   /// with this code. Completes when it was said, was stopped or cannot be said.
@@ -25,6 +30,7 @@ class NameReader {
     if (!SoundStopper.appOnScreen) return;
     final reading = _reading = Completer<void>();
     SoundStopper.add(stop);
+    _silent = Timer(patience, () => _end(reading));
     unawaited(_say(name, language, reading));
     await reading.future.timeout(limit, onTimeout: () {});
     if (identical(_reading, reading)) stop();
@@ -34,6 +40,7 @@ class NameReader {
       String name, String language, Completer<void> reading) async {
     try {
       final voice = _voice = FlutterTts()
+        ..setStartHandler(() => _silent?.cancel())
         ..setCompletionHandler(() => _end(reading))
         ..setErrorHandler((_) => _end(reading));
       await voice.setLanguage(language);
@@ -58,6 +65,7 @@ class NameReader {
     final reading = _reading;
     if (reading == null) return;
     _reading = null;
+    _silent?.cancel();
     SoundStopper.remove(stop);
     _end(reading);
     _voice?.stop().catchError((Object _) {});

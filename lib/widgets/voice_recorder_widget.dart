@@ -5,7 +5,9 @@ import 'package:animal_sounds_flutter/nature/fill_bar.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
+import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/services/audio_recorder_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
@@ -351,21 +353,22 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget>
           ),
         ],
         const SizedBox(height: 12),
-        // Below each other where the texts are too long.
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 16,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 24,
           children: [
-            TextButton.icon(
-              onPressed: _recordAgain,
-              icon: const Icon(Icons.refresh_rounded, size: 22),
-              label: Text('record_again'.tr()),
+            LogButton(
+              size: Touch.least,
+              icon: Icons.refresh_rounded,
+              label: 'record_again'.tr(),
+              onTap: _recordAgain,
             ),
-            TextButton.icon(
-              onPressed: _recordAgain,
-              icon: const Icon(Icons.delete_rounded, size: 22),
-              label: Text('delete'.tr()),
-              style: TextButton.styleFrom(foregroundColor: Tones.berryDark),
+            LogButton(
+              size: Touch.least,
+              icon: Icons.delete_rounded,
+              color: Tones.berryDark,
+              label: 'delete'.tr(),
+              onTap: _recordAgain,
             ),
           ],
         ),

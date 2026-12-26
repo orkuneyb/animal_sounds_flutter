@@ -40,13 +40,13 @@ class GroupRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: side + 12,
+        height: side + 2 + Touch.gap,
         child: Row(
           children: [
             Expanded(
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
+                padding: const EdgeInsets.fromLTRB(12, 2, 12, Touch.gap),
                 itemCount: _guests.length + 1,
                 separatorBuilder: (_, _) => const SizedBox(width: Touch.gap),
                 itemBuilder: (context, i) => i == _guests.length

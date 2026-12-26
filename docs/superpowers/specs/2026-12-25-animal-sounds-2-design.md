@@ -95,9 +95,9 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 - Dinlemek bugünkü gibi sayılır. Süren sesin içine dokunmak aynı dinlemedir, yoksa art arda basan çocuk rozetleri şişirir.
 - İlk açılışta bir el bir hayvana dokunup gösterir, ilk dokunuşta kaybolur ve bir daha gelmez (`home_hand_seen`). Ebeveyn penceresi açıkken görünmez.
 
-**Dokunulabilir görünüm.** Çocuğun dokunacağı her şey: kalın beyaz kenar, gölge, ara sıra hafif kıpırdama; en az 64 dp, araları en az 12 dp. Dokunulmayan hiçbir şey beyaz kenar taşımaz. Azaltılmış harekette kıpırdama yok. Yapacak işi olmayan düğme (boş tuvalde geri al gibi) beyaz kenarını bırakır. Ebeveyn işleri (arama, çark, favorileri temizle) küçük ve kenarsızdır, en az 48 dp. Kuralı `test/touch_rule_test.dart` çocuk sayfalarının hepsinde yedi ekran boyunda denetler.
+**Dokunulabilir görünüm.** Çocuğun dokunacağı her şey: kalın beyaz kenar, gölge, ara sıra hafif kıpırdama; en az 64 dp, araları en az 12 dp. Dokunulmayan hiçbir şey beyaz kenar taşımaz. Azaltılmış harekette kıpırdama yok. Yapacak işi olmayan düğme (boş tuvalde geri al gibi) beyaz kenarını bırakır. Ebeveyn işleri (arama, çark, favorileri temizle) küçük ve kenarsızdır, en az 48 dp. Reklam düğmesi (ipucu, bir şans daha, puanı ikiye katla) aynı görünür ama kıpırdamaz: hiçbir şey çocuğu reklama çağırmaz. Kuralı `test/touch_rule_test.dart` çocuk sayfalarının hepsinde sekiz ekran boyunda, Almanca ve Arapça; soru, cevap, sonuç, kayıt gibi anlarda iki telefon boyunda denetler. Yazıyla soran pencereler (sil, temizle) kuralın dışındadır.
 
-**Okuma bilmeyen çocuk.** Yarışma her soruyu kendiliğinden okur, ses sorusunda ardından hayvanın sesi çalar; cevap veren çocuk okumayı keser. Sesi tahmin et ilk sesten önce bir kez ne sorulduğunu, Karşılaştır ne yapılacağını söyler. Yarışma başlangıcı seçilen oyunu anlatır. Sahnedeki bilgi dokununca okunur; bilgi sayfasındaki ve günün hayvanındaki fotoğraf dokununca sesi çalar. Hepsi `NameReader` ile okunur: sayfayla biter, uygulama ekranda değilken başlamaz.
+**Okuma bilmeyen çocuk.** Yarışma her soruyu kendiliğinden okur, ses sorusunda ardından hayvanın sesi çalar; cevap veren çocuk okumayı keser. Sesi tahmin et ilk sesten önce bir kez ne sorulduğunu, Karşılaştır ne yapılacağını söyler. Yarışma başlangıcı seçilen oyunu anlatır. Sahnedeki bilgi dokununca okunur; bilgi sayfasındaki ve günün hayvanındaki fotoğraf dokununca sesi çalar. Hepsi `NameReader` ile okunur: sayfayla biter, uygulama ekranda değilken başlamaz, 3 saniyede başlamayan ses yok sayılır. Bu okumalar "Adları söyle" ayarına bağlı değildir; ayar yalnızca hayvan adları ve tur sonu içindir.
 
 **Rozet işareti.** Yeni rozet pencere açmaz: köşede 64 dp bir madalya 2,8 saniye görünüp gider, dokunuşu almaz, art arda gelenler sıraya girer (`lib/widgets/badge_sign.dart`).
 
@@ -150,7 +150,22 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 | Ekran kartsız emülatörde yeni boyama | 60 çizgi sonra 51-52 kare, uzadıkça yavaşlamıyor. Katmansız çizime geçmeden önce 33-35'ti |
 | Aynı emülatörde serbest boyama | 57 kare; 60 çizgi sonra 47, uzadıkça yavaşlıyor. Değiştirilmedi |
 | 512 piksellik resmin tuvalde büyümesi | Telefonda 1,8-2,7 kat, tablette 4,1 kat. Tablette yumuşak görünür |
-| Kendiliğinden kaydolan resim | 600x720 piksel, 230-270 KB. 153 hayvanın hepsi yaklaşık 40 MB |
+| Kendiliğinden kaydolan resim | 600x720 piksel, 230-270 KB. 153 hayvanın hepsi yaklaşık 40 MB. B durağında manzarayla 480x576; aslan 338 KB, buna göre hepsi yaklaşık 50 MB |
+
+**B durağı ölçümleri (26 Aralık, Android 16 emülatörü).**
+
+| Konu | Sonuç |
+|---|---|
+| Sesi tahmin et: dokunuştan ilk hayvan sesine | Cihazın sesiyle Türkçe, Almanca, Hintçe, Arapça, internetsiz de 3,5-5,2 saniye: okuma 1,2-2,6. saniyede başlıyor, hayvan okuma bitince 0,05 saniyede ses çıkarıyor. Ses motoru olmayan cihazda 3,7 saniye. Patiye basınca beklemeden çalar |
+| Bandın bellek payı | Ana ekran açıldıktan 45 saniye sonra, üçer ölçüm: bantla 176-181 MB, reklamlar kaldırılmışken 121-122 MB. Yaklaşık 56 MB (PSS), reklamla gelen WebView dahil |
+| Resimlerin bellek payı | Emülatörde resimler bilgisayarın ekran kartında durduğu için ölçülemiyor. Telefonda 26 Aralık'ta: önbellek 100 MB'tan 50'ye inince ortalama 33 MB, 50'den 25'e inince 17 MB daha az |
+| Önbellek, yeni sayfalarla | Hayvanlar sayfasında aynı anda 24, boyama seçmede 36 resim kullanılıyor; 25 MB'lık sınıra da sığıyorlar. 50 MB sınırı kaldı. Telefonda yeniden ölçülmedi |
+| 2 GB, arkada, sekiz uygulama açılınca (Ayarlar, Saat, Kişiler, Chrome, Fotoğraflar, Haritalar, YouTube, Takvim) | 2.0 ve 1.7.2 ikişer denemede kapanmadı, 0,7-1,2 saniyede kaldığı yere döndü. 3 GB'ta 2.0 bir denemede aynı |
+| 2 GB, bellek yapay doldurulunca | 1.7.2 iki denemede 800 ve 1000 MB'ta, 2.0 dört denemede 900-1100 MB'ta sistemce kapatıldı. 3 GB'ta 1200 MB'a kadar kapanmadı. Dönünce 1,4-2,8 saniyede ana ekrandan açıldı |
+| Ekran kartsız, 2 çekirdek, 2 GB: A ve B durağının paketleri art arda, 17 sayfa | B'de hiçbir sayfa belirgin yavaş değil: ilk dört sayfada 38-48 kare, A'da 40-50. Bilgisayar o sırada başka işler de yaptığı için sayılar yukarıdaki A ölçümleriyle karşılaştırılamaz |
+| Boyamanın ortasında arkada kapatılınca | Kayıtlar tam. Yarım boyama kaydolmuyor, 1.7.2'deki gibi |
+
+Bu emülatörde ekran kartı belleği sayılmaz; gerçek telefonda sınır daha erken gelebilir.
 
 **Örnek kullanımda tam ekran reklam.** Gerçek kural koduyla hesaplandı, reklam her istendiğinde hazır sayıldı. Yeni düzende 7 saniyede bir ses; 1.7.2'de her hayvan 17 saniye; `feat/2.0`'da bir alanda 6 hayvan, sonra haritaya dönüş.
 

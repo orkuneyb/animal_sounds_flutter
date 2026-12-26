@@ -150,7 +150,9 @@ class _StageDoor extends StatelessWidget {
   final Animal animal;
   final VoidCallback onTap;
 
-  static const double over = 6;
+  /// Hardly over the edge of the card: the next one is only [Touch.gap] and a
+  /// little more away.
+  static const double over = 2;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
@@ -165,7 +167,7 @@ class _StageDoor extends StatelessWidget {
           semanticLabel: 'open_stage'.tr(),
           onTap: onTap,
           child: SizedBox.square(
-            dimension: Touch.least + over,
+            dimension: Touch.least + 6,
             child: TouchFrame.round(
               ground: Scene.of(animal).look.haze,
               rimColor: Tones.paw,

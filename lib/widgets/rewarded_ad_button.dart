@@ -180,6 +180,8 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
               size: 16,
               lines: 2,
               wide: false,
+              // Nothing draws a child to an ad.
+              stirs: false,
               wood: Wood.blue,
               seed: 8,
               onTap: onTap,
