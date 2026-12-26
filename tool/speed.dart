@@ -48,8 +48,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> main() =>
     walk(rounds: const int.fromEnvironment('rounds', defaultValue: 3));
 
-/// The walk itself, [rounds] times.
-Future<void> walk({required int rounds}) async {
+/// The walk itself, [rounds] times, with so many lines painted between the two
+/// measurements of a painting.
+Future<void> walk({required int rounds, int linesBetween = 60}) async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
   // At its start the app cancels the reminders its records do not name.
@@ -76,7 +77,7 @@ Future<void> walk({required int rounds}) async {
     path: 'assets/translations',
     child: const MyApp(),
   ));
-  await _run(rounds);
+  await _run(rounds, linesBetween);
 }
 
 /// Stands in for Android's reminders, so that none is set or cancelled.
@@ -215,7 +216,7 @@ Future<void> _guess() async {
   await _drag(share, share, ms: 60);
 }
 
-Future<void> _run(int rounds) async {
+Future<void> _run(int rounds, int linesBetween) async {
   await _wait(6);
   final lion = AnimalRepository.animals.firstWhere((a) => a.name == 'lion');
   Future<void> swipe() async {
@@ -273,7 +274,7 @@ Future<void> _run(int rounds) async {
 
     await _measure('$round uncovering', PaintPage(animal: lion),
         () => brush(10));
-    await brush(60);
+    await brush(linesBetween);
     await _measure('$round uncovering for long', null, () => brush(10),
         stay: true);
     await _measure('$round list', const AnimalListPage(), () async {
@@ -304,7 +305,7 @@ Future<void> _run(int rounds) async {
     });
     await _measure('$round colouring', ColoringPage(animal: lion),
         () => brush(10));
-    await brush(60);
+    await brush(linesBetween);
     await _measure('$round colouring for long', null, () => brush(10),
         stay: true);
   }
