@@ -18,7 +18,7 @@ BITRATE = '24k'
 def main(language):
     raw = RAW / language
     out = script.ROOT / f'assets/voice/{language}'
-    source = json.loads((raw / 'kaynak.json').read_text(encoding='utf-8'))
+    source = json.loads((raw / 'sources.json').read_text(encoding='utf-8'))
     batch_of = {}
     for file in sorted(raw.glob('batch-*.json')):
         for name in json.loads(file.read_text(encoding='utf-8')):

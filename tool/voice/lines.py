@@ -2,11 +2,14 @@
 
 The app looks a recording up by the text it is about to read. Where a voice
 would stumble over that text (digits, units, short forms) the words to say
-stand in spoken/<language>.json; the text on the screen stays as it is.
+stand in spoken/<language>.json, those of the measures come from the sentences in
+measures/<language>.json; the text on the screen stays as it is.
 """
 import json
 import pathlib
 import re
+
+import numbers_said
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LOCALES = {
@@ -18,6 +21,8 @@ OTHERS = [
     'quiz_description', 'sound_guess_description', 'movement_sound',
     'sound_coming_soon',
 ]
+# The rows below "More" on the page of an animal.
+DETAILS = ['desc', 'size', 'weight', 'lifespan', 'habitat', 'diet']
 
 # Digits of any script, signs, quotes, units and a dash inside a word.
 _STUMBLE = re.compile(
@@ -43,6 +48,11 @@ def _flat(tree, path=''):
 def texts(language):
     file = ROOT / f'assets/translations/{LOCALES[language]}.json'
     return dict(_flat(json.loads(file.read_text(encoding='utf-8'))))
+
+
+def details(language):
+    """Whether the rows below "More" are recorded, too."""
+    return (ROOT / f'tool/voice/measures/{language}.json').exists()
 
 
 def lines(language):
@@ -81,6 +91,13 @@ def lines(language):
         add(key, text[key], 'name' if key.startswith('animal_names.') else 'quiz')
     for key in OTHERS:
         add(key, text[key], 'other')
+    for name in names if details(language) else []:
+        for row in DETAILS:
+            shown = text[f'{name}_{row}']
+            # Quotes are not heard.
+            add(f'{name}_{row}', shown, 'detail',
+                numbers_said.sentence(language, shown) if re.search(r'\d', shown)
+                else re.sub(r"(?<!\w)'|'(?!\w)", '', shown))
     return order
 
 

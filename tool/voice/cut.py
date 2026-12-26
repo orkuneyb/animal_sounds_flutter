@@ -68,7 +68,7 @@ def cuts_of(sound, said, words):
             cost = 0.0 if k == count - 1 else -1.6 * min(gaps[j][1] - gaps[j][0], .7)
             if near is not None:
                 cost += min(1.5, .8 * max(0, gaps[j][0] - near, near - gaps[j][1]))
-            for i in range(max(k, j - 9), j):
+            for i in range(max(k, j - 18), j):
                 if best[k, i] >= 1e9:
                     continue
                 took = gaps[j][0] - gaps[i][1]

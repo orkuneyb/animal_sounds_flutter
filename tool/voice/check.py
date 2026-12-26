@@ -12,17 +12,33 @@ Writes <raw>/<language>/check.json.
 """
 import difflib
 import json
+import re
 import sys
 
 import numpy as np
 
+import check_said
 import lines as script
+import numbers_said
 from audio import RATE, RAW, Ears, envelope, letters, load
 from cut import LEVEL
 
+# Whisper writes numbers and units in the short way; said is the long one.
 UNITS = {
-    'tr': {'kilometre': 'km', 'santimetre': 'cm', 'metre': 'm', 'kilo': 'kg', 'yüzde': '%'},
+    'tr': {'km': 'kilometre', 'cm': 'santimetre', 'm': 'metre', 'kg': 'kilo', 'gr': 'gram', 'g': 'gram'},
 }
+
+
+def in_words(language, heard):
+    """What was heard, its numbers and units in words."""
+    if not re.search(r'\d', heard):
+        return heard
+    # "%85" is said the other way round in no language but Turkish.
+    heard = re.sub(r'%\s*(?=\d)', 'yüzde ' if language == 'tr' else '', heard)
+    for short, full in UNITS.get(language, {}).items():
+        heard = re.sub(rf"(?<=\d)\s*{short}(?!\w)", f' {full}', heard)
+    return re.sub(numbers_said.number(language),
+                  lambda m: numbers_said.say(language, m[0]), heard)
 
 
 def alike(a, b):
@@ -48,7 +64,8 @@ def main(language, wanted):
     for line, x, h in zip(every, sounds, heard):
         name, shown, said, _, kind = line
         size, took = len(letters(said)), len(x) / RATE
-        found = max(alike(h, said), alike(h, shown))
+        words = in_words(language, h) if language in UNITS else h
+        found = max(alike(words, said), alike(h, shown))
         level = envelope(x)
         top = np.percentile(level, 95)
         rms = np.sqrt((x ** 2).mean())
@@ -56,6 +73,10 @@ def main(language, wanted):
         why = []
         if found < (.85 if size > 12 else .75):
             why.append('words')
+        # The numbers, read back from what was heard, must be the ones to say.
+        read = check_said.VALUES.get(language)
+        if read and re.search(r'\d', shown) and read(words) != read(said):
+            why.append('numbers')
         if level[:3].max() > top * .06 or level[-6:].max() > top * .06:
             why.append('edge')
         if size > 12 and not .6 < took / size / usual < 1.75 or size <= 12 and not .35 < took < .5 + size * .13:

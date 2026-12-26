@@ -49,6 +49,70 @@
   "take-b": {
    "task": "c0f4861f-41ea-4a0c-8d3e-c2594f4ddae7",
    "credits": 1574
+  },
+  "11": {
+   "task": "28895850-9ecc-4c72-beb3-f42a9cea53e4",
+   "credits": 2795
+  },
+  "12": {
+   "task": "3dafe7ec-5856-4b28-bfb4-8b2c6ea8ed4d",
+   "credits": 2896
+  },
+  "13": {
+   "task": "d9275782-6518-46b0-b252-b1a7d5afeb61",
+   "credits": 3010
+  },
+  "14": {
+   "task": "31ca5336-e4eb-4b81-8fc4-3ced3e56bddd",
+   "credits": 3007
+  },
+  "15": {
+   "task": "6459a322-c75f-40b6-935b-7c7e3a1e519e",
+   "credits": 3053
+  },
+  "16": {
+   "task": "45dcfde9-a517-4d76-869f-bbfb87536e28",
+   "credits": 2981
+  },
+  "17": {
+   "task": "f20926cc-d01a-4838-9668-2d912a8ee6a0",
+   "credits": 3038
+  },
+  "18": {
+   "task": "ffe4560f-a046-473a-aa08-71adb397762c",
+   "credits": 2889
+  },
+  "19": {
+   "task": "640d28bc-6764-4196-a97c-116fe26cbdf9",
+   "credits": 3122
+  },
+  "20": {
+   "task": "2d9df71f-bc23-4267-90e9-bf93c76d829d",
+   "credits": 2964
+  },
+  "21": {
+   "task": "835e02da-7ed7-42b3-b8ae-2333f3f65017",
+   "credits": 2895
+  },
+  "22": {
+   "task": "733ec8b7-1110-4081-b344-9c06158bd6a1",
+   "credits": 2843
+  },
+  "23": {
+   "task": "c2e019d6-d0bc-4853-9d53-96bb60fec0f9",
+   "credits": 3123
+  },
+  "24": {
+   "task": "0307814f-52d9-4056-ba2a-37d4a146a955",
+   "credits": 3095
+  },
+  "25": {
+   "task": "007dd104-520a-4507-aeeb-7f7463d024bd",
+   "credits": 3112
+  },
+  "26": {
+   "task": "3d31de4c-11bb-4dc7-a0c9-2bf08a3cb323",
+   "credits": 2175
   }
  },
  "clips": {
@@ -5386,7 +5450,8 @@
   },
   "animal_facts-koala_diet": {
    "keys": [
-    "animal_facts.koala_diet"
+    "animal_facts.koala_diet",
+    "koala_diet"
    ],
    "said": "Sadece okaliptüs yaprakları.",
    "reading": "06",
@@ -5712,6 +5777,6523 @@
    "said": "Sesi yakında.",
    "reading": "10",
    "seconds": 1.04
+  },
+  "lion_desc": {
+   "keys": [
+    "lion_desc"
+   ],
+   "said": "Ben güçlü bir aslanım. Afrika'nın kralı olarak bilinir ve sürüler halinde yaşarım.",
+   "reading": "11",
+   "seconds": 5.33
+  },
+  "lion_size": {
+   "keys": [
+    "lion_size"
+   ],
+   "said": "Erkeklerin uzunluğu bir virgül yedi ile iki buçuk metre arasında.",
+   "reading": "11",
+   "seconds": 3.79
+  },
+  "lion_weight": {
+   "keys": [
+    "lion_weight"
+   ],
+   "said": "Erkekler yüz elli ile iki yüz elli kilo arasında. Dişiler yüz yirmi ile yüz seksen iki kilo arasında.",
+   "reading": "11",
+   "seconds": 6.17
+  },
+  "lion_lifespan": {
+   "keys": [
+    "lion_lifespan"
+   ],
+   "said": "Doğal ortamda on ile on dört yıl arasında yaşarım.",
+   "reading": "11",
+   "seconds": 2.96
+  },
+  "lion_habitat": {
+   "keys": [
+    "lion_habitat"
+   ],
+   "said": "Afrika savanları ve açık araziler.",
+   "reading": "11",
+   "seconds": 2.24
+  },
+  "lion_diet": {
+   "keys": [
+    "lion_diet"
+   ],
+   "said": "Etçil. Zebra, antilop, bufalo gibi büyük memeliler.",
+   "reading": "11",
+   "seconds": 3.9
+  },
+  "elephant_desc": {
+   "keys": [
+    "elephant_desc"
+   ],
+   "said": "Ben dünyanın en büyük kara hayvanıyım. Uzun hortumum ve büyük kulaklarımla tanınırım.",
+   "reading": "11",
+   "seconds": 5.14
+  },
+  "elephant_size": {
+   "keys": [
+    "elephant_size"
+   ],
+   "said": "Afrika fillerinin yüksekliği üç buçuk ile dört metre arasında. Asya fillerinin yüksekliği iki buçuk ile üç metre arasında.",
+   "reading": "11",
+   "seconds": 7.39
+  },
+  "elephant_weight": {
+   "keys": [
+    "elephant_weight"
+   ],
+   "said": "Afrika filleri dört bin ile yedi bin kilo arasında. Asya filleri üç bin ile beş bin kilo arasında.",
+   "reading": "11",
+   "seconds": 5.92
+  },
+  "elephant_lifespan": {
+   "keys": [
+    "elephant_lifespan"
+   ],
+   "said": "Doğal ortamda altmış ile yetmiş yıl arasında yaşarım.",
+   "reading": "11",
+   "seconds": 3.08
+  },
+  "elephant_habitat": {
+   "keys": [
+    "elephant_habitat"
+   ],
+   "said": "Afrika ve Asya'nın tropik ve subtropik bölgelerinde yaşarım. Savanları, yağmur ormanlarını ve açık ormanlık alanları tercih ederim.",
+   "reading": "11",
+   "seconds": 8.18
+  },
+  "elephant_diet": {
+   "keys": [
+    "elephant_diet"
+   ],
+   "said": "Tamamen bitkisel besleniyorum. Günde yaklaşık yüz elli kilo yaprak, ağaç kabuğu, meyve ve ot tüketebilirim. Günde yüz doksan litre su içebilirim.",
+   "reading": "11",
+   "seconds": 9.56
+  },
+  "tiger_desc": {
+   "keys": [
+    "tiger_desc"
+   ],
+   "said": "Ben güçlü bir kaplanım. Çizgili kürkümle tanınırım ve mükemmel bir avcıyım.",
+   "reading": "12",
+   "seconds": 4.81
+  },
+  "tiger_size": {
+   "keys": [
+    "tiger_size"
+   ],
+   "said": "Vücudumun uzunluğu bir virgül dört ile iki virgül sekiz metre arasında. Kuyruğumun uzunluğu altmış ile doksan beş santimetre arasında. Omuz yüksekliğim seksen beş ile yüz on santimetre arasında.",
+   "reading": "12",
+   "seconds": 12.62
+  },
+  "tiger_weight": {
+   "keys": [
+    "tiger_weight"
+   ],
+   "said": "Erkekler yüz seksen ile üç yüz yirmi beş kilo arasında. Dişiler yüz ile yüz altmış yedi kilo arasında. Sibir kaplanları en büyük alt türdür.",
+   "reading": "12",
+   "seconds": 8.96
+  },
+  "tiger_lifespan": {
+   "keys": [
+    "tiger_lifespan"
+   ],
+   "said": "Doğal ortamda on ile on beş yıl arasında yaşarım.",
+   "reading": "12",
+   "seconds": 2.9
+  },
+  "tiger_habitat": {
+   "keys": [
+    "tiger_habitat"
+   ],
+   "said": "Asya'nın çeşitli bölgelerinde yaşarım. Yağmur ormanlarında, mangrov bataklıklarında, savan otlaklarında ve hatta karlı bölgelerde hayatta kalabilirim.",
+   "reading": "12",
+   "seconds": 9.65
+  },
+  "tiger_diet": {
+   "keys": [
+    "tiger_diet"
+   ],
+   "said": "Tamamen etçilim. Geyik, yaban domuzu, antilop ve diğer büyük memelilerle beslenirim. Tek seferde otuz ile kırk kilo arasında et tüketebilirim.",
+   "reading": "12",
+   "seconds": 10.32
+  },
+  "dog_desc": {
+   "keys": [
+    "dog_desc"
+   ],
+   "said": "Ben insanın en iyi dostuyum. Sadık ve akıllı bir hayvanım.",
+   "reading": "11",
+   "seconds": 4.08
+  },
+  "dog_size": {
+   "keys": [
+    "dog_size"
+   ],
+   "said": "Irka göre değişir. Orta boy olan Bordır Koli kırk beş ile elli beş santimetre arasında. En küçük olan Çivava on beş ile yirmi üç santimetre arasında. En büyük olan İngiliz Mastifi yetmiş ile doksan santimetre arasında.",
+   "reading": "11",
+   "seconds": 15.89
+  },
+  "dog_weight": {
+   "keys": [
+    "dog_weight"
+   ],
+   "said": "Irka göre değişir. Orta boy ırklar on beş ile yirmi beş kilo arasında. Küçük ırklar bir buçuk ile beş kilo arasında. Büyük ırklar kırk beş ile doksan kilo arasında.",
+   "reading": "11",
+   "seconds": 10.82
+  },
+  "dog_lifespan": {
+   "keys": [
+    "dog_lifespan"
+   ],
+   "said": "Irka göre on ile on üç yıl arasında yaşarım. Küçük ırklar genellikle daha uzun, on dört ile on altı yıl arasında yaşar.",
+   "reading": "11",
+   "seconds": 7.32
+  },
+  "dog_habitat": {
+   "keys": [
+    "dog_habitat"
+   ],
+   "said": "İnsanlarla birlikte dünyanın her yerinde yaşayabilirim. Ev ortamından çiftliklere kadar çeşitli yerlere uyum sağlayabilirim.",
+   "reading": "11",
+   "seconds": 7.34
+  },
+  "dog_diet": {
+   "keys": [
+    "dog_diet"
+   ],
+   "said": "Hepçilim, yani omnivor. Et, tahıllar ve sebzelerle beslenebilirim. Her ırkın beslenme ihtiyacı farklıdır.",
+   "reading": "11",
+   "seconds": 7.96
+  },
+  "cat_desc": {
+   "keys": [
+    "cat_desc"
+   ],
+   "said": "Ben bağımsız bir kediyim. Yumuşak tüylerim ve keskin reflekslerim var.",
+   "reading": "12",
+   "seconds": 4.34
+  },
+  "cat_size": {
+   "keys": [
+    "cat_size"
+   ],
+   "said": "Vücudumun uzunluğu kırk altı ile elli bir santimetre arasında. Kuyruğumun uzunluğu yirmi ile otuz santimetre arasında. Omuz yüksekliğim yirmi üç ile yirmi beş santimetre arasında. Irka göre değişiklik gösterebilir.",
+   "reading": "12",
+   "seconds": 13.04
+  },
+  "cat_weight": {
+   "keys": [
+    "cat_weight"
+   ],
+   "said": "Dişiler üç ile dört kilo arasında. Erkekler dört ile beş kilo arasında. Meyn Kun gibi bazı ırklar on bir kiloya kadar çıkabilir.",
+   "reading": "12",
+   "seconds": 8.7
+  },
+  "cat_lifespan": {
+   "keys": [
+    "cat_lifespan"
+   ],
+   "said": "Ev kedileri on iki ile on sekiz yıl arasında yaşar. Sokak kedileri dört ile beş yıl arasında yaşar. Bakımla yirmi yılı aşabilir.",
+   "reading": "12",
+   "seconds": 8.35
+  },
+  "cat_habitat": {
+   "keys": [
+    "cat_habitat"
+   ],
+   "said": "İnsanlarla birlikte her türlü ortamda yaşayabilirim. Evlere, bahçelere, çiftliklere ve şehirlere çok iyi uyum sağlarım.",
+   "reading": "12",
+   "seconds": 7.64
+  },
+  "cat_diet": {
+   "keys": [
+    "cat_diet"
+   ],
+   "said": "Etçilim, yani karnivor. Küçük kemirgenler, kuşlar ve balıklarla beslenirim. Evcil olarak kedi maması ve konserve et tüketirim.",
+   "reading": "12",
+   "seconds": 8.32
+  },
+  "cow_desc": {
+   "keys": [
+    "cow_desc"
+   ],
+   "said": "Ben bir ineğim. Süt üretirim ve çiftliklerde yaşarım.",
+   "reading": "12",
+   "seconds": 3.33
+  },
+  "cow_size": {
+   "keys": [
+    "cow_size"
+   ],
+   "said": "Yüksekliğim yüz yirmi ile yüz elli santimetre arasında. Uzunluğum iki yüz ile iki yüz elli santimetre arasında.",
+   "reading": "12",
+   "seconds": 6.75
+  },
+  "cow_weight": {
+   "keys": [
+    "cow_weight"
+   ],
+   "said": "Dişiler beş yüz ile sekiz yüz kilo arasında. Erkekler yedi yüz ile bin iki yüz kilo arasında.",
+   "reading": "12",
+   "seconds": 5.67
+  },
+  "cow_lifespan": {
+   "keys": [
+    "cow_lifespan",
+    "peacock_lifespan",
+    "panda_lifespan",
+    "alpaca_lifespan",
+    "bison_lifespan",
+    "squirrel_monkey_lifespan",
+    "reindeer_lifespan"
+   ],
+   "said": "On beş ile yirmi yıl arasında yaşarım.",
+   "reading": "12",
+   "seconds": 2.12
+  },
+  "cow_habitat": {
+   "keys": [
+    "cow_habitat"
+   ],
+   "said": "Çiftlikler ve otlaklar.",
+   "reading": "12",
+   "seconds": 1.64
+  },
+  "cow_diet": {
+   "keys": [
+    "cow_diet"
+   ],
+   "said": "Otçul. Günde kırk ile elli kilo arasında ot tüketebilirim.",
+   "reading": "12",
+   "seconds": 3.94
+  },
+  "horse_desc": {
+   "keys": [
+    "horse_desc"
+   ],
+   "said": "Ben güçlü bir atım. Hızlı koşar ve insanlara yardımcı olurum.",
+   "reading": "12",
+   "seconds": 3.91
+  },
+  "horse_size": {
+   "keys": [
+    "horse_size"
+   ],
+   "said": "Yüksekliğim yüz elli ile yüz seksen santimetre arasında. Uzunluğum iki yüz ile iki yüz seksen santimetre arasında.",
+   "reading": "12",
+   "seconds": 7.08
+  },
+  "horse_weight": {
+   "keys": [
+    "horse_weight"
+   ],
+   "said": "Ağırlığım ırka göre üç yüz seksen ile bin kilo arasında değişir.",
+   "reading": "12",
+   "seconds": 3.92
+  },
+  "horse_lifespan": {
+   "keys": [
+    "horse_lifespan",
+    "donkey_lifespan",
+    "tapir_lifespan"
+   ],
+   "said": "Yirmi beş ile otuz yıl arasında yaşarım.",
+   "reading": "12",
+   "seconds": 2.2
+  },
+  "horse_habitat": {
+   "keys": [
+    "horse_habitat"
+   ],
+   "said": "Çayırlar, otlaklar ve çiftlikler.",
+   "reading": "12",
+   "seconds": 2.12
+  },
+  "horse_diet": {
+   "keys": [
+    "horse_diet"
+   ],
+   "said": "Otçul. Günde on beş ile yirmi kilo arasında ot ve tahıl tüketirim.",
+   "reading": "12",
+   "seconds": 4.13
+  },
+  "rooster_desc": {
+   "keys": [
+    "rooster_desc"
+   ],
+   "said": "Ben bir horozum. Sabahları öterek herkesi uyandırırım.",
+   "reading": "12",
+   "seconds": 3.72
+  },
+  "rooster_size": {
+   "keys": [
+    "rooster_size"
+   ],
+   "said": "Yüksekliğim kırk beş ile yetmiş beş santimetre arasında.",
+   "reading": "12",
+   "seconds": 3.52
+  },
+  "rooster_weight": {
+   "keys": [
+    "rooster_weight"
+   ],
+   "said": "Ağırlığım iki buçuk ile dört buçuk kilo arasında.",
+   "reading": "12",
+   "seconds": 3.13
+  },
+  "rooster_lifespan": {
+   "keys": [
+    "rooster_lifespan",
+    "chicken_lifespan",
+    "squirrel_lifespan",
+    "starfish_lifespan",
+    "hoopoe_lifespan",
+    "budgerigar_lifespan"
+   ],
+   "said": "Beş ile on yıl arasında yaşarım.",
+   "reading": "12",
+   "seconds": 2.23
+  },
+  "rooster_habitat": {
+   "keys": [
+    "rooster_habitat"
+   ],
+   "said": "Çiftlikler ve kümesler.",
+   "reading": "12",
+   "seconds": 1.61
+  },
+  "rooster_diet": {
+   "keys": [
+    "rooster_diet"
+   ],
+   "said": "Tohum, böcek ve bitkiler.",
+   "reading": "12",
+   "seconds": 1.83
+  },
+  "duck_desc": {
+   "keys": [
+    "duck_desc"
+   ],
+   "said": "Ben bir ördeğim. Suda yüzmeyi çok severim ve vak vak diye ses çıkarırım.",
+   "reading": "13",
+   "seconds": 4.92
+  },
+  "duck_size": {
+   "keys": [
+    "duck_size",
+    "seagull_size"
+   ],
+   "said": "Uzunluğum otuz ile yetmiş beş santimetre arasında.",
+   "reading": "13",
+   "seconds": 3.11
+  },
+  "duck_weight": {
+   "keys": [
+    "duck_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül yedi ile bir virgül altı kilo arasında.",
+   "reading": "13",
+   "seconds": 3.68
+  },
+  "duck_lifespan": {
+   "keys": [
+    "duck_lifespan",
+    "rabbit_lifespan",
+    "bearded_dragon_lifespan"
+   ],
+   "said": "Sekiz ile on iki yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.21
+  },
+  "duck_habitat": {
+   "keys": [
+    "duck_habitat"
+   ],
+   "said": "Göller, nehirler ve sulak alanlar.",
+   "reading": "13",
+   "seconds": 2.57
+  },
+  "duck_diet": {
+   "keys": [
+    "duck_diet"
+   ],
+   "said": "Otlar, tohumlar, böcekler ve küçük balıklar.",
+   "reading": "13",
+   "seconds": 3.5
+  },
+  "pig_desc": {
+   "keys": [
+    "pig_desc"
+   ],
+   "said": "Ben bir domuzum. Çamurda yuvarlanmayı çok severim.",
+   "reading": "13",
+   "seconds": 3.52
+  },
+  "pig_size": {
+   "keys": [
+    "pig_size"
+   ],
+   "said": "Uzunluğum doksan ile yüz seksen santimetre arasında. Yüksekliğim elli ile yüz santimetre arasında.",
+   "reading": "13",
+   "seconds": 6.53
+  },
+  "pig_weight": {
+   "keys": [
+    "pig_weight"
+   ],
+   "said": "Evcil domuzlar yüz on ile üç yüz elli kilo arasında. Yabani domuzlar elli ile yüz seksen kilo arasında.",
+   "reading": "13",
+   "seconds": 6.86
+  },
+  "pig_lifespan": {
+   "keys": [
+    "pig_lifespan",
+    "canary_lifespan",
+    "gazelle_lifespan",
+    "beaver_lifespan",
+    "lynx_lifespan",
+    "tarsier_lifespan",
+    "guineafowl_lifespan",
+    "bustard_lifespan",
+    "peregrine_falcon_lifespan"
+   ],
+   "said": "On ile on beş yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.23
+  },
+  "pig_habitat": {
+   "keys": [
+    "pig_habitat"
+   ],
+   "said": "Çiftlikler, ormanlar ve açık alanlar.",
+   "reading": "13",
+   "seconds": 2.74
+  },
+  "pig_diet": {
+   "keys": [
+    "pig_diet"
+   ],
+   "said": "Hepçil. Kök, meyve, böcek ve küçük hayvanlarla beslenirim.",
+   "reading": "13",
+   "seconds": 4.27
+  },
+  "sheep_desc": {
+   "keys": [
+    "sheep_desc"
+   ],
+   "said": "Ben yumuşak yünlü bir koyunum. Çiftliklerde yaşar ve mee diye ses çıkarırım.",
+   "reading": "13",
+   "seconds": 4.94
+  },
+  "sheep_size": {
+   "keys": [
+    "sheep_size"
+   ],
+   "said": "Yüksekliğim altmış beş ile yüz yirmi yedi santimetre arasında. Uzunluğum yüz yirmi ile yüz seksen santimetre arasında.",
+   "reading": "13",
+   "seconds": 7.22
+  },
+  "sheep_weight": {
+   "keys": [
+    "sheep_weight"
+   ],
+   "said": "Ağırlığım ırka göre kırk beş ile yüz altmış kilo arasında değişir.",
+   "reading": "13",
+   "seconds": 3.88
+  },
+  "sheep_lifespan": {
+   "keys": [
+    "sheep_lifespan",
+    "cheetah_lifespan",
+    "african_wild_dog_lifespan"
+   ],
+   "said": "On ile on iki yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.27
+  },
+  "sheep_habitat": {
+   "keys": [
+    "sheep_habitat"
+   ],
+   "said": "Çayırlar, dağlık bölgeler ve çiftlikler.",
+   "reading": "13",
+   "seconds": 2.73
+  },
+  "sheep_diet": {
+   "keys": [
+    "sheep_diet"
+   ],
+   "said": "Otçul. Günde iki ile dört buçuk kilo arasında ot tüketirim.",
+   "reading": "13",
+   "seconds": 4.0
+  },
+  "monkey_desc": {
+   "keys": [
+    "monkey_desc"
+   ],
+   "said": "Ben çevik bir maymunum. Ağaçlarda zıplamayı ve muz yemeyi çok severim.",
+   "reading": "13",
+   "seconds": 4.09
+  },
+  "monkey_size": {
+   "keys": [
+    "monkey_size"
+   ],
+   "said": "Boyum türe göre on beş ile yüz santimetre arasında.",
+   "reading": "13",
+   "seconds": 3.21
+  },
+  "monkey_weight": {
+   "keys": [
+    "monkey_weight"
+   ],
+   "said": "Ağırlığım türe göre sıfır virgül bir ile otuz beş kilo arasında.",
+   "reading": "13",
+   "seconds": 3.83
+  },
+  "monkey_lifespan": {
+   "keys": [
+    "monkey_lifespan",
+    "dolphin_lifespan",
+    "zebra_lifespan",
+    "snake_lifespan",
+    "bear_lifespan",
+    "eagle_lifespan",
+    "stork_lifespan",
+    "flamingo_lifespan",
+    "crane_lifespan",
+    "polar_bear_lifespan",
+    "baboon_lifespan",
+    "mandrill_lifespan",
+    "okapi_lifespan"
+   ],
+   "said": "Yirmi ile otuz yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.15
+  },
+  "monkey_habitat": {
+   "keys": [
+    "monkey_habitat"
+   ],
+   "said": "Tropik ormanlar, savanlar ve dağlık bölgeler.",
+   "reading": "13",
+   "seconds": 2.81
+  },
+  "monkey_diet": {
+   "keys": [
+    "monkey_diet"
+   ],
+   "said": "Meyve, yaprak, böcek ve küçük hayvanlar.",
+   "reading": "13",
+   "seconds": 2.83
+  },
+  "gorilla_desc": {
+   "keys": [
+    "gorilla_desc"
+   ],
+   "said": "Ben güçlü bir gorilim. Ailemle birlikte yağmur ormanlarında yaşarım.",
+   "reading": "13",
+   "seconds": 3.94
+  },
+  "gorilla_size": {
+   "keys": [
+    "gorilla_size"
+   ],
+   "said": "Ayaktayken yüksekliğim yüz kırk ile yüz seksen santimetre arasında.",
+   "reading": "13",
+   "seconds": 3.87
+  },
+  "gorilla_weight": {
+   "keys": [
+    "gorilla_weight"
+   ],
+   "said": "Erkekler yüz kırk ile iki yüz kilo arasında. Dişiler yetmiş ile yüz on kilo arasında.",
+   "reading": "13",
+   "seconds": 5.2
+  },
+  "gorilla_lifespan": {
+   "keys": [
+    "gorilla_lifespan"
+   ],
+   "said": "Otuz beş ile kırk yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.19
+  },
+  "gorilla_habitat": {
+   "keys": [
+    "gorilla_habitat"
+   ],
+   "said": "Afrika'nın tropik ve dağlık ormanları.",
+   "reading": "13",
+   "seconds": 2.34
+  },
+  "gorilla_diet": {
+   "keys": [
+    "gorilla_diet"
+   ],
+   "said": "Yapraklar, meyveler, filizler ve bazı böcekler.",
+   "reading": "13",
+   "seconds": 3.15
+  },
+  "penguin_desc": {
+   "keys": [
+    "penguin_desc"
+   ],
+   "said": "Ben bir penguenim. Soğuk yerlerde yaşar ve çok iyi yüzerim.",
+   "reading": "13",
+   "seconds": 3.67
+  },
+  "penguin_size": {
+   "keys": [
+    "penguin_size"
+   ],
+   "said": "Boyum türe göre otuz ile yüz on beş santimetre arasında.",
+   "reading": "13",
+   "seconds": 3.22
+  },
+  "penguin_weight": {
+   "keys": [
+    "penguin_weight"
+   ],
+   "said": "Ağırlığım türe göre bir ile kırk beş kilo arasında.",
+   "reading": "13",
+   "seconds": 2.82
+  },
+  "penguin_lifespan": {
+   "keys": [
+    "penguin_lifespan",
+    "owl_lifespan",
+    "llama_lifespan",
+    "moose_lifespan",
+    "capuchin_lifespan",
+    "pelican_lifespan",
+    "buffalo_lifespan"
+   ],
+   "said": "On beş ile yirmi beş yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.25
+  },
+  "penguin_habitat": {
+   "keys": [
+    "penguin_habitat"
+   ],
+   "said": "Antarktika, sub Antarktik adalar ve Güney Yarımküre kıyıları.",
+   "reading": "13",
+   "seconds": 4.89
+  },
+  "penguin_diet": {
+   "keys": [
+    "penguin_diet",
+    "dolphin_diet"
+   ],
+   "said": "Balık, kalamar ve kabuklu deniz canlıları.",
+   "reading": "13",
+   "seconds": 3.23
+  },
+  "dolphin_desc": {
+   "keys": [
+    "dolphin_desc"
+   ],
+   "said": "Ben akıllı bir yunusum. Okyanuslarda yaşar ve arkadaşlarımla oyunlar oynarım.",
+   "reading": "13",
+   "seconds": 5.24
+  },
+  "dolphin_size": {
+   "keys": [
+    "dolphin_size"
+   ],
+   "said": "Uzunluğum iki ile dört metre arasında.",
+   "reading": "13",
+   "seconds": 2.48
+  },
+  "dolphin_weight": {
+   "keys": [
+    "dolphin_weight"
+   ],
+   "said": "Ağırlığım yüz elli ile üç yüz kilo arasında.",
+   "reading": "13",
+   "seconds": 2.9
+  },
+  "dolphin_habitat": {
+   "keys": [
+    "dolphin_habitat"
+   ],
+   "said": "Tüm dünya okyanusları ve bazı nehirler.",
+   "reading": "13",
+   "seconds": 2.62
+  },
+  "whale_desc": {
+   "keys": [
+    "whale_desc"
+   ],
+   "said": "Ben dev bir balinayım. Okyanuslarda yaşayan en büyük hayvanım.",
+   "reading": "13",
+   "seconds": 3.92
+  },
+  "whale_size": {
+   "keys": [
+    "whale_size"
+   ],
+   "said": "Mavi balina yirmi dört ile otuz metre arasında. Kambur balina on iki ile on altı metre arasında.",
+   "reading": "13",
+   "seconds": 6.08
+  },
+  "whale_weight": {
+   "keys": [
+    "whale_weight"
+   ],
+   "said": "Mavi balina yüz kırk bin ile yüz seksen bin kilo arasında. Kambur balina yirmi beş bin ile otuz bin kilo arasında.",
+   "reading": "13",
+   "seconds": 6.85
+  },
+  "whale_lifespan": {
+   "keys": [
+    "whale_lifespan",
+    "tortoise_lifespan"
+   ],
+   "said": "Elli ile yüz yıl arasında yaşarım.",
+   "reading": "13",
+   "seconds": 2.04
+  },
+  "whale_habitat": {
+   "keys": [
+    "whale_habitat"
+   ],
+   "said": "Tüm dünya okyanusları.",
+   "reading": "13",
+   "seconds": 1.48
+  },
+  "whale_diet": {
+   "keys": [
+    "whale_diet"
+   ],
+   "said": "Plankton, küçük balıklar ve kriller.",
+   "reading": "13",
+   "seconds": 2.48
+  },
+  "zebra_desc": {
+   "keys": [
+    "zebra_desc"
+   ],
+   "said": "Ben çizgili bir zebrayım. Afrika'nın çayırlarında yaşarım.",
+   "reading": "14",
+   "seconds": 3.67
+  },
+  "zebra_size": {
+   "keys": [
+    "zebra_size"
+   ],
+   "said": "Yüksekliğim bir virgül bir ile bir buçuk metre arasında. Uzunluğum iki ile iki buçuk metre arasında.",
+   "reading": "14",
+   "seconds": 6.22
+  },
+  "zebra_weight": {
+   "keys": [
+    "zebra_weight"
+   ],
+   "said": "Ağırlığım iki yüz ile dört yüz elli kilo arasında.",
+   "reading": "14",
+   "seconds": 3.0
+  },
+  "zebra_habitat": {
+   "keys": [
+    "zebra_habitat"
+   ],
+   "said": "Afrika savanları ve açık otlaklar.",
+   "reading": "14",
+   "seconds": 2.33
+  },
+  "zebra_diet": {
+   "keys": [
+    "zebra_diet"
+   ],
+   "said": "Otlar, yapraklar ve ağaç kabukları.",
+   "reading": "14",
+   "seconds": 2.57
+  },
+  "giraffe_desc": {
+   "keys": [
+    "giraffe_desc"
+   ],
+   "said": "Ben uzun boyunlu bir zürafayım. Ağaçların tepelerindeki yaprakları yerim.",
+   "reading": "14",
+   "seconds": 4.33
+  },
+  "giraffe_size": {
+   "keys": [
+    "giraffe_size"
+   ],
+   "said": "Yüksekliğim dört virgül üç ile beş virgül yedi metre arasında. Boynumun uzunluğu iki ile iki virgül dört metre arasında.",
+   "reading": "14",
+   "seconds": 8.1
+  },
+  "giraffe_weight": {
+   "keys": [
+    "giraffe_weight"
+   ],
+   "said": "Ağırlığım sekiz yüz ile bin dokuz yüz kilo arasında.",
+   "reading": "14",
+   "seconds": 3.46
+  },
+  "giraffe_lifespan": {
+   "keys": [
+    "giraffe_lifespan",
+    "kangaroo_lifespan"
+   ],
+   "said": "Yirmi ile yirmi beş yıl arasında yaşarım.",
+   "reading": "14",
+   "seconds": 2.38
+  },
+  "giraffe_habitat": {
+   "keys": [
+    "giraffe_habitat"
+   ],
+   "said": "Afrika savanları ve açık ormanlık alanlar.",
+   "reading": "14",
+   "seconds": 2.91
+  },
+  "giraffe_diet": {
+   "keys": [
+    "giraffe_diet"
+   ],
+   "said": "Yapraklar, meyveler ve ağaç kabukları.",
+   "reading": "14",
+   "seconds": 3.29
+  },
+  "crocodile_desc": {
+   "keys": [
+    "crocodile_desc"
+   ],
+   "said": "Ben tehlikeli bir timsahım. Nehirlerde ve bataklıklarda yaşarım.",
+   "reading": "14",
+   "seconds": 4.41
+  },
+  "crocodile_size": {
+   "keys": [
+    "crocodile_size"
+   ],
+   "said": "Uzunluğum üç ile yedi metre arasında.",
+   "reading": "14",
+   "seconds": 2.34
+  },
+  "crocodile_weight": {
+   "keys": [
+    "crocodile_weight"
+   ],
+   "said": "Ağırlığım iki yüz ile bin kilo arasında.",
+   "reading": "14",
+   "seconds": 2.55
+  },
+  "crocodile_lifespan": {
+   "keys": [
+    "crocodile_lifespan"
+   ],
+   "said": "Yetmiş ile yüz yıl arasında yaşarım.",
+   "reading": "14",
+   "seconds": 2.14
+  },
+  "crocodile_habitat": {
+   "keys": [
+    "crocodile_habitat"
+   ],
+   "said": "Tropik bölgelerdeki nehirler, göller ve bataklıklar.",
+   "reading": "14",
+   "seconds": 3.44
+  },
+  "crocodile_diet": {
+   "keys": [
+    "crocodile_diet"
+   ],
+   "said": "Balık, kuş ve memeliler.",
+   "reading": "14",
+   "seconds": 2.08
+  },
+  "snake_desc": {
+   "keys": [
+    "snake_desc"
+   ],
+   "said": "Ben kıvrılan bir yılanım. Sessizce hareket ederim.",
+   "reading": "14",
+   "seconds": 3.27
+  },
+  "snake_size": {
+   "keys": [
+    "snake_size"
+   ],
+   "said": "Birçok yılan bir ile iki metre arasında. Tüm türler on santimetre ile yedi buçuk metre arasında.",
+   "reading": "14",
+   "seconds": 6.66
+  },
+  "snake_weight": {
+   "keys": [
+    "snake_weight"
+   ],
+   "said": "Birçok yılan yarım ile beş kilo arasında. Tüm türler bir gram ile iki yüz elli kilo arasında.",
+   "reading": "14",
+   "seconds": 6.48
+  },
+  "snake_habitat": {
+   "keys": [
+    "snake_habitat"
+   ],
+   "said": "Çöller, ormanlar, su kenarları ve dağlık bölgeler.",
+   "reading": "14",
+   "seconds": 3.64
+  },
+  "snake_diet": {
+   "keys": [
+    "snake_diet"
+   ],
+   "said": "Kemirgenler, kuşlar, yumurtalar ve diğer küçük hayvanlar.",
+   "reading": "14",
+   "seconds": 3.63
+  },
+  "owl_desc": {
+   "keys": [
+    "owl_desc"
+   ],
+   "said": "Ben gece gören bir baykuşum. Karanlıkta avlanırım.",
+   "reading": "14",
+   "seconds": 3.35
+  },
+  "owl_size": {
+   "keys": [
+    "owl_size"
+   ],
+   "said": "Boyum türe göre on üç ile yetmiş santimetre arasında.",
+   "reading": "14",
+   "seconds": 3.21
+  },
+  "owl_weight": {
+   "keys": [
+    "owl_weight"
+   ],
+   "said": "Ağırlığım türe göre elli gram ile dört kilo arasında.",
+   "reading": "14",
+   "seconds": 3.23
+  },
+  "owl_habitat": {
+   "keys": [
+    "owl_habitat"
+   ],
+   "said": "Ormanlar, çöller ve kutup bölgeleri.",
+   "reading": "14",
+   "seconds": 2.36
+  },
+  "owl_diet": {
+   "keys": [
+    "owl_diet"
+   ],
+   "said": "Kemirgenler, kuşlar ve böcekler.",
+   "reading": "14",
+   "seconds": 2.28
+  },
+  "frog_desc": {
+   "keys": [
+    "frog_desc"
+   ],
+   "said": "Ben zıplayan bir kurbağayım. Hem karada hem suda yaşayabilirim.",
+   "reading": "14",
+   "seconds": 4.04
+  },
+  "frog_size": {
+   "keys": [
+    "frog_size"
+   ],
+   "said": "Boyum türe göre iki ile otuz santimetre arasında.",
+   "reading": "14",
+   "seconds": 2.95
+  },
+  "frog_weight": {
+   "keys": [
+    "frog_weight"
+   ],
+   "said": "Ağırlığım türe göre iki ya da üç kiloya kadar çıkabilir.",
+   "reading": "14",
+   "seconds": 3.19
+  },
+  "frog_lifespan": {
+   "keys": [
+    "frog_lifespan"
+   ],
+   "said": "Dört ile on beş yıl arasında yaşarım.",
+   "reading": "14",
+   "seconds": 2.1
+  },
+  "frog_habitat": {
+   "keys": [
+    "frog_habitat"
+   ],
+   "said": "Göller, bataklıklar ve nemli ormanlar.",
+   "reading": "14",
+   "seconds": 2.75
+  },
+  "frog_diet": {
+   "keys": [
+    "frog_diet"
+   ],
+   "said": "Böcekler, solucanlar ve küçük balıklar.",
+   "reading": "14",
+   "seconds": 3.03
+  },
+  "bee_desc": {
+   "keys": [
+    "bee_desc"
+   ],
+   "said": "Ben çalışkan bir arıyım. Bal yapar ve çiçekleri tozlaştırırım.",
+   "reading": "14",
+   "seconds": 3.98
+  },
+  "bee_size": {
+   "keys": [
+    "bee_size"
+   ],
+   "said": "Boyum bir ile iki buçuk santimetre arasında.",
+   "reading": "14",
+   "seconds": 2.73
+  },
+  "bee_weight": {
+   "keys": [
+    "bee_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül bir gram.",
+   "reading": "14",
+   "seconds": 2.21
+  },
+  "bee_lifespan": {
+   "keys": [
+    "bee_lifespan"
+   ],
+   "said": "İşçi arılar dört ile altı hafta arasında yaşar. Kraliçe arı üç ile dört yıl arasında yaşar.",
+   "reading": "14",
+   "seconds": 5.84
+  },
+  "bee_habitat": {
+   "keys": [
+    "bee_habitat"
+   ],
+   "said": "Antarktika hariç tüm kıtalarda yaşarım.",
+   "reading": "14",
+   "seconds": 2.58
+  },
+  "bee_diet": {
+   "keys": [
+    "bee_diet"
+   ],
+   "said": "Nektar ve polen.",
+   "reading": "14",
+   "seconds": 1.26
+  },
+  "bear_desc": {
+   "keys": [
+    "bear_desc"
+   ],
+   "said": "Ben güçlü bir ayıyım. Balık tutmayı ve bal yemeyi çok severim.",
+   "reading": "14",
+   "seconds": 3.63
+  },
+  "bear_size": {
+   "keys": [
+    "bear_size"
+   ],
+   "said": "Boyum türe göre bir ile üç metre arasında.",
+   "reading": "14",
+   "seconds": 2.56
+  },
+  "bear_weight": {
+   "keys": [
+    "bear_weight"
+   ],
+   "said": "Ağırlığım türe göre yirmi yedi ile yedi yüz seksen kilo arasında.",
+   "reading": "14",
+   "seconds": 3.42
+  },
+  "bear_habitat": {
+   "keys": [
+    "bear_habitat"
+   ],
+   "said": "Ormanlar, dağlar ve kutup bölgeleri.",
+   "reading": "14",
+   "seconds": 2.37
+  },
+  "bear_diet": {
+   "keys": [
+    "bear_diet"
+   ],
+   "said": "Hepçil. Balık, et, meyve ve bal yerim.",
+   "reading": "14",
+   "seconds": 3.1
+  },
+  "wolf_desc": {
+   "keys": [
+    "wolf_desc"
+   ],
+   "said": "Ben sosyal bir kurtum. Sürümle birlikte avlanırım.",
+   "reading": "14",
+   "seconds": 3.02
+  },
+  "wolf_size": {
+   "keys": [
+    "wolf_size"
+   ],
+   "said": "Uzunluğum bir ile bir buçuk metre arasında. Omuz yüksekliğim altmış ile seksen beş santimetre arasında.",
+   "reading": "14",
+   "seconds": 6.52
+  },
+  "wolf_weight": {
+   "keys": [
+    "wolf_weight"
+   ],
+   "said": "Ağırlığım otuz ile altmış beş kilo arasında.",
+   "reading": "14",
+   "seconds": 3.08
+  },
+  "wolf_lifespan": {
+   "keys": [
+    "wolf_lifespan"
+   ],
+   "said": "On iki ile on dört yıl arasında yaşarım.",
+   "reading": "14",
+   "seconds": 2.48
+  },
+  "wolf_habitat": {
+   "keys": [
+    "wolf_habitat"
+   ],
+   "said": "Ormanlar, tundra ve dağlık bölgeler.",
+   "reading": "14",
+   "seconds": 2.54
+  },
+  "wolf_diet": {
+   "keys": [
+    "wolf_diet"
+   ],
+   "said": "Geyik, sığın, bizon ve küçük memeliler.",
+   "reading": "14",
+   "seconds": 3.02
+  },
+  "koala_desc": {
+   "keys": [
+    "koala_desc"
+   ],
+   "said": "Ben uysal bir koalayım. Okaliptüs yapraklarıyla beslenirim.",
+   "reading": "15",
+   "seconds": 4.0
+  },
+  "koala_size": {
+   "keys": [
+    "koala_size"
+   ],
+   "said": "Uzunluğum altmış ile seksen beş santimetre arasında.",
+   "reading": "15",
+   "seconds": 3.5
+  },
+  "koala_weight": {
+   "keys": [
+    "koala_weight"
+   ],
+   "said": "Ağırlığım dört ile on dört kilo arasında.",
+   "reading": "15",
+   "seconds": 3.08
+  },
+  "koala_lifespan": {
+   "keys": [
+    "koala_lifespan"
+   ],
+   "said": "On üç ile on sekiz yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 2.69
+  },
+  "koala_habitat": {
+   "keys": [
+    "koala_habitat"
+   ],
+   "said": "Avustralya'nın okaliptüs ormanları.",
+   "reading": "15",
+   "seconds": 2.19
+  },
+  "kangaroo_desc": {
+   "keys": [
+    "kangaroo_desc"
+   ],
+   "said": "Ben zıplayan bir kanguruyum. Kesemde yavrumu taşırım.",
+   "reading": "15",
+   "seconds": 3.21
+  },
+  "kangaroo_size": {
+   "keys": [
+    "kangaroo_size"
+   ],
+   "said": "Boyum bir ile iki metre arasında.",
+   "reading": "15",
+   "seconds": 2.08
+  },
+  "kangaroo_weight": {
+   "keys": [
+    "kangaroo_weight"
+   ],
+   "said": "Ağırlığım yirmi ile doksan kilo arasında.",
+   "reading": "15",
+   "seconds": 2.44
+  },
+  "kangaroo_habitat": {
+   "keys": [
+    "kangaroo_habitat"
+   ],
+   "said": "Avustralya'nın açık alanları ve çalılıkları.",
+   "reading": "15",
+   "seconds": 2.52
+  },
+  "kangaroo_diet": {
+   "keys": [
+    "kangaroo_diet"
+   ],
+   "said": "Otlar, yapraklar ve kökler.",
+   "reading": "15",
+   "seconds": 2.06
+  },
+  "camel_desc": {
+   "keys": [
+    "camel_desc"
+   ],
+   "said": "Ben dayanıklı bir deveyim. Çölde uzun süre su içmeden yaşayabilirim.",
+   "reading": "15",
+   "seconds": 4.3
+  },
+  "camel_size": {
+   "keys": [
+    "camel_size"
+   ],
+   "said": "Omuz yüksekliğim bir virgül sekiz ile iki metre arasında.",
+   "reading": "15",
+   "seconds": 3.33
+  },
+  "camel_weight": {
+   "keys": [
+    "camel_weight"
+   ],
+   "said": "Ağırlığım dört yüz ile altı yüz kilo arasında.",
+   "reading": "15",
+   "seconds": 2.69
+  },
+  "camel_lifespan": {
+   "keys": [
+    "camel_lifespan",
+    "hippopotamus_lifespan"
+   ],
+   "said": "Kırk ile elli yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 1.93
+  },
+  "camel_habitat": {
+   "keys": [
+    "camel_habitat"
+   ],
+   "said": "Çöller ve kurak bölgeler.",
+   "reading": "15",
+   "seconds": 1.75
+  },
+  "camel_diet": {
+   "keys": [
+    "camel_diet"
+   ],
+   "said": "Çöl bitkileri, kaktüsler ve kuru otlar.",
+   "reading": "15",
+   "seconds": 2.69
+  },
+  "cheetah_desc": {
+   "keys": [
+    "cheetah_desc"
+   ],
+   "said": "Ben dünyanın en hızlı kara hayvanıyım. Çok hızlı koşarım.",
+   "reading": "15",
+   "seconds": 3.45
+  },
+  "cheetah_size": {
+   "keys": [
+    "cheetah_size"
+   ],
+   "said": "Uzunluğum bir virgül bir ile bir buçuk metre arasında. Kuyruğum altmış ile seksen santimetre arasında.",
+   "reading": "15",
+   "seconds": 6.54
+  },
+  "cheetah_weight": {
+   "keys": [
+    "cheetah_weight"
+   ],
+   "said": "Ağırlığım yirmi bir ile yetmiş iki kilo arasında.",
+   "reading": "15",
+   "seconds": 3.47
+  },
+  "cheetah_habitat": {
+   "keys": [
+    "cheetah_habitat"
+   ],
+   "said": "Afrika'nın açık savanları.",
+   "reading": "15",
+   "seconds": 1.62
+  },
+  "cheetah_diet": {
+   "keys": [
+    "cheetah_diet"
+   ],
+   "said": "Antilop, ceylan ve küçük memeliler.",
+   "reading": "15",
+   "seconds": 2.54
+  },
+  "fox_desc": {
+   "keys": [
+    "fox_desc"
+   ],
+   "said": "Ben kurnaz bir tilkiyim. Geceleri avlanmayı severim.",
+   "reading": "15",
+   "seconds": 3.44
+  },
+  "fox_size": {
+   "keys": [
+    "fox_size"
+   ],
+   "said": "Uzunluğum kırk beş ile doksan santimetre arasında. Kuyruğum otuz ile elli beş santimetre arasında.",
+   "reading": "15",
+   "seconds": 6.11
+  },
+  "fox_weight": {
+   "keys": [
+    "fox_weight"
+   ],
+   "said": "Ağırlığım üç ile on dört kilo arasında.",
+   "reading": "15",
+   "seconds": 2.3
+  },
+  "fox_lifespan": {
+   "keys": [
+    "fox_lifespan"
+   ],
+   "said": "Vahşi doğada iki ile beş yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 2.69
+  },
+  "fox_habitat": {
+   "keys": [
+    "fox_habitat"
+   ],
+   "said": "Ormanlar, çöller, dağlar ve şehir çevreleri.",
+   "reading": "15",
+   "seconds": 2.79
+  },
+  "fox_diet": {
+   "keys": [
+    "fox_diet"
+   ],
+   "said": "Hepçil. Kemirgenler, kuşlar, meyveler ve böcekler.",
+   "reading": "15",
+   "seconds": 3.5
+  },
+  "goat_desc": {
+   "keys": [
+    "goat_desc"
+   ],
+   "said": "Ben meraklı bir keçiyim. Tırmanmayı çok severim ve mee diye ses çıkarırım.",
+   "reading": "15",
+   "seconds": 5.59
+  },
+  "goat_size": {
+   "keys": [
+    "goat_size"
+   ],
+   "said": "Yüksekliğim kırk ile yüz santimetre arasında.",
+   "reading": "15",
+   "seconds": 2.92
+  },
+  "goat_weight": {
+   "keys": [
+    "goat_weight"
+   ],
+   "said": "Ağırlığım yirmi ile yüz kırk kilo arasında.",
+   "reading": "15",
+   "seconds": 2.83
+  },
+  "goat_lifespan": {
+   "keys": [
+    "goat_lifespan"
+   ],
+   "said": "On beş ile on sekiz yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 2.6
+  },
+  "goat_habitat": {
+   "keys": [
+    "goat_habitat"
+   ],
+   "said": "Dağlar, çayırlar ve çiftlikler.",
+   "reading": "15",
+   "seconds": 2.21
+  },
+  "goat_diet": {
+   "keys": [
+    "goat_diet",
+    "llama_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve çalılar.",
+   "reading": "15",
+   "seconds": 3.08
+  },
+  "donkey_desc": {
+   "keys": [
+    "donkey_desc"
+   ],
+   "said": "Ben sevimli bir eşeğim. Uzun kulaklarım var ve ai ai diye anırırım.",
+   "reading": "15",
+   "seconds": 4.54
+  },
+  "donkey_size": {
+   "keys": [
+    "donkey_size"
+   ],
+   "said": "Yüksekliğim doksan ile yüz elli santimetre arasında.",
+   "reading": "15",
+   "seconds": 3.19
+  },
+  "donkey_weight": {
+   "keys": [
+    "donkey_weight"
+   ],
+   "said": "Ağırlığım seksen ile dört yüz seksen kilo arasında.",
+   "reading": "15",
+   "seconds": 3.17
+  },
+  "donkey_habitat": {
+   "keys": [
+    "donkey_habitat"
+   ],
+   "said": "Çiftlikler, kurak ovalar ve tepeler.",
+   "reading": "15",
+   "seconds": 2.47
+  },
+  "donkey_diet": {
+   "keys": [
+    "donkey_diet"
+   ],
+   "said": "Otçul. Ot, saman ve çalılar.",
+   "reading": "15",
+   "seconds": 2.78
+  },
+  "chicken_desc": {
+   "keys": [
+    "chicken_desc"
+   ],
+   "said": "Ben bir tavuğum. Çiftlikte yaşar, yumurtlar ve gıt gıt gıdak derim.",
+   "reading": "15",
+   "seconds": 4.32
+  },
+  "chicken_size": {
+   "keys": [
+    "chicken_size"
+   ],
+   "said": "Yüksekliğim otuz ile yetmiş santimetre arasında.",
+   "reading": "15",
+   "seconds": 2.79
+  },
+  "chicken_weight": {
+   "keys": [
+    "chicken_weight",
+    "flamingo_weight"
+   ],
+   "said": "Ağırlığım bir buçuk ile dört kilo arasında.",
+   "reading": "15",
+   "seconds": 2.38
+  },
+  "chicken_habitat": {
+   "keys": [
+    "chicken_habitat"
+   ],
+   "said": "Dünyanın her yerindeki çiftlikler ve bahçeler.",
+   "reading": "15",
+   "seconds": 2.65
+  },
+  "chicken_diet": {
+   "keys": [
+    "chicken_diet"
+   ],
+   "said": "Hepçil. Tohumlar, tahıllar, solucanlar ve böcekler.",
+   "reading": "15",
+   "seconds": 4.05
+  },
+  "turkey_desc": {
+   "keys": [
+    "turkey_desc"
+   ],
+   "said": "Ben bir hindiyim. Kabararak yürür ve glu glu diye ses çıkarırım.",
+   "reading": "15",
+   "seconds": 4.41
+  },
+  "turkey_size": {
+   "keys": [
+    "turkey_size"
+   ],
+   "said": "Uzunluğum yetmiş altı ile yüz yirmi beş santimetre arasında.",
+   "reading": "15",
+   "seconds": 3.85
+  },
+  "turkey_weight": {
+   "keys": [
+    "turkey_weight"
+   ],
+   "said": "Ağırlığım iki buçuk ile on bir kilo arasında.",
+   "reading": "15",
+   "seconds": 2.65
+  },
+  "turkey_lifespan": {
+   "keys": [
+    "turkey_lifespan"
+   ],
+   "said": "Üç ile on yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 2.25
+  },
+  "turkey_habitat": {
+   "keys": [
+    "turkey_habitat"
+   ],
+   "said": "Ormanlar, çayırlar ve çiftlikler.",
+   "reading": "15",
+   "seconds": 2.54
+  },
+  "turkey_diet": {
+   "keys": [
+    "turkey_diet"
+   ],
+   "said": "Hepçil. Tohumlar, kuruyemişler, orman meyveleri ve böcekler.",
+   "reading": "15",
+   "seconds": 4.41
+  },
+  "goose_desc": {
+   "keys": [
+    "goose_desc"
+   ],
+   "said": "Ben bir kazım. Yüzmeyi çok severim ve ga ga diye bağırırım.",
+   "reading": "15",
+   "seconds": 3.96
+  },
+  "goose_size": {
+   "keys": [
+    "goose_size"
+   ],
+   "said": "Uzunluğum yetmiş beş ile yüz on santimetre arasında.",
+   "reading": "15",
+   "seconds": 3.19
+  },
+  "goose_weight": {
+   "keys": [
+    "goose_weight"
+   ],
+   "said": "Ağırlığım iki buçuk ile dokuz kilo arasında.",
+   "reading": "15",
+   "seconds": 2.6
+  },
+  "goose_lifespan": {
+   "keys": [
+    "goose_lifespan",
+    "swan_lifespan",
+    "deer_lifespan",
+    "iguana_lifespan",
+    "salamander_lifespan",
+    "porcupine_lifespan",
+    "chinchilla_lifespan",
+    "serval_lifespan",
+    "emu_lifespan"
+   ],
+   "said": "On ile yirmi yıl arasında yaşarım.",
+   "reading": "15",
+   "seconds": 1.96
+  },
+  "goose_habitat": {
+   "keys": [
+    "goose_habitat"
+   ],
+   "said": "Göller, nehirler, sulak alanlar ve çiftlikler.",
+   "reading": "15",
+   "seconds": 3.49
+  },
+  "goose_diet": {
+   "keys": [
+    "goose_diet"
+   ],
+   "said": "Otçul. Otlar, tohumlar ve su bitkileri.",
+   "reading": "15",
+   "seconds": 3.46
+  },
+  "parrot_desc": {
+   "keys": [
+    "parrot_desc"
+   ],
+   "said": "Ben rengârenk bir papağanım. Konuşmayı ve sesleri taklit etmeyi severim.",
+   "reading": "16",
+   "seconds": 4.6
+  },
+  "parrot_size": {
+   "keys": [
+    "parrot_size"
+   ],
+   "said": "Uzunluğum on ile yüz santimetre arasında.",
+   "reading": "16",
+   "seconds": 2.6
+  },
+  "parrot_weight": {
+   "keys": [
+    "parrot_weight"
+   ],
+   "said": "Ağırlığım on ile dört bin gram arasında.",
+   "reading": "16",
+   "seconds": 2.44
+  },
+  "parrot_lifespan": {
+   "keys": [
+    "parrot_lifespan"
+   ],
+   "said": "Yirmi ile seksen yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.25
+  },
+  "parrot_habitat": {
+   "keys": [
+    "parrot_habitat"
+   ],
+   "said": "Tropikal ormanlar ve sıcak bölgeler.",
+   "reading": "16",
+   "seconds": 2.33
+  },
+  "parrot_diet": {
+   "keys": [
+    "parrot_diet"
+   ],
+   "said": "Tohumlar, kuruyemişler, meyveler ve çiçekler.",
+   "reading": "16",
+   "seconds": 2.92
+  },
+  "eagle_desc": {
+   "keys": [
+    "eagle_desc"
+   ],
+   "said": "Ben güçlü bir kartalım. Gökyüzünde çok yükseklerde süzülürüm.",
+   "reading": "16",
+   "seconds": 3.77
+  },
+  "eagle_size": {
+   "keys": [
+    "eagle_size"
+   ],
+   "said": "Uzunluğum yetmiş ile yüz santimetre arasında.",
+   "reading": "16",
+   "seconds": 2.63
+  },
+  "eagle_weight": {
+   "keys": [
+    "eagle_weight"
+   ],
+   "said": "Ağırlığım üç ile altı buçuk kilo arasında.",
+   "reading": "16",
+   "seconds": 2.47
+  },
+  "eagle_habitat": {
+   "keys": [
+    "eagle_habitat"
+   ],
+   "said": "Dağlar, ormanlar ve kıyılar.",
+   "reading": "16",
+   "seconds": 2.04
+  },
+  "eagle_diet": {
+   "keys": [
+    "eagle_diet"
+   ],
+   "said": "Etçil. Balıklar ve küçük hayvanlar.",
+   "reading": "16",
+   "seconds": 2.6
+  },
+  "crow_desc": {
+   "keys": [
+    "crow_desc"
+   ],
+   "said": "Ben akıllı bir kargayım. Parlak siyah tüylerim var ve gak gak derim.",
+   "reading": "16",
+   "seconds": 4.5
+  },
+  "crow_size": {
+   "keys": [
+    "crow_size"
+   ],
+   "said": "Uzunluğum kırk ile elli üç santimetre arasında.",
+   "reading": "16",
+   "seconds": 3.02
+  },
+  "crow_weight": {
+   "keys": [
+    "crow_weight"
+   ],
+   "said": "Ağırlığım üç yüz ile altı yüz gram arasında.",
+   "reading": "16",
+   "seconds": 2.75
+  },
+  "crow_lifespan": {
+   "keys": [
+    "crow_lifespan"
+   ],
+   "said": "Yedi ile on beş yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.31
+  },
+  "crow_habitat": {
+   "keys": [
+    "crow_habitat"
+   ],
+   "said": "Ormanlar, tarlalar ve şehirler.",
+   "reading": "16",
+   "seconds": 2.24
+  },
+  "crow_diet": {
+   "keys": [
+    "crow_diet"
+   ],
+   "said": "Hepçil. Tohumlar, meyveler, böcekler ve yemek artıkları.",
+   "reading": "16",
+   "seconds": 4.48
+  },
+  "seagull_desc": {
+   "keys": [
+    "seagull_desc"
+   ],
+   "said": "Ben bir martıyım. Denizin üstünde uçar ve yüksek sesle bağırırım.",
+   "reading": "16",
+   "seconds": 4.13
+  },
+  "seagull_weight": {
+   "keys": [
+    "seagull_weight"
+   ],
+   "said": "Ağırlığım yüz yirmi ile bin yedi yüz elli gram arasında.",
+   "reading": "16",
+   "seconds": 3.03
+  },
+  "seagull_lifespan": {
+   "keys": [
+    "seagull_lifespan",
+    "tarantula_lifespan"
+   ],
+   "said": "On ile yirmi beş yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.2
+  },
+  "seagull_habitat": {
+   "keys": [
+    "seagull_habitat"
+   ],
+   "said": "Kıyılar, limanlar ve göller.",
+   "reading": "16",
+   "seconds": 2.07
+  },
+  "seagull_diet": {
+   "keys": [
+    "seagull_diet"
+   ],
+   "said": "Hepçil. Balıklar, yengeçler, böcekler ve yemek artıkları.",
+   "reading": "16",
+   "seconds": 4.51
+  },
+  "cuckoo_desc": {
+   "keys": [
+    "cuckoo_desc"
+   ],
+   "said": "Ben bir guguk kuşuyum. İlkbaharda ormanda guguk diye öttüğümü duyarsın.",
+   "reading": "16",
+   "seconds": 4.7
+  },
+  "cuckoo_size": {
+   "keys": [
+    "cuckoo_size"
+   ],
+   "said": "Uzunluğum otuz iki ile otuz dört santimetre arasında.",
+   "reading": "16",
+   "seconds": 3.73
+  },
+  "cuckoo_weight": {
+   "keys": [
+    "cuckoo_weight"
+   ],
+   "said": "Ağırlığım yüz ile yüz otuz gram arasında.",
+   "reading": "16",
+   "seconds": 2.79
+  },
+  "cuckoo_lifespan": {
+   "keys": [
+    "cuckoo_lifespan"
+   ],
+   "said": "Dört ile altı yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.31
+  },
+  "cuckoo_habitat": {
+   "keys": [
+    "cuckoo_habitat"
+   ],
+   "said": "Ormanlar, çayırlar ve sazlıklar.",
+   "reading": "16",
+   "seconds": 2.8
+  },
+  "cuckoo_diet": {
+   "keys": [
+    "cuckoo_diet"
+   ],
+   "said": "Böcekler, özellikle tüylü tırtıllar.",
+   "reading": "16",
+   "seconds": 2.91
+  },
+  "peacock_desc": {
+   "keys": [
+    "peacock_desc"
+   ],
+   "said": "Ben gururlu bir tavus kuşuyum. Rengârenk kuyruğumu yelpaze gibi açarım.",
+   "reading": "16",
+   "seconds": 4.32
+  },
+  "peacock_size": {
+   "keys": [
+    "peacock_size"
+   ],
+   "said": "Uzunluğum bir ile iki virgül üç metre arasında.",
+   "reading": "16",
+   "seconds": 2.92
+  },
+  "peacock_weight": {
+   "keys": [
+    "peacock_weight"
+   ],
+   "said": "Ağırlığım iki virgül yedi ile altı kilo arasında.",
+   "reading": "16",
+   "seconds": 3.02
+  },
+  "peacock_habitat": {
+   "keys": [
+    "peacock_habitat"
+   ],
+   "said": "Güney Asya'nın ormanları ve bahçeleri.",
+   "reading": "16",
+   "seconds": 2.38
+  },
+  "peacock_diet": {
+   "keys": [
+    "peacock_diet"
+   ],
+   "said": "Hepçil. Tohumlar, meyveler, çiçekler ve böcekler.",
+   "reading": "16",
+   "seconds": 3.82
+  },
+  "pigeon_desc": {
+   "keys": [
+    "pigeon_desc"
+   ],
+   "said": "Ben bir güvercinim. Şehirlerde ve parklarda yaşar, gu gu diye öterim.",
+   "reading": "16",
+   "seconds": 4.85
+  },
+  "pigeon_size": {
+   "keys": [
+    "pigeon_size"
+   ],
+   "said": "Uzunluğum yirmi dokuz ile otuz yedi santimetre arasında.",
+   "reading": "16",
+   "seconds": 3.27
+  },
+  "pigeon_weight": {
+   "keys": [
+    "pigeon_weight"
+   ],
+   "said": "Ağırlığım iki yüz kırk ile üç yüz seksen gram arasında.",
+   "reading": "16",
+   "seconds": 3.06
+  },
+  "pigeon_lifespan": {
+   "keys": [
+    "pigeon_lifespan",
+    "arctic_fox_lifespan"
+   ],
+   "said": "Üç ile altı yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.0
+  },
+  "pigeon_habitat": {
+   "keys": [
+    "pigeon_habitat"
+   ],
+   "said": "Şehirler, parklar, kayalıklar ve çiftlikler.",
+   "reading": "16",
+   "seconds": 3.42
+  },
+  "pigeon_diet": {
+   "keys": [
+    "pigeon_diet"
+   ],
+   "said": "Tohumlar, tahıllar ve meyveler.",
+   "reading": "16",
+   "seconds": 2.35
+  },
+  "swan_desc": {
+   "keys": [
+    "swan_desc"
+   ],
+   "said": "Ben zarif bir kuğuyum. Uzun boynumla gölde süzülürüm.",
+   "reading": "16",
+   "seconds": 3.51
+  },
+  "swan_size": {
+   "keys": [
+    "swan_size"
+   ],
+   "said": "Uzunluğum bir virgül iki ile bir virgül altı metre arasında.",
+   "reading": "16",
+   "seconds": 3.48
+  },
+  "swan_weight": {
+   "keys": [
+    "swan_weight"
+   ],
+   "said": "Ağırlığım yedi ile on üç kilo arasında.",
+   "reading": "16",
+   "seconds": 2.29
+  },
+  "swan_habitat": {
+   "keys": [
+    "swan_habitat"
+   ],
+   "said": "Göller, göletler ve yavaş akan nehirler.",
+   "reading": "16",
+   "seconds": 2.77
+  },
+  "swan_diet": {
+   "keys": [
+    "swan_diet"
+   ],
+   "said": "Otçul. Su bitkileri, otlar ve tohumlar.",
+   "reading": "16",
+   "seconds": 3.25
+  },
+  "hyena_desc": {
+   "keys": [
+    "hyena_desc"
+   ],
+   "said": "Ben bir sırtlanım. Sesim sanki gülüyormuşum gibi çıkar.",
+   "reading": "16",
+   "seconds": 3.38
+  },
+  "hyena_size": {
+   "keys": [
+    "hyena_size"
+   ],
+   "said": "Uzunluğum doksan beş ile yüz altmış beş santimetre arasında.",
+   "reading": "16",
+   "seconds": 3.45
+  },
+  "hyena_weight": {
+   "keys": [
+    "hyena_weight"
+   ],
+   "said": "Ağırlığım kırk ile seksen beş kilo arasında.",
+   "reading": "16",
+   "seconds": 2.62
+  },
+  "hyena_lifespan": {
+   "keys": [
+    "hyena_lifespan"
+   ],
+   "said": "On iki ile yirmi beş yıl arasında yaşarım.",
+   "reading": "16",
+   "seconds": 2.31
+  },
+  "hyena_habitat": {
+   "keys": [
+    "hyena_habitat"
+   ],
+   "said": "Afrika'nın savanları ve otlakları.",
+   "reading": "16",
+   "seconds": 2.11
+  },
+  "hyena_diet": {
+   "keys": [
+    "hyena_diet"
+   ],
+   "said": "Etçil. Et yerim, kemikleri bile çiğneyebilirim.",
+   "reading": "16",
+   "seconds": 3.57
+  },
+  "deer_desc": {
+   "keys": [
+    "deer_desc"
+   ],
+   "said": "Ben uysal bir geyiğim. Ormanda yaşar ve çok hızlı koşarım.",
+   "reading": "16",
+   "seconds": 4.1
+  },
+  "deer_size": {
+   "keys": [
+    "deer_size"
+   ],
+   "said": "Yüksekliğim yetmiş ile yüz otuz santimetre arasında.",
+   "reading": "16",
+   "seconds": 3.38
+  },
+  "deer_weight": {
+   "keys": [
+    "deer_weight"
+   ],
+   "said": "Ağırlığım yirmi ile iki yüz elli kilo arasında.",
+   "reading": "16",
+   "seconds": 2.79
+  },
+  "deer_habitat": {
+   "keys": [
+    "deer_habitat"
+   ],
+   "said": "Ormanlar ve çayırlar.",
+   "reading": "16",
+   "seconds": 1.49
+  },
+  "deer_diet": {
+   "keys": [
+    "deer_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve orman meyveleri.",
+   "reading": "16",
+   "seconds": 3.5
+  },
+  "panda_desc": {
+   "keys": [
+    "panda_desc"
+   ],
+   "said": "Ben sevimli bir pandayım. Siyah beyazım ve bambuya bayılırım.",
+   "reading": "17",
+   "seconds": 3.62
+  },
+  "panda_size": {
+   "keys": [
+    "panda_size",
+    "seal_size"
+   ],
+   "said": "Uzunluğum bir virgül iki ile bir virgül dokuz metre arasında.",
+   "reading": "17",
+   "seconds": 3.6
+  },
+  "panda_weight": {
+   "keys": [
+    "panda_weight"
+   ],
+   "said": "Ağırlığım yetmiş ile yüz yirmi beş kilo arasında.",
+   "reading": "17",
+   "seconds": 3.06
+  },
+  "panda_habitat": {
+   "keys": [
+    "panda_habitat"
+   ],
+   "said": "Çin'in dağlarındaki bambu ormanları.",
+   "reading": "17",
+   "seconds": 2.34
+  },
+  "panda_diet": {
+   "keys": [
+    "panda_diet"
+   ],
+   "said": "Neredeyse yalnızca bambu yerim.",
+   "reading": "17",
+   "seconds": 1.96
+  },
+  "seal_desc": {
+   "keys": [
+    "seal_desc"
+   ],
+   "said": "Ben oyuncu bir fokum. Hızlı yüzer, kıyıda dinlenirim.",
+   "reading": "17",
+   "seconds": 3.6
+  },
+  "seal_weight": {
+   "keys": [
+    "seal_weight"
+   ],
+   "said": "Ağırlığım elli beş ile yüz yetmiş kilo arasında.",
+   "reading": "17",
+   "seconds": 2.81
+  },
+  "seal_lifespan": {
+   "keys": [
+    "seal_lifespan"
+   ],
+   "said": "Yirmi ile otuz beş yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 2.21
+  },
+  "seal_habitat": {
+   "keys": [
+    "seal_habitat"
+   ],
+   "said": "Serin denizler ve kıyılar.",
+   "reading": "17",
+   "seconds": 1.75
+  },
+  "seal_diet": {
+   "keys": [
+    "seal_diet"
+   ],
+   "said": "Etçil. Balıklar, kalamarlar ve yengeçler.",
+   "reading": "17",
+   "seconds": 3.17
+  },
+  "cricket_desc": {
+   "keys": [
+    "cricket_desc"
+   ],
+   "said": "Ben minik bir cırcır böceğiyim. Yaz akşamlarında cır cır diye öterim.",
+   "reading": "17",
+   "seconds": 4.12
+  },
+  "cricket_size": {
+   "keys": [
+    "cricket_size"
+   ],
+   "said": "Uzunluğum bir buçuk ile iki buçuk santimetre arasında.",
+   "reading": "17",
+   "seconds": 2.96
+  },
+  "cricket_weight": {
+   "keys": [
+    "cricket_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül üç ile bir gram arasında.",
+   "reading": "17",
+   "seconds": 2.69
+  },
+  "cricket_lifespan": {
+   "keys": [
+    "cricket_lifespan",
+    "ladybug_lifespan",
+    "butterfly_lifespan",
+    "grasshopper_lifespan",
+    "praying_mantis_lifespan",
+    "katydid_lifespan",
+    "wasp_lifespan"
+   ],
+   "said": "Bir yıl yaşarım.",
+   "reading": "17",
+   "seconds": 0.95
+  },
+  "cricket_habitat": {
+   "keys": [
+    "cricket_habitat",
+    "grasshopper_habitat"
+   ],
+   "said": "Çayırlar, tarlalar ve bahçeler.",
+   "reading": "17",
+   "seconds": 2.07
+  },
+  "cricket_diet": {
+   "keys": [
+    "cricket_diet"
+   ],
+   "said": "Hepçil. Yapraklar, tohumlar, meyveler ve minik böcekler.",
+   "reading": "17",
+   "seconds": 3.75
+  },
+  "mouse_desc": {
+   "keys": [
+    "mouse_desc"
+   ],
+   "said": "Ben küçük bir fareyim. Çok hızlıyım ve cıyk cıyk diye ses çıkarırım.",
+   "reading": "17",
+   "seconds": 4.43
+  },
+  "mouse_size": {
+   "keys": [
+    "mouse_size"
+   ],
+   "said": "Uzunluğum yedi ile on santimetre arasında.",
+   "reading": "17",
+   "seconds": 2.6
+  },
+  "mouse_weight": {
+   "keys": [
+    "mouse_weight"
+   ],
+   "said": "Ağırlığım on iki ile otuz gram arasında.",
+   "reading": "17",
+   "seconds": 2.56
+  },
+  "mouse_lifespan": {
+   "keys": [
+    "mouse_lifespan"
+   ],
+   "said": "Bir ile iki yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 2.04
+  },
+  "mouse_habitat": {
+   "keys": [
+    "mouse_habitat"
+   ],
+   "said": "Tarlalar, ormanlar ve evler.",
+   "reading": "17",
+   "seconds": 2.23
+  },
+  "mouse_diet": {
+   "keys": [
+    "mouse_diet"
+   ],
+   "said": "Hepçil. Tohumlar, tahıllar, meyveler ve böcekler.",
+   "reading": "17",
+   "seconds": 4.11
+  },
+  "squirrel_desc": {
+   "keys": [
+    "squirrel_desc"
+   ],
+   "said": "Ben çevik bir sincabım. Daldan dala atlar, fındık ve ceviz toplarım.",
+   "reading": "17",
+   "seconds": 4.9
+  },
+  "squirrel_size": {
+   "keys": [
+    "squirrel_size"
+   ],
+   "said": "Uzunluğum on dokuz ile otuz santimetre arasında.",
+   "reading": "17",
+   "seconds": 3.28
+  },
+  "squirrel_weight": {
+   "keys": [
+    "squirrel_weight"
+   ],
+   "said": "Ağırlığım iki yüz elli ile yedi yüz gram arasında.",
+   "reading": "17",
+   "seconds": 2.88
+  },
+  "squirrel_habitat": {
+   "keys": [
+    "squirrel_habitat",
+    "woodpecker_habitat",
+    "chaffinch_habitat",
+    "song_thrush_habitat"
+   ],
+   "said": "Ormanlar, parklar ve bahçeler.",
+   "reading": "17",
+   "seconds": 2.2
+  },
+  "squirrel_diet": {
+   "keys": [
+    "squirrel_diet"
+   ],
+   "said": "Kuruyemişler, tohumlar, meyveler ve mantarlar.",
+   "reading": "17",
+   "seconds": 3.09
+  },
+  "rhinoceros_desc": {
+   "keys": [
+    "rhinoceros_desc"
+   ],
+   "said": "Ben iri ve güçlü bir gergedanım. Burnumda boynuzum, üstümde kalın gri bir derim var.",
+   "reading": "17",
+   "seconds": 5.51
+  },
+  "rhinoceros_size": {
+   "keys": [
+    "rhinoceros_size"
+   ],
+   "said": "Uzunluğum iki buçuk ile dört metre arasında.",
+   "reading": "17",
+   "seconds": 2.75
+  },
+  "rhinoceros_weight": {
+   "keys": [
+    "rhinoceros_weight"
+   ],
+   "said": "Ağırlığım sekiz yüz ile iki bin üç yüz kilo arasında.",
+   "reading": "17",
+   "seconds": 3.1
+  },
+  "rhinoceros_lifespan": {
+   "keys": [
+    "rhinoceros_lifespan"
+   ],
+   "said": "Otuz beş ile elli yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 2.34
+  },
+  "rhinoceros_habitat": {
+   "keys": [
+    "rhinoceros_habitat"
+   ],
+   "said": "Savanlar, otlaklar ve ormanlar.",
+   "reading": "17",
+   "seconds": 2.37
+  },
+  "rhinoceros_diet": {
+   "keys": [
+    "rhinoceros_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve ince dallar.",
+   "reading": "17",
+   "seconds": 2.88
+  },
+  "hippopotamus_desc": {
+   "keys": [
+    "hippopotamus_desc"
+   ],
+   "said": "Ben iri ve tombul bir su aygırıyım. Günümü suyun içinde dinlenerek geçiririm.",
+   "reading": "11",
+   "seconds": 4.76
+  },
+  "hippopotamus_size": {
+   "keys": [
+    "hippopotamus_size"
+   ],
+   "said": "Uzunluğum üç ile beş metre arasında.",
+   "reading": "11",
+   "seconds": 2.38
+  },
+  "hippopotamus_weight": {
+   "keys": [
+    "hippopotamus_weight"
+   ],
+   "said": "Ağırlığım bin üç yüz ile üç bin iki yüz kilo arasında.",
+   "reading": "11",
+   "seconds": 3.27
+  },
+  "hippopotamus_habitat": {
+   "keys": [
+    "hippopotamus_habitat"
+   ],
+   "said": "Afrika'daki nehirler ve göller.",
+   "reading": "11",
+   "seconds": 2.1
+  },
+  "hippopotamus_diet": {
+   "keys": [
+    "hippopotamus_diet"
+   ],
+   "said": "Otçul. Çoğunlukla ot.",
+   "reading": "11",
+   "seconds": 2.1
+  },
+  "sea_turtle_desc": {
+   "keys": [
+    "sea_turtle_desc"
+   ],
+   "said": "Ben sakin bir deniz kaplumbağasıyım. Yüzgeçlerimle koca okyanusta yüzerim.",
+   "reading": "17",
+   "seconds": 4.41
+  },
+  "sea_turtle_size": {
+   "keys": [
+    "sea_turtle_size"
+   ],
+   "said": "Uzunluğum altmış ile yüz yirmi santimetre arasında.",
+   "reading": "17",
+   "seconds": 2.87
+  },
+  "sea_turtle_weight": {
+   "keys": [
+    "sea_turtle_weight"
+   ],
+   "said": "Ağırlığım otuz beş ile iki yüz kilo arasında.",
+   "reading": "17",
+   "seconds": 2.62
+  },
+  "sea_turtle_lifespan": {
+   "keys": [
+    "sea_turtle_lifespan"
+   ],
+   "said": "Elli ile seksen yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 2.14
+  },
+  "sea_turtle_habitat": {
+   "keys": [
+    "sea_turtle_habitat"
+   ],
+   "said": "Ilık denizler ve okyanuslar.",
+   "reading": "17",
+   "seconds": 1.74
+  },
+  "sea_turtle_diet": {
+   "keys": [
+    "sea_turtle_diet"
+   ],
+   "said": "Deniz çayırları, yosunlar ve denizanaları.",
+   "reading": "17",
+   "seconds": 2.65
+  },
+  "clownfish_desc": {
+   "keys": [
+    "clownfish_desc"
+   ],
+   "said": "Ben beyaz çizgili, küçük turuncu bir palyaço balığıyım. Deniz şakayığının yumuşak kolları arasında yaşarım.",
+   "reading": "17",
+   "seconds": 6.29
+  },
+  "clownfish_size": {
+   "keys": [
+    "clownfish_size"
+   ],
+   "said": "Uzunluğum yedi ile on bir santimetre arasında.",
+   "reading": "17",
+   "seconds": 2.56
+  },
+  "clownfish_weight": {
+   "keys": [
+    "clownfish_weight"
+   ],
+   "said": "Ağırlığım on ile yirmi beş gram arasında.",
+   "reading": "17",
+   "seconds": 2.54
+  },
+  "clownfish_lifespan": {
+   "keys": [
+    "clownfish_lifespan"
+   ],
+   "said": "Altı ile on yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 1.94
+  },
+  "clownfish_habitat": {
+   "keys": [
+    "clownfish_habitat"
+   ],
+   "said": "Ilık mercan resifleri.",
+   "reading": "17",
+   "seconds": 1.51
+  },
+  "clownfish_diet": {
+   "keys": [
+    "clownfish_diet"
+   ],
+   "said": "Hepçil. Yosunlar ve minik deniz canlıları.",
+   "reading": "17",
+   "seconds": 2.9
+  },
+  "shark_desc": {
+   "keys": [
+    "shark_desc"
+   ],
+   "said": "Ben denizlerin hızlı yüzücüsü bir köpekbalığıyım. Güçlü kuyruğumla suda süzülürüm.",
+   "reading": "17",
+   "seconds": 4.78
+  },
+  "shark_size": {
+   "keys": [
+    "shark_size"
+   ],
+   "said": "Uzunluğum bir ile altı metre arasında.",
+   "reading": "17",
+   "seconds": 2.22
+  },
+  "shark_weight": {
+   "keys": [
+    "shark_weight"
+   ],
+   "said": "Ağırlığım otuz ile bin yüz kilo arasında.",
+   "reading": "17",
+   "seconds": 2.88
+  },
+  "shark_lifespan": {
+   "keys": [
+    "shark_lifespan"
+   ],
+   "said": "Yirmi ile yetmiş yıl arasında yaşarım.",
+   "reading": "17",
+   "seconds": 2.45
+  },
+  "shark_habitat": {
+   "keys": [
+    "shark_habitat"
+   ],
+   "said": "Dünyanın bütün denizleri ve okyanusları.",
+   "reading": "17",
+   "seconds": 2.58
+  },
+  "shark_diet": {
+   "keys": [
+    "shark_diet"
+   ],
+   "said": "Etçil. Balıklar ve diğer deniz canlıları.",
+   "reading": "17",
+   "seconds": 2.75
+  },
+  "starfish_desc": {
+   "keys": [
+    "starfish_desc"
+   ],
+   "said": "Ben bir denizyıldızıyım. Kollarımla deniz dibinde yavaş yavaş ilerlerim.",
+   "reading": "17",
+   "seconds": 4.4
+  },
+  "starfish_size": {
+   "keys": [
+    "starfish_size"
+   ],
+   "said": "Uzunluğum on ile otuz santimetre arasında.",
+   "reading": "17",
+   "seconds": 2.69
+  },
+  "starfish_weight": {
+   "keys": [
+    "starfish_weight"
+   ],
+   "said": "Ağırlığım yüz ile beş yüz gram arasında.",
+   "reading": "17",
+   "seconds": 2.47
+  },
+  "starfish_habitat": {
+   "keys": [
+    "starfish_habitat"
+   ],
+   "said": "Deniz dipleri, kayalık kıyılar ve resifler.",
+   "reading": "17",
+   "seconds": 3.02
+  },
+  "starfish_diet": {
+   "keys": [
+    "starfish_diet"
+   ],
+   "said": "Midyeler, istiridyeler ve deniz salyangozları.",
+   "reading": "17",
+   "seconds": 3.29
+  },
+  "seahorse_desc": {
+   "keys": [
+    "seahorse_desc"
+   ],
+   "said": "Ben minik bir denizatıyım. Aslında bir balığım ama başım bir atın başına benzer.",
+   "reading": "18",
+   "seconds": 4.94
+  },
+  "seahorse_size": {
+   "keys": [
+    "seahorse_size"
+   ],
+   "said": "Yüksekliğim iki ile otuz beş santimetre arasında.",
+   "reading": "18",
+   "seconds": 2.96
+  },
+  "seahorse_weight": {
+   "keys": [
+    "seahorse_weight"
+   ],
+   "said": "Ağırlığım bir ile otuz gram arasında.",
+   "reading": "18",
+   "seconds": 2.46
+  },
+  "seahorse_lifespan": {
+   "keys": [
+    "seahorse_lifespan",
+    "dragonfly_lifespan"
+   ],
+   "said": "Bir ile beş yıl arasında yaşarım.",
+   "reading": "18",
+   "seconds": 2.23
+  },
+  "seahorse_habitat": {
+   "keys": [
+    "seahorse_habitat"
+   ],
+   "said": "Deniz çayırları ve mercan resifleri.",
+   "reading": "18",
+   "seconds": 2.29
+  },
+  "seahorse_diet": {
+   "keys": [
+    "seahorse_diet"
+   ],
+   "said": "Minik karidesler ve plankton.",
+   "reading": "18",
+   "seconds": 2.02
+  },
+  "stork_desc": {
+   "keys": [
+    "stork_desc"
+   ],
+   "said": "Ben uzun kırmızı bacaklı beyaz bir leyleğim. Çatılara ve bacalara kocaman yuvalar yaparım.",
+   "reading": "18",
+   "seconds": 5.57
+  },
+  "stork_size": {
+   "keys": [
+    "stork_size"
+   ],
+   "said": "Yüksekliğim yüz ile yüz on beş santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.27
+  },
+  "stork_weight": {
+   "keys": [
+    "stork_weight"
+   ],
+   "said": "Ağırlığım iki virgül üç ile dört buçuk kilo arasında.",
+   "reading": "18",
+   "seconds": 3.32
+  },
+  "stork_habitat": {
+   "keys": [
+    "stork_habitat"
+   ],
+   "said": "Sulak çayırlar, tarlalar ve köyler.",
+   "reading": "18",
+   "seconds": 2.75
+  },
+  "stork_diet": {
+   "keys": [
+    "stork_diet"
+   ],
+   "said": "Kurbağalar, balıklar, böcekler ve solucanlar.",
+   "reading": "18",
+   "seconds": 3.81
+  },
+  "canary_desc": {
+   "keys": [
+    "canary_desc"
+   ],
+   "said": "Ben küçük sarı bir kanaryayım. Neşeli şarkılar söylemeyi çok severim.",
+   "reading": "18",
+   "seconds": 4.21
+  },
+  "canary_size": {
+   "keys": [
+    "canary_size"
+   ],
+   "said": "Uzunluğum on ile on üç santimetre arasında.",
+   "reading": "18",
+   "seconds": 2.6
+  },
+  "canary_weight": {
+   "keys": [
+    "canary_weight"
+   ],
+   "said": "Ağırlığım on beş ile yirmi beş gram arasında.",
+   "reading": "18",
+   "seconds": 2.65
+  },
+  "canary_habitat": {
+   "keys": [
+    "canary_habitat"
+   ],
+   "said": "Evler ve Kanarya Adaları'nın ormanları.",
+   "reading": "18",
+   "seconds": 2.63
+  },
+  "canary_diet": {
+   "keys": [
+    "canary_diet"
+   ],
+   "said": "Tohumlar, yeşillikler ve meyveler.",
+   "reading": "18",
+   "seconds": 2.29
+  },
+  "woodpecker_desc": {
+   "keys": [
+    "woodpecker_desc"
+   ],
+   "said": "Ben çalışkan bir ağaçkakanım. Güçlü gagamla ağaç gövdelerine tık tık vururum.",
+   "reading": "18",
+   "seconds": 4.63
+  },
+  "woodpecker_size": {
+   "keys": [
+    "woodpecker_size"
+   ],
+   "said": "Uzunluğum on beş ile kırk beş santimetre arasında.",
+   "reading": "18",
+   "seconds": 2.86
+  },
+  "woodpecker_weight": {
+   "keys": [
+    "woodpecker_weight"
+   ],
+   "said": "Ağırlığım yirmi ile üç yüz gram arasında.",
+   "reading": "18",
+   "seconds": 2.65
+  },
+  "woodpecker_lifespan": {
+   "keys": [
+    "woodpecker_lifespan"
+   ],
+   "said": "Dört ile on iki yıl arasında yaşarım.",
+   "reading": "18",
+   "seconds": 2.15
+  },
+  "woodpecker_diet": {
+   "keys": [
+    "woodpecker_diet"
+   ],
+   "said": "Böcekler, kuruyemişler ve tohumlar.",
+   "reading": "18",
+   "seconds": 2.84
+  },
+  "flamingo_desc": {
+   "keys": [
+    "flamingo_desc"
+   ],
+   "said": "Ben uzun ve ince bacaklı pembe bir flamingoyum. Pek çok arkadaşımla büyük bir sürüde yaşarım.",
+   "reading": "18",
+   "seconds": 5.85
+  },
+  "flamingo_size": {
+   "keys": [
+    "flamingo_size"
+   ],
+   "said": "Yüksekliğim seksen ile yüz elli santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.33
+  },
+  "flamingo_habitat": {
+   "keys": [
+    "flamingo_habitat"
+   ],
+   "said": "Sığ göller ve lagünler.",
+   "reading": "18",
+   "seconds": 2.02
+  },
+  "flamingo_diet": {
+   "keys": [
+    "flamingo_diet"
+   ],
+   "said": "Yosunlar ve minik karidesler.",
+   "reading": "18",
+   "seconds": 2.03
+  },
+  "kingfisher_desc": {
+   "keys": [
+    "kingfisher_desc"
+   ],
+   "said": "Ben parlak mavi ve turuncu tüylü küçük bir yalıçapkınıyım. Nehirde küçük balıklar yakalarım.",
+   "reading": "18",
+   "seconds": 5.72
+  },
+  "kingfisher_size": {
+   "keys": [
+    "kingfisher_size"
+   ],
+   "said": "Uzunluğum on altı ile on yedi santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.29
+  },
+  "kingfisher_weight": {
+   "keys": [
+    "kingfisher_weight"
+   ],
+   "said": "Ağırlığım otuz dört ile kırk altı gram arasında.",
+   "reading": "18",
+   "seconds": 3.13
+  },
+  "kingfisher_lifespan": {
+   "keys": [
+    "kingfisher_lifespan",
+    "skunk_lifespan"
+   ],
+   "said": "İki ile yedi yıl arasında yaşarım.",
+   "reading": "18",
+   "seconds": 1.92
+  },
+  "kingfisher_habitat": {
+   "keys": [
+    "kingfisher_habitat",
+    "beaver_habitat"
+   ],
+   "said": "Nehirler, dereler ve göller.",
+   "reading": "18",
+   "seconds": 2.02
+  },
+  "kingfisher_diet": {
+   "keys": [
+    "kingfisher_diet"
+   ],
+   "said": "Küçük balıklar ve su böcekleri.",
+   "reading": "18",
+   "seconds": 1.89
+  },
+  "rabbit_desc": {
+   "keys": [
+    "rabbit_desc"
+   ],
+   "said": "Ben yumuşacık tüylü bir tavşanım. Güçlü arka bacaklarımla hoplaya zıplaya gezerim.",
+   "reading": "18",
+   "seconds": 5.28
+  },
+  "rabbit_size": {
+   "keys": [
+    "rabbit_size"
+   ],
+   "said": "Uzunluğum otuz dört ile elli santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.14
+  },
+  "rabbit_weight": {
+   "keys": [
+    "rabbit_weight"
+   ],
+   "said": "Ağırlığım bir ile iki buçuk kilo arasında.",
+   "reading": "18",
+   "seconds": 2.52
+  },
+  "rabbit_habitat": {
+   "keys": [
+    "rabbit_habitat"
+   ],
+   "said": "Çayırlar, tarlalar ve çiftlikler.",
+   "reading": "18",
+   "seconds": 2.38
+  },
+  "rabbit_diet": {
+   "keys": [
+    "rabbit_diet"
+   ],
+   "said": "Otçul. Ot, kuru ot ve sebzeler.",
+   "reading": "18",
+   "seconds": 2.98
+  },
+  "chameleon_desc": {
+   "keys": [
+    "chameleon_desc"
+   ],
+   "said": "Ben rengârenk bir bukalemunum. Dalların üzerinde yavaş yavaş tırmanırım.",
+   "reading": "18",
+   "seconds": 4.5
+  },
+  "chameleon_size": {
+   "keys": [
+    "chameleon_size"
+   ],
+   "said": "Uzunluğum on beş ile altmış santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.02
+  },
+  "chameleon_weight": {
+   "keys": [
+    "chameleon_weight",
+    "hamster_weight"
+   ],
+   "said": "Ağırlığım otuz ile iki yüz gram arasında.",
+   "reading": "18",
+   "seconds": 2.38
+  },
+  "chameleon_lifespan": {
+   "keys": [
+    "chameleon_lifespan"
+   ],
+   "said": "Üç ile sekiz yıl arasında yaşarım.",
+   "reading": "18",
+   "seconds": 1.91
+  },
+  "chameleon_habitat": {
+   "keys": [
+    "chameleon_habitat"
+   ],
+   "said": "Yağmur ormanları, ormanlar ve çalılıklar.",
+   "reading": "18",
+   "seconds": 2.71
+  },
+  "chameleon_diet": {
+   "keys": [
+    "chameleon_diet"
+   ],
+   "said": "Cırcır böceği ve çekirge gibi böcekler.",
+   "reading": "18",
+   "seconds": 2.37
+  },
+  "iguana_desc": {
+   "keys": [
+    "iguana_desc"
+   ],
+   "said": "Ben yeşil bir iguanayım. Ağaç dalında güneşte yatmayı çok severim.",
+   "reading": "18",
+   "seconds": 3.96
+  },
+  "iguana_size": {
+   "keys": [
+    "iguana_size"
+   ],
+   "said": "Uzunluğum bir virgül iki ile bir virgül yedi metre arasında.",
+   "reading": "18",
+   "seconds": 3.96
+  },
+  "iguana_weight": {
+   "keys": [
+    "iguana_weight",
+    "coati_weight"
+   ],
+   "said": "Ağırlığım iki ile sekiz kilo arasında.",
+   "reading": "18",
+   "seconds": 2.58
+  },
+  "iguana_habitat": {
+   "keys": [
+    "iguana_habitat"
+   ],
+   "said": "Yağmur ormanları, nehir kenarları.",
+   "reading": "18",
+   "seconds": 2.68
+  },
+  "iguana_diet": {
+   "keys": [
+    "iguana_diet"
+   ],
+   "said": "Otçul. Yapraklar, çiçekler ve meyveler.",
+   "reading": "18",
+   "seconds": 3.19
+  },
+  "tortoise_desc": {
+   "keys": [
+    "tortoise_desc"
+   ],
+   "said": "Ben yavaş ve sakin bir kara kaplumbağasıyım. Kabuğumu sırtımda taşırım.",
+   "reading": "18",
+   "seconds": 4.48
+  },
+  "tortoise_size": {
+   "keys": [
+    "tortoise_size"
+   ],
+   "said": "Uzunluğum on beş ile yüz yirmi santimetre arasında.",
+   "reading": "18",
+   "seconds": 3.02
+  },
+  "tortoise_weight": {
+   "keys": [
+    "tortoise_weight"
+   ],
+   "said": "Ağırlığım bir ile iki yüz elli kilo arasında.",
+   "reading": "18",
+   "seconds": 2.86
+  },
+  "tortoise_habitat": {
+   "keys": [
+    "tortoise_habitat"
+   ],
+   "said": "Kuru otlaklar, çalılıklar ve ormanlar.",
+   "reading": "18",
+   "seconds": 2.94
+  },
+  "tortoise_diet": {
+   "keys": [
+    "tortoise_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve çiçekler.",
+   "reading": "18",
+   "seconds": 2.84
+  },
+  "poison_dart_frog_desc": {
+   "keys": [
+    "poison_dart_frog_desc"
+   ],
+   "said": "Ben minicik, parlak renkli bir kurbağayım. Yağmur ormanının zemininde zıplarım.",
+   "reading": "19",
+   "seconds": 4.99
+  },
+  "poison_dart_frog_size": {
+   "keys": [
+    "poison_dart_frog_size"
+   ],
+   "said": "Uzunluğum bir buçuk ile altı santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.92
+  },
+  "poison_dart_frog_weight": {
+   "keys": [
+    "poison_dart_frog_weight"
+   ],
+   "said": "Ağırlığım iki ile sekiz gram arasında.",
+   "reading": "19",
+   "seconds": 2.38
+  },
+  "poison_dart_frog_lifespan": {
+   "keys": [
+    "poison_dart_frog_lifespan"
+   ],
+   "said": "Üç ile on beş yıl arasında yaşarım.",
+   "reading": "19",
+   "seconds": 2.02
+  },
+  "poison_dart_frog_habitat": {
+   "keys": [
+    "poison_dart_frog_habitat"
+   ],
+   "said": "Orta ve Güney Amerika'nın yağmur ormanları.",
+   "reading": "19",
+   "seconds": 2.42
+  },
+  "poison_dart_frog_diet": {
+   "keys": [
+    "poison_dart_frog_diet"
+   ],
+   "said": "Karıncalar, termitler ve diğer minik böcekler.",
+   "reading": "19",
+   "seconds": 2.85
+  },
+  "salamander_desc": {
+   "keys": [
+    "salamander_desc"
+   ],
+   "said": "Ben bir ateş semenderiyim. Derim siyah ve parlaktır, üstünde sarı benekler vardır.",
+   "reading": "19",
+   "seconds": 5.08
+  },
+  "salamander_size": {
+   "keys": [
+    "salamander_size"
+   ],
+   "said": "Uzunluğum on beş ile yirmi beş santimetre arasında.",
+   "reading": "19",
+   "seconds": 3.22
+  },
+  "salamander_weight": {
+   "keys": [
+    "salamander_weight"
+   ],
+   "said": "Ağırlığım yirmi ile elli gram arasında.",
+   "reading": "19",
+   "seconds": 2.32
+  },
+  "salamander_habitat": {
+   "keys": [
+    "salamander_habitat"
+   ],
+   "said": "Dere kenarlarındaki nemli ormanlar.",
+   "reading": "19",
+   "seconds": 2.29
+  },
+  "salamander_diet": {
+   "keys": [
+    "salamander_diet"
+   ],
+   "said": "Böcekler, solucanlar ve sümüklü böcekler.",
+   "reading": "19",
+   "seconds": 2.67
+  },
+  "bearded_dragon_desc": {
+   "keys": [
+    "bearded_dragon_desc"
+   ],
+   "said": "Ben cana yakın bir sakallı ejderim. Güneşli Avustralya'dan gelen bir kertenkeleyim.",
+   "reading": "19",
+   "seconds": 5.39
+  },
+  "bearded_dragon_size": {
+   "keys": [
+    "bearded_dragon_size"
+   ],
+   "said": "Uzunluğum kırk ile altmış santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.99
+  },
+  "bearded_dragon_weight": {
+   "keys": [
+    "bearded_dragon_weight"
+   ],
+   "said": "Ağırlığım üç yüz ile beş yüz gram arasında.",
+   "reading": "19",
+   "seconds": 2.83
+  },
+  "bearded_dragon_habitat": {
+   "keys": [
+    "bearded_dragon_habitat"
+   ],
+   "said": "Avustralya'nın çölleri ve kuru çalılıkları.",
+   "reading": "19",
+   "seconds": 2.44
+  },
+  "bearded_dragon_diet": {
+   "keys": [
+    "bearded_dragon_diet"
+   ],
+   "said": "Hepçil. Böcekler, yapraklar ve çiçekler.",
+   "reading": "19",
+   "seconds": 3.36
+  },
+  "ladybug_desc": {
+   "keys": [
+    "ladybug_desc"
+   ],
+   "said": "Ben siyah benekli küçük kırmızı bir uğur böceğiyim. Yapraktan yaprağa uçarım.",
+   "reading": "19",
+   "seconds": 4.84
+  },
+  "ladybug_size": {
+   "keys": [
+    "ladybug_size"
+   ],
+   "said": "Uzunluğum yarım ile bir santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.58
+  },
+  "ladybug_weight": {
+   "keys": [
+    "ladybug_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül sıfır iki gram.",
+   "reading": "19",
+   "seconds": 2.66
+  },
+  "ladybug_habitat": {
+   "keys": [
+    "ladybug_habitat"
+   ],
+   "said": "Bahçeler, çayırlar ve ormanlar.",
+   "reading": "19",
+   "seconds": 2.25
+  },
+  "ladybug_diet": {
+   "keys": [
+    "ladybug_diet"
+   ],
+   "said": "Yaprak bitleri ve diğer minik böcekler.",
+   "reading": "19",
+   "seconds": 2.31
+  },
+  "butterfly_desc": {
+   "keys": [
+    "butterfly_desc"
+   ],
+   "said": "Ben rengârenk bir kelebeğim. Çiçekten çiçeğe uçarım.",
+   "reading": "19",
+   "seconds": 3.51
+  },
+  "butterfly_size": {
+   "keys": [
+    "butterfly_size",
+    "dragonfly_size"
+   ],
+   "said": "Uzunluğum üç ile on santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.56
+  },
+  "butterfly_weight": {
+   "keys": [
+    "butterfly_weight",
+    "wasp_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül bir ile yarım gram arasında.",
+   "reading": "19",
+   "seconds": 2.98
+  },
+  "butterfly_habitat": {
+   "keys": [
+    "butterfly_habitat"
+   ],
+   "said": "Çayırlar, bahçeler ve ormanlar.",
+   "reading": "19",
+   "seconds": 2.7
+  },
+  "butterfly_diet": {
+   "keys": [
+    "butterfly_diet"
+   ],
+   "said": "Çiçek özü.",
+   "reading": "19",
+   "seconds": 0.81
+  },
+  "grasshopper_desc": {
+   "keys": [
+    "grasshopper_desc"
+   ],
+   "said": "Ben zıp zıp bir çekirgeyim. Otların arasında zıplar, güneşli günlerde şarkı söylerim.",
+   "reading": "19",
+   "seconds": 5.37
+  },
+  "grasshopper_size": {
+   "keys": [
+    "grasshopper_size"
+   ],
+   "said": "Uzunluğum bir ile yedi santimetre arasında.",
+   "reading": "19",
+   "seconds": 3.0
+  },
+  "grasshopper_weight": {
+   "keys": [
+    "grasshopper_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül üç ile iki gram arasında.",
+   "reading": "19",
+   "seconds": 3.09
+  },
+  "grasshopper_diet": {
+   "keys": [
+    "grasshopper_diet",
+    "buffalo_diet"
+   ],
+   "said": "Otçul. Otlar ve yapraklar.",
+   "reading": "19",
+   "seconds": 2.49
+  },
+  "ant_desc": {
+   "keys": [
+    "ant_desc"
+   ],
+   "said": "Ben çalışkan bir karıncayım. Kalabalık ailemle birlikte yuvamızda yaşarım.",
+   "reading": "19",
+   "seconds": 4.77
+  },
+  "ant_size": {
+   "keys": [
+    "ant_size"
+   ],
+   "said": "Uzunluğum sıfır virgül iki ile iki buçuk santimetre arasında.",
+   "reading": "19",
+   "seconds": 3.92
+  },
+  "ant_weight": {
+   "keys": [
+    "ant_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül sıfır sıfır bir ile sıfır virgül sıfır sıfır beş gram arasında.",
+   "reading": "19",
+   "seconds": 6.15
+  },
+  "ant_lifespan": {
+   "keys": [
+    "ant_lifespan",
+    "rhinoceros_beetle_lifespan",
+    "pheasant_lifespan"
+   ],
+   "said": "Bir ile üç yıl arasında yaşarım.",
+   "reading": "19",
+   "seconds": 1.93
+  },
+  "ant_habitat": {
+   "keys": [
+    "ant_habitat"
+   ],
+   "said": "Ormanlarda, tarlalarda ve bahçelerde yer altı yuvaları.",
+   "reading": "19",
+   "seconds": 3.48
+  },
+  "ant_diet": {
+   "keys": [
+    "ant_diet"
+   ],
+   "said": "Hepçil. Tohumlar, tatlı özsular ve küçük böcekler.",
+   "reading": "19",
+   "seconds": 3.58
+  },
+  "dragonfly_desc": {
+   "keys": [
+    "dragonfly_desc"
+   ],
+   "said": "Ben pırıl pırıl bir yusufçuğum. Dört saydam kanadımla göletin üzerinde uçarım.",
+   "reading": "19",
+   "seconds": 4.79
+  },
+  "dragonfly_weight": {
+   "keys": [
+    "dragonfly_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül bir ile bir gram arasında.",
+   "reading": "19",
+   "seconds": 3.0
+  },
+  "dragonfly_habitat": {
+   "keys": [
+    "dragonfly_habitat"
+   ],
+   "said": "Göletler, göller ve nehirler.",
+   "reading": "19",
+   "seconds": 2.27
+  },
+  "dragonfly_diet": {
+   "keys": [
+    "dragonfly_diet"
+   ],
+   "said": "Etçil. Sivrisinekler, sinekler ve diğer küçük böcekler.",
+   "reading": "19",
+   "seconds": 4.29
+  },
+  "tarantula_desc": {
+   "keys": [
+    "tarantula_desc"
+   ],
+   "said": "Ben tüylü bir tarantulayım. Büyük bir örümceğim, yavaş ve sessiz yürürüm.",
+   "reading": "19",
+   "seconds": 4.9
+  },
+  "tarantula_size": {
+   "keys": [
+    "tarantula_size"
+   ],
+   "said": "Uzunluğum beş ile on santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.96
+  },
+  "tarantula_weight": {
+   "keys": [
+    "tarantula_weight"
+   ],
+   "said": "Ağırlığım otuz ile yüz yetmiş gram arasında.",
+   "reading": "19",
+   "seconds": 3.27
+  },
+  "tarantula_habitat": {
+   "keys": [
+    "tarantula_habitat"
+   ],
+   "said": "Sıcak ormanlarda ve çöllerde yuvalar.",
+   "reading": "19",
+   "seconds": 2.56
+  },
+  "tarantula_diet": {
+   "keys": [
+    "tarantula_diet"
+   ],
+   "said": "Etçil. Cırcır böcekleri ve diğer böcekler.",
+   "reading": "19",
+   "seconds": 3.21
+  },
+  "rhinoceros_beetle_desc": {
+   "keys": [
+    "rhinoceros_beetle_desc"
+   ],
+   "said": "Ben güçlü bir gergedan böceğiyim. Başımda tıpkı gergedan gibi bir boynuzum var.",
+   "reading": "19",
+   "seconds": 5.01
+  },
+  "rhinoceros_beetle_size": {
+   "keys": [
+    "rhinoceros_beetle_size"
+   ],
+   "said": "Uzunluğum iki ile on beş santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.68
+  },
+  "rhinoceros_beetle_weight": {
+   "keys": [
+    "rhinoceros_beetle_weight"
+   ],
+   "said": "Ağırlığım iki ile otuz gram arasında.",
+   "reading": "19",
+   "seconds": 2.19
+  },
+  "rhinoceros_beetle_habitat": {
+   "keys": [
+    "rhinoceros_beetle_habitat"
+   ],
+   "said": "Ormanlar ve bahçeler.",
+   "reading": "19",
+   "seconds": 1.44
+  },
+  "rhinoceros_beetle_diet": {
+   "keys": [
+    "rhinoceros_beetle_diet"
+   ],
+   "said": "Ağaç özsuyu, meyveler ve nektar.",
+   "reading": "19",
+   "seconds": 2.44
+  },
+  "praying_mantis_desc": {
+   "keys": [
+    "praying_mantis_desc"
+   ],
+   "said": "Ben sabırlı bir peygamberdevesiyim. Ön bacaklarımı birleştirir, hiç kıpırdamadan dururum.",
+   "reading": "19",
+   "seconds": 5.62
+  },
+  "praying_mantis_size": {
+   "keys": [
+    "praying_mantis_size"
+   ],
+   "said": "Uzunluğum beş ile on iki santimetre arasında.",
+   "reading": "19",
+   "seconds": 2.73
+  },
+  "praying_mantis_weight": {
+   "keys": [
+    "praying_mantis_weight"
+   ],
+   "said": "Ağırlığım bir ile beş gram arasında.",
+   "reading": "19",
+   "seconds": 2.25
+  },
+  "praying_mantis_habitat": {
+   "keys": [
+    "praying_mantis_habitat"
+   ],
+   "said": "Çayırlar, bahçeler ve çalılar.",
+   "reading": "19",
+   "seconds": 2.27
+  },
+  "praying_mantis_diet": {
+   "keys": [
+    "praying_mantis_diet"
+   ],
+   "said": "Etçil. Sinekler, cırcır böcekleri ve diğer böcekler.",
+   "reading": "19",
+   "seconds": 4.37
+  },
+  "centipede_desc": {
+   "keys": [
+    "centipede_desc"
+   ],
+   "said": "Ben hızlı bir çıyanım. Pek çok bacağım var, nemli ve karanlık yerleri severim.",
+   "reading": "20",
+   "seconds": 4.62
+  },
+  "centipede_size": {
+   "keys": [
+    "centipede_size"
+   ],
+   "said": "Uzunluğum üç ile otuz santimetre arasında.",
+   "reading": "20",
+   "seconds": 2.68
+  },
+  "centipede_weight": {
+   "keys": [
+    "centipede_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül bir ile otuz gram arasında.",
+   "reading": "20",
+   "seconds": 3.28
+  },
+  "centipede_lifespan": {
+   "keys": [
+    "centipede_lifespan"
+   ],
+   "said": "İki ile altı yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 2.29
+  },
+  "centipede_habitat": {
+   "keys": [
+    "centipede_habitat"
+   ],
+   "said": "Taşların, kütüklerin ve dökülmüş yaprakların altı.",
+   "reading": "20",
+   "seconds": 3.85
+  },
+  "centipede_diet": {
+   "keys": [
+    "centipede_diet"
+   ],
+   "said": "Etçil. Küçük böcekler ve solucanlar.",
+   "reading": "20",
+   "seconds": 2.83
+  },
+  "llama_desc": {
+   "keys": [
+    "llama_desc"
+   ],
+   "said": "Ben dost canlısı bir lamayım. Yüksek dağlarda yaşar, insanların yüklerini taşırım.",
+   "reading": "20",
+   "seconds": 5.06
+  },
+  "llama_size": {
+   "keys": [
+    "llama_size"
+   ],
+   "said": "Yüksekliğim bir virgül yedi ile bir virgül sekiz metre arasında.",
+   "reading": "20",
+   "seconds": 4.08
+  },
+  "llama_weight": {
+   "keys": [
+    "llama_weight"
+   ],
+   "said": "Ağırlığım yüz otuz ile iki yüz kilo arasında.",
+   "reading": "20",
+   "seconds": 2.71
+  },
+  "llama_habitat": {
+   "keys": [
+    "llama_habitat",
+    "alpaca_habitat"
+   ],
+   "said": "Güney Amerika'nın yüksek dağları.",
+   "reading": "20",
+   "seconds": 1.92
+  },
+  "alpaca_desc": {
+   "keys": [
+    "alpaca_desc"
+   ],
+   "said": "Ben pofuduk bir alpakayım. Yünüm çok yumuşak ve kıvırcıktır.",
+   "reading": "20",
+   "seconds": 3.78
+  },
+  "alpaca_size": {
+   "keys": [
+    "alpaca_size"
+   ],
+   "said": "Yüksekliğim seksen ile yüz santimetre arasında.",
+   "reading": "20",
+   "seconds": 2.85
+  },
+  "alpaca_weight": {
+   "keys": [
+    "alpaca_weight"
+   ],
+   "said": "Ağırlığım elli ile seksen beş kilo arasında.",
+   "reading": "20",
+   "seconds": 2.69
+  },
+  "alpaca_diet": {
+   "keys": [
+    "alpaca_diet"
+   ],
+   "said": "Otçul. Otlar ve kuru ot.",
+   "reading": "20",
+   "seconds": 2.11
+  },
+  "bison_desc": {
+   "keys": [
+    "bison_desc"
+   ],
+   "said": "Ben heybetli bir bizonum. Sürümle birlikte geniş otlaklarda dolaşırım.",
+   "reading": "20",
+   "seconds": 4.25
+  },
+  "bison_size": {
+   "keys": [
+    "bison_size",
+    "emu_size"
+   ],
+   "said": "Yüksekliğim bir buçuk ile bir virgül dokuz metre arasında.",
+   "reading": "20",
+   "seconds": 3.71
+  },
+  "bison_weight": {
+   "keys": [
+    "bison_weight"
+   ],
+   "said": "Ağırlığım dört yüz ile bin kilo arasında.",
+   "reading": "20",
+   "seconds": 2.33
+  },
+  "bison_habitat": {
+   "keys": [
+    "bison_habitat"
+   ],
+   "said": "Kuzey Amerika'nın çayırları ve bozkırları.",
+   "reading": "20",
+   "seconds": 2.31
+  },
+  "bison_diet": {
+   "keys": [
+    "bison_diet"
+   ],
+   "said": "Otçul. Otlar ve otsu bitkiler.",
+   "reading": "20",
+   "seconds": 2.74
+  },
+  "gazelle_desc": {
+   "keys": [
+    "gazelle_desc"
+   ],
+   "said": "Ben zarif bir ceylanım. İnce yapılıyım, çok hızlı koşar ve sıçrarım.",
+   "reading": "20",
+   "seconds": 4.58
+  },
+  "gazelle_size": {
+   "keys": [
+    "gazelle_size"
+   ],
+   "said": "Yüksekliğim altmış ile yüz on santimetre arasında.",
+   "reading": "20",
+   "seconds": 3.08
+  },
+  "gazelle_weight": {
+   "keys": [
+    "gazelle_weight"
+   ],
+   "said": "Ağırlığım on iki ile yetmiş beş kilo arasında.",
+   "reading": "20",
+   "seconds": 2.79
+  },
+  "gazelle_habitat": {
+   "keys": [
+    "gazelle_habitat"
+   ],
+   "said": "Savanlar, bozkırlar ve çöller.",
+   "reading": "20",
+   "seconds": 2.5
+  },
+  "gazelle_diet": {
+   "keys": [
+    "gazelle_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve filizler.",
+   "reading": "20",
+   "seconds": 3.04
+  },
+  "wild_boar_desc": {
+   "keys": [
+    "wild_boar_desc"
+   ],
+   "said": "Ben güçlü bir yaban domuzuyum. Sağlam burnumla orman toprağını eşelerim.",
+   "reading": "20",
+   "seconds": 4.49
+  },
+  "wild_boar_size": {
+   "keys": [
+    "wild_boar_size"
+   ],
+   "said": "Uzunluğum doksan ile iki yüz santimetre arasında.",
+   "reading": "20",
+   "seconds": 3.12
+  },
+  "wild_boar_weight": {
+   "keys": [
+    "wild_boar_weight"
+   ],
+   "said": "Ağırlığım elli ile iki yüz kilo arasında.",
+   "reading": "20",
+   "seconds": 2.62
+  },
+  "wild_boar_lifespan": {
+   "keys": [
+    "wild_boar_lifespan",
+    "fennec_fox_lifespan"
+   ],
+   "said": "On ile on dört yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 2.19
+  },
+  "wild_boar_habitat": {
+   "keys": [
+    "wild_boar_habitat"
+   ],
+   "said": "Ormanlar ve çalılıklar.",
+   "reading": "20",
+   "seconds": 1.7
+  },
+  "wild_boar_diet": {
+   "keys": [
+    "wild_boar_diet"
+   ],
+   "said": "Hepçil. Meşe palamutları, kökler, mantarlar ve solucanlar.",
+   "reading": "20",
+   "seconds": 4.69
+  },
+  "hedgehog_desc": {
+   "keys": [
+    "hedgehog_desc"
+   ],
+   "said": "Ben dikenli bir kirpiyim. Geceleri bahçede dolaşırım.",
+   "reading": "20",
+   "seconds": 3.24
+  },
+  "hedgehog_size": {
+   "keys": [
+    "hedgehog_size"
+   ],
+   "said": "Uzunluğum on dört ile otuz santimetre arasında.",
+   "reading": "20",
+   "seconds": 2.77
+  },
+  "hedgehog_weight": {
+   "keys": [
+    "hedgehog_weight"
+   ],
+   "said": "Ağırlığım dört yüz ile bin iki yüz gram arasında.",
+   "reading": "20",
+   "seconds": 3.09
+  },
+  "hedgehog_lifespan": {
+   "keys": [
+    "hedgehog_lifespan",
+    "stag_beetle_lifespan"
+   ],
+   "said": "Üç ile yedi yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 1.93
+  },
+  "hedgehog_habitat": {
+   "keys": [
+    "hedgehog_habitat"
+   ],
+   "said": "Orman kenarları, çitler ve bahçeler.",
+   "reading": "20",
+   "seconds": 2.88
+  },
+  "hedgehog_diet": {
+   "keys": [
+    "hedgehog_diet"
+   ],
+   "said": "Böcekler, solucanlar ve salyangozlar.",
+   "reading": "20",
+   "seconds": 3.01
+  },
+  "raccoon_desc": {
+   "keys": [
+    "raccoon_desc"
+   ],
+   "said": "Ben meraklı bir rakunum. Yüzümde siyah bir maske, kuyruğumda halkalar var.",
+   "reading": "20",
+   "seconds": 4.97
+  },
+  "raccoon_size": {
+   "keys": [
+    "raccoon_size",
+    "coati_size"
+   ],
+   "said": "Uzunluğum kırk ile yetmiş santimetre arasında.",
+   "reading": "20",
+   "seconds": 2.93
+  },
+  "raccoon_weight": {
+   "keys": [
+    "raccoon_weight"
+   ],
+   "said": "Ağırlığım dört ile on kilo arasında.",
+   "reading": "20",
+   "seconds": 2.31
+  },
+  "raccoon_lifespan": {
+   "keys": [
+    "raccoon_lifespan",
+    "nightingale_lifespan",
+    "starling_lifespan"
+   ],
+   "said": "İki ile beş yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 1.92
+  },
+  "raccoon_habitat": {
+   "keys": [
+    "raccoon_habitat"
+   ],
+   "said": "Ormanlar, nehir kıyıları ve şehirler.",
+   "reading": "20",
+   "seconds": 3.1
+  },
+  "raccoon_diet": {
+   "keys": [
+    "raccoon_diet"
+   ],
+   "said": "Hepçil. Meyveler, kuruyemişler, böcekler ve balıklar.",
+   "reading": "20",
+   "seconds": 4.43
+  },
+  "chimpanzee_desc": {
+   "keys": [
+    "chimpanzee_desc"
+   ],
+   "said": "Ben akıllı bir şempanzeyim. Kalabalık ailemle birlikte ormanda yaşarım.",
+   "reading": "20",
+   "seconds": 4.57
+  },
+  "chimpanzee_size": {
+   "keys": [
+    "chimpanzee_size"
+   ],
+   "said": "Yüksekliğim bir ile bir virgül yedi metre arasında.",
+   "reading": "20",
+   "seconds": 3.07
+  },
+  "chimpanzee_weight": {
+   "keys": [
+    "chimpanzee_weight"
+   ],
+   "said": "Ağırlığım otuz ile altmış kilo arasında.",
+   "reading": "20",
+   "seconds": 2.5
+  },
+  "chimpanzee_lifespan": {
+   "keys": [
+    "chimpanzee_lifespan"
+   ],
+   "said": "Otuz ile elli yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 2.0
+  },
+  "chimpanzee_habitat": {
+   "keys": [
+    "chimpanzee_habitat"
+   ],
+   "said": "Afrika'nın yağmur ormanları ve ağaçlık alanları.",
+   "reading": "20",
+   "seconds": 2.81
+  },
+  "chimpanzee_diet": {
+   "keys": [
+    "chimpanzee_diet"
+   ],
+   "said": "Hepçil. Meyveler, yapraklar, kuruyemişler ve böcekler.",
+   "reading": "20",
+   "seconds": 4.29
+  },
+  "gibbon_desc": {
+   "keys": [
+    "gibbon_desc"
+   ],
+   "said": "Ben çevik bir gibonum. Uzun kollarımla ağaçtan ağaca sallanırım.",
+   "reading": "20",
+   "seconds": 3.94
+  },
+  "gibbon_size": {
+   "keys": [
+    "gibbon_size"
+   ],
+   "said": "Uzunluğum kırk ile doksan santimetre arasında.",
+   "reading": "20",
+   "seconds": 2.85
+  },
+  "gibbon_weight": {
+   "keys": [
+    "gibbon_weight"
+   ],
+   "said": "Ağırlığım dört ile on üç kilo arasında.",
+   "reading": "20",
+   "seconds": 2.48
+  },
+  "gibbon_lifespan": {
+   "keys": [
+    "gibbon_lifespan"
+   ],
+   "said": "Yirmi beş ile otuz beş yıl arasında yaşarım.",
+   "reading": "20",
+   "seconds": 2.55
+  },
+  "gibbon_habitat": {
+   "keys": [
+    "gibbon_habitat"
+   ],
+   "said": "Asya'nın yağmur ormanları.",
+   "reading": "20",
+   "seconds": 1.62
+  },
+  "gibbon_diet": {
+   "keys": [
+    "gibbon_diet"
+   ],
+   "said": "Çoğunlukla meyveler, ayrıca yapraklar ve çiçekler.",
+   "reading": "20",
+   "seconds": 3.48
+  },
+  "walrus_desc": {
+   "keys": [
+    "walrus_desc"
+   ],
+   "said": "Ben kocaman bir morsum. İki uzun dişim ve sert bıyıklarım var.",
+   "reading": "21",
+   "seconds": 4.35
+  },
+  "walrus_size": {
+   "keys": [
+    "walrus_size"
+   ],
+   "said": "Uzunluğum iki virgül iki ile üç virgül altı metre arasında.",
+   "reading": "21",
+   "seconds": 4.07
+  },
+  "walrus_weight": {
+   "keys": [
+    "walrus_weight"
+   ],
+   "said": "Ağırlığım dört yüz ile bin yedi yüz kilo arasında.",
+   "reading": "21",
+   "seconds": 2.93
+  },
+  "walrus_lifespan": {
+   "keys": [
+    "walrus_lifespan",
+    "ostrich_lifespan"
+   ],
+   "said": "Otuz ile kırk yıl arasında yaşarım.",
+   "reading": "21",
+   "seconds": 2.02
+  },
+  "walrus_habitat": {
+   "keys": [
+    "walrus_habitat"
+   ],
+   "said": "Soğuk Kuzey Kutbu denizleri ve buzları.",
+   "reading": "21",
+   "seconds": 2.29
+  },
+  "walrus_diet": {
+   "keys": [
+    "walrus_diet"
+   ],
+   "said": "Etçil. Midyeler ve deniz salyangozları.",
+   "reading": "21",
+   "seconds": 2.73
+  },
+  "otter_desc": {
+   "keys": [
+    "otter_desc"
+   ],
+   "said": "Ben oyuncu bir su samuruyum. Bütün gün nehirde yüzer ve dalarım.",
+   "reading": "21",
+   "seconds": 3.54
+  },
+  "otter_size": {
+   "keys": [
+    "otter_size"
+   ],
+   "said": "Uzunluğum altmış ile yüz santimetre arasında.",
+   "reading": "21",
+   "seconds": 2.56
+  },
+  "otter_weight": {
+   "keys": [
+    "otter_weight"
+   ],
+   "said": "Ağırlığım beş ile on dört kilo arasında.",
+   "reading": "21",
+   "seconds": 2.42
+  },
+  "otter_lifespan": {
+   "keys": [
+    "otter_lifespan",
+    "puma_lifespan",
+    "sand_cat_lifespan"
+   ],
+   "said": "Sekiz ile on üç yıl arasında yaşarım.",
+   "reading": "21",
+   "seconds": 2.25
+  },
+  "otter_habitat": {
+   "keys": [
+    "otter_habitat"
+   ],
+   "said": "Nehirler, göller ve kıyılar.",
+   "reading": "21",
+   "seconds": 2.44
+  },
+  "otter_diet": {
+   "keys": [
+    "otter_diet"
+   ],
+   "said": "Etçil. Balıklar, yengeçler ve kurbağalar.",
+   "reading": "21",
+   "seconds": 3.39
+  },
+  "moose_desc": {
+   "keys": [
+    "moose_desc"
+   ],
+   "said": "Ben uzun boylu bir sığınım. Dünyanın en büyük geyiğiyim.",
+   "reading": "21",
+   "seconds": 3.97
+  },
+  "moose_size": {
+   "keys": [
+    "moose_size"
+   ],
+   "said": "Yüksekliğim bir virgül dört ile iki virgül bir metre arasında.",
+   "reading": "21",
+   "seconds": 3.93
+  },
+  "moose_weight": {
+   "keys": [
+    "moose_weight"
+   ],
+   "said": "Ağırlığım üç yüz ile yedi yüz kilo arasında.",
+   "reading": "21",
+   "seconds": 2.62
+  },
+  "moose_habitat": {
+   "keys": [
+    "moose_habitat"
+   ],
+   "said": "Kuzey ormanları, göller ve bataklıklar.",
+   "reading": "21",
+   "seconds": 2.63
+  },
+  "moose_diet": {
+   "keys": [
+    "moose_diet"
+   ],
+   "said": "Otçul. Yapraklar, ince dallar ve su bitkileri.",
+   "reading": "21",
+   "seconds": 3.44
+  },
+  "skunk_desc": {
+   "keys": [
+    "skunk_desc"
+   ],
+   "said": "Ben küçük bir kokarcayım. Siyah kürkümde beyaz çizgiler ve pofuduk bir kuyruğum var.",
+   "reading": "21",
+   "seconds": 6.15
+  },
+  "skunk_size": {
+   "keys": [
+    "skunk_size"
+   ],
+   "said": "Uzunluğum otuz üç ile kırk altı santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.14
+  },
+  "skunk_weight": {
+   "keys": [
+    "skunk_weight"
+   ],
+   "said": "Ağırlığım bir buçuk ile altı kilo arasında.",
+   "reading": "21",
+   "seconds": 2.59
+  },
+  "skunk_habitat": {
+   "keys": [
+    "skunk_habitat",
+    "opossum_habitat"
+   ],
+   "said": "Ormanlar, tarlalar ve bahçeler.",
+   "reading": "21",
+   "seconds": 2.39
+  },
+  "skunk_diet": {
+   "keys": [
+    "skunk_diet"
+   ],
+   "said": "Hepçil. Böcekler, orman meyveleri ve kökler.",
+   "reading": "21",
+   "seconds": 3.31
+  },
+  "beaver_desc": {
+   "keys": [
+    "beaver_desc"
+   ],
+   "said": "Ben çalışkan bir kunduzum. Dallardan barajlar ve evler yaparım.",
+   "reading": "21",
+   "seconds": 4.04
+  },
+  "beaver_size": {
+   "keys": [
+    "beaver_size"
+   ],
+   "said": "Uzunluğum seksen ile yüz yirmi santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.46
+  },
+  "beaver_weight": {
+   "keys": [
+    "beaver_weight"
+   ],
+   "said": "Ağırlığım on bir ile otuz kilo arasında.",
+   "reading": "21",
+   "seconds": 2.54
+  },
+  "beaver_diet": {
+   "keys": [
+    "beaver_diet"
+   ],
+   "said": "Otçul. Ağaç kabuğu, ince dallar, yapraklar ve su bitkileri.",
+   "reading": "21",
+   "seconds": 4.56
+  },
+  "porcupine_desc": {
+   "keys": [
+    "porcupine_desc"
+   ],
+   "said": "Ben dikenli bir oklu kirpiyim. Uzun oklarım beni korur.",
+   "reading": "21",
+   "seconds": 3.56
+  },
+  "porcupine_size": {
+   "keys": [
+    "porcupine_size",
+    "badger_size"
+   ],
+   "said": "Uzunluğum altmış ile doksan santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.08
+  },
+  "porcupine_weight": {
+   "keys": [
+    "porcupine_weight"
+   ],
+   "said": "Ağırlığım beş ile yirmi yedi kilo arasında.",
+   "reading": "21",
+   "seconds": 2.54
+  },
+  "porcupine_habitat": {
+   "keys": [
+    "porcupine_habitat"
+   ],
+   "said": "Ormanlar, tepeler ve kayalık yerler.",
+   "reading": "21",
+   "seconds": 2.65
+  },
+  "porcupine_diet": {
+   "keys": [
+    "porcupine_diet"
+   ],
+   "said": "Otçul. Ağaç kabuğu, kökler, yapraklar ve meyveler.",
+   "reading": "21",
+   "seconds": 4.49
+  },
+  "armadillo_desc": {
+   "keys": [
+    "armadillo_desc"
+   ],
+   "said": "Ben bir armadilloyum. Sırtımda kemikten bir zırh taşırım.",
+   "reading": "21",
+   "seconds": 3.77
+  },
+  "armadillo_size": {
+   "keys": [
+    "armadillo_size"
+   ],
+   "said": "Uzunluğum otuz sekiz ile elli sekiz santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.58
+  },
+  "armadillo_weight": {
+   "keys": [
+    "armadillo_weight",
+    "crane_weight",
+    "red_panda_weight"
+   ],
+   "said": "Ağırlığım üç ile altı kilo arasında.",
+   "reading": "21",
+   "seconds": 2.6
+  },
+  "armadillo_lifespan": {
+   "keys": [
+    "armadillo_lifespan"
+   ],
+   "said": "Yedi ile yirmi yıl arasında yaşarım.",
+   "reading": "21",
+   "seconds": 2.19
+  },
+  "armadillo_habitat": {
+   "keys": [
+    "armadillo_habitat"
+   ],
+   "said": "Otlaklar ve ormanlar.",
+   "reading": "21",
+   "seconds": 1.94
+  },
+  "armadillo_diet": {
+   "keys": [
+    "armadillo_diet",
+    "hoopoe_diet"
+   ],
+   "said": "Böcekler, larvalar ve solucanlar.",
+   "reading": "21",
+   "seconds": 2.69
+  },
+  "opossum_desc": {
+   "keys": [
+    "opossum_desc"
+   ],
+   "said": "Ben bir opossumum. Yavrularımı karnımdaki kesede taşırım.",
+   "reading": "11",
+   "seconds": 3.67
+  },
+  "opossum_size": {
+   "keys": [
+    "opossum_size"
+   ],
+   "said": "Uzunluğum otuz üç ile elli beş santimetre arasında.",
+   "reading": "11",
+   "seconds": 2.92
+  },
+  "opossum_weight": {
+   "keys": [
+    "opossum_weight"
+   ],
+   "said": "Ağırlığım bir ile altı kilo arasında.",
+   "reading": "11",
+   "seconds": 2.25
+  },
+  "opossum_lifespan": {
+   "keys": [
+    "opossum_lifespan"
+   ],
+   "said": "İki ile dört yıl arasında yaşarım.",
+   "reading": "11",
+   "seconds": 1.96
+  },
+  "opossum_diet": {
+   "keys": [
+    "opossum_diet"
+   ],
+   "said": "Hepçil. Meyveler, böcekler ve tohumlar.",
+   "reading": "11",
+   "seconds": 3.09
+  },
+  "fennec_fox_desc": {
+   "keys": [
+    "fennec_fox_desc"
+   ],
+   "said": "Ben minik bir çöl tilkisiyim. Kocaman kulaklarım serinlememi sağlar.",
+   "reading": "21",
+   "seconds": 4.21
+  },
+  "fennec_fox_size": {
+   "keys": [
+    "fennec_fox_size"
+   ],
+   "said": "Uzunluğum yirmi dört ile kırk bir santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.12
+  },
+  "fennec_fox_weight": {
+   "keys": [
+    "fennec_fox_weight"
+   ],
+   "said": "Ağırlığım bir ile bir buçuk kilo arasında.",
+   "reading": "21",
+   "seconds": 2.4
+  },
+  "fennec_fox_habitat": {
+   "keys": [
+    "fennec_fox_habitat"
+   ],
+   "said": "Kuzey Afrika'nın kumlu çölleri.",
+   "reading": "21",
+   "seconds": 1.89
+  },
+  "fennec_fox_diet": {
+   "keys": [
+    "fennec_fox_diet"
+   ],
+   "said": "Hepçil. Böcekler, küçük hayvanlar, meyveler ve kökler.",
+   "reading": "21",
+   "seconds": 4.64
+  },
+  "magpie_desc": {
+   "keys": [
+    "magpie_desc"
+   ],
+   "said": "Ben siyah beyaz bir saksağanım. Uzun bir kuyruğum var ve çok gevezeyim.",
+   "reading": "21",
+   "seconds": 4.51
+  },
+  "magpie_size": {
+   "keys": [
+    "magpie_size"
+   ],
+   "said": "Uzunluğum kırk dört ile kırk altı santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.16
+  },
+  "magpie_weight": {
+   "keys": [
+    "magpie_weight"
+   ],
+   "said": "Ağırlığım yüz seksen ile iki yüz yetmiş gram arasında.",
+   "reading": "21",
+   "seconds": 3.08
+  },
+  "magpie_lifespan": {
+   "keys": [
+    "magpie_lifespan",
+    "sparrow_lifespan",
+    "chaffinch_lifespan",
+    "song_thrush_lifespan",
+    "partridge_lifespan"
+   ],
+   "said": "Üç ile beş yıl arasında yaşarım.",
+   "reading": "21",
+   "seconds": 1.79
+  },
+  "magpie_habitat": {
+   "keys": [
+    "magpie_habitat"
+   ],
+   "said": "Tarlalar, parklar ve bahçeler.",
+   "reading": "21",
+   "seconds": 2.0
+  },
+  "magpie_diet": {
+   "keys": [
+    "magpie_diet"
+   ],
+   "said": "Hepçil. Böcekler, tohumlar, meyveler ve küçük hayvanlar.",
+   "reading": "21",
+   "seconds": 4.38
+  },
+  "sparrow_desc": {
+   "keys": [
+    "sparrow_desc"
+   ],
+   "said": "Ben küçük bir serçeyim. Bütün gün zıplar ve cıvıldarım.",
+   "reading": "21",
+   "seconds": 3.66
+  },
+  "sparrow_size": {
+   "keys": [
+    "sparrow_size",
+    "chaffinch_size"
+   ],
+   "said": "Uzunluğum on dört ile on altı santimetre arasında.",
+   "reading": "21",
+   "seconds": 3.31
+  },
+  "sparrow_weight": {
+   "keys": [
+    "sparrow_weight"
+   ],
+   "said": "Ağırlığım yirmi dört ile kırk gram arasında.",
+   "reading": "21",
+   "seconds": 2.71
+  },
+  "sparrow_habitat": {
+   "keys": [
+    "sparrow_habitat"
+   ],
+   "said": "Şehirler, köyler ve çiftlikler.",
+   "reading": "21",
+   "seconds": 2.52
+  },
+  "sparrow_diet": {
+   "keys": [
+    "sparrow_diet"
+   ],
+   "said": "Tohumlar, tahıllar ve böcekler.",
+   "reading": "21",
+   "seconds": 2.96
+  },
+  "nightingale_desc": {
+   "keys": [
+    "nightingale_desc"
+   ],
+   "said": "Ben küçük kahverengi bir bülbülüm. Çok güzel şarkılar söylerim.",
+   "reading": "22",
+   "seconds": 4.29
+  },
+  "nightingale_size": {
+   "keys": [
+    "nightingale_size"
+   ],
+   "said": "Uzunluğum on beş ile on yedi santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.36
+  },
+  "nightingale_weight": {
+   "keys": [
+    "nightingale_weight"
+   ],
+   "said": "Ağırlığım on sekiz ile yirmi üç gram arasında.",
+   "reading": "22",
+   "seconds": 3.3
+  },
+  "nightingale_habitat": {
+   "keys": [
+    "nightingale_habitat"
+   ],
+   "said": "Koruluklar, çalılıklar ve bahçeler.",
+   "reading": "22",
+   "seconds": 3.02
+  },
+  "nightingale_diet": {
+   "keys": [
+    "nightingale_diet"
+   ],
+   "said": "Böcekler, solucanlar ve orman meyveleri.",
+   "reading": "22",
+   "seconds": 3.52
+  },
+  "crane_desc": {
+   "keys": [
+    "crane_desc"
+   ],
+   "said": "Ben uzun boylu bir turnayım. Uzun bacaklarım ve uzun bir boynum var.",
+   "reading": "22",
+   "seconds": 4.26
+  },
+  "crane_size": {
+   "keys": [
+    "crane_size"
+   ],
+   "said": "Yüksekliğim yüz ile yüz otuz santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.02
+  },
+  "crane_habitat": {
+   "keys": [
+    "crane_habitat"
+   ],
+   "said": "Sulak alanlar, göller ve tarlalar.",
+   "reading": "22",
+   "seconds": 2.49
+  },
+  "crane_diet": {
+   "keys": [
+    "crane_diet"
+   ],
+   "said": "Hepçil. Bitkiler, tohumlar, böcekler ve solucanlar.",
+   "reading": "22",
+   "seconds": 3.79
+  },
+  "hoopoe_desc": {
+   "keys": [
+    "hoopoe_desc"
+   ],
+   "said": "Ben bir ibibiğim. Başımda tüylerden güzel bir tacım var.",
+   "reading": "22",
+   "seconds": 4.33
+  },
+  "hoopoe_size": {
+   "keys": [
+    "hoopoe_size"
+   ],
+   "said": "Uzunluğum yirmi beş ile otuz iki santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.52
+  },
+  "hoopoe_weight": {
+   "keys": [
+    "hoopoe_weight"
+   ],
+   "said": "Ağırlığım kırk altı ile seksen dokuz gram arasında.",
+   "reading": "22",
+   "seconds": 3.29
+  },
+  "hoopoe_habitat": {
+   "keys": [
+    "hoopoe_habitat"
+   ],
+   "said": "Açık tarlalar, meyve bahçeleri ve bahçeler.",
+   "reading": "22",
+   "seconds": 3.15
+  },
+  "pheasant_desc": {
+   "keys": [
+    "pheasant_desc"
+   ],
+   "said": "Ben renkli bir sülünüm. Çok uzun bir kuyruğum var.",
+   "reading": "22",
+   "seconds": 3.03
+  },
+  "pheasant_size": {
+   "keys": [
+    "pheasant_size"
+   ],
+   "said": "Uzunluğum elli ile doksan santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.07
+  },
+  "pheasant_weight": {
+   "keys": [
+    "pheasant_weight"
+   ],
+   "said": "Ağırlığım yarım ile üç kilo arasında.",
+   "reading": "22",
+   "seconds": 2.29
+  },
+  "pheasant_habitat": {
+   "keys": [
+    "pheasant_habitat"
+   ],
+   "said": "Tarlalar, çayırlar ve orman kenarları.",
+   "reading": "22",
+   "seconds": 2.61
+  },
+  "pheasant_diet": {
+   "keys": [
+    "pheasant_diet"
+   ],
+   "said": "Tohumlar, tahıllar, orman meyveleri ve böcekler.",
+   "reading": "22",
+   "seconds": 3.18
+  },
+  "leopard_desc": {
+   "keys": [
+    "leopard_desc"
+   ],
+   "said": "Ben benekli bir leoparım. Güçlü ve sessiz bir büyük kediyim.",
+   "reading": "22",
+   "seconds": 3.9
+  },
+  "leopard_size": {
+   "keys": [
+    "leopard_size"
+   ],
+   "said": "Uzunluğum doksan ile yüz doksan santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.18
+  },
+  "leopard_weight": {
+   "keys": [
+    "leopard_weight"
+   ],
+   "said": "Ağırlığım otuz ile doksan kilo arasında.",
+   "reading": "22",
+   "seconds": 2.73
+  },
+  "leopard_lifespan": {
+   "keys": [
+    "leopard_lifespan"
+   ],
+   "said": "On iki ile on yedi yıl arasında yaşarım.",
+   "reading": "22",
+   "seconds": 2.72
+  },
+  "leopard_habitat": {
+   "keys": [
+    "leopard_habitat"
+   ],
+   "said": "Savanlar, ormanlar ve dağlar.",
+   "reading": "22",
+   "seconds": 2.39
+  },
+  "leopard_diet": {
+   "keys": [
+    "leopard_diet",
+    "lynx_diet",
+    "puma_diet",
+    "snow_leopard_diet",
+    "african_wild_dog_diet"
+   ],
+   "said": "Etçil. Et.",
+   "reading": "22",
+   "seconds": 1.21
+  },
+  "jaguar_desc": {
+   "keys": [
+    "jaguar_desc"
+   ],
+   "said": "Ben güçlü bir jaguarım. Yağmur ormanında yaşarım ve suyu çok severim.",
+   "reading": "22",
+   "seconds": 4.33
+  },
+  "jaguar_size": {
+   "keys": [
+    "jaguar_size"
+   ],
+   "said": "Uzunluğum yüz on ile yüz seksen beş santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.57
+  },
+  "jaguar_weight": {
+   "keys": [
+    "jaguar_weight"
+   ],
+   "said": "Ağırlığım elli altı ile doksan altı kilo arasında.",
+   "reading": "22",
+   "seconds": 3.46
+  },
+  "jaguar_lifespan": {
+   "keys": [
+    "jaguar_lifespan"
+   ],
+   "said": "On iki ile on beş yıl arasında yaşarım.",
+   "reading": "22",
+   "seconds": 2.32
+  },
+  "jaguar_habitat": {
+   "keys": [
+    "jaguar_habitat"
+   ],
+   "said": "Amerika kıtasının yağmur ormanları ve sulak alanları.",
+   "reading": "22",
+   "seconds": 3.46
+  },
+  "jaguar_diet": {
+   "keys": [
+    "jaguar_diet",
+    "polar_bear_diet"
+   ],
+   "said": "Etçil. Et ve balık.",
+   "reading": "22",
+   "seconds": 1.81
+  },
+  "lynx_desc": {
+   "keys": [
+    "lynx_desc"
+   ],
+   "said": "Ben bir vaşağım. Ucu siyah püsküllü sivri kulaklarım ve kısa bir kuyruğum var.",
+   "reading": "22",
+   "seconds": 4.92
+  },
+  "lynx_size": {
+   "keys": [
+    "lynx_size"
+   ],
+   "said": "Uzunluğum seksen ile yüz otuz santimetre arasında.",
+   "reading": "22",
+   "seconds": 2.98
+  },
+  "lynx_weight": {
+   "keys": [
+    "lynx_weight"
+   ],
+   "said": "Ağırlığım sekiz ile otuz kilo arasında.",
+   "reading": "22",
+   "seconds": 2.35
+  },
+  "lynx_habitat": {
+   "keys": [
+    "lynx_habitat"
+   ],
+   "said": "Ormanlar ve dağlar.",
+   "reading": "22",
+   "seconds": 1.42
+  },
+  "puma_desc": {
+   "keys": [
+    "puma_desc"
+   ],
+   "said": "Ben bir pumayım. Düz, altın kahverengi tüylü büyük bir kediyim.",
+   "reading": "22",
+   "seconds": 4.23
+  },
+  "puma_size": {
+   "keys": [
+    "puma_size"
+   ],
+   "said": "Uzunluğum doksan ile yüz elli beş santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.49
+  },
+  "puma_weight": {
+   "keys": [
+    "puma_weight",
+    "orangutan_weight"
+   ],
+   "said": "Ağırlığım otuz ile yüz kilo arasında.",
+   "reading": "22",
+   "seconds": 2.67
+  },
+  "puma_habitat": {
+   "keys": [
+    "puma_habitat"
+   ],
+   "said": "Amerika kıtasının dağları, ormanları ve çölleri.",
+   "reading": "22",
+   "seconds": 3.4
+  },
+  "snow_leopard_desc": {
+   "keys": [
+    "snow_leopard_desc"
+   ],
+   "said": "Ben bir kar leoparıyım. Yüksek, soğuk ve karlı dağlarda yaşarım.",
+   "reading": "22",
+   "seconds": 4.62
+  },
+  "snow_leopard_size": {
+   "keys": [
+    "snow_leopard_size"
+   ],
+   "said": "Uzunluğum yetmiş beş ile yüz elli santimetre arasında.",
+   "reading": "22",
+   "seconds": 3.21
+  },
+  "snow_leopard_weight": {
+   "keys": [
+    "snow_leopard_weight"
+   ],
+   "said": "Ağırlığım yirmi iki ile elli beş kilo arasında.",
+   "reading": "22",
+   "seconds": 2.79
+  },
+  "snow_leopard_lifespan": {
+   "keys": [
+    "snow_leopard_lifespan",
+    "ibex_lifespan"
+   ],
+   "said": "On ile on sekiz yıl arasında yaşarım.",
+   "reading": "22",
+   "seconds": 2.17
+  },
+  "snow_leopard_habitat": {
+   "keys": [
+    "snow_leopard_habitat"
+   ],
+   "said": "Asya'nın yüksek dağları.",
+   "reading": "22",
+   "seconds": 1.57
+  },
+  "polar_bear_desc": {
+   "keys": [
+    "polar_bear_desc"
+   ],
+   "said": "Ben kocaman bir kutup ayısıyım. Kuzey Kutbu'na yakın buzların üstünde yaşarım.",
+   "reading": "22",
+   "seconds": 4.6
+  },
+  "polar_bear_size": {
+   "keys": [
+    "polar_bear_size"
+   ],
+   "said": "Uzunluğum bir virgül sekiz ile üç metre arasında.",
+   "reading": "22",
+   "seconds": 2.62
+  },
+  "polar_bear_weight": {
+   "keys": [
+    "polar_bear_weight"
+   ],
+   "said": "Ağırlığım yüz elli ile yedi yüz kilo arasında.",
+   "reading": "22",
+   "seconds": 2.36
+  },
+  "polar_bear_habitat": {
+   "keys": [
+    "polar_bear_habitat"
+   ],
+   "said": "Kuzey Kutbu'nun deniz buzları ve kıyıları.",
+   "reading": "22",
+   "seconds": 2.21
+  },
+  "red_panda_desc": {
+   "keys": [
+    "red_panda_desc"
+   ],
+   "said": "Ben bir kızıl pandayım. Kızıl tüylerim ve halkalı, gür bir kuyruğum var.",
+   "reading": "22",
+   "seconds": 4.96
+  },
+  "red_panda_size": {
+   "keys": [
+    "red_panda_size"
+   ],
+   "said": "Uzunluğum elli ile altmış dört santimetre arasında.",
+   "reading": "22",
+   "seconds": 2.95
+  },
+  "red_panda_lifespan": {
+   "keys": [
+    "red_panda_lifespan"
+   ],
+   "said": "Sekiz ile on dört yıl arasında yaşarım.",
+   "reading": "22",
+   "seconds": 2.23
+  },
+  "red_panda_habitat": {
+   "keys": [
+    "red_panda_habitat"
+   ],
+   "said": "Asya'nın dağ ormanları.",
+   "reading": "22",
+   "seconds": 1.6
+  },
+  "red_panda_diet": {
+   "keys": [
+    "red_panda_diet"
+   ],
+   "said": "En çok bambu, ayrıca meyveler ve orman meyveleri.",
+   "reading": "22",
+   "seconds": 3.54
+  },
+  "meerkat_desc": {
+   "keys": [
+    "meerkat_desc"
+   ],
+   "said": "Ben meraklı bir mirketim. Etrafa bakmak için arka ayaklarımın üstünde dikilirim.",
+   "reading": "23",
+   "seconds": 4.88
+  },
+  "meerkat_size": {
+   "keys": [
+    "meerkat_size",
+    "squirrel_monkey_size"
+   ],
+   "said": "Uzunluğum yirmi beş ile otuz beş santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.27
+  },
+  "meerkat_weight": {
+   "keys": [
+    "meerkat_weight"
+   ],
+   "said": "Ağırlığım sıfır virgül altı ile bir kilo arasında.",
+   "reading": "23",
+   "seconds": 3.07
+  },
+  "meerkat_lifespan": {
+   "keys": [
+    "meerkat_lifespan",
+    "badger_lifespan"
+   ],
+   "said": "Beş ile on dört yıl arasında yaşarım.",
+   "reading": "23",
+   "seconds": 2.12
+  },
+  "meerkat_habitat": {
+   "keys": [
+    "meerkat_habitat"
+   ],
+   "said": "Afrika'nın güneyindeki çöller ve kuru otlaklar.",
+   "reading": "23",
+   "seconds": 2.82
+  },
+  "meerkat_diet": {
+   "keys": [
+    "meerkat_diet"
+   ],
+   "said": "Böcekler, larvalar ve küçük hayvanlar.",
+   "reading": "23",
+   "seconds": 2.51
+  },
+  "lemur_desc": {
+   "keys": [
+    "lemur_desc"
+   ],
+   "said": "Ben halka kuyruklu bir lemurum. Siyah beyaz çizgili uzun bir kuyruğum var.",
+   "reading": "23",
+   "seconds": 4.43
+  },
+  "lemur_size": {
+   "keys": [
+    "lemur_size"
+   ],
+   "said": "Uzunluğum otuz dokuz ile kırk altı santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.16
+  },
+  "lemur_weight": {
+   "keys": [
+    "lemur_weight"
+   ],
+   "said": "Ağırlığım iki ile üç kilo arasında.",
+   "reading": "23",
+   "seconds": 2.17
+  },
+  "lemur_lifespan": {
+   "keys": [
+    "lemur_lifespan"
+   ],
+   "said": "On altı ile yirmi yıl arasında yaşarım.",
+   "reading": "23",
+   "seconds": 2.2
+  },
+  "lemur_habitat": {
+   "keys": [
+    "lemur_habitat"
+   ],
+   "said": "Madagaskar ormanları.",
+   "reading": "23",
+   "seconds": 1.38
+  },
+  "lemur_diet": {
+   "keys": [
+    "lemur_diet"
+   ],
+   "said": "Meyveler, yapraklar ve çiçekler.",
+   "reading": "23",
+   "seconds": 2.54
+  },
+  "baboon_desc": {
+   "keys": [
+    "baboon_desc"
+   ],
+   "said": "Ben akıllı bir babunum. Uzun burunlu büyük bir maymunum.",
+   "reading": "23",
+   "seconds": 3.7
+  },
+  "baboon_size": {
+   "keys": [
+    "baboon_size"
+   ],
+   "said": "Uzunluğum elli ile yüz on beş santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.07
+  },
+  "baboon_weight": {
+   "keys": [
+    "baboon_weight"
+   ],
+   "said": "Ağırlığım on ile kırk kilo arasında.",
+   "reading": "23",
+   "seconds": 2.18
+  },
+  "baboon_habitat": {
+   "keys": [
+    "baboon_habitat"
+   ],
+   "said": "Afrika'nın savanları ve kayalık tepeleri.",
+   "reading": "23",
+   "seconds": 2.34
+  },
+  "baboon_diet": {
+   "keys": [
+    "baboon_diet"
+   ],
+   "said": "Hepçil. Meyveler, tohumlar, kökler ve böcekler.",
+   "reading": "23",
+   "seconds": 3.48
+  },
+  "mandrill_desc": {
+   "keys": [
+    "mandrill_desc"
+   ],
+   "said": "Ben renkli bir mandrilim. Kırmızı ve mavi bir yüzüm var.",
+   "reading": "23",
+   "seconds": 3.62
+  },
+  "mandrill_size": {
+   "keys": [
+    "mandrill_size"
+   ],
+   "said": "Uzunluğum elli beş ile doksan beş santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.4
+  },
+  "mandrill_weight": {
+   "keys": [
+    "mandrill_weight"
+   ],
+   "said": "Ağırlığım on ile otuz yedi kilo arasında.",
+   "reading": "23",
+   "seconds": 2.62
+  },
+  "mandrill_habitat": {
+   "keys": [
+    "mandrill_habitat"
+   ],
+   "said": "Afrika'nın yağmur ormanları.",
+   "reading": "23",
+   "seconds": 1.95
+  },
+  "mandrill_diet": {
+   "keys": [
+    "mandrill_diet"
+   ],
+   "said": "Hepçil. Meyveler, tohumlar ve böcekler.",
+   "reading": "23",
+   "seconds": 2.97
+  },
+  "orangutan_desc": {
+   "keys": [
+    "orangutan_desc"
+   ],
+   "said": "Ben sakin bir orangutanım. Uzun kızıl tüylerim vardır ve ağaçların tepesinde yaşarım.",
+   "reading": "23",
+   "seconds": 5.42
+  },
+  "orangutan_size": {
+   "keys": [
+    "orangutan_size"
+   ],
+   "said": "Yüksekliğim bir virgül iki ile bir buçuk metre arasında.",
+   "reading": "23",
+   "seconds": 3.09
+  },
+  "orangutan_lifespan": {
+   "keys": [
+    "orangutan_lifespan"
+   ],
+   "said": "Otuz beş ile kırk beş yıl arasında yaşarım.",
+   "reading": "23",
+   "seconds": 2.33
+  },
+  "orangutan_habitat": {
+   "keys": [
+    "orangutan_habitat"
+   ],
+   "said": "Borneo ve Sumatra yağmur ormanları.",
+   "reading": "23",
+   "seconds": 2.25
+  },
+  "orangutan_diet": {
+   "keys": [
+    "orangutan_diet"
+   ],
+   "said": "Meyveler, yapraklar ve ağaç kabuğu.",
+   "reading": "23",
+   "seconds": 2.56
+  },
+  "tapir_desc": {
+   "keys": [
+    "tapir_desc"
+   ],
+   "said": "Ben utangaç bir tapirim. Kısa, esnek bir hortumum vardır ve suyu çok severim.",
+   "reading": "23",
+   "seconds": 5.83
+  },
+  "tapir_size": {
+   "keys": [
+    "tapir_size"
+   ],
+   "said": "Uzunluğum bir virgül sekiz ile iki buçuk metre arasında.",
+   "reading": "23",
+   "seconds": 3.82
+  },
+  "tapir_weight": {
+   "keys": [
+    "tapir_weight"
+   ],
+   "said": "Ağırlığım yüz elli ile üç yüz yirmi kilo arasında.",
+   "reading": "23",
+   "seconds": 3.35
+  },
+  "tapir_habitat": {
+   "keys": [
+    "tapir_habitat"
+   ],
+   "said": "Yağmur ormanları ve sulak alanlar.",
+   "reading": "23",
+   "seconds": 2.38
+  },
+  "tapir_diet": {
+   "keys": [
+    "tapir_diet"
+   ],
+   "said": "Otçul. Yapraklar, meyveler ve taze filizler.",
+   "reading": "23",
+   "seconds": 3.82
+  },
+  "ibex_desc": {
+   "keys": [
+    "ibex_desc"
+   ],
+   "said": "Ben bir dağ keçisiyim. Dik kayalara kolayca tırmanırım.",
+   "reading": "23",
+   "seconds": 3.4
+  },
+  "ibex_size": {
+   "keys": [
+    "ibex_size"
+   ],
+   "said": "Yüksekliğim altmış beş ile yüz beş santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.27
+  },
+  "ibex_weight": {
+   "keys": [
+    "ibex_weight"
+   ],
+   "said": "Ağırlığım otuz ile yüz yirmi kilo arasında.",
+   "reading": "23",
+   "seconds": 2.52
+  },
+  "ibex_habitat": {
+   "keys": [
+    "ibex_habitat"
+   ],
+   "said": "Yüksek, kayalık dağlar.",
+   "reading": "23",
+   "seconds": 1.8
+  },
+  "ibex_diet": {
+   "keys": [
+    "ibex_diet"
+   ],
+   "said": "Otçul. Otlar, bitkiler ve yapraklar.",
+   "reading": "23",
+   "seconds": 3.27
+  },
+  "musk_ox_desc": {
+   "keys": [
+    "musk_ox_desc"
+   ],
+   "said": "Ben güçlü bir misk öküzüyüm. Uzun, kalın kürküm beni soğuk kuzeyde sıcak tutar.",
+   "reading": "23",
+   "seconds": 5.29
+  },
+  "musk_ox_size": {
+   "keys": [
+    "musk_ox_size"
+   ],
+   "said": "Yüksekliğim bir virgül bir ile bir buçuk metre arasında.",
+   "reading": "23",
+   "seconds": 3.58
+  },
+  "musk_ox_weight": {
+   "keys": [
+    "musk_ox_weight"
+   ],
+   "said": "Ağırlığım yüz seksen ile dört yüz kilo arasında.",
+   "reading": "23",
+   "seconds": 2.99
+  },
+  "musk_ox_lifespan": {
+   "keys": [
+    "musk_ox_lifespan",
+    "toucan_lifespan"
+   ],
+   "said": "On iki ile yirmi yıl arasında yaşarım.",
+   "reading": "23",
+   "seconds": 2.37
+  },
+  "musk_ox_habitat": {
+   "keys": [
+    "musk_ox_habitat"
+   ],
+   "said": "Kuzey Kutbu tundrası.",
+   "reading": "23",
+   "seconds": 1.66
+  },
+  "musk_ox_diet": {
+   "keys": [
+    "musk_ox_diet"
+   ],
+   "said": "Otçul. Otlar, yosunlar ve likenler.",
+   "reading": "23",
+   "seconds": 3.19
+  },
+  "chinchilla_desc": {
+   "keys": [
+    "chinchilla_desc"
+   ],
+   "said": "Ben pofuduk bir şinşillayım. Kürküm çok yumuşaktır ve zıplamayı çok severim.",
+   "reading": "23",
+   "seconds": 5.28
+  },
+  "chinchilla_size": {
+   "keys": [
+    "chinchilla_size"
+   ],
+   "said": "Uzunluğum yirmi iki ile otuz sekiz santimetre arasında.",
+   "reading": "23",
+   "seconds": 3.37
+  },
+  "chinchilla_weight": {
+   "keys": [
+    "chinchilla_weight"
+   ],
+   "said": "Ağırlığım dört yüz ile sekiz yüz gram arasında.",
+   "reading": "23",
+   "seconds": 2.71
+  },
+  "chinchilla_habitat": {
+   "keys": [
+    "chinchilla_habitat"
+   ],
+   "said": "And Dağları'nın kayalık yamaçları.",
+   "reading": "23",
+   "seconds": 2.14
+  },
+  "chinchilla_diet": {
+   "keys": [
+    "chinchilla_diet"
+   ],
+   "said": "Otçul. Otlar, yapraklar ve tohumlar.",
+   "reading": "23",
+   "seconds": 3.17
+  },
+  "hamster_desc": {
+   "keys": [
+    "hamster_desc"
+   ],
+   "said": "Ben minik bir hamsterim. Yanaklarımda yiyecek taşırım ve koşmayı çok severim.",
+   "reading": "23",
+   "seconds": 4.7
+  },
+  "hamster_size": {
+   "keys": [
+    "hamster_size"
+   ],
+   "said": "Uzunluğum beş ile on sekiz santimetre arasında.",
+   "reading": "23",
+   "seconds": 2.75
+  },
+  "hamster_lifespan": {
+   "keys": [
+    "hamster_lifespan",
+    "quail_lifespan"
+   ],
+   "said": "İki ile üç yıl arasında yaşarım.",
+   "reading": "23",
+   "seconds": 1.91
+  },
+  "hamster_habitat": {
+   "keys": [
+    "hamster_habitat"
+   ],
+   "said": "Kuru otlaklar ve evcil olarak evler.",
+   "reading": "23",
+   "seconds": 2.51
+  },
+  "hamster_diet": {
+   "keys": [
+    "hamster_diet"
+   ],
+   "said": "Tohumlar, tahıllar, sebzeler ve küçük böcekler.",
+   "reading": "23",
+   "seconds": 3.15
+  },
+  "squirrel_monkey_desc": {
+   "keys": [
+    "squirrel_monkey_desc"
+   ],
+   "said": "Ben küçük bir sincap maymunuyum. Arkadaşlarımla ağaçlarda hızla zıplarım.",
+   "reading": "23",
+   "seconds": 4.7
+  },
+  "squirrel_monkey_weight": {
+   "keys": [
+    "squirrel_monkey_weight"
+   ],
+   "said": "Ağırlığım beş yüz ile bin yüz gram arasında.",
+   "reading": "23",
+   "seconds": 2.67
+  },
+  "squirrel_monkey_habitat": {
+   "keys": [
+    "squirrel_monkey_habitat",
+    "toucan_habitat"
+   ],
+   "said": "Orta ve Güney Amerika yağmur ormanları.",
+   "reading": "23",
+   "seconds": 2.28
+  },
+  "squirrel_monkey_diet": {
+   "keys": [
+    "squirrel_monkey_diet"
+   ],
+   "said": "Meyveler ve böcekler.",
+   "reading": "23",
+   "seconds": 1.45
+  },
+  "capuchin_desc": {
+   "keys": [
+    "capuchin_desc"
+   ],
+   "said": "Ben zeki bir kapuçin maymunuyum. Meraklıyım ve keşfetmeyi çok severim.",
+   "reading": "24",
+   "seconds": 4.61
+  },
+  "capuchin_size": {
+   "keys": [
+    "capuchin_size"
+   ],
+   "said": "Uzunluğum otuz ile elli altı santimetre arasında.",
+   "reading": "24",
+   "seconds": 2.88
+  },
+  "capuchin_weight": {
+   "keys": [
+    "capuchin_weight"
+   ],
+   "said": "Ağırlığım iki ile dört kilo arasında.",
+   "reading": "24",
+   "seconds": 2.16
+  },
+  "capuchin_habitat": {
+   "keys": [
+    "capuchin_habitat",
+    "coati_habitat"
+   ],
+   "said": "Orta ve Güney Amerika ormanları.",
+   "reading": "24",
+   "seconds": 1.88
+  },
+  "capuchin_diet": {
+   "keys": [
+    "capuchin_diet"
+   ],
+   "said": "Meyveler, kuruyemişler, tohumlar ve böcekler.",
+   "reading": "24",
+   "seconds": 3.15
+  },
+  "japanese_macaque_desc": {
+   "keys": [
+    "japanese_macaque_desc"
+   ],
+   "said": "Ben bir Japon makağıyım. Kırmızı bir yüzüm ve karlı kış için kalın bir kürküm vardır.",
+   "reading": "24",
+   "seconds": 6.15
+  },
+  "japanese_macaque_size": {
+   "keys": [
+    "japanese_macaque_size"
+   ],
+   "said": "Uzunluğum kırk yedi ile altmış santimetre arasında.",
+   "reading": "24",
+   "seconds": 3.38
+  },
+  "japanese_macaque_weight": {
+   "keys": [
+    "japanese_macaque_weight"
+   ],
+   "said": "Ağırlığım sekiz ile on iki kilo arasında.",
+   "reading": "24",
+   "seconds": 2.9
+  },
+  "japanese_macaque_lifespan": {
+   "keys": [
+    "japanese_macaque_lifespan"
+   ],
+   "said": "Yirmi iki ile yirmi yedi yıl arasında yaşarım.",
+   "reading": "24",
+   "seconds": 2.71
+  },
+  "japanese_macaque_habitat": {
+   "keys": [
+    "japanese_macaque_habitat"
+   ],
+   "said": "Japonya'nın ormanları ve dağları.",
+   "reading": "24",
+   "seconds": 2.04
+  },
+  "japanese_macaque_diet": {
+   "keys": [
+    "japanese_macaque_diet"
+   ],
+   "said": "Meyveler, yapraklar, tohumlar ve böcekler.",
+   "reading": "24",
+   "seconds": 3.33
+  },
+  "tarsier_desc": {
+   "keys": [
+    "tarsier_desc"
+   ],
+   "said": "Ben minicik bir tarsiyerim. Kocaman gözlerim vardır ve geceleri uyanık olurum.",
+   "reading": "24",
+   "seconds": 4.89
+  },
+  "tarsier_size": {
+   "keys": [
+    "tarsier_size"
+   ],
+   "said": "Uzunluğum dokuz ile on altı santimetre arasında.",
+   "reading": "24",
+   "seconds": 2.94
+  },
+  "tarsier_weight": {
+   "keys": [
+    "tarsier_weight"
+   ],
+   "said": "Ağırlığım seksen ile yüz altmış gram arasında.",
+   "reading": "24",
+   "seconds": 3.05
+  },
+  "tarsier_habitat": {
+   "keys": [
+    "tarsier_habitat"
+   ],
+   "said": "Güneydoğu Asya adalarının yağmur ormanları.",
+   "reading": "24",
+   "seconds": 2.47
+  },
+  "tarsier_diet": {
+   "keys": [
+    "tarsier_diet"
+   ],
+   "said": "Böcekler.",
+   "reading": "24",
+   "seconds": 1.05
+  },
+  "coati_desc": {
+   "keys": [
+    "coati_desc"
+   ],
+   "said": "Ben meraklı bir koatiyim. Uzun bir burnum ve halkalı bir kuyruğum vardır.",
+   "reading": "24",
+   "seconds": 4.65
+  },
+  "coati_lifespan": {
+   "keys": [
+    "coati_lifespan"
+   ],
+   "said": "Yedi ile on dört yıl arasında yaşarım.",
+   "reading": "24",
+   "seconds": 2.09
+  },
+  "coati_diet": {
+   "keys": [
+    "coati_diet"
+   ],
+   "said": "Hepçil. Meyveler, böcekler ve yumurtalar.",
+   "reading": "24",
+   "seconds": 3.09
+  },
+  "african_wild_dog_desc": {
+   "keys": [
+    "african_wild_dog_desc"
+   ],
+   "said": "Ben bir Afrika yaban köpeğiyim. Büyük yuvarlak kulaklarım ve rengârenk, alacalı bir kürküm vardır.",
+   "reading": "24",
+   "seconds": 6.33
+  },
+  "african_wild_dog_size": {
+   "keys": [
+    "african_wild_dog_size"
+   ],
+   "said": "Yüksekliğim altmış ile yetmiş beş santimetre arasında.",
+   "reading": "24",
+   "seconds": 3.19
+  },
+  "african_wild_dog_weight": {
+   "keys": [
+    "african_wild_dog_weight"
+   ],
+   "said": "Ağırlığım on sekiz ile otuz altı kilo arasında.",
+   "reading": "24",
+   "seconds": 2.73
+  },
+  "african_wild_dog_habitat": {
+   "keys": [
+    "african_wild_dog_habitat"
+   ],
+   "said": "Afrika savanları ve açık ovalar.",
+   "reading": "24",
+   "seconds": 2.01
+  },
+  "dingo_desc": {
+   "keys": [
+    "dingo_desc"
+   ],
+   "said": "Ben bir dingoyum, Avustralya'nın yabani köpeğiyim. Altın kızılı bir kürküm vardır.",
+   "reading": "24",
+   "seconds": 5.22
+  },
+  "dingo_size": {
+   "keys": [
+    "dingo_size"
+   ],
+   "said": "Yüksekliğim elli ile altmış santimetre arasında.",
+   "reading": "24",
+   "seconds": 2.9
+  },
+  "dingo_weight": {
+   "keys": [
+    "dingo_weight"
+   ],
+   "said": "Ağırlığım on üç ile yirmi kilo arasında.",
+   "reading": "24",
+   "seconds": 2.25
+  },
+  "dingo_lifespan": {
+   "keys": [
+    "dingo_lifespan"
+   ],
+   "said": "Yedi ile on yıl arasında yaşarım.",
+   "reading": "24",
+   "seconds": 1.83
+  },
+  "dingo_habitat": {
+   "keys": [
+    "dingo_habitat"
+   ],
+   "said": "Avustralya'nın çölleri, otlakları ve ormanları.",
+   "reading": "24",
+   "seconds": 2.98
+  },
+  "dingo_diet": {
+   "keys": [
+    "dingo_diet"
+   ],
+   "said": "Etçil. Çoğunlukla et, bazen meyve.",
+   "reading": "24",
+   "seconds": 3.04
+  },
+  "arctic_fox_desc": {
+   "keys": [
+    "arctic_fox_desc"
+   ],
+   "said": "Ben bir kutup tilkisiyim. Kalın beyaz kürküm beni karda sıcak tutar.",
+   "reading": "24",
+   "seconds": 4.48
+  },
+  "arctic_fox_size": {
+   "keys": [
+    "arctic_fox_size"
+   ],
+   "said": "Uzunluğum kırk altı ile altmış sekiz santimetre arasında.",
+   "reading": "24",
+   "seconds": 3.35
+  },
+  "arctic_fox_weight": {
+   "keys": [
+    "arctic_fox_weight"
+   ],
+   "said": "Ağırlığım üç ile sekiz kilo arasında.",
+   "reading": "24",
+   "seconds": 2.25
+  },
+  "arctic_fox_habitat": {
+   "keys": [
+    "arctic_fox_habitat"
+   ],
+   "said": "Kuzey Kutbu tundrası ve deniz buzu.",
+   "reading": "24",
+   "seconds": 2.1
+  },
+  "arctic_fox_diet": {
+   "keys": [
+    "arctic_fox_diet"
+   ],
+   "said": "Etçil. Küçük hayvanlar, yumurtalar ve yaban meyveleri.",
+   "reading": "24",
+   "seconds": 3.67
+  },
+  "sand_cat_desc": {
+   "keys": [
+    "sand_cat_desc"
+   ],
+   "said": "Ben küçük bir kum kedisiyim. Çölde yaşarım ve kulaklarım büyüktür.",
+   "reading": "24",
+   "seconds": 3.88
+  },
+  "sand_cat_size": {
+   "keys": [
+    "sand_cat_size"
+   ],
+   "said": "Uzunluğum otuz dokuz ile elli iki santimetre arasında.",
+   "reading": "24",
+   "seconds": 2.94
+  },
+  "sand_cat_weight": {
+   "keys": [
+    "sand_cat_weight"
+   ],
+   "said": "Ağırlığım bir buçuk ile üç buçuk kilo arasında.",
+   "reading": "24",
+   "seconds": 2.8
+  },
+  "sand_cat_habitat": {
+   "keys": [
+    "sand_cat_habitat"
+   ],
+   "said": "Kumlu ve taşlı çöller.",
+   "reading": "24",
+   "seconds": 1.51
+  },
+  "sand_cat_diet": {
+   "keys": [
+    "sand_cat_diet"
+   ],
+   "said": "Etçil. Küçük çöl hayvanları ve böcekler.",
+   "reading": "24",
+   "seconds": 3.03
+  },
+  "serval_desc": {
+   "keys": [
+    "serval_desc"
+   ],
+   "said": "Ben ince yapılı bir servalım. Uzun bacaklarım, büyük kulaklarım ve benekli bir kürküm vardır.",
+   "reading": "24",
+   "seconds": 5.92
+  },
+  "serval_size": {
+   "keys": [
+    "serval_size"
+   ],
+   "said": "Yüksekliğim elli dört ile altmış iki santimetre arasında.",
+   "reading": "24",
+   "seconds": 3.35
+  },
+  "serval_weight": {
+   "keys": [
+    "serval_weight"
+   ],
+   "said": "Ağırlığım dokuz ile on sekiz kilo arasında.",
+   "reading": "24",
+   "seconds": 2.64
+  },
+  "serval_habitat": {
+   "keys": [
+    "serval_habitat"
+   ],
+   "said": "Afrika'nın suya yakın otlakları.",
+   "reading": "24",
+   "seconds": 2.08
+  },
+  "serval_diet": {
+   "keys": [
+    "serval_diet"
+   ],
+   "said": "Etçil. Küçük hayvanlar ve böcekler.",
+   "reading": "24",
+   "seconds": 2.77
+  },
+  "cockatoo_desc": {
+   "keys": [
+    "cockatoo_desc"
+   ],
+   "said": "Ben neşeli bir kakaduyum. Başımda tüylerden bir sorgucum vardır.",
+   "reading": "24",
+   "seconds": 4.15
+  },
+  "cockatoo_size": {
+   "keys": [
+    "cockatoo_size"
+   ],
+   "said": "Uzunluğum otuz ile altmış santimetre arasında.",
+   "reading": "24",
+   "seconds": 2.77
+  },
+  "cockatoo_weight": {
+   "keys": [
+    "cockatoo_weight"
+   ],
+   "said": "Ağırlığım üç yüz ile bin iki yüz gram arasında.",
+   "reading": "24",
+   "seconds": 3.15
+  },
+  "cockatoo_lifespan": {
+   "keys": [
+    "cockatoo_lifespan"
+   ],
+   "said": "Kırk ile altmış yıl arasında yaşarım.",
+   "reading": "24",
+   "seconds": 2.33
+  },
+  "cockatoo_habitat": {
+   "keys": [
+    "cockatoo_habitat"
+   ],
+   "said": "Avustralya ve yakınındaki adaların ormanları.",
+   "reading": "24",
+   "seconds": 3.08
+  },
+  "cockatoo_diet": {
+   "keys": [
+    "cockatoo_diet"
+   ],
+   "said": "Tohumlar, kuruyemişler, meyveler ve kökler.",
+   "reading": "24",
+   "seconds": 3.29
+  },
+  "toucan_desc": {
+   "keys": [
+    "toucan_desc"
+   ],
+   "said": "Ben rengârenk bir tukanım. Çok büyük, parlak renkli bir gagam vardır.",
+   "reading": "24",
+   "seconds": 4.51
+  },
+  "toucan_size": {
+   "keys": [
+    "toucan_size"
+   ],
+   "said": "Uzunluğum yirmi dokuz ile altmış üç santimetre arasında.",
+   "reading": "24",
+   "seconds": 3.29
+  },
+  "toucan_weight": {
+   "keys": [
+    "toucan_weight"
+   ],
+   "said": "Ağırlığım yüz otuz ile altı yüz seksen gram arasında.",
+   "reading": "24",
+   "seconds": 3.08
+  },
+  "toucan_diet": {
+   "keys": [
+    "toucan_diet"
+   ],
+   "said": "Çoğunlukla meyveler, bazen böcekler.",
+   "reading": "24",
+   "seconds": 2.79
+  },
+  "budgerigar_desc": {
+   "keys": [
+    "budgerigar_desc"
+   ],
+   "said": "Ben neşeli bir muhabbet kuşuyum. Bütün gün cıvıldarım ve arkadaşlığı çok severim.",
+   "reading": "25",
+   "seconds": 5.27
+  },
+  "budgerigar_size": {
+   "keys": [
+    "budgerigar_size"
+   ],
+   "said": "Uzunluğum on sekiz ile yirmi santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.32
+  },
+  "budgerigar_weight": {
+   "keys": [
+    "budgerigar_weight"
+   ],
+   "said": "Ağırlığım otuz ile kırk gram arasında.",
+   "reading": "25",
+   "seconds": 2.45
+  },
+  "budgerigar_habitat": {
+   "keys": [
+    "budgerigar_habitat"
+   ],
+   "said": "Avustralya otlakları ve evcil olarak evler.",
+   "reading": "25",
+   "seconds": 3.24
+  },
+  "budgerigar_diet": {
+   "keys": [
+    "budgerigar_diet"
+   ],
+   "said": "Ot tohumları, tahıllar ve yeşillikler.",
+   "reading": "25",
+   "seconds": 3.05
+  },
+  "starling_desc": {
+   "keys": [
+    "starling_desc"
+   ],
+   "said": "Ben parlak tüylü bir sığırcığım. Koyu tüylerimin üstünde minik benekler vardır.",
+   "reading": "25",
+   "seconds": 4.66
+  },
+  "starling_size": {
+   "keys": [
+    "starling_size"
+   ],
+   "said": "Uzunluğum on dokuz ile yirmi üç santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.15
+  },
+  "starling_weight": {
+   "keys": [
+    "starling_weight"
+   ],
+   "said": "Ağırlığım altmış ile yüz gram arasında.",
+   "reading": "25",
+   "seconds": 2.65
+  },
+  "starling_habitat": {
+   "keys": [
+    "starling_habitat"
+   ],
+   "said": "Şehirler, parklar, çiftlikler ve tarlalar.",
+   "reading": "25",
+   "seconds": 3.13
+  },
+  "starling_diet": {
+   "keys": [
+    "starling_diet"
+   ],
+   "said": "Böcekler, solucanlar, meyveler ve tohumlar.",
+   "reading": "25",
+   "seconds": 3.27
+  },
+  "chaffinch_desc": {
+   "keys": [
+    "chaffinch_desc"
+   ],
+   "said": "Ben neşeli bir ispinozum. Yerde zıplar, ağaçlarda şarkı söylerim.",
+   "reading": "25",
+   "seconds": 4.62
+  },
+  "chaffinch_weight": {
+   "keys": [
+    "chaffinch_weight"
+   ],
+   "said": "Ağırlığım on sekiz ile yirmi dokuz gram arasında.",
+   "reading": "25",
+   "seconds": 2.9
+  },
+  "chaffinch_diet": {
+   "keys": [
+    "chaffinch_diet",
+    "guineafowl_diet",
+    "quail_diet"
+   ],
+   "said": "Tohumlar ve böcekler.",
+   "reading": "25",
+   "seconds": 1.45
+  },
+  "song_thrush_desc": {
+   "keys": [
+    "song_thrush_desc"
+   ],
+   "said": "Ben benekli göğüslü bir ardıç kuşuyum. Ağaçların tepesinde şarkı söylemeyi severim.",
+   "reading": "25",
+   "seconds": 5.26
+  },
+  "song_thrush_size": {
+   "keys": [
+    "song_thrush_size"
+   ],
+   "said": "Uzunluğum yirmi ile yirmi üç santimetre arasında.",
+   "reading": "25",
+   "seconds": 2.79
+  },
+  "song_thrush_weight": {
+   "keys": [
+    "song_thrush_weight"
+   ],
+   "said": "Ağırlığım elli ile yüz yedi gram arasında.",
+   "reading": "25",
+   "seconds": 2.46
+  },
+  "song_thrush_diet": {
+   "keys": [
+    "song_thrush_diet"
+   ],
+   "said": "Solucanlar, salyangozlar ve orman meyveleri.",
+   "reading": "25",
+   "seconds": 2.83
+  },
+  "nightjar_desc": {
+   "keys": [
+    "nightjar_desc"
+   ],
+   "said": "Ben sessiz bir çobanaldatanım. Gündüz dinlenir, akşam karanlığında uçarım.",
+   "reading": "25",
+   "seconds": 4.92
+  },
+  "nightjar_size": {
+   "keys": [
+    "nightjar_size"
+   ],
+   "said": "Uzunluğum yirmi dört ile yirmi sekiz santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.22
+  },
+  "nightjar_weight": {
+   "keys": [
+    "nightjar_weight"
+   ],
+   "said": "Ağırlığım elli ile yüz gram arasında.",
+   "reading": "25",
+   "seconds": 2.33
+  },
+  "nightjar_lifespan": {
+   "keys": [
+    "nightjar_lifespan"
+   ],
+   "said": "Dört ile sekiz yıl arasında yaşarım.",
+   "reading": "25",
+   "seconds": 2.08
+  },
+  "nightjar_habitat": {
+   "keys": [
+    "nightjar_habitat"
+   ],
+   "said": "Fundalıklar ve açık ormanlar.",
+   "reading": "25",
+   "seconds": 1.96
+  },
+  "nightjar_diet": {
+   "keys": [
+    "nightjar_diet"
+   ],
+   "said": "Gece kelebekleri ve böcekler.",
+   "reading": "25",
+   "seconds": 1.88
+  },
+  "pelican_desc": {
+   "keys": [
+    "pelican_desc"
+   ],
+   "said": "Ben büyük bir pelikanım. Gagamın altındaki keseyle balık toplarım.",
+   "reading": "25",
+   "seconds": 4.04
+  },
+  "pelican_size": {
+   "keys": [
+    "pelican_size"
+   ],
+   "said": "Uzunluğum bir virgül üç ile bir virgül sekiz metre arasında.",
+   "reading": "25",
+   "seconds": 3.41
+  },
+  "pelican_weight": {
+   "keys": [
+    "pelican_weight"
+   ],
+   "said": "Ağırlığım dört ile on beş kilo arasında.",
+   "reading": "25",
+   "seconds": 2.29
+  },
+  "pelican_habitat": {
+   "keys": [
+    "pelican_habitat"
+   ],
+   "said": "Göller, nehirler ve deniz kıyıları.",
+   "reading": "25",
+   "seconds": 2.38
+  },
+  "pelican_diet": {
+   "keys": [
+    "pelican_diet"
+   ],
+   "said": "Balıklar.",
+   "reading": "25",
+   "seconds": 0.72
+  },
+  "reindeer_desc": {
+   "keys": [
+    "reindeer_desc"
+   ],
+   "said": "Ben güçlü bir ren geyiğiyim. Soğuk ve karlı kuzeyde yaşarım.",
+   "reading": "25",
+   "seconds": 3.98
+  },
+  "reindeer_size": {
+   "keys": [
+    "reindeer_size"
+   ],
+   "said": "Yüksekliğim seksen beş ile yüz elli santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.48
+  },
+  "reindeer_weight": {
+   "keys": [
+    "reindeer_weight"
+   ],
+   "said": "Ağırlığım altmış ile üç yüz kilo arasında.",
+   "reading": "25",
+   "seconds": 2.69
+  },
+  "reindeer_habitat": {
+   "keys": [
+    "reindeer_habitat"
+   ],
+   "said": "Tundra ve kuzey ormanları.",
+   "reading": "25",
+   "seconds": 1.68
+  },
+  "reindeer_diet": {
+   "keys": [
+    "reindeer_diet"
+   ],
+   "said": "Otçul. Likenler, otlar ve yapraklar.",
+   "reading": "25",
+   "seconds": 3.3
+  },
+  "okapi_desc": {
+   "keys": [
+    "okapi_desc"
+   ],
+   "said": "Ben utangaç bir okapiyim. Bacaklarım çizgilidir ve yağmur ormanının derinliklerinde yaşarım.",
+   "reading": "25",
+   "seconds": 5.96
+  },
+  "okapi_size": {
+   "keys": [
+    "okapi_size"
+   ],
+   "said": "Yüksekliğim bir buçuk metre.",
+   "reading": "25",
+   "seconds": 1.86
+  },
+  "okapi_weight": {
+   "keys": [
+    "okapi_weight"
+   ],
+   "said": "Ağırlığım iki yüz ile üç yüz elli kilo arasında.",
+   "reading": "25",
+   "seconds": 2.98
+  },
+  "okapi_habitat": {
+   "keys": [
+    "okapi_habitat"
+   ],
+   "said": "Orta Afrika yağmur ormanları.",
+   "reading": "25",
+   "seconds": 1.97
+  },
+  "okapi_diet": {
+   "keys": [
+    "okapi_diet"
+   ],
+   "said": "Otçul. Yapraklar, tomurcuklar ve meyveler.",
+   "reading": "25",
+   "seconds": 3.6
+  },
+  "badger_desc": {
+   "keys": [
+    "badger_desc"
+   ],
+   "said": "Ben yüzü çizgili bir porsuğum. Toprağın altında rahat tüneller kazarım.",
+   "reading": "25",
+   "seconds": 4.66
+  },
+  "badger_weight": {
+   "keys": [
+    "badger_weight"
+   ],
+   "said": "Ağırlığım yedi ile on yedi kilo arasında.",
+   "reading": "25",
+   "seconds": 2.73
+  },
+  "badger_habitat": {
+   "keys": [
+    "badger_habitat"
+   ],
+   "said": "Ormanlar ve tarlalar.",
+   "reading": "25",
+   "seconds": 1.57
+  },
+  "badger_diet": {
+   "keys": [
+    "badger_diet"
+   ],
+   "said": "Hepçil. Solucanlar, böcekler, meyveler ve kökler.",
+   "reading": "25",
+   "seconds": 4.4
+  },
+  "ostrich_desc": {
+   "keys": [
+    "ostrich_desc"
+   ],
+   "said": "Ben uzun boylu bir devekuşuyum. Uçamam ama çok hızlı koşarım.",
+   "reading": "25",
+   "seconds": 4.27
+  },
+  "ostrich_size": {
+   "keys": [
+    "ostrich_size"
+   ],
+   "said": "Yüksekliğim iki virgül bir ile iki virgül sekiz metre arasında.",
+   "reading": "25",
+   "seconds": 3.96
+  },
+  "ostrich_weight": {
+   "keys": [
+    "ostrich_weight"
+   ],
+   "said": "Ağırlığım altmış üç ile yüz kırk beş kilo arasında.",
+   "reading": "25",
+   "seconds": 3.27
+  },
+  "ostrich_habitat": {
+   "keys": [
+    "ostrich_habitat"
+   ],
+   "said": "Afrika savanları ve çölleri.",
+   "reading": "25",
+   "seconds": 1.8
+  },
+  "ostrich_diet": {
+   "keys": [
+    "ostrich_diet"
+   ],
+   "said": "Bitkiler, tohumlar ve küçük böcekler.",
+   "reading": "25",
+   "seconds": 2.61
+  },
+  "emu_desc": {
+   "keys": [
+    "emu_desc"
+   ],
+   "said": "Ben Avustralyalı uzun boylu bir emuyum. Uçamam ama koşmayı çok severim.",
+   "reading": "11",
+   "seconds": 4.93
+  },
+  "emu_weight": {
+   "keys": [
+    "emu_weight"
+   ],
+   "said": "Ağırlığım otuz ile elli beş kilo arasında.",
+   "reading": "11",
+   "seconds": 2.58
+  },
+  "emu_habitat": {
+   "keys": [
+    "emu_habitat"
+   ],
+   "said": "Avustralya'nın ormanları ve otlakları.",
+   "reading": "11",
+   "seconds": 2.4
+  },
+  "emu_diet": {
+   "keys": [
+    "emu_diet"
+   ],
+   "said": "Bitkiler, meyveler, tohumlar ve böcekler.",
+   "reading": "11",
+   "seconds": 3.27
+  },
+  "kiwi_desc": {
+   "keys": [
+    "kiwi_desc"
+   ],
+   "said": "Ben küçük, yuvarlak bir kiviyim. Uçamam ve geceleri ortaya çıkarım.",
+   "reading": "25",
+   "seconds": 4.41
+  },
+  "kiwi_size": {
+   "keys": [
+    "kiwi_size"
+   ],
+   "said": "Yüksekliğim yirmi beş ile kırk beş santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.08
+  },
+  "kiwi_weight": {
+   "keys": [
+    "kiwi_weight"
+   ],
+   "said": "Ağırlığım bir ile üç kilo arasında.",
+   "reading": "25",
+   "seconds": 2.08
+  },
+  "kiwi_lifespan": {
+   "keys": [
+    "kiwi_lifespan"
+   ],
+   "said": "Yirmi beş ile elli yıl arasında yaşarım.",
+   "reading": "25",
+   "seconds": 2.28
+  },
+  "kiwi_habitat": {
+   "keys": [
+    "kiwi_habitat"
+   ],
+   "said": "Yeni Zelanda ormanları.",
+   "reading": "25",
+   "seconds": 1.53
+  },
+  "kiwi_diet": {
+   "keys": [
+    "kiwi_diet"
+   ],
+   "said": "Solucanlar, böcekler ve yere düşen meyveler.",
+   "reading": "25",
+   "seconds": 3.31
+  },
+  "guineafowl_desc": {
+   "keys": [
+    "guineafowl_desc"
+   ],
+   "said": "Ben benekli bir beç tavuğuyum. Gürültücü sürümle bütün gün dolaşırım.",
+   "reading": "25",
+   "seconds": 4.17
+  },
+  "guineafowl_size": {
+   "keys": [
+    "guineafowl_size"
+   ],
+   "said": "Uzunluğum elli üç ile elli sekiz santimetre arasında.",
+   "reading": "25",
+   "seconds": 3.14
+  },
+  "guineafowl_weight": {
+   "keys": [
+    "guineafowl_weight"
+   ],
+   "said": "Ağırlığım bir ile bir virgül altı kilo arasında.",
+   "reading": "25",
+   "seconds": 2.83
+  },
+  "guineafowl_habitat": {
+   "keys": [
+    "guineafowl_habitat"
+   ],
+   "said": "Savanlar ve çiftlikler.",
+   "reading": "25",
+   "seconds": 1.6
+  },
+  "quail_desc": {
+   "keys": [
+    "quail_desc"
+   ],
+   "said": "Ben küçük, tombul bir bıldırcınım. Uzun otların arasında saklanırım.",
+   "reading": "26",
+   "seconds": 4.21
+  },
+  "quail_size": {
+   "keys": [
+    "quail_size"
+   ],
+   "said": "Uzunluğum on altı ile on sekiz santimetre arasında.",
+   "reading": "26",
+   "seconds": 3.4
+  },
+  "quail_weight": {
+   "keys": [
+    "quail_weight"
+   ],
+   "said": "Ağırlığım yetmiş ile yüz kırk gram arasında.",
+   "reading": "26",
+   "seconds": 2.89
+  },
+  "quail_habitat": {
+   "keys": [
+    "quail_habitat"
+   ],
+   "said": "Tarlalar ve çayırlar.",
+   "reading": "26",
+   "seconds": 1.72
+  },
+  "partridge_desc": {
+   "keys": [
+    "partridge_desc"
+   ],
+   "said": "Ben tombul bir kekliğim. Ailemle kayalık tepelerde yaşarım.",
+   "reading": "26",
+   "seconds": 4.11
+  },
+  "partridge_size": {
+   "keys": [
+    "partridge_size"
+   ],
+   "said": "Uzunluğum otuz iki ile otuz beş santimetre arasında.",
+   "reading": "26",
+   "seconds": 3.29
+  },
+  "partridge_weight": {
+   "keys": [
+    "partridge_weight"
+   ],
+   "said": "Ağırlığım dört yüz elli ile sekiz yüz gram arasında.",
+   "reading": "26",
+   "seconds": 3.02
+  },
+  "partridge_habitat": {
+   "keys": [
+    "partridge_habitat"
+   ],
+   "said": "Kuru, kayalık yamaçlar.",
+   "reading": "26",
+   "seconds": 1.6
+  },
+  "partridge_diet": {
+   "keys": [
+    "partridge_diet"
+   ],
+   "said": "Tohumlar, yapraklar ve böcekler.",
+   "reading": "26",
+   "seconds": 2.28
+  },
+  "bustard_desc": {
+   "keys": [
+    "bustard_desc"
+   ],
+   "said": "Ben büyük bir toy kuşuyum. Geniş açık tarlalarda ağır ağır yürürüm.",
+   "reading": "26",
+   "seconds": 4.12
+  },
+  "bustard_size": {
+   "keys": [
+    "bustard_size"
+   ],
+   "said": "Uzunluğum yetmiş beş ile yüz beş santimetre arasında.",
+   "reading": "26",
+   "seconds": 3.42
+  },
+  "bustard_weight": {
+   "keys": [
+    "bustard_weight"
+   ],
+   "said": "Ağırlığım üç ile on sekiz kilo arasında.",
+   "reading": "26",
+   "seconds": 2.87
+  },
+  "bustard_habitat": {
+   "keys": [
+    "bustard_habitat"
+   ],
+   "said": "Açık otlaklar ve tarlalar.",
+   "reading": "26",
+   "seconds": 2.05
+  },
+  "bustard_diet": {
+   "keys": [
+    "bustard_diet"
+   ],
+   "said": "Bitkiler, tohumlar ve böcekler.",
+   "reading": "26",
+   "seconds": 2.49
+  },
+  "peregrine_falcon_desc": {
+   "keys": [
+    "peregrine_falcon_desc"
+   ],
+   "said": "Ben bir doğanım. Gökyüzünün en hızlı uçanı benim.",
+   "reading": "26",
+   "seconds": 3.35
+  },
+  "peregrine_falcon_size": {
+   "keys": [
+    "peregrine_falcon_size"
+   ],
+   "said": "Uzunluğum otuz dört ile elli sekiz santimetre arasında.",
+   "reading": "26",
+   "seconds": 3.49
+  },
+  "peregrine_falcon_weight": {
+   "keys": [
+    "peregrine_falcon_weight"
+   ],
+   "said": "Ağırlığım üç yüz otuz ile bin beş yüz gram arasında.",
+   "reading": "26",
+   "seconds": 3.31
+  },
+  "peregrine_falcon_habitat": {
+   "keys": [
+    "peregrine_falcon_habitat"
+   ],
+   "said": "Kayalıklar, dağlar, kıyılar ve şehirler.",
+   "reading": "26",
+   "seconds": 3.04
+  },
+  "peregrine_falcon_diet": {
+   "keys": [
+    "peregrine_falcon_diet"
+   ],
+   "said": "Etçil. Çoğunlukla kuşlar.",
+   "reading": "26",
+   "seconds": 2.26
+  },
+  "cicada_desc": {
+   "keys": [
+    "cicada_desc"
+   ],
+   "said": "Ben bir ağustos böceğiyim. Sıcak yaz günlerinde ağaçlarda yüksek sesle şarkı söylerim.",
+   "reading": "26",
+   "seconds": 5.22
+  },
+  "cicada_size": {
+   "keys": [
+    "cicada_size"
+   ],
+   "said": "Uzunluğum iki ile beş santimetre arasında.",
+   "reading": "26",
+   "seconds": 2.54
+  },
+  "cicada_weight": {
+   "keys": [
+    "cicada_weight",
+    "katydid_weight"
+   ],
+   "said": "Ağırlığım bir ile üç gram arasında.",
+   "reading": "26",
+   "seconds": 2.13
+  },
+  "cicada_lifespan": {
+   "keys": [
+    "cicada_lifespan"
+   ],
+   "said": "İki ile on yedi yıl arasında yaşarım.",
+   "reading": "26",
+   "seconds": 2.1
+  },
+  "cicada_habitat": {
+   "keys": [
+    "cicada_habitat"
+   ],
+   "said": "Ormanlardaki ve bahçelerdeki ağaçlar.",
+   "reading": "26",
+   "seconds": 2.63
+  },
+  "cicada_diet": {
+   "keys": [
+    "cicada_diet"
+   ],
+   "said": "Bitki özsuyu.",
+   "reading": "26",
+   "seconds": 1.02
+  },
+  "katydid_desc": {
+   "keys": [
+    "katydid_desc"
+   ],
+   "said": "Ben yeşil bir çalı çekirgesiyim. Kanatlarım tıpkı yaprağa benzer.",
+   "reading": "26",
+   "seconds": 4.02
+  },
+  "katydid_size": {
+   "keys": [
+    "katydid_size"
+   ],
+   "said": "Uzunluğum iki ile altı santimetre arasında.",
+   "reading": "26",
+   "seconds": 2.6
+  },
+  "katydid_habitat": {
+   "keys": [
+    "katydid_habitat"
+   ],
+   "said": "Çalılar, ağaçlar ve çayırlar.",
+   "reading": "26",
+   "seconds": 1.95
+  },
+  "katydid_diet": {
+   "keys": [
+    "katydid_diet"
+   ],
+   "said": "Yapraklar, çiçekler ve küçük böcekler.",
+   "reading": "26",
+   "seconds": 2.56
+  },
+  "wasp_desc": {
+   "keys": [
+    "wasp_desc"
+   ],
+   "said": "Ben çizgili bir eşek arısıyım. Ailemle büyük bir yuvada yaşarım.",
+   "reading": "26",
+   "seconds": 3.9
+  },
+  "wasp_size": {
+   "keys": [
+    "wasp_size"
+   ],
+   "said": "Uzunluğum bir ile üç santimetre arasında.",
+   "reading": "26",
+   "seconds": 2.58
+  },
+  "wasp_habitat": {
+   "keys": [
+    "wasp_habitat"
+   ],
+   "said": "Bahçeler, ormanlar ve çayırlar.",
+   "reading": "26",
+   "seconds": 2.32
+  },
+  "wasp_diet": {
+   "keys": [
+    "wasp_diet"
+   ],
+   "said": "Nektar, tatlı meyveler ve böcekler.",
+   "reading": "26",
+   "seconds": 2.57
+  },
+  "stag_beetle_desc": {
+   "keys": [
+    "stag_beetle_desc"
+   ],
+   "said": "Ben bir geyik böceğiyim. Büyük ve parlağım, üstelik uysalım.",
+   "reading": "26",
+   "seconds": 4.12
+  },
+  "stag_beetle_size": {
+   "keys": [
+    "stag_beetle_size"
+   ],
+   "said": "Uzunluğum üç ile sekiz santimetre arasında.",
+   "reading": "26",
+   "seconds": 2.65
+  },
+  "stag_beetle_weight": {
+   "keys": [
+    "stag_beetle_weight"
+   ],
+   "said": "Ağırlığım iki ile altı gram arasında.",
+   "reading": "26",
+   "seconds": 2.23
+  },
+  "stag_beetle_habitat": {
+   "keys": [
+    "stag_beetle_habitat"
+   ],
+   "said": "Yaşlı ormanlar, parklar ve bahçeler.",
+   "reading": "26",
+   "seconds": 2.6
+  },
+  "stag_beetle_diet": {
+   "keys": [
+    "stag_beetle_diet"
+   ],
+   "said": "Çürüyen odun ve ağaç özsuyu.",
+   "reading": "26",
+   "seconds": 1.89
+  },
+  "buffalo_desc": {
+   "keys": [
+    "buffalo_desc"
+   ],
+   "said": "Ben güçlü bir Afrika mandasıyım. Kalabalık sürümle savanda yaşarım.",
+   "reading": "26",
+   "seconds": 4.32
+  },
+  "buffalo_size": {
+   "keys": [
+    "buffalo_size"
+   ],
+   "said": "Uzunluğum bir virgül yedi ile üç virgül dört metre arasında.",
+   "reading": "26",
+   "seconds": 4.08
+  },
+  "buffalo_weight": {
+   "keys": [
+    "buffalo_weight"
+   ],
+   "said": "Ağırlığım üç yüz ile dokuz yüz kilo arasında.",
+   "reading": "26",
+   "seconds": 2.97
+  },
+  "buffalo_habitat": {
+   "keys": [
+    "buffalo_habitat"
+   ],
+   "said": "Afrika'nın savanları, otlakları ve bataklıkları.",
+   "reading": "26",
+   "seconds": 3.38
   }
  }
 }

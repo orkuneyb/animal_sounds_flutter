@@ -25,13 +25,18 @@ import 'quiz_harness.dart';
 /// The languages with a recorded voice, by the code of their locale.
 const recorded = {'tr': 'tr-TR'};
 
-/// Every text the app reads aloud, but for the long ones for grown-ups below
-/// "More": those are still read by the device. Asked for on a page in the
-/// language that is meant.
+/// Every text the app reads aloud. Asked for on a page in the language that is
+/// meant.
 Set<String> spokenTexts() => {
       for (final animal in AnimalRepository.animals) ...[
         animal.name.tr(),
         for (final fact in animal.funFacts) fact.tr(),
+        // The rows below "More".
+        for (final row in [
+          animal.description, animal.size, animal.weight, //
+          animal.lifespan, animal.habitat, animal.diet,
+        ])
+          row.tr(),
       ],
       for (final home in AnimalHome.values)
         '${'info_lives'.tr()}: ${home.labelKey.tr()}',
@@ -68,7 +73,7 @@ void main() {
         if (file == null || !File(file).existsSync()) missing.add(text);
       }
       expect(missing, isEmpty);
-      expect(texts.length, greaterThan(690));
+      expect(texts.length, greaterThan(1490));
 
       // And none is left over from a text that was changed since.
       final index = jsonDecode(File('$folder/index.json').readAsStringSync())
@@ -86,7 +91,7 @@ void main() {
       final clips = (jsonDecode(
               File('tool/voice/recorded/$language.json').readAsStringSync())
           as Map<String, dynamic>)['clips'] as Map<String, dynamic>;
-      expect(clips.length, greaterThan(690));
+      expect(clips.length, greaterThan(1490));
       final digit = RegExp(r'[0-9٠-٩०-९%°]|\b(km|kg|cm|mm|hz|psi)\b',
           caseSensitive: false);
       for (final MapEntry(key: name, value: clip) in clips.entries) {
@@ -126,6 +131,33 @@ void main() {
           const DailyDiscoveryPage(), find.byIcon(Icons.volume_up_rounded));
       await readOn(AnimalInfoPage(animal: dog),
           find.byIcon(Icons.volume_up_rounded));
+
+      // The six rows below "More".
+      final details = FakeAudio.install();
+      await pumpPage(tester, AnimalInfoPage(animal: dog),
+          language: locale, width: 411, height: 3000);
+      final before = find.byIcon(Icons.volume_up_rounded).evaluate().length;
+      await tester.tap(find.text('info_more'.tr()));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      final speakers = find.byIcon(Icons.volume_up_rounded);
+      expect(speakers.evaluate().length, before + 6);
+      for (var i = 0; i < 6; i++) {
+        await tester.tap(find.byIcon(Icons.volume_up_rounded).at(before + i));
+        await tester.pump(const Duration(milliseconds: 200));
+        await finishSpeech();
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(details.spoken, [
+        for (final row in [
+          dog.description, dog.size, dog.weight, //
+          dog.lifespan, dog.habitat, dog.diet,
+        ])
+          row.tr(),
+      ]);
+      expect(details.byDevice, 0);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
 
       // A whole quiz with its answers and its end.
       final quiz = await QuizHarness.pump(tester, language: locale);

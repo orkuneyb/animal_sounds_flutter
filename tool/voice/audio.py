@@ -8,7 +8,7 @@ import wave
 import numpy as np
 
 RATE = 48000
-RAW = pathlib.Path('C:/projects/_releases/animal_sounds/ses-ham')
+RAW = pathlib.Path('C:/projects/_releases/animal_sounds/voice-raw')
 os.environ.setdefault('HF_HOME', str(RAW / 'hf'))
 os.environ.setdefault('HF_HUB_OFFLINE', '1')
 MODEL = 'openai/whisper-large-v3-turbo'

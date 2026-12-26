@@ -1,10 +1,10 @@
 # The voice that reads aloud
 
-Since 2.0 the names, the facts, the quiz and the short notes are read by a recorded voice instead of the voice of the phone. The recordings are made by a machine: text to speech of OpenSpeaker (ElevenLabs voices). No person was recorded, and nothing in the app or the store may say so.
+Since 2.0 the names, the facts, the six rows below "More", the quiz and the short notes are read by a recorded voice instead of the voice of the phone. The recordings are made by a machine: text to speech of OpenSpeaker (ElevenLabs voices). No person was recorded, and nothing in the app or the store may say so.
 
 | Language | Voice id at ElevenLabs | State |
 |---|---|---|
-| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 703 recordings |
+| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1503 recordings |
 | English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded |
 | German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded |
 | Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded |
@@ -19,7 +19,10 @@ The voices are named by their id and not by their name: the catalogue has a seco
 
 ## How a language is recorded
 
-1. `tool/voice/lines.py` collects every text the app reads, from the code and the translations. `tool/voice/spoken/<language>.json` holds the words for texts that cannot be read as they stand: numbers, units, short forms. The text on the screen stays as it is.
+1. `tool/voice/lines.py` collects every text the app reads, from the code and the translations. The text on the screen stays as it is; texts that cannot be read as they stand get words of their own:
+   - `tool/voice/spoken/<language>.json`, one entry for a text: facts with numbers, short forms;
+   - `tool/voice/measures/<language>.json`, one sentence for each kind of measure line. "Males: 180-325 kg" is read as "Males weigh one hundred eighty to three hundred twenty-five kilos". The file also says which mark stands before a fraction and which one parts the thousands: that follows from the language, never from the text.
+   - `number_words.py` says the numbers. `python -m unittest discover tool/voice` compares them with the ones Windows spells and runs `check_said.py`, which looks at digits, dashes, fractions, thousands, units and line breaks one by one.
 2. `batches.py` writes the readings, up to 2800 letters each. Every animal is called and then tells its facts, so that no name is read from a list.
 3. The readings are made at OpenSpeaker and saved outside the repository.
 4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
