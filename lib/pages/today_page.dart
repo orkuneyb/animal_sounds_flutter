@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/today/day_photo.dart';
 import 'package:animal_sounds_flutter/today/week_sheet.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/page_appears.dart';
 import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:animal_sounds_flutter/widgets/promo_card.dart';
@@ -74,10 +75,14 @@ class _TodayPageState extends State<TodayPage> with PageAppears {
                   builder: (context, room) => SingleChildScrollView(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-                    child: room.maxWidth >= 560 &&
-                            room.maxWidth > room.maxHeight
-                        ? _buildTwoPages(card, room.maxWidth)
-                        : _buildOnePage(card),
+                    // Closing the card moves the rest under the finger.
+                    child: AfterRest.whenMoved(
+                      card.isNotEmpty,
+                      child: room.maxWidth >= 560 &&
+                              room.maxWidth > room.maxHeight
+                          ? _buildTwoPages(card, room.maxWidth)
+                          : _buildOnePage(card),
+                    ),
                   ),
                 ),
               ),

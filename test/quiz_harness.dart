@@ -9,6 +9,7 @@ import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -214,7 +215,10 @@ class QuizHarness {
     await tester.pump(const Duration(seconds: 1));
   }
 
+  /// Taps a button that came up by itself, once it takes a touch.
   Future<void> tapText(String text) async {
+    await tester.pump(AfterRest.rest);
+    await tester.pump();
     await tester.tap(find.text(text));
     await tester.pump();
   }

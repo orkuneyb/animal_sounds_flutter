@@ -6,6 +6,7 @@ import '../nature/paper.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
 import '../utils/system_bars.dart';
+import '../widgets/after_rest.dart';
 import '../widgets/rewarded_ad_button.dart';
 import '../widgets/whole_words.dart';
 import 'score_parts.dart';
@@ -33,12 +34,15 @@ Future<void> showQuizResults(
           if (!didPop) onFinish(sheet);
         },
         child: SystemBars(
-          child: _Results(
-            score: score,
-            total: total,
-            onFinish: () => onFinish(sheet),
-            onAgain: () => onAgain(sheet),
-            onAdStarted: onAdStarted,
+          // It comes by itself, over the answers.
+          child: AfterRest(
+            child: _Results(
+              score: score,
+              total: total,
+              onFinish: () => onFinish(sheet),
+              onAgain: () => onAgain(sheet),
+              onAdStarted: onAdStarted,
+            ),
           ),
         ),
       ),

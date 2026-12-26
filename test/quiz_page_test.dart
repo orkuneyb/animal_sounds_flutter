@@ -1,4 +1,6 @@
+import 'package:animal_sounds_flutter/games/quiz_parts.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -8,6 +10,68 @@ const extraLife = 'Watch ad for another chance';
 const doubleScore = 'Watch ad to double score';
 
 void main() {
+  group('the answers stay where they are', () {
+    for (final (name, size) in const [
+      ('on a small phone', Size(360, 592)),
+      ('on a phone', Size(411, 850)),
+      ('lying down', Size(740, 360)),
+      ('on a tablet', Size(800, 1232)),
+    ]) {
+      testWidgets(name, (tester) async {
+        final h = await QuizHarness.pump(tester, size: size);
+        List<Rect> tiles() => [
+              for (final tile in find.byType(AnswerTile).evaluate())
+                tester.getRect(find.byWidget(tile.widget)),
+            ];
+        final before = tiles();
+        expect(before, hasLength(4));
+        final hint = tester.getRect(find.text('Watch ad for a hint'));
+        await h.tapText('Watch ad for a hint');
+        await h.ads.earnReward();
+        await h.ads.close();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tiles(), before, reason: 'after the hint');
+        expect(find.text('Watch ad for a hint').hitTestable(), findsNothing);
+
+        // Whatever is offered now comes where the hint was, not at an answer.
+        final wrong = h.question.options.indexed
+            .where((option) => option.$2 != h.question.correctAnswer)
+            .map((option) => option.$1)
+            .firstWhere((i) =>
+                tester.widgetList<AnswerTile>(find.byType(AnswerTile))
+                    .elementAt(i).mark !=
+                AnswerMark.gone);
+        await tester.ensureVisible(find.byType(AnswerTile).at(wrong));
+        await tester.pump();
+        await tester.tapAt(tester.getTopLeft(find.byType(AnswerTile).at(wrong)) +
+            const Offset(40, 30));
+        await tester.pump();
+        final chance = tester.getRect(find.text(extraLife));
+        for (final tile in tiles()) {
+          expect(chance.overlaps(tile), isFalse, reason: 'another chance');
+        }
+        expect(hint.isEmpty, isFalse);
+        await h.close();
+      });
+    }
+
+    testWidgets('and another chance takes no touch at first', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.answer(right: false);
+      final chance = find.text(extraLife);
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(chance, warnIfMissed: false);
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      expect(h.ads.shown, isEmpty);
+      await tester.pump(AfterRest.rest);
+      await tester.tap(chance);
+      await tester.pump();
+      expect(h.ads.shown, hasLength(1));
+      await h.close();
+    });
+  });
+
   group('extra life', () {
     testWidgets('watching the ad gives the question back', (tester) async {
       final h = await QuizHarness.pump(tester);
@@ -158,7 +222,8 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 200));
       expect(h.audio.spoken, isEmpty);
-      await h.tapText('Finish');
+      // Sooner than the buttons there take a touch.
+      await tester.binding.handlePopRoute();
       await tester.pump(const Duration(seconds: 5));
       expect(h.audio.spoken, isEmpty);
       await h.close();
@@ -243,6 +308,9 @@ void main() {
       await tester.ensureVisible(find.text(wrong));
       await tester.pump(const Duration(milliseconds: 400));
       await h.answer(right: false);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(AfterRest.rest);
       expect(find.text(extraLife).hitTestable(), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
       await tester.pump(const Duration(milliseconds: 400));

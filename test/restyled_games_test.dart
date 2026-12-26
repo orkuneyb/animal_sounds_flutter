@@ -70,7 +70,7 @@ void main() {
       expect(gone, hasLength(2));
       expect(gone, isNot(contains(h.question.correctAnswer)));
       expect(find.text('hint_used'.tr()), findsOneWidget);
-      expect(find.text('watch_ad_hint'.tr()), findsNothing);
+      expect(find.text('watch_ad_hint'.tr()).hitTestable(), findsNothing);
 
       await tester.tap(find.text(gone.first), warnIfMissed: false);
       await tester.pump();
