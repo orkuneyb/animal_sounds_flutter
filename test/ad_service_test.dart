@@ -40,6 +40,25 @@ void main() {
         ['AB12', 'CD34']);
   });
 
+  test('the number of a phone stands nowhere in the project', () {
+    // The repository is public: a number belongs into the build command only.
+    final number = RegExp(r'\b[0-9A-F]{32}\b');
+    final kinds = RegExp(r'\.(dart|md|sh|py|ya?ml|json|xml|kts|gradle|pro|txt|'
+        r'properties|kt|java)$');
+    var read = 0;
+    for (final folder in [
+      'lib', 'test', 'tool', 'scripts', 'docs', 'android/app', //
+    ]) {
+      for (final file in Directory(folder).listSync(recursive: true)) {
+        if (file is! File || !kinds.hasMatch(file.path)) continue;
+        expect(number.hasMatch(file.readAsStringSync()), isFalse,
+            reason: file.path);
+        read++;
+      }
+    }
+    expect(read, greaterThan(200));
+  });
+
   test('an ad with a reward is asked for by the pages that offer one', () {
     final asking = [
       for (final file in Directory('lib').listSync(recursive: true))
