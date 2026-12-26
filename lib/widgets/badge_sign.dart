@@ -68,15 +68,20 @@ class _BadgeSignState extends State<BadgeSign>
     with SingleTickerProviderStateMixin {
   late final AnimationController _way = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 380));
-  late final Timer _timer = Timer(BadgeSign.time, _leave);
+  late final Timer _timer;
   bool _told = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(BadgeSign.time, _leave);
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_told) return;
     _told = true;
-    assert(_timer.isActive);
     MediaQuery.disableAnimationsOf(context) ? _way.value = 1 : _way.forward();
     SemanticsService.sendAnnouncement(
       View.of(context),

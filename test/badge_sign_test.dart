@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:animal_sounds_flutter/models/achievement.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/widgets/badge_sign.dart';
@@ -78,5 +80,19 @@ void main() {
     expect(sign, findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  test('nothing of the app happens only inside an assert', () {
+    // Asserts are not part of the package that is sent out. The timer of the
+    // sign once began in one: no test saw that the medal stayed for ever.
+    final sources = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'));
+    expect(sources, isNotEmpty);
+    for (final file in sources) {
+      expect(file.readAsStringSync(), isNot(contains(RegExp(r'^\s+assert\(.*\b_', multiLine: true))),
+          reason: file.path);
+    }
   });
 }
