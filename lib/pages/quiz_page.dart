@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/games/quiz_parts.dart';
 import 'package:animal_sounds_flutter/games/quiz_results.dart';
 import 'package:animal_sounds_flutter/games/score_parts.dart';
@@ -11,7 +12,6 @@ import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
-import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
@@ -443,22 +443,18 @@ class _QuizPageState extends State<QuizPage> {
       'result_success_rate'.tr(namedArgs: {'percent': successPercent}),
     ];
 
-    void finish(BuildContext sheetContext) {
+    // An ad that waits comes first, behind the card of a break; then the child
+    // is where the button leads.
+    void leave(BuildContext sheetContext, VoidCallback then) {
       _silence();
       _saveScore();
       Navigator.of(sheetContext).pop();
-      final breaks = context.read<AdBreaks>();
-      Navigator.of(context).pop();
-      breaks.take();
+      breakThen(context, () => mounted ? then() : null);
     }
 
-    /// The next quiz waits for the ad that may come here.
-    void again(BuildContext sheetContext) {
-      _silence();
-      _saveScore();
-      Navigator.of(sheetContext).pop();
-      context.read<AdBreaks>().take(then: _startAgain);
-    }
+    void finish(BuildContext sheetContext) =>
+        leave(sheetContext, () => Navigator.of(context).pop());
+    void again(BuildContext sheetContext) => leave(sheetContext, _startAgain);
 
     _speakResultTexts(textsToRead);
 

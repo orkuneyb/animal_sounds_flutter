@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:animal_sounds_flutter/album/sticker.dart';
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
@@ -191,6 +192,35 @@ void main() {
     });
   });
 
+  final card = find.byType(RoundCard);
+
+  /// The card is up, [stays] behind it, and the ad comes only after the finger
+  /// has rested; then nothing more is needed to get [there].
+  Future<void> cardThenAd(WidgetTester tester,
+      {required Finder stays, required Finder there}) async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(card, findsOneWidget);
+    expect(breaks.offered, 0, reason: 'no ad under the finger');
+    // The same finger once more, where the button was.
+    await tester.tapAt(tester.getCenter(card));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(breaks.offered, 0);
+    expect(there, findsNothing);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(breaks.offered, 1);
+    expect(card, findsOneWidget, reason: 'it stays below the ad');
+    breaks.waiting = false;
+    breaks.close();
+    await settle(tester);
+    expect(card, findsNothing);
+    expect(stays, findsNothing);
+    expect(there, findsOneWidget);
+    expect(breaks.offered, 1);
+  }
+
   group('the quiz', () {
     Future<QuizHarness> open(WidgetTester tester) =>
         QuizHarness.pump(tester, breaks: breaks);
@@ -201,9 +231,72 @@ void main() {
       expect(breaks.offered, 0);
       await tester.tap(find.text('finish'.tr()));
       await tester.pump(const Duration(seconds: 1));
-      await tester.pump(const Duration(seconds: 1));
       expect(breaks.offered, 1);
+      breaks.close();
+      await settle(tester);
       expect(find.byType(QuizPage), findsNothing);
+      expect(breaks.offered, 1);
+      await quiz.close();
+    });
+
+    for (final byButton in [true, false]) {
+      testWidgets(
+          'an ad on the way home comes behind the card of a break, '
+          '${byButton ? 'after the button' : 'after going back'}',
+          (tester) async {
+        breaks.waiting = true;
+        final quiz = await open(tester);
+        await quiz.finishQuiz(right: 3);
+        byButton
+            ? await quiz.tapText('finish'.tr())
+            : await tester.binding.handlePopRoute();
+        expect(quiz.quiz.scores, hasLength(1), reason: 'saved before the ad');
+        await cardThenAd(tester,
+            stays: find.byType(QuizPage), there: find.text('home'));
+        await quiz.close();
+      });
+    }
+
+    testWidgets('an ad before the next quiz comes behind the card, too',
+        (tester) async {
+      breaks.waiting = true;
+      final quiz = await open(tester);
+      await quiz.finishQuiz(right: 3);
+      final last = quiz.questions;
+      await quiz.tapText('play_again'.tr());
+      final first = find.text('quiz_progress.question_progress'
+          .tr(namedArgs: {'current': '1', 'total': '5'}));
+      await cardThenAd(tester,
+          stays: find.text('finish'.tr()), there: first);
+      expect(quiz.questions, isNot(same(last)));
+      await quiz.close();
+    });
+
+    testWidgets('who never rests goes on without an ad', (tester) async {
+      breaks.waiting = true;
+      final quiz = await open(tester);
+      await quiz.finishQuiz(right: 3);
+      await quiz.tapText('finish'.tr());
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+        if (card.evaluate().isNotEmpty) await tester.tapAt(const Offset(200, 400));
+      }
+      await settle(tester);
+      expect(breaks.offered, 0);
+      expect(card, findsNothing);
+      expect(find.text('home'), findsOneWidget);
+      await quiz.close();
+    });
+
+    testWidgets('without an ad there is no card', (tester) async {
+      breaks = FakeAdBreaks();
+      final quiz = await open(tester);
+      await quiz.finishQuiz(right: 3);
+      await quiz.tapText('finish'.tr());
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(card, findsNothing);
+      await settle(tester);
+      expect(find.text('home'), findsOneWidget);
       await quiz.close();
     });
 
@@ -274,6 +367,47 @@ void main() {
       await tester.tap(find.text('sound_guess_go_home'.tr()));
       await tester.pump(const Duration(seconds: 1));
       expect(breaks.offered, 1);
+      breaks.close();
+      await settle(tester);
+      expect(find.byType(SoundGuessGamePage), findsNothing);
+      expect(breaks.offered, 1);
+      await close(tester);
+    });
+
+    for (final byButton in [true, false]) {
+      testWidgets(
+          'an ad on the way home comes behind the card of a break, '
+          '${byButton ? 'after the button' : 'after going back'}',
+          (tester) async {
+        await open(tester);
+        await lose(tester);
+        breaks.waiting = true;
+        byButton
+            ? await tester.tap(find.text('sound_guess_go_home'.tr()))
+            : await tester.binding.handlePopRoute();
+        await cardThenAd(tester,
+            stays: find.byType(SoundGuessGamePage), there: find.text('open'));
+        await close(tester);
+      });
+    }
+
+    testWidgets('an ad before the next game comes behind the card, too',
+        (tester) async {
+      await open(tester);
+      await lose(tester);
+      final played = audio.started.length;
+      breaks.waiting = true;
+      await tester.tap(find.text('play_again'.tr()));
+      await settle(tester);
+      expect(card, findsOneWidget);
+      expect(audio.started, hasLength(played), reason: 'silent on the card');
+      breaks.waiting = false;
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(card, findsNothing);
+      expect(game.isGameOver, isFalse);
+      expect(audio.started.length, greaterThan(played));
       await close(tester);
     });
 

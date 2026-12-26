@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/games/quiz_parts.dart';
 import 'package:animal_sounds_flutter/games/score_parts.dart';
 import 'package:animal_sounds_flutter/nature/board_button.dart';
@@ -11,7 +12,6 @@ import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
-import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
@@ -232,7 +232,10 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   /// The end of a game is a place for an ad; the next game and its sound wait
   /// for it.
   void _restartGame() =>
-      context.read<AdBreaks>().take(then: () => mounted ? _startAgain() : null);
+      breakThen(context, () => mounted ? _startAgain() : null);
+
+  void _goHome() =>
+      breakThen(context, () => mounted ? Navigator.pop(context) : null);
 
   void _startAgain() {
     final provider = _game;
@@ -252,9 +255,10 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
   @override
   Widget build(BuildContext context) => Consumer<GameProvider>(
         builder: (context, game, _) => PopScope(
-          onPopInvokedWithResult: (didPop, _) {
-            if (didPop && _game.isGameOver) context.read<AdBreaks>().take();
-          },
+          // The back button of the phone leaves a finished game like the one
+          // on the page.
+          canPop: !game.isGameOver,
+          onPopInvokedWithResult: (didPop, _) => didPop ? null : _goHome(),
           child: Stack(
             children: [
               PaperPage(
@@ -494,7 +498,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
           size: 18,
           seed: 7,
           wood: Wood.plain,
-          onTap: () => Navigator.pop(context),
+          onTap: _goHome,
         ),
       ],
     );
