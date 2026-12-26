@@ -87,10 +87,10 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 
 **Hayvanlar (ana ekran).**
 
-- Telefonda dik iki sütun, geniş ekranda daha çok. Üstte bant, altında yuvarlak hayvan resimleriyle gruplar, köşede küçük arama ve çark.
+- Telefonda dik iki sütun, geniş ekranda daha çok. Üstte bant, altında yuvarlak hayvan resimleriyle gruplar, köşede küçük çark; arama grupların sonunda, kaydırınca görünür.
 - Karta dokunmak yalnızca ses çalar: hayvan zıplar ve sesiyle büyür, sayfa değişmez. Aynı kart sesi baştan çalar, başka kart öncekini susturur. Ses kalkan parmakla başlar, yoksa kaydırma ses çalardı.
 - Ses bitince ad okunur (cihazın sesi). Ayarlardan kapanır; yeni kayıt `read_animal_names`, varsayılan açık. Okuma bittiğini bildirmezse 4 saniye sonra bitmiş sayılır.
-- Sahneye giden düğme son dinlenen kartın köşesinde belirir. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
+- Sahneye giden düğme son dinlenen kartın alt köşesinde belirir, orada hiçbir yüzü örtmez. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
 - Sıra yalnızca gösterme sırasıdır (`AnimalRepository.familiarFirst`); kayıtlı kimlik değişmez.
 - Dinlemek bugünkü gibi sayılır. Süren sesin içine dokunmak aynı dinlemedir, yoksa art arda basan çocuk rozetleri şişirir.
 - İlk açılışta bir el bir hayvana dokunup gösterir, ilk dokunuşta kaybolur ve bir daha gelmez (`home_hand_seen`). Ebeveyn penceresi açıkken görünmez.
@@ -118,6 +118,46 @@ Hepsinde son reklamdan ve açılıştan beri en az 3 dakika. Her reklam iki saya
 Tur sonu dokunuşun üstüne açılmaz: son sesin ve adın bitmesi ve bir saniye hiç dokunulmaması beklenir. Sonra bir saniyelik tur sonu kartı gelir: bir hayvan el sallar, altında turda dinlenen hayvanlar durur, dokunma alınmaz. Reklam hazır değilse kart da çıkmaz ve sayaç kalır. Google'ın kuralları tam ekran reklamı doğal aralara bağlıyor ve bir işin ortasında çıkanı yasaklıyor (AdMob answer/6201362, Play answer/12271244), sık dokunulan uygulamada reklamdan önce kısa bekleme öneriyor (AdMob answer/6201350). 15 sesin bir tur, kartın da tur sonu ekranı olması bu yüzden; risk azalır, sıfır olmaz. Yer içi ara tek sabitle kapanır.
 
 Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakta. Boyama tuvalinde ve sahnede bant yok.
+
+**A durağı ölçümleri (26 Aralık, Android 16 emülatörü).**
+
+| Konu | Sonuç |
+|---|---|
+| Parmağın kalkmasından sesin başlamasına | 41-76 ms, on dokunuş. Telefonda ölçülmedi |
+| Ekran kartsız, 2 çekirdek, 2 GB: hayvanlar sayfasını kaydırma, hayvan çağırma, boyama seçme | Saniyede 55, 55, 58 kare |
+| Aynı emülatörde yeni boyama | 50 kare; 60 çizgi sonra 52. Katmansız çizime geçmeden önce 33'tü |
+| Aynı emülatörde serbest boyama | 57 kare; 60 çizgi sonra 47, uzadıkça yavaşlıyor. Değiştirilmedi |
+| 512 piksellik resmin tuvalde büyümesi | Telefonda 1,8-2,7 kat, tablette 4,1 kat. Tablette yumuşak görünür |
+| Kendiliğinden kaydolan resim | 600x720 piksel, 230-270 KB. 153 hayvanın hepsi yaklaşık 40 MB |
+
+**Örnek kullanımda tam ekran reklam.** Gerçek kural koduyla hesaplandı, reklam her istendiğinde hazır sayıldı. 7 saniyede bir ses; 1.7.2'de her hayvan 17 saniye; `feat/2.0`'da bir alanda 6 hayvan, sonra haritaya dönüş.
+
+| Çocuk | 5 dakika | 10 dakika |
+|---|---|---|
+| 1.7.2 | 1 | 2 |
+| `feat/2.0`, haritaya dönen | 1 | 2 |
+| `feat/2.0`, sahneden hiç çıkmayan | 0 | 0 |
+| Yeni düzen, yalnızca dinleyen | 1 | 3 |
+| Yeni düzen, dinleyen ve boyayan | 1 | 2 |
+| Yeni düzen, hiç durmadan basan | 0 | 0 |
+
+**Dokunma kuralı taraması** (360x800, Türkçe; kural: en az 64 dp, araları en az 12 dp, kalın beyaz kenar). Yeni ekranlar kurala uyuyor. B durağında düzeltilecekler:
+
+| Sayfa | Bulgu |
+|---|---|
+| Sahne | Kitap, palet, mikrofon 48 dp; geri ve kalp 52 dp; en yakın ikisi 5 dp |
+| Keşfet | Bugün ve Albüm beyaz kenarsız, aralarında 8 dp; arama ve çark 52 dp (ebeveyn işi) |
+| Yaşam alanı | Hayvanlar beyaz kenarsız ve bitişik; geri 52 dp |
+| Yarışma | Şıklar 48 dp yüksek, yanlarındaki hoparlör 48 dp ve 6 dp uzakta; ipucu 48 dp. Soru kendiliğinden okunmuyor, ses sorusunun sesi kendiliğinden çalmıyor |
+| Yarışma başlangıcı | Başla 55 dp, hoparlörler 48-52 dp; ne yapılacağı yalnızca düğmeyle okunuyor |
+| Sesi tahmin et | Ses kendiliğinden çalıyor; şıklar beyaz kenarsız; ne yapılacağı söylenmiyor |
+| Karşılaştır | Seçme alanları beyaz kenarsız, ne yapılacağı söylenmiyor |
+| Albüm | Çıkartmalar bitişik; alan sekmeleri 48x51, üstteki üç kapı 54 dp yüksek |
+| Hayvan bilgisi, günün hayvanı | Hoparlörler 48 dp; Karşılaştır 48, Sesi Çal 51 dp yüksek |
+| Favoriler, rozetler | Kalpler 48 dp, ipucu düğmeleri 56x50 |
+| Serbest boyama | On iki araç ve renk 48-56 dp, renkler bitişik |
+| Oyunlar | Büyüklük uygun, kenarları kahverengi |
+| Bütün alt sayfalar | Geri düğmesi 52 dp |
 
 **Duraklar.** A: ana ekran, alt düğmeler ve boyama emülatörde çalışır; görüntüler, iki kayıt ve sayfa taramasının listesi gönderilir. B: beğenilirse öbür sayfalar, bütün testler, yeni deneme paketi.
 
