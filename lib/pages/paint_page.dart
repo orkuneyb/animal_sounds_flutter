@@ -21,6 +21,7 @@ import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/stage/scene.dart';
 import 'package:animal_sounds_flutter/stage/stage_facts.dart';
 import 'package:animal_sounds_flutter/stage/stage_model.dart';
+import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:animal_sounds_flutter/stage/stage_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -122,6 +123,11 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
   /// A finger comes down [at] this place of the picture.
   void _down(int finger, Offset at) {
     if (_finished || _picture.image == null) return;
+    // It appears once the animal is painted, and must be there by then.
+    if (!_paint.touched) {
+      precacheImage(AssetImage(Scene.of(_animal).picture), context,
+          onError: (_, _) {});
+    }
     _fingers[finger] = at;
     _brush(at, at);
   }
@@ -150,7 +156,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
   // -------------------------------------------------------------------------
 
   Future<void> _finish() async {
-    _finished = true;
+    setState(() => _finished = true);
     final turn = _turn;
     bool over() => !mounted || turn != _turn;
     _fingers.clear();
@@ -185,10 +191,32 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
     });
   }
 
+  /// The landscape [animal] lives in, or null if it cannot be opened.
+  Future<ui.Image?> _landscapeOf(Animal animal) {
+    final loaded = Completer<ui.Image?>();
+    final stream = AssetImage(Scene.of(animal).picture)
+        .resolve(createLocalImageConfiguration(context));
+    late final ImageStreamListener listener;
+    void end(ui.Image? image) {
+      stream.removeListener(listener);
+      if (!loaded.isCompleted) loaded.complete(image);
+    }
+
+    listener = ImageStreamListener((info, _) {
+      final image = info.image.clone();
+      info.dispose();
+      end(image);
+    }, onError: (_, _) => end(null));
+    stream.addListener(listener);
+    return loaded.future;
+  }
+
   Future<void> _save(ui.Image picture, Animal animal) async {
     final gallery = context.read<ColoringProvider>();
+    ui.Image? landscape;
     try {
-      final painting = await paintingOf(picture);
+      landscape = await _landscapeOf(animal);
+      final painting = await paintingOf(picture, landscape: landscape);
       final png = await painting.toByteData(format: ui.ImageByteFormat.png);
       painting.dispose();
       if (png != null) {
@@ -198,6 +226,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
       debugPrint('The painting could not be kept: $error');
     } finally {
       picture.dispose();
+      landscape?.dispose();
     }
   }
 
@@ -272,6 +301,21 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
         ),
       );
 
+  /// The animal is painted, and where it lives comes up behind it.
+  Widget _buildLandscape() => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 1500),
+        curve: Curves.easeIn,
+        builder: (context, shown, child) =>
+            Opacity(opacity: shown, child: child),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: Backdrop(Scene.of(_animal)),
+        ),
+      );
+
   Widget _buildTools() => Padding(
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
         child: Row(
@@ -319,6 +363,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
               borderRadius: BorderRadius.circular(22),
               boxShadow: Touch.shadow,
             ),
+            child: _finished ? _buildLandscape() : null,
           ),
         ),
         Positioned(

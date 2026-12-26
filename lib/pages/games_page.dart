@@ -1,15 +1,16 @@
 import 'dart:math';
 
 import 'package:animal_sounds_flutter/front/front_banner.dart';
+import 'package:animal_sounds_flutter/front/front_bar.dart';
+import 'package:animal_sounds_flutter/front/front_doors.dart';
 import 'package:animal_sounds_flutter/games/game_board.dart';
 import 'package:animal_sounds_flutter/nature/home_look.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
-import 'package:animal_sounds_flutter/pages/paint_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
-import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -21,11 +22,6 @@ class GamesPage extends StatelessWidget {
   /// The space between two boards: a finger that misses one hits none.
   static const double _gap = 16;
 
-  static PaintPage _anyAnimal() => PaintPage(
-        animal: AnimalRepository
-            .animals[Random().nextInt(AnimalRepository.animals.length)],
-      );
-
   @override
   Widget build(BuildContext context) {
     final look = HomeLook.of(AnimalHome.meadow);
@@ -34,13 +30,20 @@ class GamesPage extends StatelessWidget {
         (GameKind.quiz, 'game_quiz', () => const QuizStartPage()),
         (GameKind.soundGuess, 'game_sound_guess', () => const SoundGuessGamePage()),
         (GameKind.compare, 'game_compare', () => const ComparePage()),
-        (GameKind.coloring, 'game_coloring', _anyAnimal),
+        (GameKind.coloring, 'game_coloring', () => const PaintChoicePage()),
       ])
         GameBoard(
           kind: kind,
           title: word.tr(),
           explanation: '${word}_desc'.tr(),
-          onTap: () => openPage(context, page()),
+          onTap: () {
+            // The paintings have a place of their own next to the games.
+            final open = FrontDoors.of(context);
+            if (kind == GameKind.coloring && open != null) {
+              return open(Place.paint);
+            }
+            openPage(context, page());
+          },
         ),
     ];
     return Scaffold(

@@ -11,9 +11,7 @@ import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
-import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
-import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
 import 'package:animal_sounds_flutter/widgets/leave_painting_dialog.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:animal_sounds_flutter/widgets/recorder_sheet.dart';
@@ -22,7 +20,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:provider/provider.dart';
 
 import 'app_pages.dart';
 import 'audio_fakes.dart';
@@ -139,8 +136,6 @@ void main() {
     'the parental gate from below': ParentGateWidget.showAsBottomSheet,
     'the recorder': (context) => showRecorderSheet(context, lion),
     'the choice of an animal': chooseAnimal,
-    'a new badge': (context) => showAchievementUnlockDialog(
-        context, context.read<AchievementProvider>().achievements.first),
     'the result of a quiz': (context) => showQuizResults(context,
         score: 3,
         total: 5,

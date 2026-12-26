@@ -33,6 +33,7 @@ import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/pages/weekly_challenge_page.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/today/day_photo.dart';
 import 'package:animal_sounds_flutter/today/week_sheet.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
@@ -74,7 +75,7 @@ void main() {
   Finder paint() => place(Place.paint);
   Finder play() => place(Place.play);
   Finder card() => find.byType(AnimalCard).first;
-  Finder door() => icon(Icons.zoom_out_map_rounded);
+  Finder door() => find.byType(AnimalPhoto);
 
   Finder home() => find.byType(HomeSign);
   Finder gear() => icon(Icons.settings_rounded);

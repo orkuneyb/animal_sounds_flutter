@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:animal_sounds_flutter/front/calling_picture.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
@@ -10,6 +11,8 @@ import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/stage/scene.dart';
+import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -92,7 +95,16 @@ void main() {
             const MethodChannel('plugins.flutter.io/path_provider'),
             (_) async => folder.path);
   });
-  tearDown(() => folder.deleteSync(recursive: true));
+  tearDown(() async {
+    // A painting may still be on its way into its file.
+    for (var i = 0; i < 40; i++) {
+      try {
+        return folder.deleteSync(recursive: true);
+      } on FileSystemException {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    }
+  });
 
   final lion = AnimalRepository.animals.first;
 
@@ -176,6 +188,24 @@ void main() {
     final gallery =
         tester.element(find.byType(PaintPage)).read<ColoringProvider>();
     expect(gallery.paintedAnimals, {'lion'});
+
+    // The lion stands in the savanna, on the page and in the gallery.
+    expect(tester.widget<Backdrop>(find.byType(Backdrop)).scene, Scene.savanna);
+    await tester.runAsync(() async {
+      final codec =
+          await ui.instantiateImageCodec(files().single.readAsBytesSync());
+      final kept = (await codec.getNextFrame()).image;
+      final pixels = (await kept.toByteData())!;
+      for (final (x, y) in const [(4, 4), (470, 4), (4, 570), (470, 570)]) {
+        final at = (y * kept.width + x) * 4;
+        expect(
+            [for (var i = 0; i < 3; i++) pixels.getUint8(at + i)]
+                .every((channel) => channel > 250),
+            isFalse,
+            reason: 'white paper at $x, $y');
+      }
+      kept.dispose();
+    });
 
     // More paint on a finished animal is not another painting.
     await tester.dragFrom(const Offset(40, 300), const Offset(250, 0));

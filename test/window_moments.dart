@@ -10,7 +10,7 @@ import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/providers/rating_invite_provider.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
-import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
+import 'package:animal_sounds_flutter/widgets/badge_sign.dart';
 import 'package:animal_sounds_flutter/widgets/promo_card.dart';
 import 'package:animal_sounds_flutter/widgets/rating_invite_card.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -36,8 +36,8 @@ final windowMoments = <Moment>[
   }),
   Moment('badge-won', AchievementsPage.new, (tester) async {
     final page = tester.element(find.byType(AchievementsPage));
-    showAchievementUnlockDialog(
-        page,
+    BadgeSigns.show(
+        Overlay.of(page),
         page
             .read<AchievementProvider>()
             .achievements

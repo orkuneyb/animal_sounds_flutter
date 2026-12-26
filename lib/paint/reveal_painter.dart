@@ -64,19 +64,29 @@ class RevealPainter extends CustomPainter {
       old.model != model || old.rest != rest;
 }
 
-/// The finished animal on white paper, as a file for the gallery.
-Future<ui.Image> paintingOf(ui.Image picture) {
-  const paper = Size(600, 720), side = 560.0;
+/// The finished animal in its [landscape], as a file for the gallery; on
+/// white paper if there is none.
+Future<ui.Image> paintingOf(ui.Image picture, {ui.Image? landscape}) {
+  const paper = Size(480, 576), side = 450.0;
   final recorder = ui.PictureRecorder();
-  Canvas(recorder)
-    ..drawRect(Offset.zero & paper, Paint()..color = Colors.white)
-    ..drawImageRect(
-      picture,
-      Offset.zero & Size(picture.width.toDouble(), picture.height.toDouble()),
-      Rect.fromCenter(
-          center: paper.center(Offset.zero), width: side, height: side),
-      Paint()..filterQuality = FilterQuality.medium,
+  final canvas = Canvas(recorder)
+    ..drawRect(Offset.zero & paper, Paint()..color = Colors.white);
+  if (landscape != null) {
+    paintImage(
+      canvas: canvas,
+      rect: Offset.zero & paper,
+      image: landscape,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
     );
+  }
+  canvas.drawImageRect(
+    picture,
+    RevealModel.wholeOf(picture),
+    Rect.fromCenter(
+        center: paper.center(Offset.zero), width: side, height: side),
+    Paint()..filterQuality = FilterQuality.medium,
+  );
   return recorder
       .endRecording()
       .toImage(paper.width.round(), paper.height.round());

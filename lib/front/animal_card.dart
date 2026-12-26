@@ -6,6 +6,7 @@ import '../nature/paper.dart';
 import '../nature/tones.dart';
 import '../nature/touch.dart';
 import '../services/sound_player.dart';
+import '../stage/animal_photo.dart';
 import '../stage/scene.dart';
 import '../stage/stage_model.dart';
 import '../widgets/fitted_name.dart';
@@ -102,13 +103,15 @@ class _AnimalCardState extends State<AnimalCard> {
             ),
           ),
           if (widget.open)
-            // Low, where it hides no face.
+            // Over the edge of the card, so that it hides little of the animal
+            // and nothing of its name.
             Positioned(
-              bottom: 0,
-              left: _doorLeft ? 0 : null,
-              right: _doorLeft ? null : 0,
+              top: -_StageDoor.over,
+              left: _doorLeft ? -_StageDoor.over : null,
+              right: _doorLeft ? null : -_StageDoor.over,
               child: _StageDoor(
                 key: ValueKey(_doorLeft),
+                animal: animal,
                 onTap: () {
                   if (!widget.onStage()) _keepDoorAway();
                 },
@@ -139,11 +142,15 @@ class _Name extends StatelessWidget {
       );
 }
 
-/// Pops up in the corner of the card and leads to the stage.
+/// Pops up in the corner of the card and leads to the stage. It shows what is
+/// there: the animal itself, large in the landscape it lives in.
 class _StageDoor extends StatelessWidget {
-  const _StageDoor({super.key, required this.onTap});
+  const _StageDoor({super.key, required this.animal, required this.onTap});
 
+  final Animal animal;
   final VoidCallback onTap;
+
+  static const double over = 6;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
@@ -157,13 +164,12 @@ class _StageDoor extends StatelessWidget {
         child: Pressable(
           semanticLabel: 'open_stage'.tr(),
           onTap: onTap,
-          child: const SizedBox.square(
-            dimension: Touch.least,
+          child: SizedBox.square(
+            dimension: Touch.least + over,
             child: TouchFrame.round(
-              ground: Tones.paw,
-              rim: 4,
-              child: Icon(Icons.zoom_out_map_rounded,
-                  size: 34, color: Colors.white),
+              ground: Scene.of(animal).look.haze,
+              rimColor: Tones.paw,
+              child: ClipOval(child: AnimalPhoto(animal, large: true)),
             ),
           ),
         ),

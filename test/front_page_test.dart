@@ -1,6 +1,7 @@
 import 'package:animal_sounds_flutter/front/animal_card.dart';
 import 'package:animal_sounds_flutter/front/front_bar.dart';
 import 'package:animal_sounds_flutter/front/round_card.dart';
+import 'package:animal_sounds_flutter/games/game_board.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/front_page.dart';
@@ -124,6 +125,21 @@ void main() {
     await settle(tester);
     expect(find.byType(RoundCard), findsNothing);
     expect(find.byType(PaintChoicePage), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('the board of the paintings leads to the same place as the bar',
+      (tester) async {
+    final breaks = FakeAdBreaks();
+    await open(tester, breaks: breaks);
+    await tester.tap(door(Place.play));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(GameBoard, 'game_coloring'.tr()));
+    await settle(tester);
+    expect(find.byType(PaintChoicePage), findsOneWidget);
+    expect(find.byType(FrontBar), findsOneWidget, reason: 'no page of its own');
+    expect(tester.widget<FrontBar>(find.byType(FrontBar)).open, Place.paint);
+    expect(breaks.offered, 2);
     await close(tester);
   });
 

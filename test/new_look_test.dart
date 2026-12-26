@@ -107,7 +107,6 @@ void main() {
             path.split('/').last: count,
       };
       expect(openers, {
-        'achievement_unlock_dialog.dart': 1,
         'animal_chooser.dart': 1,
         'gear_page.dart': 1,
         'leave_painting_dialog.dart': 1,

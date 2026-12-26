@@ -56,9 +56,13 @@ class PhotoPrint extends StatelessWidget {
 
 /// The animal in the landscape it lives in.
 class AnimalPhoto extends StatelessWidget {
-  const AnimalPhoto(this.animal, {super.key});
+  const AnimalPhoto(this.animal, {super.key, this.large = false});
 
   final Animal animal;
+
+  /// For a very small photo: the animal is larger than the photo, and what is
+  /// seen of it is its upper part.
+  final bool large;
 
   /// Where its lower end is, as a share of the height of the photo, for an
   /// animal that takes [tall] of it. What an animal holds on to ends at the
@@ -79,11 +83,16 @@ class AnimalPhoto extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, room) {
           final size = room.biggest;
-          final tall = min(size.height * .76,
-              size.width * .84 / box.width * box.height);
+          final tall = large
+              ? max(size.height * 1.15, size.width / box.width * box.height)
+              : min(size.height * .76,
+                  size.width * .84 / box.width * box.height);
           final side = tall / box.height;
           final foot = Offset(
-              size.width / 2, size.height * _ground(tall / size.height));
+              size.width / 2,
+              large
+                  ? size.height * .10 + tall
+                  : size.height * _ground(tall / size.height));
           return ClipRect(
             child: Stack(
               children: [
@@ -99,7 +108,7 @@ class AnimalPhoto extends StatelessWidget {
                     errorBuilder: (_, _, _) => const SizedBox(),
                   ),
                 ),
-                if (moveOf(animal) == StageMove.stands)
+                if (moveOf(animal) == StageMove.stands && !large)
                   Positioned(
                     left: foot.dx - side * box.width / 2,
                     top: foot.dy - tall * .05,

@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/front/front_banner.dart';
 import 'package:animal_sounds_flutter/front/front_bar.dart';
+import 'package:animal_sounds_flutter/front/front_doors.dart';
 import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
@@ -50,14 +51,17 @@ class _FrontPageState extends State<FrontPage> {
           // The buttons of the phone stand on the wooden board.
           onDark: true,
           child: Scaffold(
-            body: FrontBanner(
-              banner: _banner,
-              child: switch (_open) {
-                Place.animals => const AnimalsPage(),
-                Place.explore => const MapPage(),
-                Place.paint => const PaintChoicePage(),
-                Place.play => const GamesPage(),
-              },
+            body: FrontDoors(
+              open: _go,
+              child: FrontBanner(
+                banner: _banner,
+                child: switch (_open) {
+                  Place.animals => const AnimalsPage(),
+                  Place.explore => const MapPage(),
+                  Place.paint => const PaintChoicePage(),
+                  Place.play => const GamesPage(),
+                },
+              ),
             ),
             bottomNavigationBar: FrontBar(open: _open, onOpen: _go),
           ),

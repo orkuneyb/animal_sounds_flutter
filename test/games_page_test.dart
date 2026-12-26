@@ -1,7 +1,7 @@
 import 'package:animal_sounds_flutter/games/game_board.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
-import 'package:animal_sounds_flutter/pages/paint_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
@@ -30,7 +30,7 @@ void main() {
     'game_quiz': QuizStartPage,
     'game_sound_guess': SoundGuessGamePage,
     'game_compare': ComparePage,
-    'game_coloring': PaintPage,
+    'game_coloring': PaintChoicePage,
   };
 
   for (final language in ['tr-TR', 'ar-SA']) {

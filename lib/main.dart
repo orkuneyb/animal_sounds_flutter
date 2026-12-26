@@ -24,7 +24,7 @@ import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:animal_sounds_flutter/utils/picture_cache.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
-import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
+import 'package:animal_sounds_flutter/widgets/badge_sign.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -243,14 +243,9 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       adBreaks: Provider.of<AdBreaks>(context, listen: false),
     );
 
-    // Register achievement unlock listener to show celebration dialog
     achievementProvider.addUnlockListener((achievement) {
-      if (mounted) {
-        final navContext = _navigatorKey.currentContext;
-        if (navContext != null) {
-          showAchievementUnlockDialog(navContext, achievement);
-        }
-      }
+      final overlay = _navigatorKey.currentState?.overlay;
+      if (mounted && overlay != null) BadgeSigns.show(overlay, achievement);
     });
 
     // Track app opens

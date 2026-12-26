@@ -1,14 +1,17 @@
 import 'package:animal_sounds_flutter/front/animal_card.dart';
+import 'package:animal_sounds_flutter/front/filled_animal.dart';
 import 'package:animal_sounds_flutter/front/hand_hint.dart';
 import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/question.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -51,12 +54,12 @@ void main() {
   Animal named(String name) =>
       AnimalRepository.animals.firstWhere((animal) => animal.name == name);
   Finder card(String name) => find.byKey(ValueKey(named(name).index));
-  final door = find.byIcon(Icons.zoom_out_map_rounded);
+  final door = find.byType(AnimalPhoto);
 
   Future<void> tap(WidgetTester tester, String name) async {
-    // The upper half: the button to the stage lies in a corner below.
+    // The lower half: the button to the stage lies in a corner above.
     final place = tester.getRect(card(name));
-    await tester.tapAt(place.center + Offset(0, -place.height * .2));
+    await tester.tapAt(place.center + Offset(0, place.height * .2));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 20));
   }
@@ -172,10 +175,12 @@ void main() {
       await tap(tester, 'dog');
       await tester.pump(const Duration(seconds: 1));
       expect(door, findsOneWidget);
-      final button = find.ancestor(of: door, matching: find.byType(SizedBox));
-      expect(tester.getSize(button.first).shortestSide,
-          greaterThanOrEqualTo(64));
-      expect(tester.getRect(card('dog')).overlaps(tester.getRect(door)), isTrue);
+      final button = tester.getRect(
+          find.ancestor(of: door, matching: find.byType(TouchFrame)).first);
+      expect(button.shortestSide, greaterThanOrEqualTo(64));
+      expect(tester.getRect(card('dog')).overlaps(button), isTrue);
+      expect(button.overlaps(tester.getRect(find.text('Köpek'))), isFalse,
+          reason: 'the name can be read');
       await close(tester);
     });
 
@@ -183,7 +188,7 @@ void main() {
         (tester) async {
       await open(tester);
       final corner =
-          tester.getRect(card('dog')).bottomRight - const Offset(30, 30);
+          tester.getRect(card('dog')).topRight + const Offset(-30, 30);
       for (var i = 0; i < 12; i++) {
         await tester.tapAt(corner);
         await tester.pump(const Duration(milliseconds: 700));
@@ -197,7 +202,7 @@ void main() {
         (tester) async {
       // The same place of the card, tapped slowly: sound and name are over.
       for (final (x, y) in const [
-        (.1, .9), (.3, .9), (.5, .9), (.7, .9), (.9, .9), (.9, .6), (.1, .6), //
+        (.1, .1), (.3, .1), (.5, .1), (.7, .1), (.9, .1), (.9, .5), (.1, .9), //
       ]) {
         await open(tester);
         final place = tester.getRect(card('dog'));
@@ -284,7 +289,9 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await open(tester);
     final picture = find.descendant(
-        of: card('dog'), matching: find.byType(AnimalPicture));
+        of: find.descendant(
+            of: card('dog'), matching: find.byType(FilledAnimal)),
+        matching: find.byType(AnimalPicture));
     final before = tester.getRect(picture);
     await tap(tester, 'dog');
     for (var i = 0; i < 20; i++) {
