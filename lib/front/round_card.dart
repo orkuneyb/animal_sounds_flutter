@@ -5,10 +5,12 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../games/score_parts.dart';
 import '../models/animal.dart';
 import '../nature/paper.dart';
+import '../providers/settings_provider.dart';
 import '../services/ad_breaks.dart';
-import '../services/sound_stopper.dart';
+import '../services/name_reader.dart';
 import '../widgets/animal_picture.dart';
 
 /// Goes on with [then]. If an ad waits, the card of a break and the ad come
@@ -17,15 +19,19 @@ import '../widgets/animal_picture.dart';
 Future<void> breakThen(BuildContext context, VoidCallback then) async {
   final breaks = context.read<AdBreaks>();
   if (!breaks.adWaits) return breaks.take(then: then);
-  await endRound(context, const []);
+  await _show(context, const []);
   then();
 }
 
-/// Ends a round on the page of all animals: the card with the animals that
-/// were [heard], and behind it the full-screen ad. Then the child is back
-/// where it was. Ask [AdBreaks.roundEnds] first: without an ad no card.
-Future<void> endRound(BuildContext context, List<Animal> heard) async {
-  final breaks = context.read<AdBreaks>();
+/// The end of a round on the page of all animals, see [AdBreaks.roundOver]:
+/// a word of praise and the animals that were [heard]. It comes for everybody.
+/// A full-screen ad may follow; then the child is back where it was.
+Future<void> endRound(BuildContext context, List<Animal> heard) {
+  context.read<AdBreaks>().roundEnded();
+  return _show(context, heard);
+}
+
+Future<void> _show(BuildContext context, List<Animal> heard) {
   final navigator = Navigator.of(context);
   final gone = Completer<void>();
   late final PageRouteBuilder<void> card;
@@ -37,34 +43,38 @@ Future<void> endRound(BuildContext context, List<Animal> heard) async {
 
   card = PageRouteBuilder<void>(
     transitionDuration: const Duration(milliseconds: 200),
-    pageBuilder: (_, _, _) => RoundCard(heard: heard, onStuck: close),
+    pageBuilder: (_, _, _) => RoundCard(heard: heard, onGone: close),
     transitionsBuilder: (_, shown, _, child) =>
         FadeTransition(opacity: shown, child: child),
   );
   unawaited(navigator.push(card));
-  await Future<void>.delayed(RoundCard.shown);
-  // Nobody is there to see an ad any more.
-  if (!SoundStopper.appOnScreen || !navigator.mounted) {
-    close();
-  } else {
-    breaks.take(then: close);
-  }
   return gone.future;
 }
 
-/// The end of a round, or a break between two pages: an animal waves, and
-/// below it stand the ones that were heard. It takes no touch.
+/// The end of a round: an animal waves, and below it stand the ones that were
+/// heard. Without them it is a short break between two pages.
+///
+/// It takes no touch in its first second. Then a touch ends it, or it goes by
+/// itself. If an ad waits, that comes instead, but only when no finger has
+/// touched the screen for a moment; for one that never rests it does not come.
 class RoundCard extends StatefulWidget {
-  const RoundCard({super.key, required this.heard, required this.onStuck});
+  const RoundCard({super.key, required this.heard, required this.onGone});
 
   /// The last ones first.
   final List<Animal> heard;
 
-  /// Called when the ad behind it never came and never said so.
-  final VoidCallback onStuck;
+  /// Called once it is over, after the ad if one came.
+  final VoidCallback onGone;
 
-  /// How long it is seen before the ad.
-  static const Duration shown = Duration(milliseconds: 1200);
+  static const Duration deaf = Duration(seconds: 1);
+  static const Duration least = Duration(milliseconds: 1500);
+  static const Duration most = Duration(seconds: 4);
+
+  /// How long no finger may have touched the screen before an ad.
+  static const Duration rest = Duration(milliseconds: 800);
+
+  /// An ad that did not come after so long and never said so is given up.
+  static const Duration _patience = Duration(seconds: 7);
 
   @override
   State<RoundCard> createState() => _RoundCardState();
@@ -72,20 +82,30 @@ class RoundCard extends StatefulWidget {
 
 class _RoundCardState extends State<RoundCard>
     with SingleTickerProviderStateMixin {
+  static const Duration _beat = Duration(milliseconds: 100);
+
   late final AnimationController _wave = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1200));
-  Timer? _watch;
-  int _seconds = 0;
+  final NameReader _reader = NameReader();
+  late final Timer _clock;
+
+  bool get _round => widget.heard.isNotEmpty;
+
+  Duration _age = Duration.zero, _still = Duration.zero;
+  int _fingers = 0;
+  bool _touched = false;
+
+  /// Since the ad was called, null before.
+  Duration? _adCalled;
 
   @override
   void initState() {
     super.initState();
-    // Under an ad the app is not resumed, so this counts only while the card
-    // is the last thing on the screen.
-    _watch = Timer.periodic(const Duration(seconds: 1), (_) {
-      final state = WidgetsBinding.instance.lifecycleState;
-      if (state != null && state != AppLifecycleState.resumed) return;
-      if (++_seconds >= 7) widget.onStuck();
+    _clock = Timer.periodic(_beat, (_) => _tick());
+    if (!_round) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !context.read<SettingsProvider>().readNames) return;
+      _reader.read('achievement_great_job'.tr(), context.locale.languageCode);
     });
   }
 
@@ -99,66 +119,89 @@ class _RoundCardState extends State<RoundCard>
 
   @override
   void dispose() {
-    _watch?.cancel();
+    _clock.cancel();
+    _reader.stop();
     _wave.dispose();
     super.dispose();
+  }
+
+  void _tick() {
+    final state = WidgetsBinding.instance.lifecycleState;
+    final inFront = state == null || state == AppLifecycleState.resumed;
+    if (_adCalled case final called?) {
+      // Below an ad the app is not in front.
+      if (!inFront) return;
+      _adCalled = called + _beat;
+      if (called >= RoundCard._patience) widget.onGone();
+      return;
+    }
+    // Nobody is there to see an ad any more.
+    if (!inFront) return widget.onGone();
+    _age += _beat;
+    _still = _fingers > 0 ? Duration.zero : _still + _beat;
+    if (_age < RoundCard.least) return;
+    final breaks = context.read<AdBreaks>();
+    if (breaks.adWaits && (AdBreaks.roundAds || !_round)) {
+      if (_still >= RoundCard.rest) {
+        _adCalled = Duration.zero;
+        breaks.take(then: widget.onGone);
+      } else if (_age >= RoundCard.most) {
+        widget.onGone();
+      }
+    } else if (_touched || _age >= RoundCard.most) {
+      widget.onGone();
+    }
+  }
+
+  void _touch() {
+    _still = Duration.zero;
+    if (_age >= RoundCard.deaf) _touched = true;
+  }
+
+  void _lift(PointerEvent event) {
+    if (_fingers > 0) _fingers--;
   }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final side = min(size.width * .62, size.height * .40);
-    final small = min(56.0, size.width / 6.4);
+    final side = min(size.width * .62, size.height * .36);
     return PopScope(
       canPop: false,
-      child: AbsorbPointer(
+      onPopInvokedWithResult: (_, _) => _touch(),
+      child: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) {
+          _fingers++;
+          _touch();
+        },
+        onPointerUp: _lift,
+        onPointerCancel: _lift,
         child: Scaffold(
           body: KraftPaper(
             child: SafeArea(
               child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AnimatedBuilder(
-                      animation: _wave,
-                      builder: (context, child) => Transform.rotate(
-                        angle: sin(_wave.value * 4 * pi) * .10,
-                        alignment: const Alignment(0, .9),
-                        child: child,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_round) ...[
+                        const Stars(3, size: 44),
+                        const SizedBox(height: 8),
+                      ],
+                      _buildWaving(side),
+                      const SizedBox(height: 12),
+                      Text(
+                        (_round ? 'achievement_great_job' : 'round_over').tr(),
+                        style: inkText(30),
                       ),
-                      child: SizedBox.square(
-                        dimension: side,
-                        child: AnimalPicture(Animal.pictureOf('penguin'),
-                            shownWidth: side),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: FittedBox(
-                        child: Text('round_over'.tr(), style: inkText(30)),
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    if (widget.heard.isNotEmpty)
-                      PaperSheet(
-                        seed: 4,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (final animal in widget.heard.take(5))
-                              Padding(
-                                padding: const EdgeInsets.all(2),
-                                child: SizedBox.square(
-                                  dimension: small,
-                                  child: AnimalPicture(animal.imagePath,
-                                      shownWidth: small),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                  ],
+                      if (_round) ...[
+                        const SizedBox(height: 16),
+                        _buildHeard(min(56.0, size.width / 6.4)),
+                      ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -167,4 +210,48 @@ class _RoundCardState extends State<RoundCard>
       ),
     );
   }
+
+  Widget _buildWaving(double side) => AnimatedBuilder(
+        animation: _wave,
+        builder: (context, child) => Transform.rotate(
+          angle: sin(_wave.value * 4 * pi) * .10,
+          alignment: const Alignment(0, .9),
+          child: child,
+        ),
+        child: SizedBox.square(
+          dimension: side,
+          child: AnimalPicture(Animal.pictureOf('penguin'), shownWidth: side),
+        ),
+      );
+
+  /// Up to two rows, one animal after the other.
+  Widget _buildHeard(double side) => PaperSheet(
+        seed: 4,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 5 * (side + 4)),
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              for (final (i, animal) in widget.heard.take(10).indexed)
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : Duration(milliseconds: 260 + 90 * i),
+                  curve: Interval(90 * i / (260 + 90 * i), 1,
+                      curve: Curves.easeOutBack),
+                  builder: (context, grown, child) =>
+                      Transform.scale(scale: grown, child: child),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: SizedBox.square(
+                      dimension: side,
+                      child: AnimalPicture(animal.imagePath, shownWidth: side),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
 }

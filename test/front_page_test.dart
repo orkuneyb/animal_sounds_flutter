@@ -116,7 +116,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     }
     expect(breaks.offered, 0);
-    await tester.pump(RoundCard.shown);
+    for (var i = 0; i < 16; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(breaks.offered, 1);
     breaks.close();
     await settle(tester);

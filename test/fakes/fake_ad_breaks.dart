@@ -38,15 +38,19 @@ class FakeAdBreaks implements AdBreaks {
   @override
   bool get adWaits => waiting;
 
-  /// What [roundEnds] answers, and how often it was asked.
-  bool roundOver = false;
+  /// What [roundOver] answers, and how often it was asked.
+  bool over = false;
   int roundsAsked = 0;
+  int roundsEnded = 0;
 
   @override
-  bool roundEnds() {
+  bool get roundOver {
     roundsAsked++;
-    return roundOver;
+    return over;
   }
+
+  @override
+  void roundEnded() => roundsEnded++;
 
   @override
   bool get adOpens => _open;

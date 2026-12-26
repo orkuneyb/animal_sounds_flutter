@@ -295,16 +295,35 @@ void main() {
   });
 
   group('the end of a round', () {
-    /// The ad comes from the bottom of this file's fake: [breaks] holds it.
+    final end = find.byType(RoundCard);
+
     Future<void> hearAll(WidgetTester tester) async {
       await tap(tester, 'dog');
       await tap(tester, 'cat');
       await hearOut(tester);
     }
 
+    /// The round is over, and its end has just come up.
+    Future<void> openEnd(WidgetTester tester, {bool ad = false}) async {
+      breaks
+        ..over = true
+        ..waiting = ad;
+      await open(tester);
+      await hearAll(tester);
+      await tester.pump(AnimalsPage.quiet);
+      await tester.pump();
+      expect(end, findsOneWidget);
+    }
+
+    Future<void> wait(WidgetTester tester, int tenths) async {
+      for (var i = 0; i < tenths; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
     testWidgets('comes after the sound, the name and a second without a touch',
         (tester) async {
-      breaks.roundOver = true;
+      breaks.over = true;
       await open(tester);
       await tap(tester, 'dog');
       await tester.pump(const Duration(seconds: 3));
@@ -315,18 +334,16 @@ void main() {
       expect(breaks.roundsAsked, 0, reason: 'the name is said');
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pump(const Duration(milliseconds: 900));
-      expect(find.byType(RoundCard), findsNothing);
+      expect(end, findsNothing);
       await tester.pump(const Duration(milliseconds: 100));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(RoundCard), findsOneWidget);
-      expect(breaks.offered, 0, reason: 'first the card alone');
-      await tester.pump(RoundCard.shown);
-      expect(breaks.offered, 1);
+      expect(end, findsOneWidget);
+      expect(breaks.roundsEnded, 1);
       await close(tester);
     });
 
     testWidgets('waits for a finger that scrolls or rests', (tester) async {
-      breaks.roundOver = true;
+      breaks.over = true;
       await open(tester);
       await hearAll(tester);
       for (var i = 0; i < 6; i++) {
@@ -346,9 +363,74 @@ void main() {
       await close(tester);
     });
 
-    testWidgets('shows what was heard, takes no touch and goes back to the '
+    testWidgets('comes without an ad as well, and goes by itself',
+        (tester) async {
+      await openEnd(tester);
+      await wait(tester, 38);
+      expect(end, findsOneWidget);
+      await wait(tester, 6);
+      expect(end, findsNothing);
+      expect(breaks.offered, 0);
+      await close(tester);
+    });
+
+    testWidgets('takes no touch in its first second, then a touch ends it',
+        (tester) async {
+      await openEnd(tester);
+      await wait(tester, 8);
+      await tester.tapAt(const Offset(180, 300));
+      await wait(tester, 10);
+      expect(end, findsOneWidget, reason: 'the touch came too early');
+      final started = audio.started.length;
+      await tester.tapAt(const Offset(180, 300));
+      await wait(tester, 4);
+      expect(end, findsNothing);
+      expect(audio.started, hasLength(started), reason: 'it meant the end');
+      await close(tester);
+    });
+
+    testWidgets('is seen for a second and a half at least', (tester) async {
+      await openEnd(tester);
+      await wait(tester, 11);
+      await tester.tapAt(const Offset(180, 300));
+      await wait(tester, 2);
+      expect(end, findsOneWidget);
+      await wait(tester, 5);
+      expect(end, findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('an ad comes behind it, but never under a finger',
+        (tester) async {
+      await openEnd(tester, ad: true);
+      await wait(tester, 13);
+      expect(breaks.offered, 0);
+      await tester.tapAt(const Offset(180, 300));
+      await wait(tester, 6);
+      expect(breaks.offered, 0, reason: 'the finger has just gone');
+      await wait(tester, 3);
+      expect(breaks.offered, 1);
+      expect(end, findsOneWidget, reason: 'it stays below the ad');
+      breaks.close();
+      await wait(tester, 4);
+      expect(end, findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('has no ad for a finger that never rests', (tester) async {
+      await openEnd(tester, ad: true);
+      for (var i = 0; i < 10; i++) {
+        await tester.tapAt(const Offset(180, 300));
+        await wait(tester, 5);
+      }
+      expect(breaks.offered, 0);
+      expect(end, findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('shows what was heard, says one word and goes back to the '
         'same place', (tester) async {
-      breaks.roundOver = true;
+      breaks.over = true;
       await open(tester);
       await tester.drag(find.byType(GridView), const Offset(0, -150));
       await tester.pump(const Duration(seconds: 1));
@@ -357,64 +439,51 @@ void main() {
       await tap(tester, 'lion');
       await hearOut(tester);
       await tester.pump(AnimalsPage.quiet);
-      await tester.pump(const Duration(milliseconds: 300));
+      await wait(tester, 3);
       expect(
-          tester
-              .widget<RoundCard>(find.byType(RoundCard))
-              .heard
-              .map((animal) => animal.name),
+          tester.widget<RoundCard>(end).heard.map((animal) => animal.name),
           ['lion', 'cow']);
-      final started = audio.started.length;
-      await tester.tapAt(before.center);
-      await tester.binding.handlePopRoute();
-      await tester.pump(const Duration(milliseconds: 20));
-      expect(audio.started, hasLength(started));
-      expect(find.byType(RoundCard), findsOneWidget);
-
-      await tester.pump(RoundCard.shown);
-      breaks.close();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(RoundCard), findsNothing);
+      expect(audio.spoken.last, 'Harika!');
+      breaks.over = false;
+      await wait(tester, 44);
+      expect(end, findsNothing);
       expect(tester.getRect(card('lion')), before);
       await tap(tester, 'lion');
       expect(audio.playing, ['lion.mp3']);
       await close(tester);
     });
 
-    testWidgets('does not come without an ad', (tester) async {
-      await open(tester);
-      await hearAll(tester);
-      await tester.pump(const Duration(seconds: 5));
-      expect(breaks.roundsAsked, 1);
-      expect(find.byType(RoundCard), findsNothing);
+    testWidgets('says nothing when names are not said', (tester) async {
+      breaks.over = true;
+      await open(tester, saved: {...known, 'read_animal_names': false});
+      await tap(tester, 'dog');
+      audio.finish();
+      await tester.pump();
+      await tester.pump(AnimalsPage.quiet);
+      await wait(tester, 3);
+      expect(end, findsOneWidget);
+      expect(audio.spoken, isEmpty);
       await close(tester);
     });
 
     testWidgets('does not lock the app when the ad never comes',
         (tester) async {
-      breaks.roundOver = true;
-      await open(tester);
-      await hearAll(tester);
-      await tester.pump(AnimalsPage.quiet);
-      await tester.pump(RoundCard.shown);
-      await tester.pump(const Duration(seconds: 8));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(RoundCard), findsNothing);
+      await openEnd(tester, ad: true);
+      await wait(tester, 20);
+      expect(breaks.offered, 1);
+      await wait(tester, 75);
+      expect(end, findsNothing);
       await close(tester);
     });
 
     testWidgets('has no ad when the app was left meanwhile', (tester) async {
-      breaks.roundOver = true;
-      await open(tester);
-      await hearAll(tester);
-      await tester.pump(AnimalsPage.quiet);
+      await openEnd(tester, ad: true);
       changeAppState(tester, AppLifecycleState.paused);
-      await tester.pump(RoundCard.shown);
+      await wait(tester, 20);
       changeAppState(tester, AppLifecycleState.resumed);
-      await tester.pump(const Duration(seconds: 1));
+      await wait(tester, 5);
       expect(breaks.offered, 0);
-      expect(find.byType(RoundCard), findsNothing);
+      expect(end, findsNothing);
       await close(tester);
     });
   });

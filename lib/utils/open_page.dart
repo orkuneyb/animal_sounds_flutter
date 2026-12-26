@@ -16,6 +16,6 @@ Future<void> openPage(
   await Navigator.push(
       context, MaterialPageRoute<void>(builder: (_) => page));
   if (!thenBreak) return;
-  if (breaks.adWaits && context.mounted) return endRound(context, const []);
+  if (context.mounted) return breakThen(context, () {});
   breaks.take();
 }

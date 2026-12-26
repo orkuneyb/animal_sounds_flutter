@@ -14,8 +14,8 @@ import 'ad_service.dart';
 /// is finished. Most of these breaks pass without an ad.
 ///
 /// On the page of all animals a child may stay for long. There [soundsNeeded]
-/// sounds make a round; at its end, in a moment without a touch, a card and
-/// then the ad come, see [roundEnds].
+/// sounds and [leastWait] make a round. Its end is a part of the play and comes
+/// for everybody, in a moment without a touch; an ad may follow it.
 ///
 /// There is never one at the start of the app, on leaving it, on the stage of
 /// an animal, under a brush or in the middle of a game.
@@ -33,8 +33,12 @@ class AdBreaks {
   /// start of the app and the first one.
   static const Duration leastWait = Duration(minutes: 3);
 
-  /// False takes the ad at the end of a round away; the other breaks stay.
-  static const bool rounds = true;
+  /// False takes the ad behind the end of a round away. It is the one that
+  /// Google's rules speak against most, see the design document.
+  static const bool roundAds = true;
+
+  /// Whether rounds have an end at all. They may keep it without the ad.
+  static const bool rounds = roundAds;
 
   /// What the other breaks need: so many animals heard, or so many games and
   /// paintings finished.
@@ -92,7 +96,29 @@ class AdBreaks {
         now.difference(last).abs() < drumming;
     _drummed = animal;
     _drummedAt = now;
-    if (!again) _count(animals: 1);
+    if (again) return;
+    _roundSounds++;
+    _count(animals: 1);
+  }
+
+  /// The sounds of this round, and when the last one ended.
+  int _roundSounds = 0;
+  DateTime? _roundEnded;
+
+  /// Whether the end of the round may be shown now, with an ad or without.
+  bool get roundOver {
+    final last = _roundEnded;
+    return rounds &&
+        !adOpens &&
+        _roundSounds >= soundsNeeded &&
+        _past(leastWait) &&
+        (last == null || _now().difference(last).abs() >= leastWait);
+  }
+
+  /// The end of the round is shown; the next one begins.
+  void roundEnded() {
+    _roundSounds = 0;
+    _roundEnded = _now();
   }
 
   void gameFinished() => _count(games: 1);
@@ -142,25 +168,14 @@ class AdBreaks {
   }
 
   /// Whether [take] would open an ad right now. A page that was just tapped
-  /// shows the card of a break first, see endRound: an ad must never open under
-  /// a finger that taps again.
+  /// shows the card of a break first, see breakThen: an ad must never open
+  /// under a finger that taps again.
   bool get adWaits =>
       !adOpens &&
       !AdService().adsDisabled &&
       _due &&
       _past(leastWait) &&
       AdService().isInterstitialAdReady;
-
-  /// Whether the card at the end of a round may come now, with an ad behind
-  /// it. Without an ad there is no card, and the round goes on.
-  bool roundEnds() {
-    if (!rounds || adOpens || _animals < soundsNeeded || !_past(leastWait)) {
-      return false;
-    }
-    if (AdService().isInterstitialAdReady) return true;
-    if (!AdService().adsDisabled) _ask();
-    return false;
-  }
 
   /// A page offers a break. [then] runs once: when the ad is closed, or at
   /// once if none comes. Whatever makes a sound belongs into it. While an ad
@@ -171,7 +186,10 @@ class AdBreaks {
     if (_due && _past(leastWait) && ads.isInterstitialAdReady) {
       _called = _now();
       ads.showInterstitialAd(
-        onAdShown: () => _set(0, 0),
+        onAdShown: () {
+          _set(0, 0);
+          _roundSounds = 0;
+        },
         onAdClosed: () {
           _called = null;
           then?.call();

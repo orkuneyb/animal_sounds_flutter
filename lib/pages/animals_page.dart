@@ -185,7 +185,7 @@ class _AnimalsPageState extends State<AnimalsPage>
       return;
     }
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
-    if (!context.read<AdBreaks>().roundEnds()) return;
+    if (!context.read<AdBreaks>().roundOver) return;
     _call++;
     final heard = [..._heard];
     _heard.clear();
