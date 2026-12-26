@@ -4,11 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../widgets/pressable.dart';
 import 'tones.dart';
+import 'touch.dart';
 
-/// Every small round button of 2.0: a slice of a trunk with its rings.
-///
-/// It may look smaller than a finger needs, but it never feels so: the place
-/// to tap is at least [_leastTarget] wide and high.
+/// Every round button of 2.0: a slice of a trunk with its rings, in the white
+/// rim that all things to tap have, see [Touch].
 class LogButton extends StatelessWidget {
   const LogButton({
     super.key,
@@ -17,9 +16,22 @@ class LogButton extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.color = Tones.bark,
-  });
+  }) : forParents = false;
 
-  /// The width of the slice that is drawn.
+  /// One for grown-ups at the edge of a page: smaller and without the rim, so
+  /// that it does not call a child.
+  const LogButton.forParents({
+    super.key,
+    required this.size,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.color = Tones.bark,
+  }) : forParents = true;
+
+  final bool forParents;
+
+  /// The width of it all; never less than [Touch.least] for a child.
   final double size;
   final IconData icon;
 
@@ -30,34 +42,47 @@ class LogButton extends StatelessWidget {
   final VoidCallback? onTap;
   final Color color;
 
-  static const double _leastTarget = 48;
+  static const double _leastForParents = 48;
 
   @override
-  Widget build(BuildContext context) => Pressable(
-        onTap: onTap,
-        semanticLabel: label,
-        child: SizedBox.square(
-          dimension: max(size, _leastTarget),
-          child: Center(
-            child: CustomPaint(
-              painter: const LogPainter(),
-              child: SizedBox.square(
-                dimension: size,
-                child: Icon(icon,
-                    size: size * .54,
-                    color: onTap == null
-                        ? color.withValues(alpha: .30)
-                        : color),
+  Widget build(BuildContext context) {
+    final sign = Icon(
+      icon,
+      size: max(size, forParents ? 0 : Touch.least) * .54,
+      color: onTap == null ? color.withValues(alpha: .30) : color,
+    );
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      child: SizedBox.square(
+        dimension: max(size, forParents ? _leastForParents : Touch.least),
+        child: forParents
+            ? Center(
+                child: CustomPaint(
+                  painter: const LogPainter(),
+                  child: SizedBox.square(dimension: size, child: sign),
+                ),
+              )
+            : TouchFrame.round(
+                rim: 4,
+                ground: Tones.plankDark,
+                // Nothing to tap while there is nothing to do.
+                rimColor: onTap == null ? Tones.plankDark : Colors.white,
+                child: CustomPaint(
+                  painter: const LogPainter(shadow: false),
+                  child: Center(child: sign),
+                ),
               ),
-            ),
-          ),
-        ),
-      );
+      ),
+    );
+  }
 }
 
 /// Paints the slice: shadow, bumpy bark, pale wood and three rings.
 class LogPainter extends CustomPainter {
-  const LogPainter();
+  const LogPainter({this.shadow = true});
+
+  final bool shadow;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -72,9 +97,11 @@ class LogPainter extends CustomPainter {
           ? bark.moveTo(point.dx, point.dy)
           : bark.lineTo(point.dx, point.dy);
     }
+    if (shadow) {
+      canvas.drawCircle(center + Offset(0, radius * .14), radius,
+          Paint()..color = Tones.shadow);
+    }
     canvas
-      ..drawCircle(center + Offset(0, radius * .14), radius,
-          Paint()..color = Tones.shadow)
       ..drawPath(bark..close(), Paint()..color = Tones.plankDark)
       ..drawCircle(center, radius * .84, Paint()..color = Tones.heartwood);
     final ring = Paint()
@@ -94,5 +121,5 @@ class LogPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LogPainter old) => false;
+  bool shouldRepaint(LogPainter old) => old.shadow != shadow;
 }

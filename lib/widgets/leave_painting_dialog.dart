@@ -1,6 +1,7 @@
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -24,42 +25,42 @@ class LeavePaintingDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Dialog(
-        insetPadding: const EdgeInsets.all(24),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+    insetPadding: const EdgeInsets.all(24),
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'leave_painting_title'.tr(),
+            style: inkText(21),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'leave_painting_title'.tr(),
-                style: inkText(21),
-                textAlign: TextAlign.center,
+              _choice(
+                context,
+                leave: false,
+                icon: Icons.brush_rounded,
+                label: 'keep_painting',
+                color: Tones.leafDark,
               ),
-              const SizedBox(height: 20),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _choice(
-                    context,
-                    leave: false,
-                    icon: Icons.brush_rounded,
-                    label: 'keep_painting',
-                    color: Tones.leafDark,
-                  ),
-                  const SizedBox(width: 12),
-                  _choice(
-                    context,
-                    leave: true,
-                    icon: Icons.delete_outline_rounded,
-                    label: 'leave_painting',
-                    color: Tones.berryDark,
-                  ),
-                ],
+              const SizedBox(width: 12),
+              _choice(
+                context,
+                leave: true,
+                icon: Icons.delete_outline_rounded,
+                label: 'leave_painting',
+                color: Tones.berryDark,
               ),
             ],
           ),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 
   Widget _choice(
     BuildContext context, {
@@ -67,29 +68,27 @@ class LeavePaintingDialog extends StatelessWidget {
     required IconData icon,
     required String label,
     required Color color,
-  }) =>
-      Expanded(
-        child: Pressable(
-          key: ValueKey(label),
-          semanticLabel: label.tr(),
-          onTap: () => Navigator.pop(context, leave),
-          child: Column(
-            children: [
-              CustomPaint(
-                painter: const LogPainter(),
-                child: SizedBox.square(
-                  dimension: 92,
-                  child: Icon(icon, size: 50, color: color),
-                ),
+  }) => Expanded(
+    child: Pressable(
+      key: ValueKey(label),
+      semanticLabel: label.tr(),
+      onTap: () => Navigator.pop(context, leave),
+      child: Column(
+        children: [
+          SizedBox.square(
+            dimension: 96,
+            child: TouchFrame.round(
+              ground: Tones.plankDark,
+              child: CustomPaint(
+                painter: const LogPainter(shadow: false),
+                child: Icon(icon, size: 50, color: color),
               ),
-              const SizedBox(height: 14),
-              Text(
-                label.tr(),
-                style: inkText(16),
-                textAlign: TextAlign.center,
-              ),
-            ],
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 14),
+          Text(label.tr(), style: inkText(16), textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
 }

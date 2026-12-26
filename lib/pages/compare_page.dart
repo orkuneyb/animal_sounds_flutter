@@ -10,7 +10,9 @@ import '../nature/log_button.dart';
 import '../nature/paper.dart';
 import '../nature/paper_page.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../nature/wooden_header.dart';
+import '../services/name_reader.dart';
 import '../services/sound_player.dart';
 import '../stage/animal_photo.dart';
 import '../utils/animal_data_parser.dart';
@@ -37,13 +39,29 @@ class _ComparePageState extends State<ComparePage> {
   // Force a rebuild of comparison bars to re-trigger animations.
   Key _comparisonKey = UniqueKey();
 
+  final NameReader _reader = NameReader();
+
+  @override
+  void initState() {
+    super.initState();
+    // Says by itself what can be done here.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _reader.read('game_compare_desc'.tr(),
+            Localizations.localeOf(context).languageCode);
+      }
+    });
+  }
+
   @override
   void dispose() {
+    _reader.stop();
     _sound.dispose();
     super.dispose();
   }
 
   Future<void> _selectAnimal(bool isLeft) async {
+    _reader.stop();
     final animal = await chooseAnimal(context);
     if (animal == null || !mounted) return;
     _sound.stop();
@@ -143,9 +161,9 @@ class _ComparePageState extends State<ComparePage> {
                 onTap: () => _selectAnimal(true),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             const _Versus(),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             Expanded(
               child: _Place(
                 animal: right,
@@ -208,20 +226,22 @@ class _Place extends StatelessWidget {
         ),
       ),
     ];
-    return Pressable(
-      semanticLabel: name,
-      onTap: onTap,
-      child: animal == null
-          ? PhotoPrint.blank(
-              const ColoredBox(
-                color: Color(0xFFF1E0BC),
-                child: Center(
-                  child: Icon(Icons.add_rounded, size: 56, color: Tones.plank),
+    return Stirs(
+      child: Pressable(
+        semanticLabel: name,
+        onTap: onTap,
+        child: animal == null
+            ? PhotoPrint.blank(
+                const ColoredBox(
+                  color: Color(0xFFF1E0BC),
+                  child: Center(
+                    child: Icon(Icons.add_rounded, size: 56, color: Tones.plank),
+                  ),
                 ),
-              ),
-              below: below,
-            )
-          : PhotoPrint(animal, below: below),
+                below: below,
+              )
+            : PhotoPrint(animal, below: below),
+      ),
     );
   }
 }

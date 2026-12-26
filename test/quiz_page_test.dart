@@ -200,21 +200,21 @@ void main() {
     testWidgets('the results are read out once, in order', (tester) async {
       final h = await QuizHarness.pump(tester);
       await h.finishQuiz(right: 5);
-      expect(h.audio.spoken, hasLength(1));
+      expect(h.said, hasLength(1));
       await finishSpeech();
       await tester.pump(const Duration(seconds: 1));
       await finishSpeech();
       await tester.pump(const Duration(seconds: 1));
       await finishSpeech();
       await tester.pump(const Duration(seconds: 1));
-      expect(h.audio.spoken, hasLength(3));
+      expect(h.said, hasLength(3));
       await h.close();
     });
 
     testWidgets('Play again ends the results of the old quiz', (tester) async {
       final h = await QuizHarness.pump(tester);
       await h.finishQuiz(right: 5);
-      expect(h.audio.spoken, hasLength(1));
+      expect(h.said, hasLength(1));
 
       final stops = h.audio.speechStops;
       await h.tapText('Play Again');
@@ -222,16 +222,16 @@ void main() {
       // Some engines also report the end of a text that was stopped.
       await finishSpeech();
       await tester.pump(const Duration(seconds: 5));
-      expect(h.audio.spoken, hasLength(1));
+      expect(h.said, hasLength(1));
 
       // Speech in the new quiz must not wake the old results either.
-      await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
+      await tester.tap(find.byIcon(Icons.volume_up_rounded).last);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(h.audio.spoken, hasLength(2));
+      expect(h.said, hasLength(2));
       await finishSpeech();
       await finishSpeech();
       await tester.pump(const Duration(seconds: 5));
-      expect(h.audio.spoken, hasLength(2));
+      expect(h.said, hasLength(2));
       await h.close();
     });
 
@@ -244,11 +244,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       await tester.pump(const Duration(milliseconds: 200));
-      expect(h.audio.spoken, isEmpty);
+      expect(h.said, isEmpty);
       // Sooner than the buttons there take a touch.
       await tester.binding.handlePopRoute();
       await tester.pump(const Duration(seconds: 5));
-      expect(h.audio.spoken, isEmpty);
+      expect(h.said, isEmpty);
       await h.close();
     });
 
@@ -256,13 +256,56 @@ void main() {
       final h = await QuizHarness.pump(tester);
       await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
       await tester.pump(const Duration(milliseconds: 100));
-      await h.answer(right: true);
       final stops = h.audio.speechStops;
+      await h.answer(right: true);
       await tester.pump(const Duration(seconds: 2));
       await tester.pump();
       expect(h.index, 1);
       expect(h.audio.speechStops, greaterThan(stops));
       expect(h.audio.playing, isEmpty);
+      await h.close();
+    });
+
+    testWidgets('every question is read by itself, once', (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await tester.pump(const Duration(seconds: 20));
+      expect(h.audio.spoken, [h.question.question]);
+      await h.answer(right: true);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(h.index, 1);
+      expect(h.audio.spoken, hasLength(2));
+      expect(h.audio.spoken.last, h.question.question);
+      await h.close();
+    });
+
+    testWidgets('after the question about a sound the animal calls',
+        (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.showSoundQuestion();
+      await h.answer(right: true);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      expect(h.audio.spoken.last, h.question.question);
+      expect(h.audio.started, isEmpty, reason: 'not while it is read');
+      await finishSpeech();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(h.audio.playing, [h.question.soundPath!.split('/').last]);
+      await h.close();
+    });
+
+    testWidgets('who answers during the question hears no more of it',
+        (tester) async {
+      final h = await QuizHarness.pump(tester);
+      await h.showSoundQuestion();
+      await h.answer(right: true);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 1));
+      final stops = h.audio.speechStops;
+      await h.answer(right: true);
+      expect(h.audio.speechStops, greaterThan(stops));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(h.audio.started, isEmpty);
       await h.close();
     });
 
@@ -276,9 +319,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(h.audio.playing, hasLength(1));
 
+      final spoken = h.audio.spoken.length;
       await tester.tap(speech);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(h.audio.spoken, hasLength(1));
+      expect(h.audio.spoken, hasLength(spoken + 1));
       expect(h.audio.playing, isEmpty);
 
       final stops = h.audio.speechStops;
@@ -299,7 +343,7 @@ void main() {
       (tester) async {
     final h = await QuizHarness.pump(tester);
     await h.finishQuiz(right: 3);
-    expect(h.audio.spoken, hasLength(1));
+    expect(h.said, hasLength(1));
 
     await tester.binding.handlePopRoute();
     await tester.pump();
@@ -308,7 +352,7 @@ void main() {
 
     expect(find.text('home'), findsOneWidget);
     expect(h.quiz.scores.single.correctAnswers, 3);
-    expect(h.audio.spoken, hasLength(1));
+    expect(h.said, hasLength(1));
     await h.close();
   });
 

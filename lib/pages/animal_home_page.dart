@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
@@ -130,7 +131,8 @@ class _AnimalHomePageState extends State<AnimalHomePage>
   Widget _buildHome(HomeLayout place) {
     final discovery = context.watch<DiscoveryProvider>();
     final animals = animalsOf(widget.home);
-    return Stack(
+    return Stirring(
+      child: Stack(
       children: [
         Positioned.fill(
           child: RepaintBoundary(
@@ -194,6 +196,7 @@ class _AnimalHomePageState extends State<AnimalHomePage>
           Positioned.fromRect(
               rect: ad, child: const BannerAdWidget(reserveSpace: true)),
       ],
+      ),
     );
   }
 

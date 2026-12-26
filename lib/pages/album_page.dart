@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/pages/achievements_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
@@ -92,7 +93,7 @@ class _AlbumPageState extends State<AlbumPage> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 560),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                       child: doors,
                     ),
                   ),
@@ -115,7 +116,7 @@ class _AlbumPageState extends State<AlbumPage> {
                       ),
                     ),
                     SizedBox(
-                      width: (size.shortestSide * .13).clamp(48.0, 74.0),
+                      width: (size.shortestSide * .18).clamp(66.0, 92.0),
                       child: IndexTabs(
                         homes: walk,
                         current: _current,
@@ -159,7 +160,7 @@ class _AlbumPageState extends State<AlbumPage> {
     );
   }
 
-  static const _edge = EdgeInsets.fromLTRB(8, 4, 8, 16);
+  static const _edge = EdgeInsets.fromLTRB(12, 4, 12, 16);
 
   /// A home with few animals gets large stickers, as long as all [count] can
   /// be seen at once. Otherwise as many stand in a row as fit, each [wide].
@@ -171,10 +172,16 @@ class _AlbumPageState extends State<AlbumPage> {
       final height = inner.height / (count / columns).ceil();
       if (height < width) continue;
       return SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: columns, mainAxisExtent: min(height, width * 1.25));
+          crossAxisCount: columns,
+          crossAxisSpacing: Touch.gap,
+          mainAxisSpacing: Touch.gap,
+          mainAxisExtent: min(height, width * 1.25) - Touch.gap);
     }
     return SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: most, childAspectRatio: .80);
+        crossAxisCount: most,
+        crossAxisSpacing: Touch.gap,
+        mainAxisSpacing: Touch.gap,
+        childAspectRatio: .80);
   }
 
   static int _stopOf(AnimalHome home, Animal animal) =>
@@ -200,7 +207,12 @@ class _AlbumPlace extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, room) {
             final line = (room.maxHeight * .20).clamp(18.0, 40.0);
-            return Column(
+            return TouchFrame(
+              // Found ones lie on the paper of the page, the others are still
+              // to be drawn.
+              ground: found ? SheetPainter.color : KraftPaper.faint,
+              rim: 4,
+              child: Column(
               children: [
                 Expanded(child: Sticker(animal: animal, found: found)),
                 SizedBox(
@@ -219,6 +231,7 @@ class _AlbumPlace extends StatelessWidget {
                   ),
                 ),
               ],
+              ),
             );
           },
         ),

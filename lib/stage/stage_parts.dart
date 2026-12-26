@@ -1,10 +1,14 @@
+import 'dart:math';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../models/animal.dart';
+import '../nature/paper.dart';
 import '../nature/paw.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../widgets/animal_picture.dart';
 import '../widgets/pressable.dart';
 import 'scene.dart';
@@ -48,19 +52,30 @@ class Backdrop extends StatelessWidget {
 }
 
 /// A line of text on a pale leaf, readable on any landscape. A long one
-/// shrinks to [height].
+/// shrinks to [height]. A tap reads it aloud.
 class StageNote extends StatelessWidget {
-  const StageNote(this.text, {super.key, required this.height});
+  const StageNote(this.text,
+      {super.key, required this.height, required this.onTap});
 
   final String text;
   final double height;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final size = (height * .29).clamp(14.0, 26.0);
+  Widget build(BuildContext context) => Pressable(
+        semanticLabel: text,
+        onTap: onTap,
+        // A short text leaves the leaf small, and the finger all of the room.
+        child: SizedBox.expand(child: Center(child: _buildLeaf(context))),
+      );
+
+  Widget _buildLeaf(BuildContext context) {
+    final size = (height * .27).clamp(14.0, 26.0);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xF2FFFFFF),
+        color: SheetPainter.color,
+        border: Border.all(color: Colors.white, width: 4),
+        boxShadow: Touch.shadow,
         borderRadius: BorderRadiusDirectional.only(
           topStart: Radius.circular(size * .3),
           topEnd: Radius.circular(size * 1.5),
@@ -138,7 +153,7 @@ class CallPaw extends StatelessWidget {
           size: size,
           icon: Icons.volume_off_rounded,
           color: const Color(0xFFB9AFA2),
-          edge: const Color(0xFF8E8477),
+          edge: null,
         );
 }
 
@@ -163,9 +178,11 @@ class NeighbourBoard extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         semanticLabel: '$label: ${animal.name.tr()}',
-        child: LayoutBuilder(
+        child: Stirs(
+          child: LayoutBuilder(
           builder: (context, room) {
-            final height = room.maxHeight;
+            final height =
+                max(0.0, room.maxHeight - 2 * PlankPainter.rimWidth);
             // Away from the tip there is more wood.
             final inset = EdgeInsetsDirectional.only(
               start: end == PlankEnd.start ? height * .30 : height * .08,
@@ -173,16 +190,21 @@ class NeighbourBoard extends StatelessWidget {
               top: height * .03,
               bottom: height * .03,
             );
-            return Plank(
-              point: end,
-              seed: end == PlankEnd.start ? 9 : 8,
-              nails: false,
-              padding: inset,
-              child: Center(
-                child: AnimalPicture(animal.imagePath, shownWidth: height),
+            return Padding(
+              padding: const EdgeInsets.all(PlankPainter.rimWidth),
+              child: Plank(
+                point: end,
+                seed: end == PlankEnd.start ? 9 : 8,
+                nails: false,
+                rim: true,
+                padding: inset,
+                child: Center(
+                  child: AnimalPicture(animal.imagePath, shownWidth: height),
+                ),
               ),
             );
           },
+          ),
         ),
       );
 }

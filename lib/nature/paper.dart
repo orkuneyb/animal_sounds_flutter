@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../widgets/pressable.dart';
 import 'tones.dart';
+import 'touch.dart';
 
 /// The kraft paper of the explorer's notebook: the album and the Today page.
 class KraftPaper extends StatelessWidget {
@@ -25,7 +26,10 @@ class KraftPaper extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ColoredBox(
         color: color,
-        child: CustomPaint(painter: const _FibrePainter(), child: child),
+        child: CustomPaint(
+          painter: const _FibrePainter(),
+          child: Stirring(child: child),
+        ),
       );
 }
 
@@ -80,6 +84,7 @@ class PaperSheet extends StatelessWidget {
     super.key,
     required this.child,
     this.seed = 1,
+    this.rim = false,
     this.padding = const EdgeInsets.fromLTRB(18, 18, 18, 16),
   });
 
@@ -87,19 +92,23 @@ class PaperSheet extends StatelessWidget {
 
   /// Sheets with another seed are torn a little differently.
   final int seed;
+
+  /// The white rim of a sheet that can be tapped, see [Touch].
+  final bool rim;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-        painter: SheetPainter(seed),
+        painter: SheetPainter(seed, rim: rim),
         child: Padding(padding: padding, child: child),
       );
 }
 
 class SheetPainter extends CustomPainter {
-  const SheetPainter(this.seed);
+  const SheetPainter(this.seed, {this.rim = false});
 
   final int seed;
+  final bool rim;
 
   static const Color color = Color(0xFFFFF6E0);
 
@@ -133,6 +142,15 @@ class SheetPainter extends CustomPainter {
       ..drawPath(
           path.shift(const Offset(1, 3)), Paint()..color = Tones.shadow)
       ..drawPath(path, Paint()..color = color);
+    if (rim) {
+      canvas.drawPath(
+          _torn(size, seed),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 8
+            ..strokeJoin = StrokeJoin.round
+            ..color = Colors.white);
+    }
     _paintNails(canvas, size.width);
   }
 
@@ -197,7 +215,8 @@ class TornPaper extends ShapeBorder {
 }
 
 /// A small card cut out of the same paper, without nails: for things that
-/// stand in rows. With [onTap] it can be pressed.
+/// stand in rows. With [onTap] it can be pressed and has the white rim of
+/// [Touch]; so has a [raised] one, on which something else takes the tap.
 class PaperTile extends StatelessWidget {
   const PaperTile({
     super.key,
@@ -206,6 +225,7 @@ class PaperTile extends StatelessWidget {
     this.label,
     this.color = SheetPainter.color,
     this.edge,
+    this.raised = false,
     this.padding = const EdgeInsets.all(5),
   });
 
@@ -220,10 +240,12 @@ class PaperTile extends StatelessWidget {
 
   /// The colour of a line around it.
   final Color? edge;
+  final bool raised;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
+    final rim = edge ?? (raised || onTap != null ? Colors.white : null);
     final tile = Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -233,11 +255,11 @@ class PaperTile extends StatelessWidget {
           BoxShadow(color: Tones.shadow, offset: Offset(0, 3)),
         ],
       ),
-      foregroundDecoration: edge == null
+      foregroundDecoration: rim == null
           ? null
           : BoxDecoration(
               borderRadius: BorderRadius.circular(radius),
-              border: Border.all(color: edge!, width: 3),
+              border: Border.all(color: rim, width: 4),
             ),
       child: child,
     );

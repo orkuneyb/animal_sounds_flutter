@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../models/animal.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../repositories/animal_repository.dart';
 import '../stage/stage_facts.dart';
 import '../widgets/animal_picture.dart';
@@ -66,7 +67,8 @@ class GameBoard extends StatelessWidget {
   Widget _buildBoard() => Pressable(
         semanticLabel: '$title. $explanation',
         onTap: onTap,
-        child: RepaintBoundary(
+        child: Stirs(
+          child: RepaintBoundary(
           child: LayoutBuilder(
             builder: (context, room) {
               final sign = (room.maxHeight * .26).clamp(34.0, 72.0);
@@ -74,25 +76,15 @@ class GameBoard extends StatelessWidget {
                 children: [
                   Positioned.fill(
                     bottom: sign * .5,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: chosen == true ? Tones.paw : Tones.plankDark,
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: const [
-                          BoxShadow(color: Tones.shadow, offset: Offset(0, 5)),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(7),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: ColoredBox(
-                            color: kind.ground,
-                            child: Padding(
-                              padding: EdgeInsets.only(bottom: sign * .42),
-                              child: GamePicture(kind),
-                            ),
-                          ),
+                    child: TouchFrame(
+                      ground: kind.ground,
+                      radius: 18,
+                      rimColor: chosen == true ? Tones.paw : Colors.white,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(13),
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: sign * .42),
+                          child: GamePicture(kind),
                         ),
                       ),
                     ),
@@ -130,6 +122,7 @@ class GameBoard extends StatelessWidget {
                 ],
               );
             },
+          ),
           ),
         ),
       );

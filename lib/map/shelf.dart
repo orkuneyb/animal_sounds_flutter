@@ -4,6 +4,7 @@ import '../nature/log_button.dart';
 import '../nature/paw.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../widgets/pressable.dart';
 
 /// A thing that stands on the shelf below the map: a slice of wood with a
@@ -32,11 +33,16 @@ class ShelfItem extends StatelessWidget {
             return Stack(
               alignment: Alignment.topCenter,
               children: [
-                CustomPaint(
-                  painter: const LogPainter(),
+                Stirs(
                   child: SizedBox.square(
                     dimension: slice,
-                    child: Icon(icon, size: slice * .52, color: color),
+                    child: TouchFrame.round(
+                      ground: Tones.plankDark,
+                      child: CustomPaint(
+                        painter: const LogPainter(shadow: false),
+                        child: Icon(icon, size: slice * .52, color: color),
+                      ),
+                    ),
                   ),
                 ),
                 Positioned(
@@ -97,11 +103,17 @@ class HomeSign extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Plank(
-            seed: 3,
-            padding: EdgeInsets.symmetric(
-                horizontal: letters, vertical: letters * .25),
-            child: Text(name, maxLines: 1, style: carvedText(letters)),
+          // The rim of what can be tapped lies around the name; the count
+          // hangs below it.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+            child: Plank(
+              seed: 3,
+              rim: true,
+              padding: EdgeInsets.symmetric(
+                  horizontal: letters, vertical: letters * .25),
+              child: Text(name, maxLines: 1, style: carvedText(letters)),
+            ),
           ),
           Plank(
             seed: 5,

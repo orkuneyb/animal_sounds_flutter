@@ -21,13 +21,15 @@ void main() {
   tearDown(() => AdService().resetEntitlementForTesting());
 
   for (final (screen, canvas) in const [
-    (Size(320, 480), Size(304, 252)),
-    (Size(360, 640), Size(344, 412)),
-    (Size(411, 915), Size(395, 687)),
-    (Size(640, 360), Size(624, 132)),
-    (Size(800, 1280), Size(784, 1052)),
+    (Size(320, 480), Size(304, 216)),
+    (Size(360, 640), Size(344, 376)),
+    (Size(411, 915), Size(395, 651)),
+    (Size(640, 360), Size(312, 238)),
+    (Size(800, 1280), Size(784, 1016)),
   ]) {
-    testWidgets('there is as much room to paint as before on $screen',
+    // 36 less in height since phase 7, whose tools are large enough for a
+    // small child; on a phone that lies down they stand beside the canvas.
+    testWidgets('there is room to paint on $screen',
         (tester) async {
       await pumpPage(
         tester,

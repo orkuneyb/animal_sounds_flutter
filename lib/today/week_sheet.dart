@@ -22,6 +22,7 @@ class WeekSheet extends StatelessWidget {
       onTap: onTap,
       child: PaperSheet(
         seed: 5,
+        rim: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

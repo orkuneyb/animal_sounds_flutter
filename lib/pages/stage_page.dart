@@ -2,12 +2,14 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/listening.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_traits.dart';
 import 'package:animal_sounds_flutter/stage/animal_painter.dart';
@@ -46,6 +48,7 @@ class _StagePageState extends State<StagePage>
     with SingleTickerProviderStateMixin {
   late final SoundPlayer _player = SoundPlayer(onPlayingChanged: _soundChanged);
   final StageModel _model = StageModel();
+  final NameReader _reader = NameReader();
   final StagePicture _picture = StagePicture();
   late final Ticker _ticker = createTicker(_tick);
   Duration _lastTick = Duration.zero;
@@ -75,6 +78,7 @@ class _StagePageState extends State<StagePage>
   @override
   void dispose() {
     _ticker.dispose();
+    _reader.stop();
     _player.dispose();
     _picture.dispose();
     _model.dispose();
@@ -105,6 +109,7 @@ class _StagePageState extends State<StagePage>
 
   /// The answer to a tap: a hop at once, and the sound from its beginning.
   Future<void> _call() async {
+    _reader.stop();
     _model.hop();
     if (!_animal.hasSound) return _player.stop();
     final animal = _animal;
@@ -137,13 +142,21 @@ class _StagePageState extends State<StagePage>
   }
 
   void _open(Widget page) {
+    _reader.stop();
     _player.stop();
     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
   }
 
   Future<void> _record() async {
+    _reader.stop();
     await _player.stop();
     if (mounted) await showRecorderSheet(context, _animal);
+  }
+
+  void _readNote() {
+    _player.stop();
+    _reader.read(_note, context.locale.languageCode,
+        limit: const Duration(seconds: 12));
   }
 
   /// The shortest of the three facts, for a child to be read aloud.
@@ -176,7 +189,9 @@ class _StagePageState extends State<StagePage>
   Widget _buildStage(StageLayout place) {
     final scene = Scene.of(_animal), name = _animal.name.tr();
     final words = MaterialLocalizations.of(context);
-    return GestureDetector(
+    return Stirring(
+      resting: () => _model.calling,
+      child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onHorizontalDragEnd: _swipe,
       child: Stack(
@@ -212,7 +227,10 @@ class _StagePageState extends State<StagePage>
           )),
           _at(place.name, PlankSign(name, size: place.name.height * .60)),
           if (place.fact case final room?)
-            _at(room, StageNote(_note, height: room.height)),
+            _at(
+              room,
+              StageNote(_note, height: room.height, onTap: _readNote),
+            ),
           _at(
             place.back,
             LogButton(
@@ -224,7 +242,7 @@ class _StagePageState extends State<StagePage>
           ),
           _at(place.heart, _buildHeart(place.heart.width)),
           for (final (i, tool) in _buildTools(place.tools.first.width).indexed)
-            _at(place.tools[i], tool),
+            _at(place.tools[i], Stirs(child: tool)),
           if (_animals.length > 1) ...[
             _at(
               place.previous,
@@ -253,6 +271,7 @@ class _StagePageState extends State<StagePage>
             ),
           ),
         ],
+      ),
       ),
     );
   }

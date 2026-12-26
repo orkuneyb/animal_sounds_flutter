@@ -5,6 +5,7 @@ import 'package:animal_sounds_flutter/front/front_bar.dart';
 import 'package:animal_sounds_flutter/front/front_doors.dart';
 import 'package:animal_sounds_flutter/games/game_board.dart';
 import 'package:animal_sounds_flutter/nature/home_look.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
@@ -47,7 +48,8 @@ class GamesPage extends StatelessWidget {
         ),
     ];
     return Scaffold(
-      body: DecoratedBox(
+      body: Stirring(
+        child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -68,6 +70,7 @@ class GamesPage extends StatelessWidget {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

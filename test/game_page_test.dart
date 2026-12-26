@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_fakes.dart';
 import 'layout_harness.dart' show loadAppFonts;
+import 'quiz_harness.dart' show finishSpeech;
 
 const screens = [
   Size(360, 640),
@@ -192,6 +193,8 @@ void main() {
     useScreen(tester, screens.first);
     await openGame(tester);
     await tester.pump(const Duration(milliseconds: 600));
+    await finishSpeech();
+    await tester.pump();
     await tester.pump();
     expect(audio.playing, hasLength(1));
 
@@ -213,6 +216,8 @@ void main() {
     useScreen(tester, screens.first);
     final game = await openGame(tester);
     await tester.pump(const Duration(milliseconds: 600));
+    await finishSpeech();
+    await tester.pump();
     await tester.pump();
     expect(game.isPlaying, isTrue);
 

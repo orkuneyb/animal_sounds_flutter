@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/map/shelf.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
@@ -121,70 +122,72 @@ class _MapPageState extends State<MapPage>
 
   Widget _buildMap(MapLayout place) {
     final words = MaterialLocalizations.of(context);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      excludeFromSemantics: true,
-      onTapUp: (details) => _tap(details.localPosition, place),
-      onHorizontalDragStart: (_) => _planet.drag(0),
-      onHorizontalDragUpdate: (details) =>
-          _planet.drag(-place.way * details.delta.dx / place.arc),
-      onHorizontalDragEnd: (details) => _planet
-          .letGo(-place.way * (details.primaryVelocity ?? 0) / place.arc),
-      onHorizontalDragCancel: () => _planet.letGo(0),
-      child: Stack(
-        children: [
-          Positioned.fill(child: _buildPlanet(place)),
-          Positioned.fromRect(rect: place.sign, child: _buildSign(place)),
-          if (place.banner case final ad?)
+    return Stirring(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTapUp: (details) => _tap(details.localPosition, place),
+        onHorizontalDragStart: (_) => _planet.drag(0),
+        onHorizontalDragUpdate: (details) =>
+            _planet.drag(-place.way * details.delta.dx / place.arc),
+        onHorizontalDragEnd: (details) => _planet
+            .letGo(-place.way * (details.primaryVelocity ?? 0) / place.arc),
+        onHorizontalDragCancel: () => _planet.letGo(0),
+        child: Stack(
+          children: [
+            Positioned.fill(child: _buildPlanet(place)),
+            Positioned.fromRect(rect: place.sign, child: _buildSign(place)),
+            if (place.banner case final ad?)
+              Positioned.fromRect(
+                  rect: ad, child: FrontBanner.of(context)),
             Positioned.fromRect(
-                rect: ad, child: FrontBanner.of(context)),
-          Positioned.fromRect(
-            rect: place.search,
-            child: LogButton(
-              size: place.search.width,
-              icon: Icons.search_rounded,
-              label: words.searchFieldLabel,
-              onTap: () => _open(const AnimalListPage()),
-            ),
-          ),
-          Positioned.fromRect(
-            rect: place.settings,
-            child: LogButton(
-              size: place.settings.width,
-              icon: Icons.settings_rounded,
-              label: 'settings'.tr(),
-              onTap: () => _open(const GearPage()),
-            ),
-          ),
-          Positioned(
-            left: -12,
-            right: -12,
-            top: place.shelfTop + place.shelf.first.height * .50,
-            bottom: -8,
-            child: const RepaintBoundary(child: ShelfBoard()),
-          ),
-          for (final (rect, item) in [
-            (
-              place.shelf[0],
-              ShelfItem(
-                icon: Icons.wb_sunny_rounded,
-                color: Tones.paw,
-                word: 'today'.tr(),
-                onTap: () => _open(const TodayPage()),
+              rect: place.search,
+              child: LogButton.forParents(
+                size: place.search.width,
+                icon: Icons.search_rounded,
+                label: words.searchFieldLabel,
+                onTap: () => _open(const AnimalListPage()),
               ),
             ),
-            (
-              place.shelf[1],
-              ShelfItem(
-                icon: Icons.auto_stories_rounded,
-                color: Tones.berry,
-                word: 'album'.tr(),
-                onTap: () => _open(const AlbumPage()),
+            Positioned.fromRect(
+              rect: place.settings,
+              child: LogButton.forParents(
+                size: place.settings.width,
+                icon: Icons.settings_rounded,
+                label: 'settings'.tr(),
+                onTap: () => _open(const GearPage()),
               ),
             ),
-          ])
-            Positioned.fromRect(rect: rect, child: item),
-        ],
+            Positioned(
+              left: -12,
+              right: -12,
+              top: place.shelfTop + place.shelf.first.height * .50,
+              bottom: -8,
+              child: const RepaintBoundary(child: ShelfBoard()),
+            ),
+            for (final (rect, item) in [
+              (
+                place.shelf[0],
+                ShelfItem(
+                  icon: Icons.wb_sunny_rounded,
+                  color: Tones.paw,
+                  word: 'today'.tr(),
+                  onTap: () => _open(const TodayPage()),
+                ),
+              ),
+              (
+                place.shelf[1],
+                ShelfItem(
+                  icon: Icons.auto_stories_rounded,
+                  color: Tones.berry,
+                  word: 'album'.tr(),
+                  onTap: () => _open(const AlbumPage()),
+                ),
+              ),
+            ])
+              Positioned.fromRect(rect: rect, child: item),
+          ],
+        ),
       ),
     );
   }

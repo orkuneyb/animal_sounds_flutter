@@ -53,8 +53,9 @@ class _QuizStartPageState extends State<QuizStartPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_isTtsInitialized) {
-      _initTts();
       _isTtsInitialized = true;
+      _initTts().then((_) => Future<void>.delayed(
+          const Duration(milliseconds: 500), _explain));
     }
   }
 
@@ -63,6 +64,15 @@ class _QuizStartPageState extends State<QuizStartPage> {
     await flutterTts.setSpeechRate(0.5);
     await flutterTts.setVolume(1.0);
     await flutterTts.setPitch(1.0);
+  }
+
+  /// Says by itself what the chosen game is about.
+  void _explain() {
+    if (mounted &&
+        SoundStopper.appOnScreen &&
+        (ModalRoute.of(context)?.isCurrent ?? true)) {
+      _speak(_description);
+    }
   }
 
   /// Stops reading when the app is left.
@@ -80,13 +90,16 @@ class _QuizStartPageState extends State<QuizStartPage> {
     super.dispose();
   }
 
-  void _navigateToSelectedMode() => Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) =>
-              _quiz ? const QuizPage() : const SoundGuessGamePage(),
-        ),
-      );
+  void _navigateToSelectedMode() {
+    _silence();
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) =>
+            _quiz ? const QuizPage() : const SoundGuessGamePage(),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,8 +110,8 @@ class _QuizStartPageState extends State<QuizStartPage> {
         size: WoodenHeader.buttonOn(MediaQuery.sizeOf(context)),
         icon: Icons.volume_up_rounded,
         color: Tones.pawDark,
-        label: _title,
-        onTap: () => _speak(_title),
+        label: _description,
+        onTap: () => _speak(_description),
       ),
       banner: true,
       child: Column(
@@ -207,8 +220,7 @@ class _QuizStartPageState extends State<QuizStartPage> {
     );
   }
 
-  static const EdgeInsets _lowEdge = EdgeInsets.fromLTRB(18, 15, 12, 11);
-  static const double _speaker = 48, _speakerGap = 8;
+  static const EdgeInsets _lowEdge = EdgeInsets.fromLTRB(18, 15, 18, 11);
 
   /// The largest letters with which the sheet is not higher than [sheet].
   double _textSizeIn(BuildContext context, Size sheet) {
@@ -216,7 +228,7 @@ class _QuizStartPageState extends State<QuizStartPage> {
     var size = 16.0;
     while (size > 13 &&
         !textFits(context, _description, readText(size),
-            width: room.width - _speaker - _speakerGap, height: room.height)) {
+            width: room.width, height: room.height)) {
       size -= .5;
     }
     return size;
@@ -224,27 +236,12 @@ class _QuizStartPageState extends State<QuizStartPage> {
 
   Widget _buildText({
     double size = 16,
-    EdgeInsets edge = const EdgeInsets.fromLTRB(18, 18, 12, 14),
+    EdgeInsets edge = const EdgeInsets.fromLTRB(18, 18, 18, 14),
   }) =>
       PaperSheet(
         seed: 3,
         padding: edge,
-        child: Row(
-          children: [
-            Expanded(
-              child:
-                  Text(_description, style: readText(size, color: Tones.bark)),
-            ),
-            const SizedBox(width: _speakerGap),
-            LogButton(
-              size: _speaker,
-              icon: Icons.volume_up_rounded,
-              color: Tones.pawDark,
-              label: _description,
-              onTap: () => _speak(_description),
-            ),
-          ],
-        ),
+        child: Text(_description, style: readText(size, color: Tones.bark)),
       );
 
   List<Widget> _buildGames() => [
@@ -259,7 +256,10 @@ class _QuizStartPageState extends State<QuizStartPage> {
               title: '${word}_title'.tr(),
               explanation: '${word}_desc'.tr(),
               chosen: mode == _selectedMode,
-              onTap: () => setState(() => _selectedMode = mode),
+              onTap: () {
+                setState(() => _selectedMode = mode);
+                _speak(_description);
+              },
             ),
           ),
         ],

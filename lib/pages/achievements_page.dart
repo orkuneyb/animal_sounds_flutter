@@ -76,8 +76,11 @@ class _AchievementsPageState extends State<AchievementsPage> {
       seed: 3,
       child: Row(
         children: [
-          const Icon(Icons.emoji_events_rounded,
-              color: Tones.pawDark, size: 44),
+          const Icon(
+            Icons.emoji_events_rounded,
+            color: Tones.pawDark,
+            size: 44,
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -97,51 +100,61 @@ class _AchievementsPageState extends State<AchievementsPage> {
   Widget _buildBadge(Achievement badge) {
     final revealed = _revealedHints.contains(badge.id);
     final what = badge.description.tr(args: ['${badge.maxProgress}']);
+    // The title of a badge needs the width of a small phone.
+    final below = MediaQuery.sizeOf(context).width < 360;
+    final hint = badge.isUnlocked || revealed
+        ? null
+        : RewardedAdButton(
+            compact: true,
+            rewardDescription: 'watch_ad_achievement_hint'.tr(),
+            placement: 'achievement_hint',
+            onRewardEarned: (_) => setState(() => _revealedHints.add(badge.id)),
+          );
     return PaperTile(
       key: ValueKey(badge.id),
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-      child: Row(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Medal(badge),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                WholeWords(badge.title.tr(), style: inkText(17)),
-                Text(
-                  badge.isUnlocked
-                      ? what
-                      : revealed
+          Row(
+            children: [
+              Medal(badge),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WholeWords(badge.title.tr(), style: inkText(17)),
+                    Text(
+                      badge.isUnlocked
+                          ? what
+                          : revealed
                           ? '${'achievement_hint_prefix'.tr()}$what'
                           : '???',
-                  style: readText(14),
-                ),
-                if (!badge.isUnlocked && badge.maxProgress > 1) ...[
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Expanded(child: FillBar(badge.progressPercent)),
-                      const SizedBox(width: 8),
-                      Text('${badge.progress}/${badge.maxProgress}',
-                          style: inkText(13, color: KraftPaper.ink)),
+                      style: readText(14),
+                    ),
+                    if (!badge.isUnlocked && badge.maxProgress > 1) ...[
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Expanded(child: FillBar(badge.progressPercent)),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${badge.progress}/${badge.maxProgress}',
+                            style: inkText(13, color: KraftPaper.ink),
+                          ),
+                        ],
+                      ),
                     ],
-                  ),
-                ],
-              ],
-            ),
+                  ],
+                ),
+              ),
+              if (hint != null && !below) ...[const SizedBox(width: 10), hint],
+            ],
           ),
-          if (!badge.isUnlocked && !revealed) ...[
-            const SizedBox(width: 10),
-            RewardedAdButton(
-              compact: true,
-              rewardDescription: 'watch_ad_achievement_hint'.tr(),
-              placement: 'achievement_hint',
-              onRewardEarned: (_) =>
-                  setState(() => _revealedHints.add(badge.id)),
-            ),
-          ],
+          if (hint != null && below) ...[const SizedBox(height: 10), hint],
         ],
       ),
     );

@@ -11,14 +11,18 @@ import 'sound_stopper.dart';
 class NameReader {
   static const Duration limit = Duration(seconds: 4);
 
-  final FlutterTts _voice = FlutterTts();
-  String? _language;
+  /// Made anew for every text: the voice tells only the one made last when it
+  /// is done, and other pages make their own.
+  FlutterTts? _voice;
   Completer<void>? _reading;
 
-  /// Says [name] in the [language] with this code. Completes when it was
-  /// said, was stopped or cannot be said.
-  Future<void> read(String name, String language) async {
+  /// Says [name], or a longer text within its own [limit], in the [language]
+  /// with this code. Completes when it was said, was stopped or cannot be said.
+  Future<void> read(String name, String language,
+      {Duration limit = NameReader.limit}) async {
     stop();
+    // Left while the text still waited for its turn.
+    if (!SoundStopper.appOnScreen) return;
     final reading = _reading = Completer<void>();
     SoundStopper.add(stop);
     unawaited(_say(name, language, reading));
@@ -29,19 +33,17 @@ class NameReader {
   Future<void> _say(
       String name, String language, Completer<void> reading) async {
     try {
-      if (_language != language) {
-        await _voice.setLanguage(language);
-        await _voice.setSpeechRate(.45);
-        await _voice.setVolume(1);
-        await _voice.setPitch(1.05);
-        _language = language;
-      }
+      final voice = _voice = FlutterTts()
+        ..setCompletionHandler(() => _end(reading))
+        ..setErrorHandler((_) => _end(reading));
+      await voice.setLanguage(language);
+      await voice.setSpeechRate(.45);
+      await voice.setVolume(1);
+      await voice.setPitch(1.05);
       // Stopped while the voice was made ready.
       if (reading.isCompleted) return;
-      _voice.setCompletionHandler(() => _end(reading));
-      _voice.setErrorHandler((_) => _end(reading));
       // A device without a voice answers with 0 and says nothing.
-      if (await _voice.speak(name) == 0) _end(reading);
+      if (await voice.speak(name) == 0) _end(reading);
     } catch (_) {
       _end(reading);
     }
@@ -58,6 +60,6 @@ class NameReader {
     _reading = null;
     SoundStopper.remove(stop);
     _end(reading);
-    _voice.stop().catchError((Object _) {});
+    _voice?.stop().catchError((Object _) {});
   }
 }

@@ -44,7 +44,7 @@ class FrontBar extends StatelessWidget {
   static const double _word = 20;
 
   static double _pictureOn(Size size) => size.height < 480
-      ? 52
+      ? Touch.least
       : (size.shortestSide * .19).clamp(Touch.least, 104);
 
   @override
@@ -61,20 +61,22 @@ class FrontBar extends StatelessWidget {
             child: SizedBox(
               height: heightOn(size),
               child: Padding(
-                padding: const EdgeInsets.only(top: _above, bottom: _below),
+                padding: const EdgeInsets.fromLTRB(5, _above, 5, _below),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 720),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      spacing: Touch.gap,
                       children: [
                         for (final place in Place.values)
-                          _Door(
-                            place: place,
-                            open: place == open,
-                            side: picture,
-                            word: words,
-                            onTap: () => onOpen(place),
+                          Expanded(
+                            child: _Door(
+                              place: place,
+                              open: place == open,
+                              side: picture,
+                              word: words,
+                              onTap: () => onOpen(place),
+                            ),
                           ),
                       ],
                     ),
@@ -128,7 +130,7 @@ class _Door extends StatelessWidget {
                 ),
                 if (word)
                   SizedBox(
-                    width: side + 10,
+                    width: double.infinity,
                     height: FrontBar._word,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,

@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/widgets/drawing_painter.dart';
 import 'package:animal_sounds_flutter/widgets/leave_painting_dialog.dart';
@@ -76,9 +77,16 @@ class _ColoringPageState extends State<ColoringPage> {
             child: SafeArea(
               child: Column(
                 children: [
-                  _buildTools(),
-                  Expanded(child: _buildCanvas()),
-                  _buildBrushes(),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, room) =>
+                          // On a low screen the canvas keeps its height when
+                          // the tools stand beside it.
+                          room.maxHeight < 420 && room.maxWidth > room.maxHeight
+                              ? _buildBeside(room.maxWidth)
+                              : _buildUpright(),
+                    ),
+                  ),
                   PaintTray(
                     colors: _paletteColors,
                     // The eraser has no colour.
@@ -95,57 +103,132 @@ class _ColoringPageState extends State<ColoringPage> {
         ),
       );
 
-  /// The tools and the canvas share the screen: neither the tools here nor
-  /// the brushes below may take more height than they do.
   /// For the messages about saving.
   static const _noteTime = Duration(seconds: 4);
 
-  Widget _buildTools() {
-    final animal = widget.animal.name.tr();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: Row(
-        children: [
-          PaintTool(
-            icon: Icons.arrow_back_rounded,
-            label: 'back'.tr(),
-            onTap: () => Navigator.maybePop(context),
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Semantics(
-              header: true,
-              label: '${'coloring_title'.tr()} - $animal',
-              excludeSemantics: true,
-              // Large letters shrink before they take room from the canvas.
-              child: SizedBox(
-                height: PaintTool.size,
-                child: Center(child: PlankSign(animal, size: 21)),
+  static const _edge = EdgeInsets.fromLTRB(8, 4, 8, 6);
+
+  Widget _buildUpright() {
+    final [back, ...tools] = _tools();
+    return Column(
+      children: [
+        Padding(
+          padding: _edge,
+          child: Row(
+            spacing: Touch.gap,
+            children: [
+              back,
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, room) => SizedBox(
+                    // Large letters shrink before they take room from the
+                    // canvas.
+                    height: PaintTool.size,
+                    // The animal itself says who it is where there is none.
+                    child: room.maxWidth < 80
+                        ? null
+                        : ExcludeSemantics(
+                            child: Center(
+                                child: PlankSign(widget.animal.name.tr(),
+                                    size: 21)),
+                          ),
+                  ),
+                ),
               ),
-            ),
+              ...tools,
+            ],
           ),
-          const SizedBox(width: 6),
-          PaintTool(
-            icon: Icons.undo_rounded,
-            label: 'undo'.tr(),
-            onTap: _strokes.isEmpty ? null : _undo,
+        ),
+        Expanded(child: _buildCanvas()),
+        Padding(
+          padding: _edge,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: Touch.gap,
+            children: _brushes(),
           ),
-          PaintTool(
-            icon: Icons.delete_outline_rounded,
-            label: 'clear_all'.tr(),
-            onTap: _strokes.isEmpty ? null : _confirmClearAll,
-          ),
-          PaintTool(
-            icon: Icons.save_alt_rounded,
-            label: 'save_painting'.tr(),
-            onTap: _strokes.isEmpty ? null : _savePainting,
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  Widget _buildCanvas() => RepaintBoundary(
+  /// The tools two by two at both sides; one below the other where that would
+  /// leave a narrow canvas.
+  Widget _buildBeside(double width) {
+    final columns = width < 560 ? 1 : 2;
+    return Row(
+      children: [
+        _buildSide(_tools(), columns),
+        Expanded(child: _buildCanvas()),
+        _buildSide(_brushes(), columns),
+      ],
+    );
+  }
+
+  /// Half of a split screen may be too low for them: then they scroll.
+  Widget _buildSide(List<Widget> four, int columns) => Center(
+        child: SingleChildScrollView(
+          padding: _edge,
+          child: Column(
+            spacing: Touch.gap,
+            children: [
+              for (var i = 0; i < four.length; i += columns)
+                Row(
+                    spacing: Touch.gap,
+                    children: four.sublist(i, i + columns)),
+            ],
+          ),
+        ),
+      );
+
+  List<Widget> _tools() => [
+        PaintTool(
+          icon: Icons.arrow_back_rounded,
+          label: 'back'.tr(),
+          onTap: () => Navigator.maybePop(context),
+        ),
+        PaintTool(
+          icon: Icons.undo_rounded,
+          label: 'undo'.tr(),
+          onTap: _strokes.isEmpty ? null : _undo,
+        ),
+        PaintTool(
+          icon: Icons.delete_outline_rounded,
+          label: 'clear_all'.tr(),
+          onTap: _strokes.isEmpty ? null : _confirmClearAll,
+        ),
+        PaintTool(
+          icon: Icons.save_alt_rounded,
+          label: 'save_painting'.tr(),
+          onTap: _strokes.isEmpty ? null : _savePainting,
+        ),
+      ];
+
+  /// Three brushes and the eraser.
+  List<Widget> _brushes() => [
+        for (final (i, width) in _brushSizes.indexed)
+          BrushDot(
+            width: width,
+            label: '${'brush'.tr()} ${i + 1}',
+            color: _isEraser ? FillBar.groove : _selectedColor,
+            selected: _selectedWidth == width,
+            onTap: () => setState(() => _selectedWidth = width),
+          ),
+        PaintTool(
+          icon: _isEraser ? Icons.brush_rounded : Icons.auto_fix_high_rounded,
+          label: _isEraser ? 'brush'.tr() : 'eraser'.tr(),
+          onTap: _toggleEraser,
+          active: _isEraser,
+        ),
+      ];
+
+  Widget _buildCanvas() => Semantics(
+        header: true,
+        label: '${'coloring_title'.tr()} - ${widget.animal.name.tr()}',
+        child: _buildSheet(),
+      );
+
+  Widget _buildSheet() => RepaintBoundary(
         key: _canvasKey,
         child: Container(
           margin: const EdgeInsets.all(8),
@@ -188,35 +271,6 @@ class _ColoringPageState extends State<ColoringPage> {
               ],
             ),
           ),
-        ),
-      );
-
-  /// Three brushes and the eraser. The eraser lies here and not among the
-  /// tools above, where the name of the animal needs the room.
-  Widget _buildBrushes() => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final (i, width) in _brushSizes.indexed) ...[
-              BrushDot(
-                width: width,
-                label: '${'brush'.tr()} ${i + 1}',
-                color: _isEraser ? FillBar.groove : _selectedColor,
-                selected: _selectedWidth == width,
-                onTap: () => setState(() => _selectedWidth = width),
-              ),
-              const SizedBox(width: 14),
-            ],
-            const SizedBox(width: 10),
-            PaintTool(
-              icon:
-                  _isEraser ? Icons.brush_rounded : Icons.auto_fix_high_rounded,
-              label: _isEraser ? 'brush'.tr() : 'eraser'.tr(),
-              onTap: _toggleEraser,
-              active: _isEraser,
-            ),
-          ],
         ),
       );
 

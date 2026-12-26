@@ -117,7 +117,7 @@ void main() {
   testWidgets('a home with few animals fills its page with large stickers',
       (tester) async {
     for (final (size, wide) in const [
-      (Size(360, 720), 130),
+      (Size(360, 720), 118),
       (Size(800, 1280), 200),
       (Size(1280, 800), 130),
     ]) {
@@ -183,6 +183,12 @@ void main() {
       final tab = find.descendant(
           of: find.byType(IndexTabs),
           matching: find.bySemanticsLabel(home.labelKey.tr()));
+      // Not all of them fit below each other.
+      await tester.dragUntilVisible(
+          tab,
+          find.byType(IndexTabs),
+          Offset(0, home == AnimalHome.farm ? 120 : -120));
+      await settle(tester);
       await tester.tap(tab);
       await settle(tester);
       expect(stickers(tester).map((sticker) => sticker.animal).toSet(),

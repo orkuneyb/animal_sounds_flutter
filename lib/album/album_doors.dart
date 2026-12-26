@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../nature/paper.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../widgets/pressable.dart';
 
 /// What else is kept in the album: the favourites, the paintings and the
@@ -33,15 +34,19 @@ class AlbumDoors extends StatelessWidget {
           onBadges, words: !upright),
     ];
     if (upright) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      // In a second column what has no room in the first.
+      return Wrap(
+        direction: Axis.vertical,
+        alignment: WrapAlignment.center,
+        spacing: Touch.gap,
+        runSpacing: Touch.gap,
         children: tags,
       );
     }
     return Row(
       children: [
         for (final (i, tag) in tags.indexed) ...[
-          if (i > 0) const SizedBox(width: 8),
+          if (i > 0) const SizedBox(width: Touch.gap),
           Expanded(child: tag),
         ],
       ],
@@ -63,17 +68,13 @@ class _Tag extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(
         semanticLabel: word,
         onTap: onTap,
-        child: Container(
-          width: words ? null : 48,
-          height: words ? 54 : 48,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          decoration: BoxDecoration(
-            color: SheetPainter.color,
-            borderRadius: BorderRadius.circular(10),
-            boxShadow: const [
-              BoxShadow(color: Tones.shadow, offset: Offset(0, 3)),
-            ],
-          ),
+        child: SizedBox(
+          width: words ? null : Touch.least,
+          height: Touch.least,
+          child: TouchFrame(
+          ground: SheetPainter.color,
+          radius: 16,
+          rim: 4,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -87,6 +88,7 @@ class _Tag extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
           ),
         ),
       );

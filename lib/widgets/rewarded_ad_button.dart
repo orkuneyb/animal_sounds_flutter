@@ -2,6 +2,7 @@ import 'package:animal_sounds_flutter/nature/board_button.dart';
 import 'package:animal_sounds_flutter/nature/note.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
@@ -158,13 +159,15 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
               child: Pressable(
                 semanticLabel: label,
                 onTap: onTap,
-                child: SizedBox(
-                  width: premium ? 56 : 76,
-                  height: 50,
+                child: Container(
+                  width: premium ? Touch.least : 80,
+                  height: Touch.least,
+                  padding: BoardButton.room,
                   child: Plank(
                     seed: 8,
                     wood: Wood.blue,
                     nails: false,
+                    rim: true,
                     padding: EdgeInsets.zero,
                     child: Center(child: _buildSigns(premium)),
                   ),

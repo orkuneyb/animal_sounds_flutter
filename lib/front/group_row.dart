@@ -55,7 +55,7 @@ class GroupRow extends StatelessWidget {
                         _guests.values.elementAt(i)),
               ),
             ),
-            const SizedBox(width: Touch.gap - 6),
+            const SizedBox(width: Touch.gap),
             end,
             const SizedBox(width: 2),
           ],

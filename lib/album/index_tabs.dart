@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../models/animal.dart';
 import '../models/animal_traits.dart';
 import '../nature/home_look.dart';
+import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../repositories/animal_repository.dart';
 import '../stage/stage_facts.dart';
 import '../widgets/animal_picture.dart';
@@ -28,7 +30,7 @@ class IndexTabs extends StatefulWidget {
   final ValueChanged<int> onChosen;
 
   /// The least height of a tab.
-  static const double least = 48;
+  static const double least = Touch.least + Touch.gap;
 
   @override
   State<IndexTabs> createState() => _IndexTabsState();
@@ -82,7 +84,10 @@ class _IndexTabsState extends State<IndexTabs> {
     final current = i == widget.current;
     final guest = AnimalRepository.animals
         .firstWhere((animal) => animal.name == look.guests.first);
-    return Semantics(
+    return Padding(
+      // A finger between two of them turns no page.
+      padding: const EdgeInsets.symmetric(vertical: Touch.gap / 2),
+      child: Semantics(
       button: true,
       selected: current,
       label: home.labelKey.tr(),
@@ -95,18 +100,20 @@ class _IndexTabsState extends State<IndexTabs> {
           alignment: AlignmentDirectional.centerEnd,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            margin: const EdgeInsets.symmetric(vertical: 2),
-            width: current ? wide : wide * .80,
+            width: current ? wide : wide - 6,
             clipBehavior: Clip.hardEdge,
             decoration: BoxDecoration(
               color: look.ground,
               borderRadius: BorderRadiusDirectional.horizontal(
                   start: Radius.circular(wide * .30)),
-              border: current ? Border.all(color: Colors.white, width: 2.5) : null,
+              border: Border.all(
+                  color: current ? Tones.paw : Colors.white, width: 4),
+              boxShadow: Touch.shadow,
             ),
             child: _Guest(guest),
           ),
         ),
+      ),
       ),
     );
   }

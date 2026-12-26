@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../models/animal.dart';
 import '../nature/paper.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../repositories/animal_repository.dart';
 import '../stage/scene.dart';
 import '../utils/system_bars.dart';
@@ -66,8 +67,8 @@ class _Chooser extends StatelessWidget {
                     bottom: 16 + MediaQuery.paddingOf(context).bottom),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: _columns,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
+                  mainAxisSpacing: Touch.gap,
+                  crossAxisSpacing: Touch.gap,
                   childAspectRatio: .74,
                 ),
                 itemCount: animals.length,
@@ -103,14 +104,16 @@ class _Choice extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Container(
+              child: SizedBox(
                 width: double.infinity,
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: Scene.of(animal).look.ground,
-                  borderRadius: BorderRadius.circular(PaperTile.radius),
+                child: TouchFrame(
+                  ground: Scene.of(animal).look.ground,
+                  rim: 4,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: AnimalPicture(animal.imagePath, shownWidth: side),
+                  ),
                 ),
-                child: AnimalPicture(animal.imagePath, shownWidth: side),
               ),
             ),
             SizedBox(

@@ -7,7 +7,7 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
-import 'package:animal_sounds_flutter/nature/wooden_header.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/stage/scene.dart';
@@ -46,8 +46,8 @@ class FavoritesPage extends StatelessWidget {
       banner: true,
       end: favorites.favorites.isEmpty
           ? null
-          : LogButton(
-              size: WoodenHeader.buttonOn(MediaQuery.sizeOf(context)),
+          : LogButton.forParents(
+              size: 52,
               icon: Icons.delete_outline_rounded,
               label: 'clear_favorites_title'.tr(),
               onTap: () => _clear(context),
@@ -94,8 +94,6 @@ class _FavoriteTile extends StatelessWidget {
   final VoidCallback onRemove;
   final VoidCallback onTap;
 
-  static const double _picture = 76;
-
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
@@ -116,6 +114,7 @@ class _FavoriteTile extends StatelessWidget {
           // The heart lies next to what opens the animal and not on it, so
           // that a screen reader finds both.
           child: PaperTile(
+            raised: true,
             child: Row(
               children: [
                 Expanded(
@@ -123,12 +122,14 @@ class _FavoriteTile extends StatelessWidget {
                     semanticLabel:
                         '${animal.name.tr()}. ${animal.description.tr()}',
                     onTap: onTap,
-                    child: _buildAnimal(),
+                    // The names need the width of a small phone.
+                    child: _buildAnimal(
+                        MediaQuery.sizeOf(context).width < 360 ? 56 : 76),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: Touch.gap),
                 LogButton(
-                  size: 48,
+                  size: Touch.least,
                   icon: Icons.favorite_rounded,
                   color: Tones.berry,
                   label: 'favorites_title'.tr(),
@@ -141,17 +142,18 @@ class _FavoriteTile extends StatelessWidget {
         ),
       );
 
-  Widget _buildAnimal() => Row(
+  Widget _buildAnimal(double side) => Row(
         children: [
+          const SizedBox(height: Touch.least),
           Container(
-            width: _picture,
-            height: _picture,
+            width: side,
+            height: side,
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Scene.of(animal).look.ground,
               borderRadius: BorderRadius.circular(PaperTile.radius - 4),
             ),
-            child: AnimalPicture(animal.imagePath, shownWidth: _picture - 10),
+            child: AnimalPicture(animal.imagePath, shownWidth: side - 10),
           ),
           const SizedBox(width: 12),
           Expanded(

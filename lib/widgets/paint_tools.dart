@@ -4,13 +4,11 @@ import '../nature/log_button.dart';
 import '../nature/paper.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import 'pressable.dart';
 
-/// The ring around the tool that is in use.
-const _inUse = BorderSide(color: Tones.leafDark, width: 3.5);
-
-/// A tool of the painting page on a slice of wood; an [active] one has a
-/// green ring.
+/// A tool of the painting page on a slice of wood; an [active] one has an
+/// orange rim in place of the white one.
 class PaintTool extends StatelessWidget {
   const PaintTool({
     super.key,
@@ -25,7 +23,7 @@ class PaintTool extends StatelessWidget {
   final VoidCallback? onTap;
   final bool active;
 
-  static const double size = 46;
+  static const double size = Touch.least;
 
   @override
   Widget build(BuildContext context) => Tooltip(
@@ -34,7 +32,12 @@ class PaintTool extends StatelessWidget {
         child: DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: ShapeDecoration(
-              shape: CircleBorder(side: active ? _inUse : BorderSide.none)),
+            shape: CircleBorder(
+              side: active
+                  ? const BorderSide(color: Tones.paw, width: Touch.rim)
+                  : BorderSide.none,
+            ),
+          ),
           child: LogButton(size: size, icon: icon, label: label, onTap: onTap),
         ),
       );
@@ -63,26 +66,22 @@ class BrushDot extends StatelessWidget {
         child: Pressable(
           semanticLabel: label,
           onTap: onTap,
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: ShapeDecoration(
-              color: SheetPainter.color,
-              shape: CircleBorder(
-                side: selected
-                    ? _inUse
-                    : const BorderSide(color: KraftPaper.pencil, width: 1.5),
-              ),
-            ),
-            child: Center(
-              child: Container(
-                width: width + 4,
-                height: width + 4,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color,
-                  // White paint on white paper.
-                  border: Border.all(color: KraftPaper.pencil, width: 1),
+          child: SizedBox.square(
+            dimension: PaintTool.size,
+            child: TouchFrame.round(
+              ground: SheetPainter.color,
+              rimColor: selected ? Tones.paw : Colors.white,
+              child: Center(
+                child: Container(
+                  // The dots differ more than the brushes do.
+                  width: width * 1.6 + 6,
+                  height: width * 1.6 + 6,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: color,
+                    // White paint on white paper.
+                    border: Border.all(color: KraftPaper.pencil, width: 1),
+                  ),
                 ),
               ),
             ),
@@ -105,7 +104,7 @@ class PaintTray extends StatelessWidget {
   final Color? selected;
   final ValueChanged<Color> onSelected;
 
-  static const double height = 72;
+  static const double height = Touch.least + Touch.gap;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -118,6 +117,7 @@ class PaintTray extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Row(
+                spacing: Touch.gap,
                 children: [
                   for (final (i, color) in colors.indexed)
                     _buildDab(color, '${i + 1} / ${colors.length}'),
@@ -135,29 +135,26 @@ class PaintTray extends StatelessWidget {
       child: Pressable(
         semanticLabel: label,
         onTap: () => onSelected(color),
-        child: SizedBox(
-          width: 52,
-          height: 56,
-          child: Center(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: chosen ? 48 : 40,
-              height: chosen ? 48 : 40,
+        child: SizedBox.square(
+          dimension: Touch.least,
+          child: TouchFrame.round(
+            ground: color,
+            rimColor: chosen ? Tones.paw : Colors.white,
+            child: DecoratedBox(
+              // White paint in its white rim.
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: color,
-                border: Border.all(
-                    color: Tones.carved, width: chosen ? 4 : 2),
+                border: Border.all(color: Tones.shadow, width: 1.5),
               ),
               child: chosen
                   ? Icon(
                       Icons.check_rounded,
-                      size: 24,
+                      size: 32,
                       color: color.computeLuminance() > .5
                           ? Tones.bark
                           : Colors.white,
                     )
-                  : null,
+                  : const SizedBox.expand(),
             ),
           ),
         ),

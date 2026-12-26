@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
@@ -15,6 +16,8 @@ import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
+import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
@@ -22,7 +25,6 @@ import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:provider/provider.dart';
 
 /// Picture facts about one animal for children who cannot read yet: where it
@@ -38,11 +40,11 @@ class AnimalInfoPage extends StatefulWidget {
 }
 
 class _AnimalInfoPageState extends State<AnimalInfoPage> {
-  final FlutterTts _tts = FlutterTts();
+  final NameReader _reader = NameReader();
+  final SoundPlayer _call = SoundPlayer();
 
   /// The text being read aloud right now, or null.
   final ValueNotifier<String?> _speaking = ValueNotifier<String?>(null);
-  bool _ttsReady = false;
   bool _visitTracked = false;
 
   Animal get _animal => widget.animal;
@@ -56,10 +58,6 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_ttsReady) {
-      _ttsReady = true;
-      _initTts(context.locale.languageCode);
-    }
     if (!_visitTracked) {
       _visitTracked = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -71,47 +69,34 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
   @override
   void dispose() {
     SoundStopper.remove(_silence);
-    _tts.stop();
+    _reader.stop();
+    _call.dispose();
     _speaking.dispose();
     super.dispose();
   }
 
-  Future<void> _initTts(String languageCode) async {
-    try {
-      await _tts.setLanguage(languageCode);
-      await _tts.setSpeechRate(0.45);
-      await _tts.setVolume(1.0);
-      await _tts.setPitch(1.05);
-      _tts.setCompletionHandler(() {
-        if (mounted) _speaking.value = null;
-      });
-    } catch (_) {
-      // No speech engine on this device; the page still works silently.
-    }
-  }
-
   /// Stops reading when the app is left.
   void _silence() {
-    if (_speaking.value == null) return;
     _speaking.value = null;
-    _tts.stop();
+    _reader.stop();
   }
 
   /// Reads [text] aloud; a second tap on the same text stops it.
   Future<void> _speak(String text) async {
-    try {
-      await _tts.stop();
-      if (_speaking.value == text) {
-        _speaking.value = null;
-        return;
-      }
-      // Left while the last text was being stopped.
-      if (!mounted || !SoundStopper.appOnScreen) return;
-      _speaking.value = text;
-      await _tts.speak(text);
-    } catch (_) {
-      if (mounted) _speaking.value = null;
-    }
+    final same = _speaking.value == text;
+    _silence();
+    if (same) return;
+    _call.stop();
+    _speaking.value = text;
+    await _reader.read(text, context.locale.languageCode,
+        limit: const Duration(seconds: 25));
+    if (mounted && _speaking.value == text) _speaking.value = null;
+  }
+
+  /// The photo answers to a finger like the animal everywhere else.
+  void _hear() {
+    _silence();
+    _call.play(_animal.soundPath);
   }
 
   /// Tracks the visit across discovery, usage stats, badges and challenges.
@@ -184,7 +169,13 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
           Container(
             constraints: BoxConstraints(maxWidth: width),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            child: PhotoPrint(_animal),
+            child: _animal.hasSound
+                ? Pressable(
+                    semanticLabel: 'play_sound'.tr(),
+                    onTap: _hear,
+                    child: PhotoPrint(_animal),
+                  )
+                : PhotoPrint(_animal),
           ),
           const SizedBox(height: 10),
           ConstrainedBox(
@@ -332,6 +323,7 @@ class _FactSheet extends StatelessWidget {
       semanticLabel: spoken,
       child: PaperSheet(
         seed: icon.codePoint % 13,
+        rim: true,
         padding: const EdgeInsets.fromLTRB(16, 20, 14, 14),
         child: Column(
           children: [
@@ -361,7 +353,8 @@ class _FactSheet extends StatelessWidget {
                         ),
                 ),
                 const SizedBox(width: 10),
-                _Speaker(text: spoken, speaking: speaking, onSpeak: onSpeak),
+                // Only a sign: the whole sheet is the button.
+                _SpeakerSign(text: spoken, speaking: speaking),
               ],
             ),
             ?footer,
@@ -370,6 +363,26 @@ class _FactSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Shows whether [text] is being read.
+class _SpeakerSign extends StatelessWidget {
+  const _SpeakerSign({required this.text, required this.speaking});
+
+  final String text;
+  final ValueNotifier<String?> speaking;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<String?>(
+        valueListenable: speaking,
+        builder: (context, current, _) => Icon(
+          current == text
+              ? Icons.stop_circle_rounded
+              : Icons.volume_up_rounded,
+          size: 34,
+          color: Tones.pawDark,
+        ),
+      );
 }
 
 /// A child next to the animal, drawn to rough scale.
@@ -420,7 +433,7 @@ class _Speaker extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<String?>(
         valueListenable: speaking,
         builder: (context, current, _) => LogButton(
-          size: 48,
+          size: Touch.least,
           icon: current == text
               ? Icons.stop_circle_rounded
               : Icons.volume_up_rounded,

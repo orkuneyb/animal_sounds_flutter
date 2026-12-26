@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'log_button.dart';
 import 'plank.dart';
+import 'touch.dart';
 
 /// The top of every page behind the map: the way back, the name of the page
 /// on a board and, if there is one, a last thing at the end.
@@ -25,11 +26,11 @@ class WoodenHeader extends StatelessWidget {
   /// No higher than [lowButton] allows, where the page needs all the room.
   final bool low;
 
-  static const double lowButton = 60;
+  static const double lowButton = 64;
 
   /// The width of the button on a screen of this [size].
   static double buttonOn(Size size) =>
-      (size.shortestSide * .145).clamp(48.0, 84.0);
+      (size.shortestSide * .145).clamp(Touch.least, 92.0);
 
   @override
   Widget build(BuildContext context) {

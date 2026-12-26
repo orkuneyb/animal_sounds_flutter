@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../nature/touch.dart';
 import 'walk.dart';
 
 /// Where everything on the map has its place. The planet fills the screen
@@ -104,14 +105,14 @@ class MapLayout {
     final items = [
       for (var i = 0; i < 2; i++)
         Rect.fromLTWH(
-            safe.center.dx + (i - 1) * width + 4, top, width - 8, tall),
+            safe.center.dx + (i - 1) * width + 6, top, width - 12, tall),
     ];
     shelf = way > 0 ? items : items.reversed.toList();
     shelfTop = top;
   }
 
   void _placePlanet(Rect safe, double top) {
-    final room = shelfTop - 6 - top;
+    final room = shelfTop - Touch.gap - top;
     final widest = size.width * (size.shortestSide >= 600 ? .92 : 1.30);
     final board = min(_grown(94, 52, 190), max(44.0, room * .32));
     var gap = min(widest * .125, room * .13);

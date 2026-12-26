@@ -6,11 +6,14 @@ import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/paw.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/providers/daily_provider.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/today/week_prints.dart';
+import 'package:animal_sounds_flutter/widgets/pressable.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -139,7 +142,13 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                       maxWidth: MediaQuery.sizeOf(context).height * .62),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: _buildPhoto(animal),
+                    child: animal.hasSound
+                        ? Pressable(
+                            semanticLabel: 'play_sound'.tr(),
+                            onTap: () => _playSound(animal.soundPath),
+                            child: _buildPhoto(animal),
+                          )
+                        : _buildPhoto(animal),
                   ),
                 ),
               ),
@@ -204,14 +213,15 @@ class _DailyDiscoveryPageState extends State<DailyDiscoveryPage>
                     color: Tones.pawDark, size: 26),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('todays_fun_fact'.tr(), style: inkText(18)),
+                  child:
+                      WholeWords('todays_fun_fact'.tr(), style: inkText(18)),
                 ),
                 const SizedBox(width: 8),
                 Tooltip(
                   message: 'listen_fact'.tr(),
                   excludeFromSemantics: true,
                   child: LogButton(
-                    size: 48,
+                    size: Touch.least,
                     icon: _isSpeaking
                         ? Icons.stop_circle_rounded
                         : Icons.volume_up_rounded,

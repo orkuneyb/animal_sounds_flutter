@@ -9,6 +9,7 @@ import '../nature/log_button.dart';
 import '../nature/paper.dart';
 import '../nature/paw.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../widgets/pressable.dart';
 import '../widgets/whole_words.dart';
 
@@ -75,7 +76,7 @@ class QuestionSheet extends StatelessWidget {
       style: inkText(20).copyWith(height: 1.25),
     );
     final speaker = LogButton(
-      size: 44,
+      size: Touch.least,
       icon: Icons.volume_up_rounded,
       color: Tones.pawDark,
       label: question.question,
@@ -209,19 +210,18 @@ class AnswerTile extends StatelessWidget {
   final VoidCallback onSpeak;
 
   @override
-  Widget build(BuildContext context) => PaperTile(
-        color: mark.ground,
-        edge: mark.edge,
-        // The speaker lies next to what answers and not on it, so that a
-        // screen reader finds both.
-        child: Row(
-          children: [
-            Expanded(
-              child: Pressable(
-                semanticLabel: '$letter, $text',
-                onTap: onTap,
+  Widget build(BuildContext context) => Row(
+        children: [
+          Expanded(
+            child: Pressable(
+              semanticLabel: '$letter, $text',
+              onTap: onTap,
+              child: PaperTile(
+                color: mark.ground,
+                edge: mark.edge,
+                raised: onTap != null,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
+                  constraints: const BoxConstraints(minHeight: _least - 10),
                   child: Row(
                     children: [
                       const SizedBox(width: 6),
@@ -238,24 +238,28 @@ class AnswerTile extends StatelessWidget {
                           ),
                         ),
                       ),
+                      const SizedBox(width: 6),
                     ],
                   ),
                 ),
               ),
             ),
-            if (mark != AnswerMark.gone) ...[
-              const SizedBox(width: 6),
-              LogButton(
-                size: 40,
-                icon: Icons.volume_up_rounded,
-                color: Tones.pawDark,
-                label: text,
-                onTap: onSpeak,
-              ),
-            ],
-          ],
-        ),
+          ),
+          const SizedBox(width: Touch.gap),
+          // It lies next to the answer and not on it: two things to tap.
+          mark == AnswerMark.gone
+              ? const SizedBox(width: _least)
+              : LogButton(
+                  size: _least,
+                  icon: Icons.volume_up_rounded,
+                  color: Tones.pawDark,
+                  label: text,
+                  onTap: onSpeak,
+                ),
+        ],
       );
+
+  static const double _least = Touch.least;
 
   /// The letter, and in its place how it turned out: the words stay where
   /// they are.

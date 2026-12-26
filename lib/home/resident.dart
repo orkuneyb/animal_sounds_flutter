@@ -7,6 +7,7 @@ import '../models/animal.dart';
 import '../nature/paw.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
+import '../nature/touch.dart';
 import '../stage/stage_picture.dart';
 import '../widgets/pressable.dart';
 import 'home_model.dart';
@@ -37,12 +38,15 @@ class Resident extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = animal.name.tr();
-    return Pressable(
+    return Padding(
+      // Two animals next to each other are not one place to tap.
+      padding: const EdgeInsets.all(Touch.gap / 2),
+      child: Pressable(
       onTap: onTap,
       semanticLabel: name,
       child: LayoutBuilder(
         builder: (context, room) {
-          final board = (room.maxHeight * .16).clamp(20.0, 44.0);
+          final board = (room.maxHeight * .19).clamp(24.0, 50.0);
           return Stack(
             clipBehavior: Clip.none,
             children: [
@@ -63,12 +67,16 @@ class Resident extends StatelessWidget {
                 bottom: 0,
                 height: board,
                 child: Center(
-                  child: RepaintBoundary(child: _buildBoard(name, board)),
+                  child: Stirs(
+                    child: RepaintBoundary(
+                        child: _buildBoard(name, board - 9)),
+                  ),
                 ),
               ),
             ],
           );
         },
+      ),
       ),
     );
   }
@@ -76,6 +84,7 @@ class Resident extends StatelessWidget {
   Widget _buildBoard(String name, double height) => Plank(
         seed: animal.index + 11,
         nails: false,
+        rim: true,
         padding: EdgeInsets.symmetric(
             horizontal: height * .52, vertical: height * .10),
         child: found

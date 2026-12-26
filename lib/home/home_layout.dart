@@ -25,7 +25,7 @@ class HomeLayout {
     required bool banner,
   })  : _mirrored = direction == TextDirection.rtl,
         _safe = padding.deflateRect(Offset.zero & size) {
-    final button = _grown(52, 48, 84), edge = _grown(12, 10, 24);
+    final button = _grown(64, 64, 92), edge = _grown(12, 10, 24);
     final gap = _grown(8, 6, 16), print = _grown(26, 20, 40);
 
     final top = _safe.top + 8;

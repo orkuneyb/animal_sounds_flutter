@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/stage/stage_facts.dart';
 import 'package:animal_sounds_flutter/stage/stage_layout.dart';
@@ -25,7 +26,8 @@ void main() {
           };
           expect(place.tools, hasLength(3));
           for (final MapEntry(key: name, value: rect) in controls.entries) {
-            expect(rect.shortestSide, greaterThanOrEqualTo(48), reason: name);
+            expect(rect.shortestSide, greaterThanOrEqualTo(Touch.least),
+                reason: name);
           }
           final all = {
             ...controls,
@@ -46,7 +48,7 @@ void main() {
           // A wide animal on a tall phone ends at the tools before that.
           expect(
               animal.height > size.height * .30 ||
-                  animal.width > size.width * .78,
+                  animal.width > size.width * .73,
               isTrue,
               reason: 'animal $animal');
           expect(animal.width / animal.height,
@@ -67,7 +69,9 @@ void main() {
         screen.$1, screen.$2, boxes.first, TextDirection.ltr);
     expect(on(screenSizes[3]).fact, isNotNull);
     expect(on(screenSizes[8]).fact, isNotNull);
-    expect(on(screenSizes[1]).fact, isNotNull);
+    expect(on(screenSizes[2]).fact, isNotNull);
+    // Where the tools need its room.
+    expect(on(screenSizes[1]).fact, isNull);
     // Half of a split screen.
     expect(on((const Size(320, 420), screenSizes[1].$2)).fact, isNull);
   });

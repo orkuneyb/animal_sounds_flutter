@@ -74,7 +74,10 @@ class PawFace extends StatelessWidget {
 
   final double size;
   final IconData icon;
-  final Color color, edge;
+  final Color color;
+
+  /// Without it the paw lies flat and has no rim: nothing to tap.
+  final Color? edge;
 
   @override
   Widget build(BuildContext context) => CustomPaint(

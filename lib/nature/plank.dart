@@ -52,6 +52,7 @@ class Plank extends StatelessWidget {
     this.wood = Wood.plain,
     this.point = PlankEnd.none,
     this.nails = true,
+    this.rim = false,
     this.padding = const EdgeInsets.symmetric(horizontal: 26, vertical: 9),
   });
 
@@ -62,6 +63,10 @@ class Plank extends StatelessWidget {
   final Wood wood;
   final PlankEnd point;
   final bool nails;
+
+  /// The white rim of a board that can be tapped, see [Touch]. It lies outside
+  /// the board; whoever sets it leaves [PlankPainter.rimWidth] of room.
+  final bool rim;
   final EdgeInsetsGeometry padding;
 
   @override
@@ -74,6 +79,7 @@ class Plank extends StatelessWidget {
         wood: wood,
         tip: point == PlankEnd.none ? 0 : (towardsRight ? 1 : -1),
         nails: nails,
+        rim: rim,
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -109,6 +115,7 @@ class PlankPainter extends CustomPainter {
     this.wood = Wood.plain,
     this.tip = 0,
     this.nails = true,
+    this.rim = false,
   });
 
   final int seed;
@@ -116,7 +123,9 @@ class PlankPainter extends CustomPainter {
 
   /// The side that is cut to an arrow: -1 left, 1 right, 0 none.
   final int tip;
-  final bool nails;
+  final bool nails, rim;
+
+  static const double rimWidth = 4.5;
 
   /// No two ends are quite straight.
   Path _shape(Size size) {
@@ -154,9 +163,22 @@ class PlankPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final path = _shape(size), h = size.height;
+    final edge = path.shift(Offset(0, h * .075));
+    if (rim) {
+      final line = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2 * rimWidth
+        ..strokeJoin = StrokeJoin.round;
+      canvas
+        ..drawPath(edge.shift(const Offset(0, 4)), line..color = Tones.shadow)
+        ..drawPath(edge, line..color = Colors.white)
+        ..drawPath(path, line);
+    } else {
+      canvas.drawPath(
+          path.shift(Offset(0, h * .13)), Paint()..color = Tones.shadow);
+    }
     canvas
-      ..drawPath(path.shift(Offset(0, h * .13)), Paint()..color = Tones.shadow)
-      ..drawPath(path.shift(Offset(0, h * .075)), Paint()..color = wood.edge)
+      ..drawPath(edge, Paint()..color = wood.edge)
       ..drawPath(
         path,
         Paint()..shader = wood._paint.createShader(Offset.zero & size),
@@ -209,5 +231,6 @@ class PlankPainter extends CustomPainter {
       old.seed != seed ||
       old.wood != wood ||
       old.tip != tip ||
-      old.nails != nails;
+      old.nails != nails ||
+      old.rim != rim;
 }

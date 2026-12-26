@@ -17,5 +17,9 @@ class QuizQuestion {
     this.userAnswer,
   }) : options = List.unmodifiable(options);
 
+  /// Whether the sound is what the question is about; with a picture it only
+  /// belongs to the animal shown.
+  bool get asksSound => soundPath != null && imagePath == null;
+
   int get correctOptionIndex => options.indexOf(correctAnswer);
 }

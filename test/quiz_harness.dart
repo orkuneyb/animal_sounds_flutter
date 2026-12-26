@@ -186,6 +186,12 @@ class QuizHarness {
 
   QuizQuestion get question => questions[index];
 
+  /// What was read aloud without the questions, which read themselves.
+  List<String> get said {
+    final asked = {for (final q in QuizRepository.allQuestions()) q.question};
+    return [for (final text in audio.spoken) if (!asked.contains(text)) text];
+  }
+
   /// Puts a question with a sound button on the screen.
   Future<void> showSoundQuestion() async {
     final page = find.byType(QuizPage);

@@ -182,17 +182,18 @@ void main() {
     testWidgets('reads the name of the game and what it is about',
         (tester) async {
       await open(tester, const QuizStartPage());
-      final speakers = find.byIcon(Icons.volume_up_rounded);
-      await tap(tester, speakers.first);
-      await tap(tester, speakers.at(1));
-      expect(audio.spoken,
-          unorderedEquals(['quiz_welcome'.tr(), 'quiz_description'.tr()]));
+      // By itself, and again on a tap.
+      await tester.pump(const Duration(seconds: 1));
+      expect(audio.spoken, ['quiz_description'.tr()]);
+      await tap(tester, find.byIcon(Icons.volume_up_rounded).first);
+      expect(audio.spoken, ['quiz_description'.tr(), 'quiz_description'.tr()]);
       expect(find.text('quiz_welcome'.tr()), findsOneWidget);
       expect(find.text('quiz_description'.tr()), findsOneWidget);
 
       await tap(tester, find.text('mode_sound_guess_title'.tr()).last);
       expect(find.text('sound_guess_description'.tr()), findsOneWidget);
       expect(find.text('quiz_description'.tr()), findsNothing);
+      expect(audio.spoken.last, 'sound_guess_description'.tr());
       await close(tester);
     });
   });

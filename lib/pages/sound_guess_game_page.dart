@@ -12,6 +12,7 @@ import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -145,14 +146,37 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _game.startGame();
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) _game.playSound();
-      });
+      _ask();
     });
+  }
+
+  final NameReader _reader = NameReader();
+
+  /// Says once what is asked here, then the first animal calls.
+  Future<void> _ask() async {
+    final asked = _game.correctAnimal;
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    if (!mounted) return;
+    await _reader.read('quiz_questions.which_animal_sound'.tr(),
+        Localizations.localeOf(context).languageCode,
+        limit: const Duration(seconds: 6));
+    // A child may have been faster than the question.
+    if (mounted && _game.correctAnimal == asked && !_touched) {
+      _game.playSound();
+    }
+  }
+
+  bool _touched = false;
+
+  void _hear() {
+    _touched = true;
+    _reader.stop();
+    _game.playSound();
   }
 
   @override
   void dispose() {
+    _reader.stop();
     _game.stopSound();
     _pulseController.dispose();
     _scoreController.dispose();
@@ -162,6 +186,8 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
 
   void _onAnswerTap(int index) {
     if (_isProcessing) return;
+    _touched = true;
+    _reader.stop();
 
     final provider = _game;
     if (provider.isGameOver) return;
@@ -242,7 +268,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
                       children: [
                         _buildCall(
                           game,
-                          size: (room.maxHeight * .19).clamp(60.0, 170.0),
+                          size: (room.maxHeight * .19).clamp(68.0, 170.0),
                           low: low,
                         ),
                         SizedBox(height: low ? 10 : 18),
@@ -274,7 +300,7 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
       scale: game.isPlaying ? _pulseAnimation : kAlwaysCompleteAnimation,
       child: Pressable(
         semanticLabel: 'sound_guess_tap_to_listen'.tr(),
-        onTap: game.playSound,
+        onTap: _hear,
         child: PawFace(
           size: size,
           icon: game.isPlaying

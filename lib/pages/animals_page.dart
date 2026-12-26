@@ -260,7 +260,7 @@ class _AnimalsPageState extends State<AnimalsPage>
                   GroupRow(
                     chosen: _group,
                     side: low
-                        ? 52
+                        ? Touch.least
                         : (size.shortestSide * .13).clamp(Touch.least, 96),
                     onChosen: _choose,
                     // Behind the last group, where only a grown-up looks.

@@ -7,17 +7,18 @@ import 'package:animal_sounds_flutter/models/quiz_question.dart';
 import 'package:animal_sounds_flutter/models/quiz_score.dart';
 import 'package:animal_sounds_flutter/nature/note.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
+import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/repositories/quiz_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:provider/provider.dart';
 
 /// Five questions, one after the other, and the results at the end.
@@ -35,7 +36,7 @@ class _QuizPageState extends State<QuizPage> {
   late List<QuizQuestion> questions;
   String? selectedAnswer;
   final SoundPlayer _soundPlayer = SoundPlayer();
-  final FlutterTts flutterTts = FlutterTts();
+  final NameReader _reader = NameReader();
   bool _isStarted = false;
   final AdService _adService = AdService();
 
@@ -59,26 +60,36 @@ class _QuizPageState extends State<QuizPage> {
   bool _extraLifeUsed = false;
   bool _showExtraLifeOption = false;
 
-  Future<void> _initTts() async {
-    await flutterTts.setLanguage(context.locale.languageCode);
-    await flutterTts.setSpeechRate(0.5);
-    await flutterTts.setVolume(1.0);
-    await flutterTts.setPitch(1.0);
+  /// Speaks [text] in place of whatever is spoken or played now.
+  void _speak(String text) {
+    _silence();
+    _read(text);
   }
 
-  /// Speaks [text] in place of whatever is spoken or played now.
-  Future<void> _speak(String text) async {
+  /// Completes once [text] was read or something else took its place.
+  Future<void> _read(String text) =>
+      _reader.read(text, context.locale.languageCode,
+          limit: const Duration(seconds: 12));
+
+  /// Reads the question aloud as soon as it is there, and lets the animal of a
+  /// question about a sound call: a child who cannot read plays, too.
+  Future<void> _present() async {
     final request = ++_audioRequest;
-    await _soundPlayer.stop();
-    await flutterTts.stop();
-    if (request == _audioRequest) await flutterTts.speak(text);
+    final question = questions[_currentQuestionIndex];
+    bool over() => !mounted || request != _audioRequest;
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (over()) return;
+    await _read(question.question);
+    if (over()) return;
+    final sound = question.soundPath;
+    if (question.asksSound && sound != null) await _soundPlayer.play(sound);
   }
 
   /// Stops speech and sound, also those about to start.
   void _silence() {
     _audioRequest++;
+    _reader.stop();
     _soundPlayer.stop();
-    flutterTts.stop();
   }
 
   @override
@@ -106,11 +117,11 @@ class _QuizPageState extends State<QuizPage> {
     // Also called when the phone is turned: the quiz goes on then.
     if (_isStarted) return;
     _isStarted = true;
-    _initTts();
 
     questions = QuizRepository.getQuestions(context);
     questions.shuffle();
     questions = questions.take(5).toList();
+    _present();
   }
 
   @override
@@ -163,7 +174,7 @@ class _QuizPageState extends State<QuizPage> {
   Widget _buildUpright(double height) {
     // On a low screen all the answers are in view if the picture stands next
     // to the question.
-    final beside = height < 640;
+    final beside = height < 700;
     return _buildScroll([
       _buildQuestion(
         beside: beside,
@@ -281,7 +292,7 @@ class _QuizPageState extends State<QuizPage> {
         if (hint) ...[_buildAdPlace(), const SizedBox(height: 14)],
         for (final (i, option) in question.options.indexed)
           Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 9),
+            padding: EdgeInsets.only(top: i == 0 ? 0 : Touch.gap),
             child: AnswerTile(
               letter: String.fromCharCode(65 + i),
               text: option,
@@ -354,12 +365,15 @@ class _QuizPageState extends State<QuizPage> {
 
   /// Plays an animal sound in place of whatever is spoken or played now.
   Future<void> _playSound(String soundPath) async {
-    final request = ++_audioRequest;
-    await flutterTts.stop();
-    if (request == _audioRequest) await _soundPlayer.play(soundPath);
+    _audioRequest++;
+    _reader.stop();
+    await _soundPlayer.play(soundPath);
   }
 
   void _checkAnswer(String answer) {
+    // Who knows the answer need not hear the question to its end.
+    _audioRequest++;
+    _reader.stop();
     setState(() {
       _isAnswered = true;
       selectedAnswer = answer;
@@ -406,6 +420,7 @@ class _QuizPageState extends State<QuizPage> {
         _hintUsed = false;
         _eliminatedOptions = {};
       });
+      _present();
     } else {
       setState(() {
         _showExtraLifeOption = false;
@@ -473,6 +488,7 @@ class _QuizPageState extends State<QuizPage> {
       questions.shuffle();
       questions = questions.take(5).toList();
     });
+    _present();
   }
 
   void _saveScore() {
@@ -491,15 +507,8 @@ class _QuizPageState extends State<QuizPage> {
     for (var i = 0; i < texts.length; i++) {
       // The first text waits for the results to slide in.
       await Future.delayed(Duration(milliseconds: i == 0 ? 500 : 300));
-      if (request != _audioRequest) return;
-
-      final spoken = Completer<void>();
-      // Also called for later texts, as the handler stays in place.
-      flutterTts.setCompletionHandler(() {
-        if (!spoken.isCompleted) spoken.complete();
-      });
-      await flutterTts.speak(texts[i]);
-      await spoken.future;
+      if (!mounted || request != _audioRequest) return;
+      await _read(texts[i]);
     }
   }
 }

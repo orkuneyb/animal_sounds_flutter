@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 
 import 'audio_fakes.dart';
 import 'layout_harness.dart';
-import 'quiz_harness.dart' show QuizHarness;
+import 'quiz_harness.dart' show QuizHarness, finishSpeech;
 
 /// What can be done in the games that got the look of 2.0 in phase 6. All of
 /// it was written, and passed, before their look changed.
@@ -123,6 +123,9 @@ void main() {
       final h = await QuizHarness.pump(tester);
       final speakers = find.byIcon(Icons.volume_up_rounded);
       expect(speakers, findsNWidgets(5));
+      // The question was read by itself.
+      expect(h.audio.spoken, [h.question.question]);
+      h.audio.spoken.clear();
       for (var i = 0; i < 5; i++) {
         await tester.tap(speakers.at(i));
         await tester.pump(const Duration(milliseconds: 100));
@@ -154,6 +157,11 @@ void main() {
     Future<GameProvider> open(WidgetTester tester) async {
       await pumpPage(tester, const SoundGuessGamePage(),
           language: 'en-US', width: 411, height: 915, devicePixelRatio: 1);
+      await wait(tester);
+      // First it says what is asked here, then the animal calls.
+      expect(audio.spoken, ['quiz_questions.which_animal_sound'.tr()]);
+      expect(audio.started, isEmpty);
+      await finishSpeech();
       await wait(tester);
       return tester.element(find.byType(SoundGuessGamePage)).read<GameProvider>();
     }
@@ -207,6 +215,21 @@ void main() {
       expect(game.highScore, 1);
       expect(find.text('0'), findsOneWidget, reason: 'the score');
       expect(find.text('1'), findsOneWidget, reason: 'the record');
+      await close(tester);
+    });
+
+    testWidgets('a tap during the question starts the sound once',
+        (tester) async {
+      await pumpPage(tester, const SoundGuessGamePage(),
+          language: 'en-US', width: 411, height: 915, devicePixelRatio: 1);
+      await wait(tester);
+      final stops = audio.speechStops;
+      await tester.tap(find.byIcon(Icons.volume_up_rounded));
+      await wait(tester);
+      expect(audio.speechStops, greaterThan(stops));
+      expect(audio.started, hasLength(1));
+      await tester.pump(const Duration(seconds: 8));
+      expect(audio.started, hasLength(1));
       await close(tester);
     });
 

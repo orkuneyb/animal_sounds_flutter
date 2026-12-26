@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../nature/touch.dart';
 import 'stage_facts.dart';
 
 /// Where everything on the stage has its place. The animal gets all the room
@@ -60,9 +61,9 @@ class StageLayout {
   /// A phone that is held upright, and every tablet: the buttons in a row
   /// below the animal, the tools in a column beside it.
   void _placeBelow(Rect safe, StageBox box) {
-    final button = _grown(52, 48, 84), tool = _grown(48, 48, 76);
-    final print = _grown(112, 92, 168), board = _grown(66, 56, 104);
-    final edge = _grown(12, 10, 24), gap = _grown(10, 8, 18);
+    final button = _grown(64, 64, 92), tool = _grown(64, 64, 88);
+    final print = _grown(112, 92, 168), board = _grown(66, 64, 104);
+    final edge = _grown(12, 12, 24), gap = _grown(12, 12, 20);
 
     final top = safe.top + 8;
     back = Rect.fromLTWH(safe.left + edge, top, button, button);
@@ -73,14 +74,15 @@ class StageLayout {
     final row = safe.bottom - edge - print / 2;
     paw = Rect.fromCenter(
         center: Offset(safe.center.dx, row), width: print, height: print);
-    final wide = board * 1.42;
+    final wide = min(
+        board * 1.42, (safe.width - print - 2 * edge - 2 * Touch.gap) / 2);
     final aside = max(edge, safe.width / 2 - print / 2 - wide - edge * 3);
     previous = Rect.fromLTWH(safe.left + aside, row - board / 2, wide, board);
     next = Rect.fromLTWH(
         safe.right - aside - wide, row - board / 2, wide, board);
 
     final floor = paw.top - gap * 2;
-    final slot = _grown(58, 50, 92);
+    final slot = _grown(64, 64, 92);
     final room = min(safe.width - edge * 4, 560.0);
     final text = Rect.fromCenter(
       center: Offset(safe.center.dx, name.bottom + gap + slot / 2),
@@ -89,10 +91,15 @@ class StageLayout {
     );
     // The animal comes first.
     fact = floor - text.bottom - gap >= size.height * .34 ? text : null;
-    final ceiling = (fact ?? name).bottom + gap;
+    var ceiling = (fact ?? name).bottom + gap;
 
-    final column = tool * 3 + gap * 2;
-    final start = min(floor - column, (ceiling + floor - column) / 2 + gap);
+    // On a small phone the tools reach down to the signpost.
+    final column = tool * 3 + gap * 2, lowest = next.top - gap - column;
+    if (lowest < ceiling) {
+      fact = null;
+      ceiling = name.bottom + gap;
+    }
+    final start = min(lowest, (ceiling + floor - column) / 2 + gap);
     tools = [
       for (var i = 0; i < 3; i++)
         Rect.fromLTWH(safe.right - edge - tool, start + i * (tool + gap), tool,
@@ -100,7 +107,7 @@ class StageLayout {
     ];
     _placeAnimal(
       Rect.fromLTRB(
-          safe.left + edge / 2, ceiling, tools.first.left - gap / 2, floor),
+          safe.left + edge / 2, ceiling, tools.first.left - gap, floor),
       box,
     );
   }
@@ -108,8 +115,8 @@ class StageLayout {
   /// A phone on its side: texts on one side of the animal, buttons on the
   /// other.
   void _placeBeside(Rect safe, StageBox box) {
-    const button = 48.0, gap = 8.0, edge = 12.0;
-    final print = _grown(92, 80, 104), board = _grown(56, 48, 64);
+    const button = 64.0, gap = 12.0, edge = 12.0;
+    final print = _grown(92, 80, 104), board = _grown(64, 64, 72);
     final wide = board * 1.42;
     final top = safe.top + gap, bottom = safe.bottom - gap;
     final column = max(safe.width * .29, button * 2 + gap);
@@ -120,20 +127,37 @@ class StageLayout {
     previous = Rect.fromLTWH(back.left, bottom - board, wide, board);
     final text = Rect.fromLTRB(name.left, name.bottom + gap, name.right,
         min(name.bottom + gap + 72, previous.top - gap));
-    fact = text.height >= 44 ? text : null;
+    fact = text.height >= Touch.least ? text : null;
 
+    // Three in a row, or on a small phone two and the third below them, next
+    // to the paw: the animal needs the width.
+    final row = safe.width >= 620;
+    final right = safe.right - edge;
     tools = [
       for (var i = 0; i < 3; i++)
-        Rect.fromLTWH(safe.right - edge - button * (3 - i) - gap * (2 - i), top,
-            button, button),
+        Rect.fromLTWH(right - button * (3 - i) - gap * (2 - i), top, button,
+            button),
     ];
-    next = Rect.fromLTWH(safe.right - edge - wide, bottom - board, wide, board);
+    next = Rect.fromLTWH(right - wide, bottom - board, wide, board);
+    final middle = (tools.first.bottom + next.top) / 2;
     paw = Rect.fromLTWH(
-      (tools.first.left + tools.last.right - print) / 2,
-      min(next.top - gap, (tools.first.bottom + next.top + print) / 2) - print,
+      row
+          ? (tools.first.left + tools.last.right - print) / 2
+          : right - button - gap - print,
+      min(next.top - gap, middle + print / 2) - print,
       print,
       print,
     );
+    if (!row) {
+      tools = [
+        Rect.fromLTWH(paw.left, top, button, button),
+        Rect.fromLTWH(right - button, top, button, button),
+        Rect.fromCenter(
+            center: Offset(right - button / 2, paw.center.dy),
+            width: button,
+            height: button),
+      ];
+    }
     _placeAnimal(
       Rect.fromLTRB(name.right + gap, top, tools.first.left - gap,
           bottom - board * .35),
