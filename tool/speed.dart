@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show ProcessInfo;
 import 'dart:math' show max;
 import 'dart:ui' show FramePhase, FrameTiming, PointerDeviceKind;
 
@@ -40,7 +41,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// It walks three rounds. With `--dart-define=minutes=10` it goes on for at
 /// least so long, to see whether the phone grows slower or the memory larger.
-Future<void> main() => walk(rounds: 3);
+/// With `--dart-define=caches=100,50,25` each round lets Flutter keep so many
+/// megabytes of pictures, in turn, and says after each page how many it has.
+Future<void> main() =>
+    walk(rounds: const int.fromEnvironment('rounds', defaultValue: 3));
 
 /// The walk itself, [rounds] times.
 Future<void> walk({required int rounds}) async {
@@ -177,6 +181,12 @@ Future<void> _measure(
       ' over 16.7 ms build ${late((f) => f.buildDuration, 16667)}%'
       ' raster ${late((f) => f.rasterDuration, 16667)}%,'
       ' ${frames.length - 1 - gaps.length} rests');
+  if (const String.fromEnvironment('caches').isEmpty) return;
+  final cache = PaintingBinding.instance.imageCache;
+  debugPrint('SPEED $name: ${(cache.currentSizeBytes / (1 << 20)).round()} MB'
+      ' in the cache, ${cache.currentSize} pictures,'
+      ' ${cache.liveImageCount} in use, all'
+      ' ${(ProcessInfo.currentRss / (1 << 20)).round()} MB');
 }
 
 /// Taps the right answer of the guessing game.
@@ -211,7 +221,21 @@ Future<void> _run(int rounds) async {
 
   const minutes = int.fromEnvironment('minutes');
   final clock = Stopwatch()..start();
+  const caches = String.fromEnvironment('caches');
+  final sizes = [
+    for (final size in caches.split(','))
+      if (size.isNotEmpty) int.parse(size),
+  ];
   for (var round = 1; round <= rounds || clock.elapsed.inMinutes < minutes; round++) {
+    if (sizes.isNotEmpty) {
+      _navigator.popUntil((route) => route.isFirst);
+      final size = sizes[(round - 1) % sizes.length];
+      PaintingBinding.instance.imageCache
+        ..clear()
+        ..maximumSizeBytes = size << 20;
+      debugPrint('SPEED round $round: a cache of $size MB');
+      await _wait(3);
+    }
     await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
