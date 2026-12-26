@@ -90,7 +90,7 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 - Telefonda dik iki sütun, geniş ekranda daha çok. Üstte bant, altında yuvarlak hayvan resimleriyle gruplar, köşede küçük çark; arama grupların sonunda, kaydırınca görünür.
 - Karta dokunmak yalnızca ses çalar: hayvan zıplar ve sesiyle büyür, sayfa değişmez. Aynı kart sesi baştan çalar, başka kart öncekini susturur. Ses kalkan parmakla başlar, yoksa kaydırma ses çalardı.
 - Ses bitince ad okunur (cihazın sesi). Ayarlardan kapanır; yeni kayıt `read_animal_names`, varsayılan açık. Okuma bittiğini bildirmezse 4 saniye sonra bitmiş sayılır.
-- Sahneye giden düğme son dinlenen kartın alt köşesinde belirir, orada hiçbir yüzü örtmez. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
+- Sahneye giden düğme son dinlenen kartın alt köşelerinden birinde belirir: parmağın bastığı yarının karşısında. Böylece aynı yere yavaş yavaş basan çocuk da sayfa açmaz. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
 - Sıra yalnızca gösterme sırasıdır (`AnimalRepository.familiarFirst`); kayıtlı kimlik değişmez.
 - Dinlemek bugünkü gibi sayılır. Süren sesin içine dokunmak aynı dinlemedir, yoksa art arda basan çocuk rozetleri şişirir.
 - İlk açılışta bir el bir hayvana dokunup gösterir, ilk dokunuşta kaybolur ve bir daha gelmez (`home_hand_seen`). Ebeveyn penceresi açıkken görünmez.
@@ -102,7 +102,7 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 - Boya'ya basınca seçme sayfası: boyanmışlar renkli, boyanmamışlar soluk. "Boyanmış" bilgisi kayıtlı resim dosyalarından gelir, yeni kayıt yok. Serbest boyanmış eski resimler de sayılır; son resmi silinen hayvan yeniden soluklaşır.
 - Hayvan gri ve soluk gelir. Kalın fırça altından kendi resmini çıkarır; resmin saydam yeri boya göstermediği için taşma görünmez. Her parmak boyar, avucu ekranda duran çocuk da.
 - Biten çizgiler tek bir maske resminde birikir, bir karenin işi boyamanın uzunluğuna bağlı değildir. Açılan pay hayvanın saydam olmayan yerlerinden çıkarılmış küçük bir ızgarada sayılır, ekrandan piksel okunmaz.
-- %85'te kalanı kendiliğinden açılır, hayvan zıplar, sesi çalar, resim galeriye kaydolur. Sonra büyük "sıradaki hayvan" düğmesi gelir. Yarım bırakılan resim kaydolmaz ve sorulmaz.
+- %85'te kalanı kendiliğinden açılır, hayvan zıplar, sesi çalar, resim galeriye kaydolur. Sonra büyük "sıradaki hayvan" düğmesi gelir, ama ancak el 0,9 saniye dinlenince: hâlâ karalayan elin altında belirmez. Aynı hayvan yeniden boyanınca aynı resim ikinci kez kaydolmaz. Yarım bırakılan resim kaydolmaz ve sorulmaz.
 - Yalnızca geri, baştan başla ve gökkuşağı kalem (serbest boya) var. Serbest boya, eski resimler ve dosya adları değişmez.
 
 **Tam ekran reklam.** Sayılar `ad_breaks.dart` içinde yan yana durur.
@@ -115,7 +115,7 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 
 Hepsinde son reklamdan ve açılıştan beri en az 3 dakika. Her reklam iki sayacı da sıfırlar. Bir saniye içinde aynı karta dokunmak bir ses sayılır.
 
-Tur sonu dokunuşun üstüne açılmaz: son sesin ve adın bitmesi ve bir saniye hiç dokunulmaması beklenir. Sonra bir saniyelik tur sonu kartı gelir: bir hayvan el sallar, altında turda dinlenen hayvanlar durur, dokunma alınmaz. Reklam hazır değilse kart da çıkmaz ve sayaç kalır. Google'ın kuralları tam ekran reklamı doğal aralara bağlıyor ve bir işin ortasında çıkanı yasaklıyor (AdMob answer/6201362, Play answer/12271244), sık dokunulan uygulamada reklamdan önce kısa bekleme öneriyor (AdMob answer/6201350). 15 sesin bir tur, kartın da tur sonu ekranı olması bu yüzden; risk azalır, sıfır olmaz. Yer içi ara tek sabitle kapanır.
+Tur sonu dokunuşun üstüne açılmaz: son sesin ve adın bitmesi ve bir saniye hiç dokunulmaması beklenir. Sonra bir saniyelik tur sonu kartı gelir: bir hayvan el sallar, altında turda dinlenen hayvanlar durur, dokunma alınmaz. Reklam hazır değilse kart da çıkmaz ve sayaç kalır. Öbür aralarda da reklam doğrudan dokunuşla açılmaz, önce aynı kart gelir (`breakThen`); yalnızca oyun sonundan çıkışta bugünkü gibi hemen açılır. Google'ın kuralları tam ekran reklamı doğal aralara bağlıyor ve bir işin ortasında çıkanı yasaklıyor (AdMob answer/6201362, Play answer/12271244), sık dokunulan uygulamada reklamdan önce kısa bekleme öneriyor (AdMob answer/6201350). 15 sesin bir tur, kartın da tur sonu ekranı olması bu yüzden; risk azalır, sıfır olmaz. Yer içi ara tek sabitle kapanır.
 
 Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakta. Boyama tuvalinde ve sahnede bant yok.
 
@@ -123,14 +123,15 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 
 | Konu | Sonuç |
 |---|---|
-| Parmağın kalkmasından sesin başlamasına | 41-76 ms, on dokunuş. Telefonda ölçülmedi |
-| Ekran kartsız, 2 çekirdek, 2 GB: hayvanlar sayfasını kaydırma, hayvan çağırma, boyama seçme | Saniyede 55, 55, 58 kare |
-| Aynı emülatörde yeni boyama | 50 kare; 60 çizgi sonra 52. Katmansız çizime geçmeden önce 33'tü |
+| Parmağın kalkmasından sesin başlamasına | Ekran kartlı emülatörde 41-76 ms. 2 çekirdekli, ekran kartsız emülatörde 97-311 ms; orada soğuk açılıştan sonraki ilk dokunuş 97-257 ms. 100 ms hedefi zayıf emülatörde tutmuyor, telefonda ölçülmedi |
+| Ekran kartsız, 2 çekirdek, 2 GB: hayvanlar sayfasını kaydırma, hayvan çağırma, boyama seçme | Üç ölçümde saniyede 53-57, 50-55, 51-58 kare. Eski liste 59. Ölçümler birbirinden %5 kadar sapıyor |
+| Ekran kartlı emülatörde aynı sayfalar | 58-60 kare |
+| Ekran kartsız emülatörde yeni boyama | 60 çizgi sonra 51-52 kare, uzadıkça yavaşlamıyor. Katmansız çizime geçmeden önce 33-35'ti |
 | Aynı emülatörde serbest boyama | 57 kare; 60 çizgi sonra 47, uzadıkça yavaşlıyor. Değiştirilmedi |
 | 512 piksellik resmin tuvalde büyümesi | Telefonda 1,8-2,7 kat, tablette 4,1 kat. Tablette yumuşak görünür |
 | Kendiliğinden kaydolan resim | 600x720 piksel, 230-270 KB. 153 hayvanın hepsi yaklaşık 40 MB |
 
-**Örnek kullanımda tam ekran reklam.** Gerçek kural koduyla hesaplandı, reklam her istendiğinde hazır sayıldı. 7 saniyede bir ses; 1.7.2'de her hayvan 17 saniye; `feat/2.0`'da bir alanda 6 hayvan, sonra haritaya dönüş.
+**Örnek kullanımda tam ekran reklam.** Gerçek kural koduyla hesaplandı, reklam her istendiğinde hazır sayıldı. Yeni düzende 7 saniyede bir ses; 1.7.2'de her hayvan 17 saniye; `feat/2.0`'da bir alanda 6 hayvan, sonra haritaya dönüş.
 
 | Çocuk | 5 dakika | 10 dakika |
 |---|---|---|
@@ -138,6 +139,7 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 | `feat/2.0`, haritaya dönen | 1 | 2 |
 | `feat/2.0`, sahneden hiç çıkmayan | 0 | 0 |
 | Yeni düzen, yalnızca dinleyen | 1 | 3 |
+| Yeni düzen, 1.7.2'deki gibi 17 saniyede bir dinleyen | 1 | 2 |
 | Yeni düzen, dinleyen ve boyayan | 1 | 2 |
 | Yeni düzen, hiç durmadan basan | 0 | 0 |
 
@@ -158,6 +160,8 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 | Serbest boyama | On iki araç ve renk 48-56 dp, renkler bitişik |
 | Oyunlar | Büyüklük uygun, kenarları kahverengi |
 | Bütün alt sayfalar | Geri düğmesi 52 dp |
+
+**Bilinen, B durağında karar bekleyen.** Rozet penceresi ilk sesten sonra ana ekranın üstüne açılıyor ve üç saniye dokunmaları alıyor; 1.7.2'de de var, ama orada çocuk başka bir sayfadaydı. Bir hayvanı ana ekranda dinleyip sahnesini açmak iki dinleme sayılıyor. Grup düğmeleri banttan 16 dp uzakta; 32 dp yalnızca kartlar ve alt düğmeler için sağlanıyor.
 
 **Duraklar.** A: ana ekran, alt düğmeler ve boyama emülatörde çalışır; görüntüler, iki kayıt ve sayfa taramasının listesi gönderilir. B: beğenilirse öbür sayfalar, bütün testler, yeni deneme paketi.
 
