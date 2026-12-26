@@ -243,7 +243,9 @@ class _QuizPageState extends State<QuizPage> {
 
   Widget _buildHint() => Center(
         child: RewardedAdButton(
-          key: const ValueKey('hint'),
+          // A new one for each question: questions differ in height, and it
+          // may come to lie under the finger that gave the last answer.
+          key: ValueKey('hint $_currentQuestionIndex'),
           rewardDescription: 'watch_ad_hint'.tr(),
           placement: 'quiz_hint',
           onAdStarted: _onAdStarted,
@@ -254,7 +256,7 @@ class _QuizPageState extends State<QuizPage> {
 
   Widget _buildExtraLife() => Center(
         child: RewardedAdButton(
-          key: const ValueKey('extra life'),
+          key: ValueKey('extra life $_currentQuestionIndex'),
           rewardDescription: 'watch_ad_extra_life'.tr(),
           placement: 'quiz_extra_life',
           onAdStarted: _onAdStarted,

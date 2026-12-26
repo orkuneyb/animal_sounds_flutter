@@ -126,12 +126,21 @@ void main() {
         await close(tester);
         expect(all, isNotEmpty);
         final wrong = <String>[];
-        for (final at in all) {
-          await open(tester, build(), screen);
-          final what =
-              await drum(tester, at, Duration(seconds: long ? 40 : 5));
-          if (what != null) wrong.add(what);
-          await close(tester);
+        // The questions come in another order each time, and are not all as
+        // high; a page may have been scrolled before.
+        for (final scrolled in long ? const [0.0, 60.0, 140.0] : const [0.0]) {
+          for (final at in all) {
+            await open(tester, build(), screen);
+            if (scrolled > 0) {
+              await tester.dragFrom(
+                  Offset(8, screen.height * .5), Offset(0, -scrolled));
+              await tester.pump(const Duration(milliseconds: 300));
+            }
+            final what =
+                await drum(tester, at, Duration(seconds: long ? 40 : 5));
+            if (what != null) wrong.add('$what, scrolled by $scrolled');
+            await close(tester);
+          }
         }
         expect(wrong, isEmpty);
       });
