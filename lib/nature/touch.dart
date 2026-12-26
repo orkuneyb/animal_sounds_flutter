@@ -14,8 +14,11 @@ abstract final class Touch {
   static const double gap = 12;
 
   static const double rim = 5;
+
+  /// Hard at its edge: a soft one costs a weak phone frames, and there are
+  /// many of them on a page.
   static const List<BoxShadow> shadow = [
-    BoxShadow(color: Color(0x4D201005), offset: Offset(0, 4), blurRadius: 3),
+    BoxShadow(color: Color(0x4D201005), offset: Offset(0, 4)),
   ];
 }
 

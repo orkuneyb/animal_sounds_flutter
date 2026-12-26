@@ -192,15 +192,16 @@ class _AnimalsPageState extends State<AnimalsPage>
     endRound(context, heard);
   }
 
-  void _enterStage(Animal animal, List<Animal> animals) {
+  bool _enterStage(Animal animal, List<Animal> animals) {
     // The finger that drums on the card means the card.
     if (_drum?.isActive ?? false) {
       _callOut(animal);
-      return;
+      return false;
     }
     _hush();
     openPage(context, StagePage(animal: animal, animals: animals),
         thenBreak: true);
+    return true;
   }
 
   void _hush() {

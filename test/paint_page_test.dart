@@ -206,6 +206,40 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('the large button waits for a hand that still paints',
+      (tester) async {
+    await open(tester, PaintPage(animal: lion));
+    await paint(tester, 0, 1);
+    await tester.pump(const Duration(seconds: 1));
+    // The child goes on scribbling over the finished animal.
+    for (var i = 0; i < 12; i++) {
+      await tester.dragFrom(const Offset(60, 620), const Offset(240, 10));
+      await outside(tester, times: 2);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(next, findsNothing);
+    }
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(next, findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('the same animal painted again is not kept twice',
+      (tester) async {
+    await open(tester, PaintPage(animal: lion));
+    for (var again = 0; again < 2; again++) {
+      await paint(tester, 0, 1);
+      await tester.pump(const Duration(seconds: 1));
+      await outside(tester, times: 12);
+      await tester.pump(const Duration(seconds: 2));
+      expect(files(), hasLength(1));
+      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      await tester.pump();
+    }
+    expect(breaks.paintings, 2);
+    await close(tester);
+  });
+
   testWidgets('starting again covers the animal, and nothing is kept',
       (tester) async {
     await open(tester, PaintPage(animal: lion));

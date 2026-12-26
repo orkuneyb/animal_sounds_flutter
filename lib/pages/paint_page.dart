@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:animal_sounds_flutter/front/calling_picture.dart';
 import 'package:animal_sounds_flutter/front/filled_animal.dart';
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
@@ -63,6 +64,12 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
 
   bool _finished = false;
 
+  /// Runs once the animal has called, and from anew while a hand still rests
+  /// or paints on the sheet: the large button must not come up under it.
+  Timer? _quiet;
+  int _hands = 0;
+  static const Duration _rested = Duration(milliseconds: 900);
+
   /// Counts the paintings; what the end of an older one waits for is over.
   int _turn = 0;
 
@@ -85,6 +92,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    _quiet?.cancel();
     _ticker.dispose();
     _player.dispose();
     _picture.dispose();
@@ -131,6 +139,8 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
   }
 
   void _up(PointerEvent event) {
+    if (_hands > 0) _hands--;
+    if (_quiet?.isActive ?? false) _awaitRest();
     _fingers.remove(event.pointer);
     if (_fingers.isEmpty && !_finished) _paint.lift();
   }
@@ -164,9 +174,15 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
       _call.call(levelsOf(animal));
       if (mounted) countListen(context, animal);
     }
-    // The child sees and hears the animal before there is something new.
-    await Future<void>.delayed(const Duration(milliseconds: 700));
-    if (!over()) setState(() => _goesOn = true);
+    _awaitRest();
+  }
+
+  void _awaitRest() {
+    _quiet?.cancel();
+    _quiet = Timer(_rested, () {
+      if (_hands > 0) return _awaitRest();
+      if (_finished) setState(() => _goesOn = true);
+    });
   }
 
   Future<void> _save(ui.Image picture, Animal animal) async {
@@ -176,7 +192,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
       final png = await painting.toByteData(format: ui.ImageByteFormat.png);
       painting.dispose();
       if (png != null) {
-        await gallery.savePainting(png.buffer.asUint8List(), animal.name);
+        await gallery.keepOnce(png.buffer.asUint8List(), animal.name);
       }
     } catch (error) {
       debugPrint('The painting could not be kept: $error');
@@ -187,6 +203,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
 
   void _again() {
     _turn++;
+    _quiet?.cancel();
     _player.stop();
     _paint.restart();
     _rest.value = 0;
@@ -207,7 +224,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
   }
 
   void _goOn(Animal next) {
-    context.read<AdBreaks>().take(then: () {
+    breakThen(context, () {
       if (!mounted) return;
       _turn++;
       _player.stop();
@@ -342,8 +359,11 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
         Positioned.fill(
           child: Listener(
             behavior: HitTestBehavior.opaque,
-            onPointerDown: (event) =>
-                _down(event.pointer, (event.localPosition - corner) / side),
+            onPointerDown: (event) {
+              _hands++;
+              if (_quiet?.isActive ?? false) _awaitRest();
+              _down(event.pointer, (event.localPosition - corner) / side);
+            },
             onPointerMove: (event) =>
                 _move(event.pointer, (event.localPosition - corner) / side),
             onPointerUp: _up,

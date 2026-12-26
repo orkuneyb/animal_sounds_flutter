@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/front/animal_card.dart';
 import 'package:animal_sounds_flutter/front/front_bar.dart';
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/front_page.dart';
@@ -96,6 +97,30 @@ void main() {
         reason: 'the ad comes first');
     breaks.close();
     await settle(tester);
+    expect(find.byType(PaintChoicePage), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('an ad between two places never opens on the tap itself',
+      (tester) async {
+    final breaks = FakeAdBreaks(hold: true)..waiting = true;
+    await open(tester, breaks: breaks);
+    await tester.tap(door(Place.paint));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(RoundCard), findsOneWidget);
+    expect(breaks.offered, 0);
+    // A child that drums on the picture opens nothing.
+    for (var i = 0; i < 3; i++) {
+      await tester.tapAt(const Offset(230, 640));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(breaks.offered, 0);
+    await tester.pump(RoundCard.shown);
+    expect(breaks.offered, 1);
+    breaks.close();
+    await settle(tester);
+    expect(find.byType(RoundCard), findsNothing);
     expect(find.byType(PaintChoicePage), findsOneWidget);
     await close(tester);
   });

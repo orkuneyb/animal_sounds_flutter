@@ -32,6 +32,12 @@ class FakeAdBreaks implements AdBreaks {
   @override
   void soundStarted(int animal) => sounds.add(animal);
 
+  /// What [adWaits] answers.
+  bool waiting = false;
+
+  @override
+  bool get adWaits => waiting;
+
   /// What [roundEnds] answers, and how often it was asked.
   bool roundOver = false;
   int roundsAsked = 0;

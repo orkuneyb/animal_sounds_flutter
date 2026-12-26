@@ -141,6 +141,16 @@ class AdBreaks {
         _now().difference(called).abs() < const Duration(seconds: 4);
   }
 
+  /// Whether [take] would open an ad right now. A page that was just tapped
+  /// shows the card of a break first, see endRound: an ad must never open under
+  /// a finger that taps again.
+  bool get adWaits =>
+      !adOpens &&
+      !AdService().adsDisabled &&
+      _due &&
+      _past(leastWait) &&
+      AdService().isInterstitialAdReady;
+
   /// Whether the card at the end of a round may come now, with an ad behind
   /// it. Without an ad there is no card, and the round goes on.
   bool roundEnds() {

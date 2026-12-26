@@ -128,6 +128,19 @@ class ColoringProvider extends ChangeNotifier {
     }
   }
 
+  /// Saves a painting that always looks the same, as the new colouring makes
+  /// it, unless the gallery has just this one already.
+  Future<void> keepOnce(Uint8List imageData, String animalName) async {
+    for (final painting in _savedPaintings) {
+      if (painting.animalName != animalName) continue;
+      final file = File(painting.filePath);
+      if (await file.exists() && await file.length() == imageData.length) {
+        return;
+      }
+    }
+    await savePainting(imageData, animalName);
+  }
+
   /// Deletes a painting from storage and removes it from the list.
   Future<bool> deletePainting(String path) async {
     try {

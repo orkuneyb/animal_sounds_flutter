@@ -9,6 +9,7 @@ import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
+import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -192,6 +193,28 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('never comes up under the finger that called the animal',
+        (tester) async {
+      // The same place of the card, tapped slowly: sound and name are over.
+      for (final (x, y) in const [
+        (.1, .9), (.3, .9), (.5, .9), (.7, .9), (.9, .9), (.9, .6), (.1, .6), //
+      ]) {
+        await open(tester);
+        final place = tester.getRect(card('dog'));
+        audio.started.clear();
+        for (var again = 0; again < 4; again++) {
+          await tester.tapAt(
+              place.topLeft + Offset(place.width * x, place.height * y));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 20));
+          await hearOut(tester);
+        }
+        expect(audio.started, hasLength(4), reason: '$x, $y');
+        expect(find.byType(StagePage), findsNothing, reason: '$x, $y');
+        await close(tester);
+      }
+    });
+
     testWidgets('opens it after a moment, silences the page and is a break',
         (tester) async {
       await open(tester);
@@ -253,6 +276,22 @@ void main() {
       expect(find.byType(HandHint), findsOneWidget);
       await close(tester);
     });
+  });
+
+  testWidgets('with reduced motion the animal stays as it is', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await open(tester);
+    final picture = find.descendant(
+        of: card('dog'), matching: find.byType(AnimalPicture));
+    final before = tester.getRect(picture);
+    await tap(tester, 'dog');
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(tester.getRect(picture), before);
+    }
+    await close(tester);
   });
 
   group('the end of a round', () {

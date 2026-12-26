@@ -1,14 +1,13 @@
 import 'package:animal_sounds_flutter/front/front_banner.dart';
 import 'package:animal_sounds_flutter/front/front_bar.dart';
+import 'package:animal_sounds_flutter/front/round_card.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
-import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 /// The app opens here: all animals, and four large pictures at the bottom
 /// that lead to the planet, the paintings and the games.
@@ -31,10 +30,10 @@ class _FrontPageState extends State<FrontPage> {
   final Widget _banner =
       BannerAdWidget(key: GlobalKey(), reserveSpace: true);
 
-  /// A break where a full-screen ad may come, see [AdBreaks].
+  /// A break where a full-screen ad may come, see [breakThen].
   void _go(Place place) {
     if (place == _open) return;
-    context.read<AdBreaks>().take(then: () {
+    breakThen(context, () {
       if (mounted) setState(() => _open = place);
     });
   }

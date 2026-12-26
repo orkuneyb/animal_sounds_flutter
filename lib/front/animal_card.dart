@@ -33,13 +33,31 @@ class AnimalCard extends StatefulWidget {
 
   /// Moves the animal that calls.
   final StageModel model;
-  final VoidCallback onTap, onStage;
+  final VoidCallback onTap;
+
+  /// Opens the stage. False if the tap was taken for one more on the card.
+  final bool Function() onStage;
 
   @override
   State<AnimalCard> createState() => _AnimalCardState();
 }
 
 class _AnimalCardState extends State<AnimalCard> {
+  /// Where the last finger came down, from the left edge.
+  double? _finger;
+
+  /// The button to the stage stands on the other half of the card than the
+  /// finger that called the animal. A small child taps the same place again
+  /// and again, and that must never open a page.
+  bool _doorLeft = false;
+
+  void _keepDoorAway() {
+    final finger = _finger, width = context.size?.width;
+    if (finger == null || width == null) return;
+    final left = finger > width / 2;
+    if (left != _doorLeft) setState(() => _doorLeft = left);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -50,42 +68,54 @@ class _AnimalCardState extends State<AnimalCard> {
   Widget build(BuildContext context) {
     final animal = widget.animal;
     final picture = FilledAnimal(animal);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fill(
-          child: Stirs(
-            child: Pressable(
-              semanticLabel: animal.name.tr(),
-              onTap: widget.onTap,
-              child: TouchFrame(
-                ground: Scene.of(animal).look.ground,
-                rimColor: widget.open ? Tones.paw : Colors.white,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(5, 6, 5, 3),
-                        child: widget.open
-                            ? CallingPicture(model: widget.model, child: picture)
-                            : picture,
+    return Listener(
+      onPointerDown: (event) => _finger = event.localPosition.dx,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: Stirs(
+              child: Pressable(
+                semanticLabel: animal.name.tr(),
+                onTap: () {
+                  _keepDoorAway();
+                  widget.onTap();
+                },
+                child: TouchFrame(
+                  ground: Scene.of(animal).look.ground,
+                  rimColor: widget.open ? Tones.paw : Colors.white,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(5, 6, 5, 3),
+                          child: widget.open
+                              ? CallingPicture(model: widget.model, child: picture)
+                              : picture,
+                        ),
                       ),
-                    ),
-                    _Name(animal.name.tr()),
-                  ],
+                      _Name(animal.name.tr()),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        if (widget.open)
-          // Low, where it hides no face.
-          PositionedDirectional(
-            bottom: 0,
-            end: 0,
-            child: _StageDoor(onTap: widget.onStage),
-          ),
-      ],
+          if (widget.open)
+            // Low, where it hides no face.
+            Positioned(
+              bottom: 0,
+              left: _doorLeft ? 0 : null,
+              right: _doorLeft ? null : 0,
+              child: _StageDoor(
+                key: ValueKey(_doorLeft),
+                onTap: () {
+                  if (!widget.onStage()) _keepDoorAway();
+                },
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -111,7 +141,7 @@ class _Name extends StatelessWidget {
 
 /// Pops up in the corner of the card and leads to the stage.
 class _StageDoor extends StatelessWidget {
-  const _StageDoor({required this.onTap});
+  const _StageDoor({super.key, required this.onTap});
 
   final VoidCallback onTap;
 

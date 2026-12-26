@@ -7,10 +7,19 @@ import 'package:provider/provider.dart';
 
 import '../models/animal.dart';
 import '../nature/paper.dart';
-import '../nature/tones.dart';
 import '../services/ad_breaks.dart';
 import '../services/sound_stopper.dart';
 import '../widgets/animal_picture.dart';
+
+/// Goes on with [then]. If an ad waits, the card of a break and the ad come
+/// first: the finger that brought the child here may tap once more, and that
+/// tap must not land on an ad.
+Future<void> breakThen(BuildContext context, VoidCallback then) async {
+  final breaks = context.read<AdBreaks>();
+  if (!breaks.adWaits) return breaks.take(then: then);
+  await endRound(context, const []);
+  then();
+}
 
 /// Ends a round on the page of all animals: the card with the animals that
 /// were [heard], and behind it the full-screen ad. Then the child is back
@@ -43,8 +52,8 @@ Future<void> endRound(BuildContext context, List<Animal> heard) async {
   return gone.future;
 }
 
-/// The end of a round: an animal waves, and below it stand the ones that were
-/// heard. It takes no touch.
+/// The end of a round, or a break between two pages: an animal waves, and
+/// below it stand the ones that were heard. It takes no touch.
 class RoundCard extends StatefulWidget {
   const RoundCard({super.key, required this.heard, required this.onStuck});
 
@@ -131,26 +140,24 @@ class _RoundCardState extends State<RoundCard>
                       ),
                     ),
                     const SizedBox(height: 18),
-                    PaperSheet(
-                      seed: 4,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (final animal in widget.heard.take(5))
-                            Padding(
-                              padding: const EdgeInsets.all(2),
-                              child: SizedBox.square(
-                                dimension: small,
-                                child: AnimalPicture(animal.imagePath,
-                                    shownWidth: small),
+                    if (widget.heard.isNotEmpty)
+                      PaperSheet(
+                        seed: 4,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final animal in widget.heard.take(5))
+                              Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: SizedBox.square(
+                                  dimension: small,
+                                  child: AnimalPicture(animal.imagePath,
+                                      shownWidth: small),
+                                ),
                               ),
-                            ),
-                          if (widget.heard.isEmpty)
-                            Icon(Icons.pets_rounded,
-                                size: small, color: Tones.pawDark),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
