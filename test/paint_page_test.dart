@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:animal_sounds_flutter/front/calling_picture.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
+import 'package:animal_sounds_flutter/paint/pale_picture.dart';
 import 'package:animal_sounds_flutter/paint/reveal_model.dart';
 import 'package:animal_sounds_flutter/paint/reveal_painter.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
@@ -66,11 +68,10 @@ void main() {
         paint.paint(Offset((i % 97) / 97, .5), Offset((i % 97) / 97 + .01, .5));
         expect(paint.pieces.length, lessThan(48));
       }
-      expect(paint.mask, isNotNull);
       paint.lift();
       expect(paint.pieces, isEmpty);
+      expect(paint.touched, isTrue);
       paint.restart();
-      expect(paint.mask, isNull);
       expect(paint.share, 0);
       expect(paint.touched, isFalse);
       paint.dispose();
@@ -126,8 +127,9 @@ void main() {
     final place = tester.getRect(sheet);
     for (var y = from; y < to; y += .07) {
       if (sheet.evaluate().isEmpty) return;
-      await tester.dragFrom(
-          Offset(20, place.top + place.height * y), const Offset(320, 0));
+      final wide = tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      await tester.dragFrom(Offset(20, place.top + place.height * y),
+          Offset(wide - 40, 0));
       await tester.pump(const Duration(milliseconds: 16));
     }
   }
@@ -228,16 +230,16 @@ void main() {
           breaks: breaks);
       await outside(tester);
       final colours = tester.getRect(sheet);
-      final picture = find.descendant(
-          of: find.byType(PaintPage), matching: find.byType(RawImage));
-      expect(tester.getRect(picture.first), colours, reason: 'pale, $screen');
-      expect(tester.widget<RawImage>(picture.first).fit, BoxFit.fill);
+      expect(tester.getRect(find.byType(PalePicture)), colours,
+          reason: 'pale, $screen');
       await paint(tester, 0, 1);
       await tester.pump(const Duration(seconds: 1));
       await outside(tester);
       await tester.pump(const Duration(seconds: 3));
-      if (sheet.evaluate().isNotEmpty) continue;
-      expect(tester.getSize(picture.first).width,
+      final picture = find.descendant(
+          of: find.byType(CallingPicture), matching: find.byType(RawImage));
+      expect(tester.widget<RawImage>(picture).fit, BoxFit.fill);
+      expect(tester.getSize(picture).width,
           moreOrLessEquals(colours.width, epsilon: .01),
           reason: 'finished, $screen');
       await close(tester);
@@ -289,7 +291,7 @@ void main() {
     bool pale(String name) => find
         .descendant(
           of: find.bySemanticsLabel(RegExp('^${name.tr()},')),
-          matching: find.byType(ColorFiltered),
+          matching: find.byType(PalePicture),
         )
         .evaluate()
         .isNotEmpty;

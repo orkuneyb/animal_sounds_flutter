@@ -13,6 +13,7 @@ import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
@@ -131,8 +132,9 @@ Future<void> _drag(Offset from, Offset to, {int ms = 220}) async {
 }
 
 Future<void> _measure(
-    String name, Widget? page, Future<void> Function() act) async {
-  _navigator.popUntil((route) => route.isFirst);
+    String name, Widget? page, Future<void> Function() act,
+    {bool stay = false}) async {
+  if (!stay) _navigator.popUntil((route) => route.isFirst);
   if (page != null) {
     unawaited(_navigator.push(PageRouteBuilder<void>(
       pageBuilder: (_, _, _) => page,
@@ -254,12 +256,26 @@ Future<void> _run(int rounds) async {
         await _wait(1);
       }
     });
-    await _measure('$round uncovering', PaintPage(animal: lion), () async {
-      for (var i = 0; i < 12; i++) {
-        await _drag(Offset(.1, .30 + i * .015), Offset(.9, .36 + i * .015),
-            ms: 500);
+    await _measure('$round paintings', const PaintChoicePage(), () async {
+      for (var i = 0; i < 6; i++) {
+        await _drag(const Offset(.5, .75), const Offset(.5, .35));
+        await _wait(1);
       }
     });
+    // Lines over the mane only, or the painting would be finished; then a
+    // long time of the same, and measured again: it must not get slower.
+    Future<void> brush(int lines) async {
+      for (var i = 0; i < lines; i++) {
+        await _drag(Offset(.1, .34 + i % 6 * .015), Offset(.9, .38 + i % 6 * .015),
+            ms: 500);
+      }
+    }
+
+    await _measure('$round uncovering', PaintPage(animal: lion),
+        () => brush(10));
+    await brush(60);
+    await _measure('$round uncovering for long', null, () => brush(10),
+        stay: true);
     await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
@@ -286,12 +302,11 @@ Future<void> _run(int rounds) async {
         await _wait(1.5);
       }
     });
-    await _measure('$round colouring', ColoringPage(animal: lion), () async {
-      for (var i = 0; i < 12; i++) {
-        await _drag(Offset(.2, .30 + i * .03), Offset(.8, .45 + i * .02),
-            ms: 500);
-      }
-    });
+    await _measure('$round colouring', ColoringPage(animal: lion),
+        () => brush(10));
+    await brush(60);
+    await _measure('$round colouring for long', null, () => brush(10),
+        stay: true);
   }
   // The first page again, to see how much memory it needs after all that.
   _navigator.popUntil((route) => route.isFirst);

@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
+import 'package:animal_sounds_flutter/paint/pale_picture.dart';
 import 'package:animal_sounds_flutter/paint/reveal_model.dart';
 import 'package:animal_sounds_flutter/paint/reveal_painter.dart';
 import 'package:animal_sounds_flutter/pages/coloring_page.dart';
@@ -321,17 +322,14 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
                       fit: StackFit.expand,
                       children: [
                         RepaintBoundary(
-                          child: ColorFiltered(
-                            colorFilter: paleAnimal,
-                            child: Image.asset(_animal.imagePath,
-                                fit: BoxFit.fill),
-                          ),
+                          child: PalePicture(_animal.imagePath,
+                              shownWidth: side),
                         ),
                         if (picture != null)
                           RepaintBoundary(
                             child: CustomPaint(
-                              painter: RevealPainter(
-                                  model: _paint, picture: picture, rest: _rest),
+                              painter:
+                                  RevealPainter(model: _paint, rest: _rest),
                             ),
                           ),
                       ],
@@ -466,7 +464,7 @@ class _NextAnimal extends StatelessWidget {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(6),
-                      child: FilledAnimal(animal, filter: paleAnimal),
+                      child: FilledAnimal(animal, pale: true),
                     ),
                   ),
                   const Icon(Icons.arrow_forward_rounded,

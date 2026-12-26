@@ -10,9 +10,9 @@ import 'package:flutter/painting.dart';
 ///
 /// All places are shares of the square picture of the animal, from 0 to 1.
 ///
-/// Finished lines are kept as one picture, the [mask]. What a frame costs does
-/// not grow with the time a child paints. How much is open is counted on a
-/// small grid here; nothing is ever read back from the screen.
+/// Finished lines are kept as one picture, [uncovered]. What a frame costs
+/// does not grow with the time a child paints. How much is open is counted on
+/// a small grid here; nothing is ever read back from the screen.
 class RevealModel extends ChangeNotifier {
   /// The width of the brush: thick, as a small hand needs it.
   static const double brush = .17;
@@ -23,8 +23,8 @@ class RevealModel extends ChangeNotifier {
 
   static const int _grid = 48;
 
-  /// The side of the [mask]; the pictures of the animals are as large.
-  static const int maskSide = 512;
+  /// The side of the kept pictures; those of the animals are as large.
+  static const int side = 512;
 
   /// So many pieces of a line are drawn anew in a frame at most.
   static const int _mostPieces = 48;
@@ -33,18 +33,23 @@ class RevealModel extends ChangeNotifier {
   final Uint8List _cells = Uint8List(_grid * _grid);
   int _all = 0, _open = 0;
 
-  ui.Image? _mask;
+  /// The animal in its colours; without it nothing can be uncovered.
+  ui.Image? _picture;
+
+  /// Where the brush has been, and what it brought out there.
+  ui.Image? _mask, _uncovered;
   final List<(Offset, Offset)> _pieces = [];
 
-  ui.Image? get mask => _mask;
+  ui.Image? get picture => _picture;
+  ui.Image? get uncovered => _uncovered;
 
-  /// The pieces of lines that are not in the [mask] yet.
+  /// The pieces of lines that are not in [uncovered] yet.
   List<(Offset, Offset)> get pieces => _pieces;
 
   /// How much of the animal is open, from 0 to 1.
   double get share => _all == 0 ? 0 : _open / _all;
 
-  bool get touched => _open > 0 || _pieces.isNotEmpty || _mask != null;
+  bool get touched => _pieces.isNotEmpty || _mask != null;
 
   bool _gone = false;
 
@@ -52,18 +57,26 @@ class RevealModel extends ChangeNotifier {
   void dispose() {
     _gone = true;
     _mask?.dispose();
+    _uncovered?.dispose();
+    _picture?.dispose();
     super.dispose();
   }
 
-  /// Learns from the opacity of [picture] where the animal is.
+  /// Takes the [picture] to uncover and learns from its opacity where the
+  /// animal is.
   Future<void> learn(ui.Image picture) async {
-    // Whoever holds the picture may let it go before it was read.
-    final own = picture.clone();
+    // Whoever holds the picture may let it go at any time.
+    _picture?.dispose();
+    final own = _picture = picture.clone();
+    notifyListeners();
+    final reading = own.clone();
     try {
-      final data = await own.toByteData();
-      if (data != null && !_gone) learnFrom(data, own.width, own.height);
+      final data = await reading.toByteData();
+      if (data != null && !_gone) {
+        learnFrom(data, reading.width, reading.height);
+      }
     } finally {
-      own.dispose();
+      reading.dispose();
     }
   }
 
@@ -97,7 +110,7 @@ class RevealModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The finger is up: its line goes into the [mask].
+  /// The finger is up: its line goes into [uncovered].
   void lift() {
     if (_pieces.isEmpty) return;
     _bake();
@@ -107,7 +120,8 @@ class RevealModel extends ChangeNotifier {
   /// Covers the animal again.
   void restart() {
     _mask?.dispose();
-    _mask = null;
+    _uncovered?.dispose();
+    _mask = _uncovered = null;
     _pieces.clear();
     for (var i = 0; i < _cells.length; i++) {
       if (_cells[i] == 2) _cells[i] = 1;
@@ -141,30 +155,53 @@ class RevealModel extends ChangeNotifier {
     }
   }
 
+  /// The mask is kept beside the result: lines that were laid over each other
+  /// with the picture itself would harden its soft edges.
   void _bake() {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    if (_mask case final mask?) canvas.drawImage(mask, Offset.zero, Paint());
-    canvas.scale(maskSide.toDouble());
-    drawPieces(canvas, _pieces);
-    final picture = recorder.endRecording();
-    final baked = picture.toImageSync(maskSide, maskSide);
-    picture.dispose();
+    final mask = _drawn((canvas) {
+      if (_mask case final mask?) canvas.drawImage(mask, Offset.zero, Paint());
+      canvas.scale(side.toDouble());
+      drawPieces(canvas, _pieces, Paint());
+    });
     _mask?.dispose();
-    _mask = baked;
+    _mask = mask;
     _pieces.clear();
+    final picture = _picture;
+    if (picture == null) return;
+    final uncovered = _drawn((canvas) {
+      final room = Offset.zero & Size.square(side.toDouble());
+      canvas
+        ..drawImage(mask, Offset.zero, Paint())
+        ..drawImageRect(picture, wholeOf(picture), room,
+            Paint()..blendMode = BlendMode.srcIn);
+    });
+    _uncovered?.dispose();
+    _uncovered = uncovered;
   }
 
-  /// Draws lines on a canvas on which the picture is 1 wide and high.
-  static void drawPieces(Canvas canvas, List<(Offset, Offset)> pieces) {
-    final line = Paint()
+  static ui.Image _drawn(void Function(Canvas canvas) draw) {
+    final recorder = ui.PictureRecorder();
+    draw(Canvas(recorder));
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(side, side);
+    picture.dispose();
+    return image;
+  }
+
+  static Rect wholeOf(ui.Image picture) =>
+      Offset.zero & Size(picture.width.toDouble(), picture.height.toDouble());
+
+  /// Draws lines with [paint] on a canvas on which the picture is 1 wide and
+  /// high.
+  static void drawPieces(
+      Canvas canvas, List<(Offset, Offset)> pieces, Paint paint) {
+    paint
       ..strokeWidth = brush
       ..strokeCap = StrokeCap.round;
-    final dot = Paint();
     for (final (from, to) in pieces) {
       from == to
-          ? canvas.drawCircle(from, brush / 2, dot)
-          : canvas.drawLine(from, to, line);
+          ? canvas.drawCircle(from, brush / 2, paint)
+          : canvas.drawLine(from, to, paint);
     }
   }
 }

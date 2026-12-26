@@ -3,7 +3,6 @@ import 'package:animal_sounds_flutter/front/front_banner.dart';
 import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/touch.dart';
-import 'package:animal_sounds_flutter/paint/reveal_painter.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
@@ -110,7 +109,7 @@ class _PaintCard extends StatelessWidget {
             ground: painted ? Scene.of(animal).look.ground : _blank,
             child: Padding(
               padding: const EdgeInsets.all(7),
-              child: FilledAnimal(animal, filter: painted ? null : paleAnimal),
+              child: FilledAnimal(animal, pale: !painted),
             ),
           ),
         ),
