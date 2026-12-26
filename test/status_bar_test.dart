@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:animal_sounds_flutter/utils/status_bar.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +18,7 @@ void main() {
       (tester) async {
     Future<Brightness?> iconsOn(Widget page) async {
       await tester.pumpWidget(MaterialApp(
-        builder: withDarkStatusBar,
+        builder: withSystemBars,
         home: page,
       ));
       await tester.pumpAndSettle();
@@ -38,7 +38,7 @@ void main() {
         (tester) async {
       FakeAudio.install();
       await pumpPage(tester, page, language: 'tr-TR', width: 411);
-      // A page that asks for nothing gets it from withDarkStatusBar.
+      // A page that asks for nothing gets it from withSystemBars.
       for (final asks in tester.widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
           find.byType(AnnotatedRegion<SystemUiOverlayStyle>))) {
         expect(asks.value.statusBarIconBrightness, Brightness.dark);
@@ -50,6 +50,6 @@ void main() {
 
   test('the app gives it to every page', () {
     expect(File('lib/main.dart').readAsStringSync(),
-        contains('builder: withDarkStatusBar'));
+        contains('builder: withSystemBars'));
   });
 }

@@ -22,7 +22,7 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
-import 'package:animal_sounds_flutter/utils/status_bar.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/achievement_unlock_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -37,6 +37,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  drawBehindSystemBars();
   // Nunito ships in assets/google_fonts; never fetch fonts over the network.
   GoogleFonts.config.allowRuntimeFetching = false;
   await EasyLocalization.ensureInitialized();
@@ -278,7 +279,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => "app_name".tr(),
       theme: natureTheme(),
-      builder: withDarkStatusBar,
+      builder: withSystemBars,
       initialRoute: "/homePage",
       routes: {
         '/homePage': (context) {

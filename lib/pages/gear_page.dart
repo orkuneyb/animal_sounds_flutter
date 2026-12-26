@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/utils/app_version.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -30,13 +31,18 @@ class GearPage extends StatelessWidget {
   Future<void> _showAbout(BuildContext context) async {
     final version = await appVersionLabel();
     if (!context.mounted) return;
-    showAboutDialog(
+    showDialog<void>(
       context: context,
-      applicationName: 'app_name'.tr(),
-      applicationVersion: version,
-      applicationIcon: const Padding(
-        padding: EdgeInsets.all(8),
-        child: Icon(Icons.pets_rounded, size: 40, color: Tones.pawDark),
+      builder: (_) => SystemBars(
+        onDark: true,
+        child: AboutDialog(
+          applicationName: 'app_name'.tr(),
+          applicationVersion: version,
+          applicationIcon: const Padding(
+            padding: EdgeInsets.all(8),
+            child: Icon(Icons.pets_rounded, size: 40, color: Tones.pawDark),
+          ),
+        ),
       ),
     );
   }

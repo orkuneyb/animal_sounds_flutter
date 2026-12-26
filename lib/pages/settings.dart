@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -82,6 +83,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final picked = await showTimePicker(
       context: context,
       initialTime: _dailyReminderTime,
+      builder: (_, window) => SystemBars(onDark: true, child: window!),
     );
     if (picked != null) {
       setState(() => _dailyReminderTime = picked);

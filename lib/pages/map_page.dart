@@ -15,6 +15,7 @@ import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/utils/open_page.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -101,15 +102,19 @@ class _MapPageState extends State<MapPage>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: LayoutBuilder(
-          builder: (context, room) => _buildMap(
-            MapLayout(
-              room.biggest,
-              MediaQuery.viewPaddingOf(context),
-              Directionality.of(context),
-              banner: !context
-                  .select((PurchaseProvider purchase) => purchase.adsRemoved),
+  Widget build(BuildContext context) => SystemBars(
+        // The buttons of the phone stand on the wooden shelf.
+        onDark: true,
+        child: Scaffold(
+          body: LayoutBuilder(
+            builder: (context, room) => _buildMap(
+              MapLayout(
+                room.biggest,
+                MediaQuery.viewPaddingOf(context),
+                Directionality.of(context),
+                banner: !context
+                    .select((PurchaseProvider purchase) => purchase.adsRemoved),
+              ),
             ),
           ),
         ),

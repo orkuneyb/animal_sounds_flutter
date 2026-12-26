@@ -8,6 +8,7 @@ import '../nature/paper.dart';
 import '../nature/tones.dart';
 import '../repositories/animal_repository.dart';
 import '../stage/scene.dart';
+import '../utils/system_bars.dart';
 import '../widgets/animal_picture.dart';
 import '../widgets/fitted_name.dart';
 import '../widgets/pressable.dart';
@@ -17,7 +18,7 @@ Future<Animal?> chooseAnimal(BuildContext context) =>
     showModalBottomSheet<Animal>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => const _Chooser(),
+      builder: (_) => const SystemBars(child: _Chooser()),
     );
 
 class _Chooser extends StatelessWidget {

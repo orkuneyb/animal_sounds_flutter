@@ -11,6 +11,7 @@ import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/stage/stage_picture.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -101,19 +102,30 @@ class _AnimalHomePageState extends State<AnimalHomePage>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: LayoutBuilder(
-          builder: (context, room) => _buildHome(
-            HomeLayout(
-              room.biggest,
-              MediaQuery.viewPaddingOf(context),
-              Directionality.of(context),
-              banner: !context
-                  .select((PurchaseProvider purchase) => purchase.adsRemoved),
+  Widget build(BuildContext context) => SystemBars(
+        onDark: _darkGround.contains(widget.home),
+        child: Scaffold(
+          body: LayoutBuilder(
+            builder: (context, room) => _buildHome(
+              HomeLayout(
+                room.biggest,
+                MediaQuery.viewPaddingOf(context),
+                Directionality.of(context),
+                banner: !context
+                    .select((PurchaseProvider purchase) => purchase.adsRemoved),
+              ),
             ),
           ),
         ),
       );
+
+  /// Homes whose picture is dark at its lower edge.
+  static const Set<AnimalHome> _darkGround = {
+    AnimalHome.forest,
+    AnimalHome.jungle,
+    AnimalHome.meadow,
+    AnimalHome.mountain,
+  };
 
   Widget _buildHome(HomeLayout place) {
     final discovery = context.watch<DiscoveryProvider>();

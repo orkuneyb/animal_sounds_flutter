@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:animal_sounds_flutter/models/achievement.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/medal.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -23,9 +24,12 @@ void showAchievementUnlockDialog(
     transitionDuration: const Duration(milliseconds: 400),
     pageBuilder: (context, animation, secondaryAnimation) {
       // Without a Material the texts get the yellow lines of a missing style.
-      return Material(
-        type: MaterialType.transparency,
-        child: _AchievementUnlockDialog(achievement: achievement),
+      return SystemBars(
+        onDark: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: _AchievementUnlockDialog(achievement: achievement),
+        ),
       );
     },
     transitionBuilder: (context, animation, secondaryAnimation, child) {

@@ -22,6 +22,7 @@ import 'package:animal_sounds_flutter/stage/stage_layout.dart';
 import 'package:animal_sounds_flutter/stage/stage_model.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:animal_sounds_flutter/stage/stage_picture.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/recorder_sheet.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
@@ -179,14 +180,18 @@ class _StagePageState extends State<StagePage>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: LayoutBuilder(
-          builder: (context, room) => _buildStage(
-            StageLayout(
-              room.biggest,
-              MediaQuery.viewPaddingOf(context),
-              boxOf(_animal),
-              Directionality.of(context),
+  Widget build(BuildContext context) => SystemBars(
+        // The two with dark grass in front.
+        onDark: const {Scene.forest, Scene.jungle}.contains(Scene.of(_animal)),
+        child: Scaffold(
+          body: LayoutBuilder(
+            builder: (context, room) => _buildStage(
+              StageLayout(
+                room.biggest,
+                MediaQuery.viewPaddingOf(context),
+                boxOf(_animal),
+                Directionality.of(context),
+              ),
             ),
           ),
         ),

@@ -8,6 +8,7 @@ import '../nature/fill_bar.dart';
 import '../nature/paper.dart';
 import '../nature/tones.dart';
 import '../utils/parent_gate_wait.dart';
+import '../utils/system_bars.dart';
 
 /// A math-question gate to prevent children from accessing parent settings.
 ///
@@ -31,12 +32,15 @@ class ParentGateWidget extends StatefulWidget {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => Dialog(
-        // No wider than on a phone.
-        constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
-        child: ParentGateWidget(
-          onSuccess: () => Navigator.of(ctx).pop(true),
-          onCancel: () => Navigator.of(ctx).pop(false),
+      builder: (ctx) => SystemBars(
+        onDark: true,
+        child: Dialog(
+          // No wider than on a phone.
+          constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
+          child: ParentGateWidget(
+            onSuccess: () => Navigator.of(ctx).pop(true),
+            onCancel: () => Navigator.of(ctx).pop(false),
+          ),
         ),
       ),
     );
@@ -49,9 +53,11 @@ class ParentGateWidget extends StatefulWidget {
       context: context,
       isDismissible: false,
       enableDrag: false,
-      builder: (ctx) => ParentGateWidget(
-        onSuccess: () => Navigator.of(ctx).pop(true),
-        onCancel: () => Navigator.of(ctx).pop(false),
+      builder: (ctx) => SystemBars(
+        child: ParentGateWidget(
+          onSuccess: () => Navigator.of(ctx).pop(true),
+          onCancel: () => Navigator.of(ctx).pop(false),
+        ),
       ),
     );
     return result ?? false;

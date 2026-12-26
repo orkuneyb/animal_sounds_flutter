@@ -17,5 +17,8 @@
          This Theme is only used starting with V2 of Flutter's Android embedding. -->
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
+        <!-- Up to Android 9 the page ends above the buttons: dark wood, Tones.plankDark.
+             Later the page lies under them, see lib/utils/system_bars.dart. -->
+        <item name="android:navigationBarColor">#7C4620</item>
     </style>
 </resources>

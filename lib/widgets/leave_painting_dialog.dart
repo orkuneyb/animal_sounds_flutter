@@ -1,6 +1,7 @@
 import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,8 @@ class LeavePaintingDialog extends StatelessWidget {
   static Future<bool> show(BuildContext context) async =>
       await showDialog<bool>(
         context: context,
-        builder: (_) => const LeavePaintingDialog(),
+        builder: (_) =>
+            const SystemBars(onDark: true, child: LeavePaintingDialog()),
       ) ??
       false;
 

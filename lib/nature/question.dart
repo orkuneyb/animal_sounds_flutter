@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../utils/system_bars.dart';
 import 'tones.dart';
 
 /// Asks something on a sheet of paper. True only if [yes] was pressed.
@@ -20,7 +21,9 @@ Future<bool> askOnPaper(
     barrierDismissible: !mustAnswer,
     builder: (window) {
       void close(bool answer) => Navigator.pop(window, answer);
-      return AlertDialog(
+      return SystemBars(
+        onDark: true,
+        child: AlertDialog(
         scrollable: true,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         title: Text(title),
@@ -43,6 +46,7 @@ Future<bool> askOnPaper(
                 FilledButton(
                     onPressed: () => close(true), child: Text(yes)),
               ],
+        ),
       );
     },
   );

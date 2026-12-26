@@ -16,6 +16,7 @@ import 'package:animal_sounds_flutter/providers/settings_provider.dart';
 import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
+import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -190,7 +191,7 @@ Future<void> pumpPage(
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: TextScaler.linear(textScale)),
-              child: child!,
+              child: withSystemBars(context, child),
             ),
             home: DefaultAssetBundle(
               bundle: _AppBundle(
