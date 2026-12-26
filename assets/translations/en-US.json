@@ -2145,5 +2145,18 @@
     "buffalo_fun_fact_2": "My herd stands together to protect the calves from lions.",
     "buffalo_fun_fact_3": "I love rolling in mud to stay cool.",
     "movement_sound": "Movement sound",
-    "ai_generated_sound": "AI-generated"
+    "ai_generated_sound": "AI-generated",
+    "read_names": "Say the names",
+    "read_names_desc": "After its sound the app says the name of the animal",
+    "place_animals": "Animals",
+    "place_explore": "Explore",
+    "place_paint": "Paint",
+    "place_play": "Play",
+    "open_stage": "Look at the animal",
+    "next_animal": "Next animal",
+    "paint_again": "Start again",
+    "paint_free": "Paint freely",
+    "painted": "Painted",
+    "not_painted": "Not painted yet",
+    "round_over": "Little break!"
 }

@@ -90,7 +90,7 @@ class GameBoard extends StatelessWidget {
                             color: kind.ground,
                             child: Padding(
                               padding: EdgeInsets.only(bottom: sign * .42),
-                              child: _GamePicture(kind),
+                              child: GamePicture(kind),
                             ),
                           ),
                         ),
@@ -135,8 +135,9 @@ class GameBoard extends StatelessWidget {
       );
 }
 
-class _GamePicture extends StatelessWidget {
-  const _GamePicture(this.kind);
+/// What a game is about, drawn from pictures of animals and one sign.
+class GamePicture extends StatelessWidget {
+  const GamePicture(this.kind, {super.key});
 
   final GameKind kind;
 

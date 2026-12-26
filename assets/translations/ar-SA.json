@@ -2145,5 +2145,18 @@
     "buffalo_fun_fact_2": "يقف قطيعي معاً لحماية الصغار من الأسود.",
     "buffalo_fun_fact_3": "أحب التمرغ في الطين لأبرّد جسمي.",
     "movement_sound": "صوت الحركة",
-    "ai_generated_sound": "مُولَّد بالذكاء الاصطناعي"
+    "ai_generated_sound": "مُولَّد بالذكاء الاصطناعي",
+    "read_names": "نطق الأسماء",
+    "read_names_desc": "بعد الصوت ينطق التطبيق اسم الحيوان",
+    "place_animals": "الحيوانات",
+    "place_explore": "استكشف",
+    "place_paint": "لوّن",
+    "place_play": "العب",
+    "open_stage": "شاهد الحيوان",
+    "next_animal": "الحيوان التالي",
+    "paint_again": "ابدأ من جديد",
+    "paint_free": "رسم حر",
+    "painted": "ملوّن",
+    "not_painted": "لم يُلوّن بعد",
+    "round_over": "استراحة قصيرة!"
 }

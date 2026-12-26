@@ -2144,5 +2144,18 @@
     "buffalo_fun_fact_2": "Sürüm, yavruları aslanlardan korumak için omuz omuza durur.",
     "buffalo_fun_fact_3": "Serinlemek için çamurda yuvarlanmayı çok severim.",
     "movement_sound": "Hareket sesi",
-    "ai_generated_sound": "Yapay zekâ ile üretildi"
+    "ai_generated_sound": "Yapay zekâ ile üretildi",
+    "read_names": "Adları söyle",
+    "read_names_desc": "Uygulama sesten sonra hayvanın adını söyler",
+    "place_animals": "Hayvanlar",
+    "place_explore": "Keşfet",
+    "place_paint": "Boya",
+    "place_play": "Oyna",
+    "open_stage": "Hayvana bak",
+    "next_animal": "Sıradaki hayvan",
+    "paint_again": "Baştan başla",
+    "paint_free": "Serbest boya",
+    "painted": "Boyandı",
+    "not_painted": "Henüz boyanmadı",
+    "round_over": "Kısa mola!"
 }

@@ -2145,5 +2145,18 @@
     "buffalo_fun_fact_2": "Meine Herde hält zusammen, um die Kälber vor Löwen zu schützen.",
     "buffalo_fun_fact_3": "Ich wälze mich gern im Schlamm, um mich abzukühlen.",
     "movement_sound": "Bewegungsgeräusch",
-    "ai_generated_sound": "KI-generiert"
+    "ai_generated_sound": "KI-generiert",
+    "read_names": "Namen vorlesen",
+    "read_names_desc": "Nach dem Laut sagt die App den Namen des Tieres",
+    "place_animals": "Tiere",
+    "place_explore": "Entdecken",
+    "place_paint": "Malen",
+    "place_play": "Spielen",
+    "open_stage": "Tier ansehen",
+    "next_animal": "Nächstes Tier",
+    "paint_again": "Von vorn",
+    "paint_free": "Frei malen",
+    "painted": "Bemalt",
+    "not_painted": "Noch nicht bemalt",
+    "round_over": "Kleine Pause!"
 }

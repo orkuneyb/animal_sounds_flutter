@@ -10,6 +10,18 @@ class SettingsProvider extends ChangeNotifier {
 
   Future<void> _initSoundLevel() async {
     _animalSoundLevel = await SPManager.getAnimalSoundLevel();
+    _readNames = await SPManager.getReadNames();
+    notifyListeners();
+  }
+
+  bool _readNames = true;
+
+  /// Whether the name of an animal is said after its sound.
+  bool get readNames => _readNames;
+
+  set readNames(bool value) {
+    _readNames = value;
+    SPManager.setReadNames(value);
     notifyListeners();
   }
 

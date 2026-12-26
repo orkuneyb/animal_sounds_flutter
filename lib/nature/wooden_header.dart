@@ -9,12 +9,15 @@ import 'plank.dart';
 /// on a board and, if there is one, a last thing at the end.
 class WoodenHeader extends StatelessWidget {
   const WoodenHeader(this.title,
-      {super.key, this.end, this.onBack, this.low = false});
+      {super.key, this.end, this.onBack, this.low = false, this.back = true});
 
   final String title;
 
   /// As wide as the button at most; the name stays in the middle.
   final Widget? end;
+
+  /// False on a page there is no way back from.
+  final bool back;
 
   /// Instead of just closing the page.
   final VoidCallback? onBack;
@@ -38,12 +41,15 @@ class WoodenHeader extends StatelessWidget {
         height: button,
         child: Row(
           children: [
-            LogButton(
-              size: button,
-              icon: Icons.arrow_back_rounded,
-              label: MaterialLocalizations.of(context).backButtonTooltip,
-              onTap: onBack ?? () => Navigator.pop(context),
-            ),
+            if (back)
+              LogButton(
+                size: button,
+                icon: Icons.arrow_back_rounded,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                onTap: onBack ?? () => Navigator.pop(context),
+              )
+            else
+              SizedBox.square(dimension: button),
             const SizedBox(width: 8),
             Expanded(
               child: Center(

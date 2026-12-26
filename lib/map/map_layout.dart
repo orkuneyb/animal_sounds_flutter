@@ -38,8 +38,8 @@ class MapLayout {
   late final Rect search, settings;
   late final Rect? banner;
 
-  /// Today, games and album, each with its word below, on a board that
-  /// begins at [shelfTop].
+  /// Today and the album, each with its word below, at the ends of a board
+  /// that begins at [shelfTop].
   late final List<Rect> shelf;
   late final double shelfTop;
 
@@ -99,12 +99,12 @@ class MapLayout {
 
   void _placeShelf(Rect safe) {
     final item = _grown(66, 50, 96);
-    final tall = item * 1.30, width = min(safe.width, 560.0) / 3;
+    final tall = item * 1.30, width = min(safe.width, 560.0) / 2;
     final top = safe.bottom - tall - 2;
     final items = [
-      for (var i = 0; i < 3; i++)
+      for (var i = 0; i < 2; i++)
         Rect.fromLTWH(
-            safe.center.dx + (i - 1.5) * width + 4, top, width - 8, tall),
+            safe.center.dx + (i - 1) * width + 4, top, width - 8, tall),
     ];
     shelf = way > 0 ? items : items.reversed.toList();
     shelfTop = top;

@@ -12,4 +12,12 @@ class SPManager {
     double value = prefs.getDouble(SPConstants.animalSoundLevel) ?? 1.0;
     return Future.value(value);
   }
+
+  static Future<void> setReadNames(bool value) async =>
+      (await SharedPreferences.getInstance())
+          .setBool(SPConstants.readNames, value);
+
+  static Future<bool> getReadNames() async =>
+      (await SharedPreferences.getInstance()).getBool(SPConstants.readNames) ??
+      true;
 }

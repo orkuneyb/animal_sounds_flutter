@@ -2,7 +2,7 @@ import 'dart:ui' show Display, PlatformDispatcher;
 
 import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/theme.dart';
-import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/quiz_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
@@ -287,7 +287,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
             widget.showParentAlert(context);
             _refreshReminders();
           });
-          return const MapPage();
+          return const FrontPage();
         },
       },
     );

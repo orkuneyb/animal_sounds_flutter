@@ -133,6 +133,15 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: _openVolume,
             ),
             _buildLoudness(context.watch<SettingsProvider>()),
+            PaperSwitch(
+              Icons.record_voice_over_rounded,
+              color: Tones.pawDark,
+              title: 'read_names'.tr(),
+              text: 'read_names_desc'.tr(),
+              value: context.watch<SettingsProvider>().readNames,
+              onChanged: (value) =>
+                  context.read<SettingsProvider>().readNames = value,
+            ),
           ]),
           const SizedBox(height: 24),
           PaperHeading('notifications'.tr()),

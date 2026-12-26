@@ -2145,5 +2145,18 @@
     "buffalo_fun_fact_2": "मेरा झुंड बच्चों को शेरों से बचाने के लिए एक साथ खड़ा हो जाता है।",
     "buffalo_fun_fact_3": "ठंडक पाने के लिए मुझे कीचड़ में लोटना बहुत पसंद है।",
     "movement_sound": "चलने-फिरने की आवाज़",
-    "ai_generated_sound": "एआई से बनाई गई"
+    "ai_generated_sound": "एआई से बनाई गई",
+    "read_names": "नाम बोलें",
+    "read_names_desc": "आवाज़ के बाद ऐप जानवर का नाम बोलता है",
+    "place_animals": "जानवर",
+    "place_explore": "खोजें",
+    "place_paint": "रंग भरें",
+    "place_play": "खेलें",
+    "open_stage": "जानवर देखें",
+    "next_animal": "अगला जानवर",
+    "paint_again": "फिर से शुरू करें",
+    "paint_free": "अपने मन से रंगें",
+    "painted": "रंग भरा गया",
+    "not_painted": "अभी रंग नहीं भरा",
+    "round_over": "छोटा सा ब्रेक!"
 }

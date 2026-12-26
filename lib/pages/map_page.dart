@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/front/front_banner.dart';
 import 'package:animal_sounds_flutter/map/map_layout.dart';
 import 'package:animal_sounds_flutter/map/planet_model.dart';
 import 'package:animal_sounds_flutter/map/planet_painter.dart';
@@ -9,20 +10,18 @@ import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
-import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
 import 'package:animal_sounds_flutter/pages/today_page.dart';
 import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/utils/open_page.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
-import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:provider/provider.dart';
 
-/// The first page: a small planet with the twelve homes on it. A finger turns
+/// A small planet with the twelve homes on it. A finger turns
 /// it; a tap walks into the home on top.
 class MapPage extends StatefulWidget {
   const MapPage({super.key, this.start = 0});
@@ -138,7 +137,7 @@ class _MapPageState extends State<MapPage>
           Positioned.fromRect(rect: place.sign, child: _buildSign(place)),
           if (place.banner case final ad?)
             Positioned.fromRect(
-                rect: ad, child: const BannerAdWidget(reserveSpace: true)),
+                rect: ad, child: FrontBanner.of(context)),
           Positioned.fromRect(
             rect: place.search,
             child: LogButton(
@@ -176,15 +175,6 @@ class _MapPageState extends State<MapPage>
             ),
             (
               place.shelf[1],
-              ShelfItem(
-                icon: Icons.extension_rounded,
-                color: Tones.leafDark,
-                word: 'tab_games'.tr(),
-                onTap: () => _open(const GamesPage()),
-              ),
-            ),
-            (
-              place.shelf[2],
               ShelfItem(
                 icon: Icons.auto_stories_rounded,
                 color: Tones.berry,

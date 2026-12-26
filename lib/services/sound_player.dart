@@ -35,6 +35,20 @@ class SoundPlayer {
 
   bool get isPlaying => _isPlaying;
 
+  /// The end of the sound started last: true when it was heard to its end,
+  /// false when it was stopped or replaced. False without a sound.
+  Future<bool> get ended => _ended?.future ?? Future.value(false);
+
+  /// Unpacks the sound at [soundPath], so that [play] has less to do. One that
+  /// is ready already costs nothing.
+  static Future<void> prepare(String soundPath) async {
+    try {
+      await AudioCache.instance.load(soundPath.replaceFirst('assets/', ''));
+    } catch (error) {
+      debugPrint('Preparing a sound failed: $error');
+    }
+  }
+
   /// Plays the bundled sound at [soundPath] (`assets/animal_sounds/...`).
   ///
   /// Returns true once it plays, false when it could not start or was

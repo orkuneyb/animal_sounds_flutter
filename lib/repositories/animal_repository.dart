@@ -187,6 +187,25 @@ class AnimalRepository {
           ),
       ];
 
+  /// The animals a small child knows best, as they come first on the page of
+  /// all animals. Only what is shown follows this order, never what is saved.
+  static const List<String> _familiar = [
+    'dog', 'cat', 'cow', 'lion', 'elephant', 'sheep', 'duck', 'horse', //
+    'monkey', 'frog', 'rooster', 'pig', 'bear', 'tiger', 'bee', 'rabbit',
+    'penguin', 'giraffe', 'chicken', 'goat', 'owl', 'wolf', 'donkey', 'zebra',
+    'dolphin', 'mouse', 'snake', 'parrot', 'crocodile', 'fox', 'whale', 'goose',
+    'turkey', 'panda', 'camel', 'kangaroo', 'seal', 'koala', 'gorilla',
+    'hippopotamus',
+  ];
+
+  /// Every animal, the best known ones first and the others as in [animals].
+  static final List<Animal> familiarFirst = [
+    for (final name in _familiar)
+      animals.firstWhere((animal) => animal.name == name),
+    for (final animal in animals)
+      if (!_familiar.contains(animal.name)) animal,
+  ];
+
   /// Indexes of the animals in [group].
   static Set<int> indexesIn(AnimalGroup group) =>
       {for (final animal in animals) if (animal.group == group) animal.index};

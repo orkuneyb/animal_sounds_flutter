@@ -1,16 +1,16 @@
 import 'dart:math';
 
+import 'package:animal_sounds_flutter/front/front_banner.dart';
 import 'package:animal_sounds_flutter/games/game_board.dart';
 import 'package:animal_sounds_flutter/nature/home_look.dart';
 import 'package:animal_sounds_flutter/nature/wooden_header.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
-import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
+import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_start_page.dart';
 import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/open_page.dart';
-import 'package:animal_sounds_flutter/widgets/page_banner.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
@@ -21,7 +21,7 @@ class GamesPage extends StatelessWidget {
   /// The space between two boards: a finger that misses one hits none.
   static const double _gap = 16;
 
-  static ColoringPage _anyAnimal() => ColoringPage(
+  static PaintPage _anyAnimal() => PaintPage(
         animal: AnimalRepository
             .animals[Random().nextInt(AnimalRepository.animals.length)],
       );
@@ -56,13 +56,13 @@ class GamesPage extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              WoodenHeader('tab_games'.tr()),
+              const TopBanner(),
+              WoodenHeader('tab_games'.tr(), back: false),
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, room) => _buildBoards(boards, room.biggest),
                 ),
               ),
-              const PageBanner(),
             ],
           ),
         ),

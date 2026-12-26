@@ -2145,5 +2145,18 @@
     "buffalo_fun_fact_2": "Minha manada fica unida para proteger os filhotes dos leões.",
     "buffalo_fun_fact_3": "Adoro rolar na lama para me refrescar.",
     "movement_sound": "Som de movimento",
-    "ai_generated_sound": "Gerado por IA"
+    "ai_generated_sound": "Gerado por IA",
+    "read_names": "Dizer os nomes",
+    "read_names_desc": "Depois do som, o app diz o nome do animal",
+    "place_animals": "Animais",
+    "place_explore": "Explorar",
+    "place_paint": "Pintar",
+    "place_play": "Jogar",
+    "open_stage": "Ver o animal",
+    "next_animal": "Próximo animal",
+    "paint_again": "Começar de novo",
+    "paint_free": "Pintar livremente",
+    "painted": "Pintado",
+    "not_painted": "Ainda não pintado",
+    "round_over": "Uma pausa!"
 }

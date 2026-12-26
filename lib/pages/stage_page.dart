@@ -3,15 +3,11 @@ import 'package:animal_sounds_flutter/nature/log_button.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/pages/animal_info_page.dart';
-import 'package:animal_sounds_flutter/pages/coloring_page.dart';
-import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
-import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
-import 'package:animal_sounds_flutter/providers/discovery_provider.dart';
+import 'package:animal_sounds_flutter/pages/paint_page.dart';
 import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
-import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
+import 'package:animal_sounds_flutter/providers/listening.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
-import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_traits.dart';
 import 'package:animal_sounds_flutter/stage/animal_painter.dart';
@@ -116,31 +112,11 @@ class _StagePageState extends State<StagePage>
     final again = _model.calling;
     if (!await _player.play(animal.soundPath) || !mounted) return;
     _model.call(levelsOf(animal));
-    if (again) return;
-    AnalyticsService().soundPlayed(animal.name);
-    _count(animal);
+    if (!again) countListen(context, animal);
   }
 
   void _soundChanged(bool playing) {
     if (!playing) _model.hush();
-  }
-
-  /// Counts a listen for discovery, statistics, badges and challenges.
-  void _count(Animal animal) {
-    final discovery = context.read<DiscoveryProvider>();
-    final achievements = context.read<AchievementProvider>();
-
-    discovery.markSoundListened(animal.index);
-    context.read<UsageStatsProvider>().incrementSoundsListened(animal.index);
-    achievements.incrementProgress('first_sound', 1);
-    achievements.incrementProgress('sound_explorer', 1);
-    // "Listen to every animal" counts distinct animals, not listens.
-    achievements.setProgress('sound_master', discovery.soundListenedCount);
-    achievements.incrementProgress('repeat_listener', 1);
-    achievements.incrementProgress('sound_marathon', 1);
-    context
-        .read<ChallengeProvider>()
-        .recordEvent('listen', animalId: animal.index);
   }
 
   void _step(int step) {
@@ -315,7 +291,7 @@ class _StagePageState extends State<StagePage>
           icon: Icons.palette_rounded,
           color: Tones.berry,
           label: 'coloring'.tr(),
-          onTap: () => _open(ColoringPage(animal: _animal)),
+          onTap: () => _open(PaintPage(animal: _animal)),
         ),
         // The recorder compares the child's voice with the animal's sound.
         if (_animal.hasSound)

@@ -22,6 +22,10 @@ class ColoringProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The names of the animals that have a painting in the gallery.
+  Set<String> get paintedAnimals =>
+      {for (final painting in _savedPaintings) painting.animalName};
+
   /// Called once per painting that was saved.
   VoidCallback? onPaintingSaved;
 
