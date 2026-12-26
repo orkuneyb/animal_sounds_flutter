@@ -15,6 +15,7 @@ import 'package:animal_sounds_flutter/transitions/page_transitions.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:animal_sounds_flutter/widgets/short_text.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -157,7 +158,7 @@ class _FavoriteTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(animal.name.tr(), style: inkText(19)),
+                WholeWords(animal.name.tr(), style: inkText(19)),
                 ShortText(animal.description.tr(),
                     lines: 2, style: readText(14)),
               ],

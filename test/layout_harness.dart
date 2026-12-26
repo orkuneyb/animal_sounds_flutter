@@ -19,6 +19,7 @@ import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -219,8 +220,36 @@ Future<void> scrollThrough(WidgetTester tester) async {
   }
 }
 
-/// Tests that nothing on [page] runs out of its box, in any language, on
-/// phones of 320 to 411 px, with normal and with large text.
+/// The words that are cut in two by the end of a line, each with a mark where
+/// its next line begins.
+Set<String> brokenWords(WidgetTester tester) {
+  final broken = <String>{};
+  for (final element in find.byType(RichText).evaluate()) {
+    final paragraph = element.renderObject! as RenderParagraph;
+    if (!paragraph.hasSize || paragraph.debugNeedsLayout) continue;
+    final text = paragraph.text.toPlainText();
+    // A line may end after a hyphen and after a slash.
+    for (final word in RegExp(r'[^\s/-]+').allMatches(text)) {
+      double? line;
+      for (var at = word.start; at < word.end; at++) {
+        final boxes = paragraph.getBoxesForSelection(
+            TextSelection(baseOffset: at, extentOffset: at + 1));
+        if (boxes.isEmpty) continue;
+        final middle = (boxes.first.top + boxes.first.bottom) / 2;
+        if (line != null && middle > line + 6) {
+          broken.add('${text.substring(word.start, at)}|'
+              '${text.substring(at, word.end)}');
+        }
+        line = middle;
+      }
+    }
+  }
+  return broken;
+}
+
+/// Tests that nothing on [page] runs out of its box and that no word is cut in
+/// two, in any language, on phones of 320 to 411 px, with normal and with
+/// large text.
 void testFits(
   String name,
   Widget Function() page, {
@@ -240,7 +269,13 @@ void testFits(
           await pumpPage(tester, page(),
               language: language, width: width, textScale: scale);
           await prepare?.call(tester);
+          void look() => problems.addAll([
+                for (final word in brokenWords(tester))
+                  '$width px, ${scale}x: $word',
+              ]);
+          look();
           await scrollThrough(tester);
+          look();
           FlutterError.onError = previous;
         }
       }

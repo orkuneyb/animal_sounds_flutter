@@ -6,6 +6,7 @@ import '../nature/paper.dart';
 import '../nature/plank.dart';
 import '../nature/tones.dart';
 import '../widgets/rewarded_ad_button.dart';
+import '../widgets/whole_words.dart';
 import 'score_parts.dart';
 
 /// Slides the results of a quiz in on a sheet of paper. It only goes with one
@@ -71,7 +72,7 @@ class _ResultsState extends State<_Results> {
     // Lying down, the ring stands next to the words.
     final low = MediaQuery.sizeOf(context).height < 480;
     final words = [
-      Text(
+      WholeWords(
         'quiz_result.completed'.tr(),
         textAlign: TextAlign.center,
         style: inkText(25),

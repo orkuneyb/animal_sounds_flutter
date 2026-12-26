@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/providers/achievement_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/widgets/medal.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -108,7 +109,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(badge.title.tr(), style: inkText(17)),
+                WholeWords(badge.title.tr(), style: inkText(17)),
                 Text(
                   badge.isUnlocked
                       ? what

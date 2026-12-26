@@ -18,6 +18,7 @@ import '../widgets/animal_picture.dart';
 import '../widgets/link_failed_message.dart';
 import '../widgets/more_apps_card.dart';
 import '../widgets/rating_invite_card.dart';
+import '../widgets/whole_words.dart';
 import 'settings.dart';
 
 /// What the child did, for the parents: how much, which animals, on which
@@ -149,7 +150,7 @@ class _Number extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(words.tr(), style: readText(14)),
+            WholeWords(words.tr(), style: readText(14)),
           ],
         ),
       );
@@ -209,7 +210,7 @@ class _LearningProgress extends StatelessWidget {
           children: [
             Icon(icon, size: 22, color: color),
             const SizedBox(width: 10),
-            Expanded(child: Text(words, style: readText(15))),
+            Expanded(child: WholeWords(words, style: readText(15))),
           ],
         ),
       );
@@ -243,7 +244,7 @@ class _PopularAnimals extends StatelessWidget {
             child: AnimalPicture(AnimalRepository.animals[id].imagePath,
                 shownWidth: 48),
           ),
-          title: Text(AnimalRepository.animals[id].name.tr(),
+          title: WholeWords(AnimalRepository.animals[id].name.tr(),
               style: inkText(17)),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 6, bottom: 4),

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
+import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/animal_data_parser.dart';
@@ -48,11 +50,14 @@ void main() {
     WidgetTester tester,
     String language,
     String left,
-    String right,
-  ) async {
+    String right, {
+    double width = 360,
+    double textScale = 1,
+  }) async {
     FakeAudio.install();
     final text = texts(language);
-    await pumpPage(tester, const ComparePage(), language: language, width: 360);
+    await pumpPage(tester, const ComparePage(),
+        language: language, width: width, textScale: textScale);
     for (final name in [left, right]) {
       await tester.tap(find.text(text['compare_select'] as String).first);
       await tester.pumpAndSettle();
@@ -91,6 +96,27 @@ void main() {
   const size = 0, weight = 1;
 
   for (final language in languages) {
+    testWidgets('the longest words are not cut in two in $language',
+        (tester) async {
+      final text = texts(language);
+      int longest(String words) => words
+          .split(RegExp(r'[\s/-]+'))
+          .fold(0, (most, word) => math.max(most, word.length));
+      String animalWith(String Function(Animal animal) key) =>
+          (AnimalRepository.animals.toList()
+                ..sort((a, b) => longest(text[key(b)] as String)
+                    .compareTo(longest(text[key(a)] as String))))
+              .first
+              .name;
+      await compare(tester, language, animalWith((animal) => animal.habitat),
+          animalWith((animal) => animal.diet),
+          width: 320, textScale: 1.3);
+      expect(tester.takeException(), isNull);
+      final broken = brokenWords(tester);
+      await scrollThrough(tester);
+      expect({...broken, ...brokenWords(tester)}, isEmpty);
+    });
+
     testWidgets('ant and elephant in $language', (tester) async {
       await compare(tester, language, 'ant', 'elephant');
       expect(find.text('3 mg'), findsOneWidget);

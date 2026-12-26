@@ -6,6 +6,7 @@ import '../nature/fill_bar.dart';
 import '../nature/paper.dart';
 import '../nature/tones.dart';
 import '../utils/icon_helper.dart';
+import '../widgets/whole_words.dart';
 
 /// One challenge of the week and how far it is; [explained] also tells what
 /// there is to do.
@@ -41,10 +42,11 @@ class ChallengeRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(challenge.titleKey.tr(),
+              WholeWords(challenge.titleKey.tr(),
                   style: inkText(explained ? 18 : 16)),
               if (explained)
-                Text(challenge.descriptionKey.tr(), style: readText(15)),
+                WholeWords(challenge.descriptionKey.tr(),
+                    style: readText(15)),
               const SizedBox(height: 5),
               FillBar(challenge.progressPercent, height: 8),
             ],

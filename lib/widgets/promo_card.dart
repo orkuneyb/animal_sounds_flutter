@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -122,9 +123,9 @@ class _PromoCardState extends State<PromoCard> {
         const SizedBox(height: 2),
         Text('${widget.app.id}_name'.tr(), style: inkText(17)),
         const SizedBox(height: 2),
-        Text('${widget.app.id}_desc'.tr(), style: readText(15)),
+        WholeWords('${widget.app.id}_desc'.tr(), style: readText(15)),
         const SizedBox(height: 4),
-        Text('more_apps_note'.tr(), style: readText(14)),
+        WholeWords('more_apps_note'.tr(), style: readText(14)),
       ],
     );
   }

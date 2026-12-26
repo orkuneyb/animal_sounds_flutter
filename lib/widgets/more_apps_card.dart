@@ -4,6 +4,7 @@ import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/matching_pair.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -44,9 +45,9 @@ class MoreAppsCard extends StatelessWidget {
                     children: [
                       Text('animal_match_name'.tr(), style: inkText(17)),
                       const SizedBox(height: 2),
-                      Text('animal_match_desc'.tr(), style: readText(15)),
+                      WholeWords('animal_match_desc'.tr(), style: readText(15)),
                       const SizedBox(height: 4),
-                      Text('more_apps_note'.tr(), style: readText(14)),
+                      WholeWords('more_apps_note'.tr(), style: readText(14)),
                     ],
                   ),
                 ),

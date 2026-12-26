@@ -4,13 +4,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'layout_harness.dart' show languages, textScales;
+import 'layout_harness.dart' show brokenWords, languages, textScales;
 import 'quiz_harness.dart';
 
 const screens = [Size(320, 568), Size(360, 740), Size(740, 360)];
 
-/// Nothing on the quiz screens may run out of its box, upright or sideways,
-/// in any language of the app.
+/// Nothing on the quiz screens may run out of its box and no word may be cut in
+/// two, upright or sideways, in any language of the app.
 void main() {
   for (final language in languages) {
     testWidgets('start page, quiz and results fit in $language',
@@ -26,11 +26,17 @@ void main() {
             problems.add('$step $screen ${scale}x: ${text.split('\n').first}');
           };
 
+          void look() => problems.addAll([
+                for (final word in brokenWords(tester))
+                  '$step $screen ${scale}x: $word',
+              ]);
+
           final start = await QuizHarness.pump(tester,
               page: const QuizStartPage(),
               size: screen,
               language: language,
               textScale: scale);
+          look();
           await start.close();
 
           step = 'quiz';
@@ -44,12 +50,14 @@ void main() {
                 .firstWhere((option) => option != h.question.correctAnswer));
             await tester.ensureVisible(wrong);
             await tester.pump(const Duration(milliseconds: 400));
+            look();
             await h.answer(right: false);
             await tester.pump(const Duration(seconds: 4));
             await tester.pump(const Duration(milliseconds: 400));
           }
           step = 'results';
           await tester.pump(const Duration(seconds: 1));
+          look();
           final reward = find.text('watch_ad_double_score'.tr());
           await tester.ensureVisible(reward);
           await tester.pump(const Duration(milliseconds: 400));

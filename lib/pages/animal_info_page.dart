@@ -19,6 +19,7 @@ import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -282,7 +283,7 @@ class _AnimalInfoPageState extends State<AnimalInfoPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(labelKey.tr(), style: inkText(15)),
-                          Text(textKey.tr(), style: readText(15)),
+                          WholeWords(textKey.tr(), style: readText(15)),
                         ],
                       ),
                     ),
@@ -348,13 +349,14 @@ class _FactSheet extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: label == null
-                      ? Text(value, style: readText(17, color: Tones.bark))
+                      ? WholeWords(value,
+                          style: readText(17, color: Tones.bark))
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(label!,
                                 style: inkText(15, color: KraftPaper.ink)),
-                            Text(value, style: inkText(23)),
+                            WholeWords(value, style: inkText(23)),
                           ],
                         ),
                 ),

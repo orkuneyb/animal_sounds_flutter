@@ -17,6 +17,7 @@ import '../utils/animal_data_parser.dart';
 import '../widgets/comparison_bar_widget.dart';
 import '../widgets/fitted_name.dart';
 import '../widgets/pressable.dart';
+import '../widgets/whole_words.dart';
 
 /// Two animals next to each other: who is bigger, heavier, lives longer, and
 /// where they live and what they eat.
@@ -299,7 +300,8 @@ class _Comparison extends StatelessWidget {
                     children: [
                       Icon(icon, size: 24, color: Tones.bark),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(word.tr(), style: inkText(17))),
+                      Expanded(
+                          child: WholeWords(word.tr(), style: inkText(17))),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -348,7 +350,8 @@ class _Comparison extends StatelessWidget {
                   color: Color.lerp(SheetPainter.color, color, .16),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(text, style: readText(15, color: Tones.bark)),
+                child: WholeWords(text,
+                    style: readText(15, color: Tones.bark)),
               ),
             ),
           ],

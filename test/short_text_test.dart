@@ -10,6 +10,7 @@ import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/widgets/banner_ad_widget.dart';
 import 'package:animal_sounds_flutter/widgets/short_text.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -100,6 +101,35 @@ void main() {
         }
         expect(seen, greaterThan(100));
       }
+      await close(tester);
+    });
+
+    testWidgets('no word is cut in two in the favourites in $language',
+        (tester) async {
+      final broken = <String>{};
+      for (final width in phoneWidths) {
+        for (final scale in textScales) {
+          await pumpPage(tester, const FavoritesPage(),
+              language: language,
+              width: width,
+              height: 40000,
+              textScale: scale);
+          final favorites = tester
+              .element(find.byType(FavoritesPage))
+              .read<FavoritesProvider>()
+            ..clearFavorites();
+          for (final animal in AnimalRepository.animals) {
+            favorites.toggleFavorite(animal.index);
+          }
+          await tester.pump();
+          await tester.pump(const Duration(seconds: 1));
+          expect(find.byType(WholeWords).evaluate().length, greaterThan(100));
+          broken.addAll([
+            for (final word in brokenWords(tester)) '$width, ${scale}x: $word',
+          ]);
+        }
+      }
+      expect(broken, isEmpty);
       await close(tester);
     });
 

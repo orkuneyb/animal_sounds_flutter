@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/whole_words.dart';
 import 'paper.dart';
 import 'tones.dart';
 
@@ -73,10 +74,10 @@ class PaperRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
         leading: Icon(icon, size: 28, color: color),
-        title: Text(title, style: inkText(17, color: words)),
+        title: WholeWords(title, style: inkText(17, color: words)),
         subtitle: text == null
             ? null
-            : Text(text!,
+            : WholeWords(text!,
                 style: readText(14,
                     color: words == resting ? resting : KraftPaper.ink)),
         trailing: end ??
@@ -111,8 +112,8 @@ class PaperSwitch extends StatelessWidget {
   Widget build(BuildContext context) => MergeSemantics(
         child: ListTile(
           leading: Icon(icon, size: 28, color: color),
-          title: Text(title, style: inkText(17)),
-          subtitle: Text(text, style: readText(14)),
+          title: WholeWords(title, style: inkText(17)),
+          subtitle: WholeWords(text, style: readText(14)),
           trailing: Switch(value: value, onChanged: onChanged),
         ),
       );

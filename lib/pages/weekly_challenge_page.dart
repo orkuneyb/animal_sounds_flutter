@@ -4,6 +4,7 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/providers/challenge_provider.dart';
 import 'package:animal_sounds_flutter/today/challenge_row.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -48,7 +49,7 @@ class WeeklyChallengePage extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
+                  child: WholeWords(
                     'weekly_challenges_week'
                         .tr(namedArgs: {'number': '${week.currentWeekNumber}'}),
                     style: inkText(20),

@@ -24,6 +24,26 @@ bool textFits(
   return fits;
 }
 
+/// [style] with letters so small that the longest word of [text] fits into a
+/// line [width] wide.
+TextStyle _wholeWords(
+    BuildContext context, String text, TextStyle style, double width) {
+  final painter = TextPainter(
+    text: TextSpan(
+        text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    locale: Localizations.maybeLocaleOf(context),
+  )..layout();
+  final longest = painter.minIntrinsicWidth;
+  painter.dispose();
+  // The distance between the letters stays as it is, so a little less than
+  // the exact share.
+  return longest <= width
+      ? style
+      : style.copyWith(fontSize: style.fontSize! * width / longest * .98);
+}
+
 /// A text in at most [lines] lines: all of it, else its first sentence, else
 /// as many whole words as there is room for.
 class ShortText extends StatelessWidget {
@@ -40,13 +60,16 @@ class ShortText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, room) => Text(
-          _shorten((text) => textFits(context, text, style,
-              width: room.maxWidth, lines: lines)),
-          maxLines: lines,
-          overflow: TextOverflow.ellipsis,
-          style: style,
-        ),
+        builder: (context, room) {
+          final fitting = _wholeWords(context, text, style, room.maxWidth);
+          return Text(
+            _shorten((text) => textFits(context, text, fitting,
+                width: room.maxWidth, lines: lines)),
+            maxLines: lines,
+            overflow: TextOverflow.ellipsis,
+            style: fitting,
+          );
+        },
       );
 
   String _shorten(bool Function(String) fits) {

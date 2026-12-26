@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../nature/paper.dart';
 import '../providers/challenge_provider.dart';
 import '../widgets/pressable.dart';
+import '../widgets/whole_words.dart';
 import 'challenge_row.dart';
 
 /// The challenges of this week on a sheet nailed into the notebook.
@@ -28,7 +29,8 @@ class WeekSheet extends StatelessWidget {
               children: [
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('weekly_challenges'.tr(), style: inkText(20)),
+                  child:
+                      WholeWords('weekly_challenges'.tr(), style: inkText(20)),
                 ),
                 const SizedBox(width: 8),
                 Text(week.weeklyProgress, style: inkText(20)),

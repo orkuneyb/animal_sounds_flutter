@@ -10,6 +10,7 @@ import '../nature/paper.dart';
 import '../nature/paw.dart';
 import '../nature/tones.dart';
 import '../widgets/pressable.dart';
+import '../widgets/whole_words.dart';
 
 /// Which question it is, and how much of the quiz is done.
 class QuizProgress extends StatelessWidget {
@@ -68,7 +69,7 @@ class QuestionSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final picture = _buildPicture();
-    final words = Text(
+    final words = WholeWords(
       question.question,
       textAlign: beside ? TextAlign.start : TextAlign.center,
       style: inkText(20).copyWith(height: 1.25),
@@ -227,7 +228,7 @@ class AnswerTile extends StatelessWidget {
                       _buildSign(),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(
+                        child: WholeWords(
                           text,
                           style: inkText(18, color: mark.ink).copyWith(
                             decoration: mark == AnswerMark.gone
