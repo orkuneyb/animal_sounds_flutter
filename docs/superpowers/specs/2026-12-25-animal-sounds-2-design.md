@@ -90,12 +90,16 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 - Telefonda dik iki sütun, geniş ekranda daha çok. Üstte bant, altında yuvarlak hayvan resimleriyle gruplar, köşede küçük çark; arama grupların sonunda, kaydırınca görünür.
 - Karta dokunmak yalnızca ses çalar: hayvan zıplar ve sesiyle büyür, sayfa değişmez. Aynı kart sesi baştan çalar, başka kart öncekini susturur. Ses kalkan parmakla başlar, yoksa kaydırma ses çalardı.
 - Ses bitince ad okunur (cihazın sesi). Ayarlardan kapanır; yeni kayıt `read_animal_names`, varsayılan açık. Okuma bittiğini bildirmezse 4 saniye sonra bitmiş sayılır.
-- Sahneye giden düğme son dinlenen kartın alt köşelerinden birinde belirir: parmağın bastığı yarının karşısında. Böylece aynı yere yavaş yavaş basan çocuk da sayfa açmaz. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
+- Sahneye giden düğme son dinlenen kartın üst köşelerinden birinde belirir: parmağın bastığı yarının karşısında, adın üstüne binmeden. Üzerinde hayvanın kendi yerindeki büyük resmi vardır. Böylece aynı yere yavaş yavaş basan çocuk da sayfa açmaz. Son dokunuştan 1,5 saniye geçmeden basılırsa sayfa açmaz, sesi yeniden çalar: aynı yere art arda basan çocuk sayfa değiştirmez.
 - Sıra yalnızca gösterme sırasıdır (`AnimalRepository.familiarFirst`); kayıtlı kimlik değişmez.
 - Dinlemek bugünkü gibi sayılır. Süren sesin içine dokunmak aynı dinlemedir, yoksa art arda basan çocuk rozetleri şişirir.
 - İlk açılışta bir el bir hayvana dokunup gösterir, ilk dokunuşta kaybolur ve bir daha gelmez (`home_hand_seen`). Ebeveyn penceresi açıkken görünmez.
 
-**Dokunulabilir görünüm.** Çocuğun dokunacağı her şey: kalın beyaz kenar, gölge, ara sıra hafif kıpırdama; en az 64 dp, araları en az 12 dp. Dokunulmayan hiçbir şey beyaz kenar taşımaz. Azaltılmış harekette kıpırdama yok. A durağında yalnızca yeni ekranlar bu kurala uyar, öbür sayfaların bulguları listelenir.
+**Dokunulabilir görünüm.** Çocuğun dokunacağı her şey: kalın beyaz kenar, gölge, ara sıra hafif kıpırdama; en az 64 dp, araları en az 12 dp. Dokunulmayan hiçbir şey beyaz kenar taşımaz. Azaltılmış harekette kıpırdama yok. Yapacak işi olmayan düğme (boş tuvalde geri al gibi) beyaz kenarını bırakır. Ebeveyn işleri (arama, çark, favorileri temizle) küçük ve kenarsızdır, en az 48 dp. Kuralı `test/touch_rule_test.dart` çocuk sayfalarının hepsinde yedi ekran boyunda denetler.
+
+**Okuma bilmeyen çocuk.** Yarışma her soruyu kendiliğinden okur, ses sorusunda ardından hayvanın sesi çalar; cevap veren çocuk okumayı keser. Sesi tahmin et ilk sesten önce bir kez ne sorulduğunu, Karşılaştır ne yapılacağını söyler. Yarışma başlangıcı seçilen oyunu anlatır. Sahnedeki bilgi dokununca okunur; bilgi sayfasındaki ve günün hayvanındaki fotoğraf dokununca sesi çalar. Hepsi `NameReader` ile okunur: sayfayla biter, uygulama ekranda değilken başlamaz.
+
+**Rozet işareti.** Yeni rozet pencere açmaz: köşede 64 dp bir madalya 2,8 saniye görünüp gider, dokunuşu almaz, art arda gelenler sıraya girer (`lib/widgets/badge_sign.dart`).
 
 **Boyama.**
 
@@ -103,6 +107,8 @@ Dal: `feat/2.0-kolay`. Beğenilmezse `feat/2.0` olduğu gibi kalır.
 - Hayvan gri ve soluk gelir. Kalın fırça altından kendi resmini çıkarır; resmin saydam yeri boya göstermediği için taşma görünmez. Her parmak boyar, avucu ekranda duran çocuk da.
 - Biten çizgiler tek bir maske resminde birikir, bir karenin işi boyamanın uzunluğuna bağlı değildir. Açılan pay hayvanın saydam olmayan yerlerinden çıkarılmış küçük bir ızgarada sayılır, ekrandan piksel okunmaz.
 - %85'te kalanı kendiliğinden açılır, hayvan zıplar, sesi çalar, resim galeriye kaydolur. Sonra büyük "sıradaki hayvan" düğmesi gelir, ama ancak el 0,9 saniye dinlenince: hâlâ karalayan elin altında belirmez. Aynı hayvan yeniden boyanınca aynı resim ikinci kez kaydolmaz. Yarım bırakılan resim kaydolmaz ve sorulmaz.
+- Bitince hayvanın yaşam alanı arkada 1,5 saniyede belirir; galeriye de manzarasıyla kaydolur. Manzaralar sahnedekilerdir, yeni görsel yok.
+- Oyunlar sayfasındaki Boyama tahtası alttaki Boya ile aynı yeri açar.
 - Yalnızca geri, baştan başla ve gökkuşağı kalem (serbest boya) var. Serbest boya, eski resimler ve dosya adları değişmez.
 
 **Tam ekran reklam.** Sayılar `ad_breaks.dart` içinde yan yana durur.
@@ -128,6 +134,8 @@ Reklam yalnızca bu ekranın arkasından, hazırsa ve parmak 0,8 saniyedir ekran
 | [Play 12271244](https://support.google.com/googleplay/android-developer/answer/12271244) | Kullanıcı bir işin ortasındayken beklenmedik tam ekran reklam yasak. Puan ekranı veya bölüm sonundan sonra gelene izin var |
 
 Yorumumuz: turun kendisi bir aşama, sonu da puan ekranı gibi bir aşama sonu olduğu için bu düzen kurallara aynı sayfanın ortasında açılan bir reklamdan daha yakın. Çocuk aynı sayfada kaldığı için risk sıfır değil. Google itiraz ederse `roundAds` kapatılır, öbür aralar kalır.
+
+**Karar (uygulama sahibi, 26 Aralık 2026 akşamı):** tur sonu ekranı ve arkasındaki reklam 15 ses ve 3 dakika ile kalır.
 
 Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakta. Boyama tuvalinde ve sahnede bant yok.
 
@@ -158,25 +166,23 @@ Bant ana ekranda en üsttedir, kartlardan ve alt düğmelerden en az 32 dp uzakt
 | Yeni düzen, yalnızca oynayan | 1 | 2 |
 | Yeni düzen, hiç durmadan basan | 0 | 0 |
 
-**Dokunma kuralı taraması** (360x800, Türkçe; kural: en az 64 dp, araları en az 12 dp, kalın beyaz kenar). Yeni ekranlar kurala uyuyor. B durağında düzeltilecekler:
+**Dokunma kuralı taraması.** A durağında eski sayfalarda bulunanlar ve B durağındaki durumları:
 
-| Sayfa | Bulgu |
-|---|---|
-| Sahne | Kitap, palet, mikrofon 48 dp; geri ve kalp 52 dp; en yakın ikisi 5 dp |
-| Keşfet | Bugün ve Albüm beyaz kenarsız, aralarında 8 dp; arama ve çark 52 dp (ebeveyn işi) |
-| Yaşam alanı | Hayvanlar beyaz kenarsız ve bitişik; geri 52 dp |
-| Yarışma | Şıklar 48 dp yüksek, yanlarındaki hoparlör 48 dp ve 6 dp uzakta; ipucu 48 dp. Soru kendiliğinden okunmuyor, ses sorusunun sesi kendiliğinden çalmıyor |
-| Yarışma başlangıcı | Başla 55 dp, hoparlörler 48-52 dp; ne yapılacağı yalnızca düğmeyle okunuyor |
-| Sesi tahmin et | Ses kendiliğinden çalıyor; şıklar beyaz kenarsız; ne yapılacağı söylenmiyor |
-| Karşılaştır | Seçme alanları beyaz kenarsız, ne yapılacağı söylenmiyor |
-| Albüm | Çıkartmalar bitişik; alan sekmeleri 48x51, üstteki üç kapı 54 dp yüksek |
-| Hayvan bilgisi, günün hayvanı | Hoparlörler 48 dp; Karşılaştır 48, Sesi Çal 51 dp yüksek |
-| Favoriler, rozetler | Kalpler 48 dp, ipucu düğmeleri 56x50 |
-| Serbest boyama | On iki araç ve renk 48-56 dp, renkler bitişik |
-| Oyunlar | Büyüklük uygun, kenarları kahverengi |
-| Bütün alt sayfalar | Geri düğmesi 52 dp |
+| Sayfa | A durağında | B durağından sonra |
+|---|---|---|
+| Sahne | Kitap, palet, mikrofon 48 dp; geri ve kalp 52 dp; en yakın ikisi 5 dp | Hepsi en az 64 dp, 12 dp arayla. Küçük telefonda bilgi yazısı araçlara yer bırakır. En geniş hayvan ekranın %80'i yerine %74'ü kadar geniş |
+| Keşfet | Bugün ve Albüm kenarsız, 8 dp arayla | Beyaz kenarlı, 12 dp arayla; yer tabelası da kenarlı. Üst sıra, bant ve bulut aynı |
+| Yaşam alanı | Hayvanlar kenarsız ve bitişik | Ad tahtaları kenarlı, aralar 12 dp |
+| Yarışma | Şıklar ve hoparlörler 48 dp, 6 dp arayla; soru okunmuyor | 64 dp, 12 dp arayla; soru ve sesi kendiliğinden gelir |
+| Yarışma başlangıcı | Başla 55 dp; anlatım yalnızca düğmeyle | 64 dp ve üstü; kendiliğinden anlatır, iki hoparlör yerine bir |
+| Sesi tahmin et, Karşılaştır | Kenarsız, ne yapılacağı söylenmiyor | Kenarlı, söyleniyor |
+| Albüm | Çıkartmalar bitişik; sekmeler 48x51, kapılar 54 dp | Çıkartmalar ayrı kartlar; sekme ve kapılar 64 dp |
+| Hayvan bilgisi, günün hayvanı | Hoparlörler 48 dp | Bilgi satırının tamamı düğme, hoparlör 64 dp |
+| Favoriler, rozetler | Kalpler 48 dp, ipucu 56x50 | 64 dp |
+| Serbest boyama | 48-56 dp, renkler bitişik | 64 dp, 12 dp arayla. Tuval 36 dp kısaldı; yatık telefonda araçlar yanlara geçti, tuval 132 yerine 238 dp yüksek |
+| Oyunlar, alt sayfalar | Kahverengi kenar; geri 52 dp | Beyaz kenar; geri en az 64 dp |
 
-**Bilinen, B durağında karar bekleyen.** Rozet penceresi ilk sesten sonra ana ekranın üstüne açılıyor ve üç saniye dokunmaları alıyor; 1.7.2'de de var, ama orada çocuk başka bir sayfadaydı. Bir hayvanı ana ekranda dinleyip sahnesini açmak iki dinleme sayılıyor. Grup düğmeleri banttan 16 dp uzakta; 32 dp yalnızca kartlar ve alt düğmeler için sağlanıyor.
+**Bilinen.** Bir hayvanı ana ekranda dinleyip sahnesini açmak iki dinleme sayılıyor. Grup düğmeleri banttan 16 dp uzakta; 32 dp yalnızca kartlar ve alt düğmeler için sağlanıyor.
 
 **Duraklar.** A: ana ekran, alt düğmeler ve boyama emülatörde çalışır; görüntüler, iki kayıt ve sayfa taramasının listesi gönderilir. B: beğenilirse öbür sayfalar, bütün testler, yeni deneme paketi.
 
