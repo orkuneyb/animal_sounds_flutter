@@ -1,48 +1,59 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' show max;
 import 'dart:ui' show FramePhase, FrameTiming, PointerDeviceKind;
 
 import 'package:animal_sounds_flutter/main.dart';
 import 'package:animal_sounds_flutter/map/walk.dart';
 import 'package:animal_sounds_flutter/models/animal_traits.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/pages/album_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_home_page.dart';
 import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
+import 'package:animal_sounds_flutter/pages/coloring_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
+import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/pages/stage_page.dart';
+import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Measures how evenly the pages of the app run on a device:
 ///
-///     flutter build apk --release -t tool/speed.dart
+///     flutter build apk --profile -t tool/speed.dart
 ///
 /// The app walks through its pages by itself, with a finger made of pointer
 /// events, and writes one SPEED line for each to the log. The list of animals
 /// is the page to compare with: a plain list of pictures. Nothing is sent to
-/// Firebase.
+/// Firebase, no ad is asked for, and nothing is saved: the records of a child
+/// who plays on the same phone stay as they are.
+///
+/// It walks three rounds. With `--dart-define=minutes=10` it goes on for at
+/// least so long, to see whether the phone grows slower or the memory larger.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
+  // The saved records live in memory from here on, before anything reads them.
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    // No question to the parents in the way.
+    'reminder_offer_shown': true,
+    // The finger moves by itself: no ad may ever lie under it.
+    'ads_removed': true,
+    // One home whose animals are all found.
+    'animal_discoveries': jsonEncode({
+      for (final animal in animalsOf(AnimalHome.ice))
+        '${animal.index}': {'animalId': animal.index, 'soundListened': true},
+    }),
+  });
   await EasyLocalization.ensureInitialized();
   await SoundLibrary.load();
-  final prefs = await SharedPreferences.getInstance();
-  // No question to the parents in the way.
-  await prefs.setBool('reminder_offer_shown', true);
-  // The finger moves by itself: no ad may ever lie under it.
-  await prefs.setBool('ads_removed', true);
-  // One home whose animals are all found.
-  await prefs.setString(
-      'animal_discoveries',
-      jsonEncode({
-        for (final animal in animalsOf(AnimalHome.ice))
-          '${animal.index}': {'animalId': animal.index, 'soundListened': true},
-      }));
   WidgetsBinding.instance.addTimingsCallback(_timings.addAll);
   runApp(EasyLocalization(
     supportedLocales: const [Locale('tr', 'TR')],
@@ -115,23 +126,65 @@ Future<void> _measure(
   await act();
   await _wait(1.2); // The timings come in groups, up to a second late.
   final frames = _timings.toList();
-  if (frames.length < 2) return debugPrint('SPEED $name: no frames');
-  int end(FrameTiming frame) =>
-      frame.timestampInMicroseconds(FramePhase.rasterFinish);
-  String middle(Duration Function(FrameTiming) of) {
+  if (frames.length < 9) return debugPrint('SPEED $name: no frames');
+  // Half of the frames, nine of ten, 99 of 100 and all took at most so long.
+  String spread(Duration Function(FrameTiming) of) {
     final sorted = [for (final f in frames) of(f).inMicroseconds]..sort();
-    return (sorted[sorted.length ~/ 2] / 1000).toStringAsFixed(1);
+    return [
+      for (final share in [.5, .9, .99, 1.0])
+        (sorted[((sorted.length - 1) * share).round()] / 1000)
+            .toStringAsFixed(1),
+    ].join('/');
   }
 
+  int start(FrameTiming frame) =>
+      frame.timestampInMicroseconds(FramePhase.vsyncStart);
   // A list that came to rest draws nothing until the next swipe.
   final gaps = [
-    for (var i = 1; i < frames.length; i++) end(frames[i]) - end(frames[i - 1]),
+    for (var i = 1; i < frames.length; i++)
+      start(frames[i]) - start(frames[i - 1]),
   ].where((gap) => gap < 250000).toList();
+  // The screen says what it can do (90 a second), a phone may still give the
+  // app less (60): the usual gap tells what this page really got.
+  final turn = ([...gaps]..sort())[gaps.length ~/ 2];
   final seconds = gaps.fold(0, (sum, gap) => sum + gap) / 1e6;
-  debugPrint('SPEED $name: ${(gaps.length / seconds).toStringAsFixed(1)}'
-      ' frames a second, dart ${middle((f) => f.buildDuration)} ms,'
-      ' drawing ${middle((f) => f.rasterDuration)} ms,'
+  final missed =
+      gaps.fold(0, (sum, gap) => sum + max(0, (gap / turn).round() - 1));
+  String late(Duration Function(FrameTiming) of, num limit) =>
+      (100 * frames.where((f) => of(f).inMicroseconds > limit).length /
+              frames.length)
+          .toStringAsFixed(1);
+  debugPrint('SPEED $name: ${frames.length} frames,'
+      ' ${(gaps.length / seconds).toStringAsFixed(1)} of'
+      ' ${(1e6 / turn).toStringAsFixed(0)} a second,'
+      ' missed ${(100 * missed / (missed + gaps.length)).toStringAsFixed(1)}%,'
+      ' build ${spread((f) => f.buildDuration)} ms,'
+      ' raster ${spread((f) => f.rasterDuration)} ms,'
+      ' too long build ${late((f) => f.buildDuration, turn)}%'
+      ' raster ${late((f) => f.rasterDuration, turn)}%,'
+      ' over 16.7 ms build ${late((f) => f.buildDuration, 16667)}%'
+      ' raster ${late((f) => f.rasterDuration, 16667)}%,'
       ' ${frames.length - 1 - gaps.length} rests');
+}
+
+/// Taps the right answer of the guessing game.
+Future<void> _guess() async {
+  final tiles = <Element>[];
+  void visit(Element element) {
+    if (element.widget is PaperTile) tiles.add(element);
+    element.visitChildren(visit);
+  }
+
+  _navigator.context.visitChildElements(visit);
+  final game = Provider.of<GameProvider>(_navigator.context, listen: false);
+  final right = game.currentOptions.indexWhere(
+      (animal) => animal.index == game.correctAnimal?.index);
+  if (right < 0 || right >= tiles.length) return;
+  final box = tiles[right].renderObject! as RenderBox;
+  final size = MediaQuery.sizeOf(_navigator.context);
+  final at = box.localToGlobal(box.size.center(Offset.zero));
+  final share = Offset(at.dx / size.width, at.dy / size.height);
+  await _drag(share, share, ms: 60);
 }
 
 Future<void> _run() async {
@@ -144,7 +197,9 @@ Future<void> _run() async {
     }
   }
 
-  for (var round = 1; round <= 3; round++) {
+  const minutes = int.fromEnvironment('minutes');
+  final clock = Stopwatch()..start();
+  for (var round = 1; round <= 3 || clock.elapsed.inMinutes < minutes; round++) {
     await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
@@ -164,6 +219,21 @@ Future<void> _run() async {
         () => _wait(6));
     await _measure(
         '$round stage', StagePage(animal: lion), () => _wait(6));
+    await _measure('$round guessing', const SoundGuessGamePage(), () async {
+      for (var i = 0; i < 3; i++) {
+        await _wait(1);
+        await _guess();
+        await _wait(1.5);
+      }
+    });
+    await _measure('$round colouring', ColoringPage(animal: lion), () async {
+      for (var i = 0; i < 12; i++) {
+        await _drag(Offset(.2, .30 + i * .03), Offset(.8, .45 + i * .02),
+            ms: 500);
+      }
+    });
   }
+  // The map again, to see how much memory it needs after all that.
+  _navigator.popUntil((route) => route.isFirst);
   debugPrint('SPEED done');
 }
