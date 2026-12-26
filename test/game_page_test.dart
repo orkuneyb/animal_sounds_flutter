@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -141,6 +142,8 @@ void main() {
       final game = await openGame(tester);
       final wrong = game.currentOptions
           .firstWhere((animal) => animal.index != game.correctAnimal!.index);
+      await tester.pump(AfterRest.rest);
+      await tester.pump();
       await tester.tap(find.text(wrong.name));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

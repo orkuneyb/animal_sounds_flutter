@@ -235,14 +235,17 @@ bool _aboutSound(QuizQuestion q) =>
     q.question == 'quiz_questions.which_animal_sound'.tr();
 
 Future<void> _answer(WidgetTester tester, QuizQuestion question,
-        {required bool well}) =>
-    tapOn(
-        tester,
-        find
-            .byWidgetPredicate((widget) =>
-                widget is AnswerTile &&
-                (widget.text == question.correctAnswer) == well)
-            .first);
+    {required bool well}) async {
+  // A new question takes no touch at once.
+  await passTime(tester, 9);
+  await tapOn(
+      tester,
+      find
+          .byWidgetPredicate((widget) =>
+              widget is AnswerTile &&
+              (widget.text == question.correctAnswer) == well)
+          .first);
+}
 
 Future<void> _finish(WidgetTester tester, {required int right}) async {
   final questions = await _ask(tester, (q) => !_aboutSound(q));
@@ -258,6 +261,7 @@ Future<void> _guess(WidgetTester tester, {required bool well}) async {
       tester.element(find.byType(SoundGuessGamePage)).read<GameProvider>();
   final animal = game.currentOptions
       .firstWhere((animal) => (animal == game.correctAnimal) == well);
+  await passTime(tester, 9);
   await tester.tap(find.text(animal.name.tr()));
   await passTime(tester, 4);
 }

@@ -205,6 +205,9 @@ class QuizHarness {
 
   /// Taps the right or a wrong option of the question on the screen.
   Future<void> answer({required bool right}) async {
+    // A new question takes no touch at once.
+    await tester.pump(AfterRest.rest);
+    await tester.pump();
     final option = question.options
         .firstWhere((o) => (o == question.correctAnswer) == right);
     await tester.tap(find.text(option));

@@ -4,6 +4,7 @@ import 'package:animal_sounds_flutter/pages/sound_guess_game_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/comparison_bar_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -170,6 +171,8 @@ void main() {
         {required bool well}) async {
       final animal = game.currentOptions.firstWhere(
           (animal) => (animal.index == game.correctAnimal!.index) == well);
+      await tester.pump(AfterRest.rest);
+      await tester.pump();
       await tester.tap(find.text(animal.name.tr()));
       await tester.pump(const Duration(milliseconds: 300));
     }

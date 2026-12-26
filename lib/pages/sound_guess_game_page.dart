@@ -361,6 +361,14 @@ class _SoundGuessGamePageState extends State<SoundGuessGamePage>
 
   Widget _buildAnswers(GameProvider game) {
     if (game.currentOptions.isEmpty) return const SizedBox.shrink();
+    return AfterRest(
+      // The finger may still be tapping the last answer or "Play again".
+      key: ObjectKey(game.currentOptions),
+      child: _buildOptions(game),
+    );
+  }
+
+  Widget _buildOptions(GameProvider game) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: LayoutBuilder(

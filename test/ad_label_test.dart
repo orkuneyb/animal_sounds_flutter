@@ -56,8 +56,9 @@ void main() {
       testWidgets('$language, ${ad ? 'with ads' : 'without ads'}',
           (tester) async {
         for (final width in [320.0, 411.0]) {
+          // High enough for the longest answers: only the width counts here.
           final quiz = await QuizHarness.pump(tester,
-              language: language, size: Size(width, 850), adsRemoved: !ad);
+              language: language, size: Size(width, 1500), adsRemoved: !ad);
           look(tester, language, 'quiz_hint', ad: ad);
           await quiz.answer(right: false);
           await tester.pump(AfterRest.rest);

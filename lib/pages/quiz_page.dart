@@ -16,6 +16,7 @@ import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:animal_sounds_flutter/widgets/rewarded_ad_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -290,20 +291,29 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       children: [
         if (hint) ...[_buildAdPlace(), const SizedBox(height: 14)],
-        for (final (i, option) in question.options.indexed)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : Touch.gap),
-            child: AnswerTile(
-              letter: String.fromCharCode(65 + i),
-              text: option,
-              mark: markOf(i),
-              onTap:
-                  _isAnswered || _adRunning || _eliminatedOptions.contains(i)
-                      ? null
-                      : () => _checkAnswer(option),
-              onSpeak: () => _speak(option),
-            ),
+        // The finger may still be tapping what was here before: the answer to
+        // the last question, or "Play again".
+        AfterRest(
+          key: ObjectKey(question),
+          child: Column(
+            children: [
+              for (final (i, option) in question.options.indexed)
+                Padding(
+                  padding: EdgeInsets.only(top: i == 0 ? 0 : Touch.gap),
+                  child: AnswerTile(
+                    letter: String.fromCharCode(65 + i),
+                    text: option,
+                    mark: markOf(i),
+                    onTap:
+                        _isAnswered || _adRunning || _eliminatedOptions.contains(i)
+                            ? null
+                            : () => _checkAnswer(option),
+                    onSpeak: () => _speak(option),
+                  ),
+                ),
+            ],
           ),
+        ),
       ],
     );
   }

@@ -16,6 +16,7 @@ import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
+import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -352,6 +353,8 @@ void main() {
     Future<void> lose(WidgetTester tester) async {
       final wrong = game.currentOptions
           .firstWhere((animal) => animal != game.correctAnimal);
+      await tester.pump(AfterRest.rest);
+      await tester.pump();
       await tester.tap(find.text(wrong.name.tr()));
       // The answer is shown for a moment, then the end screen slides in.
       for (var i = 0; i < 4; i++) {
