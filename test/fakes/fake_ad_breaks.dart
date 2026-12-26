@@ -21,6 +21,27 @@ class FakeAdBreaks implements AdBreaks {
   @override
   void gameFinished() => games++;
 
+  int paintings = 0;
+
+  @override
+  void paintingFinished() => paintings++;
+
+  /// The animals whose sounds were reported.
+  final List<int> sounds = [];
+
+  @override
+  void soundStarted(int animal) => sounds.add(animal);
+
+  /// What [roundEnds] answers, and how often it was asked.
+  bool roundOver = false;
+  int roundsAsked = 0;
+
+  @override
+  bool roundEnds() {
+    roundsAsked++;
+    return roundOver;
+  }
+
   @override
   bool get adOpens => _open;
 

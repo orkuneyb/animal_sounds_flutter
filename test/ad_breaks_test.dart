@@ -285,6 +285,101 @@ void main() {
     expect(sdk.interstitials, isEmpty);
   });
 
+  group('on the page of all animals', () {
+    /// So many sounds, one every two seconds, of a few animals in turn.
+    Future<void> hear(AdBreaks breaks, int count) async {
+      for (var i = 0; i < count; i++) {
+        breaks.soundStarted(i % 4);
+        now = now.add(const Duration(seconds: 2));
+      }
+      await settle();
+    }
+
+    test('fourteen sounds end no round, the fifteenth does', () async {
+      final breaks = await open();
+      await hear(breaks, 14);
+      await loadLast();
+      expect(breaks.roundEnds(), isFalse);
+      await hear(breaks, 1);
+      expect(breaks.roundEnds(), isTrue);
+      expect(await adAt(breaks), isTrue);
+      now = now.add(const Duration(hours: 1));
+      expect(breaks.roundEnds(), isFalse, reason: 'the next round');
+    });
+
+    test('not before three minutes are over', () async {
+      final breaks = await open(fresh: true);
+      await hear(breaks, 40);
+      now = now.add(const Duration(minutes: 1, seconds: 39));
+      breaks.soundStarted(9);
+      await settle();
+      await loadLast();
+      expect(breaks.roundEnds(), isFalse);
+      now = now.add(const Duration(seconds: 1));
+      expect(breaks.roundEnds(), isTrue);
+    });
+
+    test('a finger that drums on one card makes one sound', () async {
+      final breaks = await open();
+      for (var i = 0; i < 60; i++) {
+        breaks.soundStarted(3);
+        now = now.add(const Duration(milliseconds: 300));
+      }
+      await hear(breaks, 13);
+      expect(sdk.interstitials, isNotEmpty);
+      await loadLast();
+      expect(breaks.roundEnds(), isFalse, reason: 'one and thirteen');
+      await hear(breaks, 1);
+      expect(breaks.roundEnds(), isTrue);
+    });
+
+    test('without an ad the round goes on and keeps its count', () async {
+      final breaks = await open();
+      await hear(breaks, 15);
+      await sdk.failedToLoad(sdk.interstitials.last);
+      final asked = sdk.interstitials.length;
+      expect(breaks.roundEnds(), isFalse);
+      await settle();
+      expect(sdk.interstitials, hasLength(asked + 1), reason: 'asked again');
+      await loadLast();
+      expect(breaks.roundEnds(), isTrue);
+    });
+
+    test('never once ads are removed', () async {
+      AdService().adsDisabled = true;
+      final breaks = await open();
+      await hear(breaks, 50);
+      expect(breaks.roundEnds(), isFalse);
+      expect(sdk.requests, isEmpty);
+    });
+
+    test('the other breaks share its count and its three minutes', () async {
+      final breaks = await open();
+      await hear(breaks, 10);
+      await loadLast();
+      expect(breaks.roundEnds(), isFalse);
+      expect(await adAt(breaks), isTrue, reason: 'ten sounds and a door');
+      await hear(breaks, 15);
+      expect(breaks.roundEnds(), isFalse, reason: 'half a minute later');
+      now = now.add(const Duration(minutes: 2));
+      await hear(breaks, 1);
+      await loadLast();
+      expect(breaks.roundEnds(), isFalse, reason: 'half a minute too early');
+      now = now.add(const Duration(minutes: 1));
+      expect(breaks.roundEnds(), isTrue);
+    });
+  });
+
+  test('a painting counts like a game', () async {
+    final breaks = await open();
+    breaks.gameFinished();
+    await settle();
+    await loadLast();
+    expect(await adAt(breaks), isFalse);
+    breaks.paintingFinished();
+    expect(await adAt(breaks), isTrue);
+  });
+
   test('with ads removed nothing is asked for and nothing is counted',
       () async {
     AdService().adsDisabled = true;

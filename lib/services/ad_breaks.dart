@@ -7,13 +7,18 @@ import 'ad_service.dart';
 
 /// Decides when a full-screen ad comes. All of its numbers stand here.
 ///
-/// The pages count what a child has seen and played, and offer a break where
-/// nothing is interrupted: on the way from a home back to the map, from an
-/// animal back to the album or the list, and when the end screen of a game is
-/// left. Most of these breaks pass without an ad.
+/// The pages count what a child has heard, played and painted, and offer a
+/// break where nothing is interrupted: between the four places of the first
+/// page, on the way from a home back to the map, from an animal back to the
+/// album or the list, when the end screen of a game is left and when a painting
+/// is finished. Most of these breaks pass without an ad.
+///
+/// On the page of all animals a child may stay for long. There [soundsNeeded]
+/// sounds make a round; at its end, in a moment without a touch, a card and
+/// then the ad come, see [roundEnds].
 ///
 /// There is never one at the start of the app, on leaving it, on the stage of
-/// an animal or in the middle of a game.
+/// an animal, under a brush or in the middle of a game.
 class AdBreaks {
   AdBreaks({DateTime Function() clock = DateTime.now})
       : _now = clock,
@@ -21,13 +26,23 @@ class AdBreaks {
     _load();
   }
 
-  /// One ad after so many animals shown or games finished.
-  static const int animalsNeeded = 10;
-  static const int gamesNeeded = 2;
+  /// The sounds of a round on the page of all animals.
+  static const int soundsNeeded = 15;
 
   /// The least time between two full-screen ads of any kind, and between the
   /// start of the app and the first one.
   static const Duration leastWait = Duration(minutes: 3);
+
+  /// False takes the ad at the end of a round away; the other breaks stay.
+  static const bool rounds = true;
+
+  /// What the other breaks need: so many animals heard, or so many games and
+  /// paintings finished.
+  static const int animalsNeeded = 10;
+  static const int gamesNeeded = 2;
+
+  /// A finger that drums on one card within this time is one sound.
+  static const Duration drumming = Duration(seconds: 1);
 
   /// An ad is asked for when only so many are missing, so that it is there in
   /// time and few requests are wasted.
@@ -66,7 +81,23 @@ class AdBreaks {
   /// Another animal stands on the stage. Its further calls do not count.
   void animalShown() => _count(animals: 1);
 
+  int? _drummed;
+  DateTime? _drummedAt;
+
+  /// The sound of [animal] starts on the page of all animals.
+  void soundStarted(int animal) {
+    final now = _now(), last = _drummedAt;
+    final again = animal == _drummed &&
+        last != null &&
+        now.difference(last).abs() < drumming;
+    _drummed = animal;
+    _drummedAt = now;
+    if (!again) _count(animals: 1);
+  }
+
   void gameFinished() => _count(games: 1);
+
+  void paintingFinished() => _count(games: 1);
 
   void _count({int animals = 0, int games = 0}) {
     if (AdService().adsDisabled) return;
@@ -108,6 +139,17 @@ class AdBreaks {
     final called = _called;
     return called != null &&
         _now().difference(called).abs() < const Duration(seconds: 4);
+  }
+
+  /// Whether the card at the end of a round may come now, with an ad behind
+  /// it. Without an ad there is no card, and the round goes on.
+  bool roundEnds() {
+    if (!rounds || adOpens || _animals < soundsNeeded || !_past(leastWait)) {
+      return false;
+    }
+    if (AdService().isInterstitialAdReady) return true;
+    if (!AdService().adsDisabled) _ask();
+    return false;
   }
 
   /// A page offers a break. [then] runs once: when the ad is closed, or at
