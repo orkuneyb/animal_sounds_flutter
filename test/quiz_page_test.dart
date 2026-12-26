@@ -55,6 +55,29 @@ void main() {
       });
     }
 
+    testWidgets('and the hint of the next question takes no touch at first',
+        (tester) async {
+      final h = await QuizHarness.pump(tester);
+      final hint = find.text('Watch ad for a hint');
+      for (var question = 0; question < 4; question++) {
+        await tester.pump(AfterRest.rest);
+        await h.answer(right: true);
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump();
+        expect(h.index, question + 1);
+        for (var i = 0; i < 3; i++) {
+          await tester.tap(hint, warnIfMissed: false);
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        expect(h.ads.shown, isEmpty, reason: 'question ${question + 2}');
+      }
+      await tester.pump(AfterRest.rest);
+      await tester.tap(hint);
+      await tester.pump();
+      expect(h.ads.shown, hasLength(1));
+      await h.close();
+    });
+
     testWidgets('and another chance takes no touch at first', (tester) async {
       final h = await QuizHarness.pump(tester);
       await h.answer(right: false);

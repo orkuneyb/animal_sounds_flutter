@@ -20,6 +20,7 @@ import 'package:animal_sounds_flutter/pages/stage_page.dart';
 import 'package:animal_sounds_flutter/providers/game_provider.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
+import 'package:animal_sounds_flutter/utils/picture_cache.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ Future<void> main() =>
 Future<void> walk({required int rounds, int linesBetween = 60}) async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
+  limitPictureCache();
   // At its start the app cancels the reminders its records do not name.
   FlutterLocalNotificationsPlatform.instance = _NoReminders();
   // The saved records live in memory from here on, before anything reads them.
