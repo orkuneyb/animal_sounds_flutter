@@ -79,8 +79,9 @@ class _AnimalCardState extends State<AnimalCard> {
           ),
         ),
         if (widget.open)
+          // Low, where it hides no face.
           PositionedDirectional(
-            top: 0,
+            bottom: 0,
             end: 0,
             child: _StageDoor(onTap: widget.onStage),
           ),

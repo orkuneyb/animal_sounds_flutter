@@ -53,9 +53,9 @@ void main() {
   final door = find.byIcon(Icons.zoom_out_map_rounded);
 
   Future<void> tap(WidgetTester tester, String name) async {
-    // The lower half: the button to the stage lies in a corner above.
+    // The upper half: the button to the stage lies in a corner below.
     final place = tester.getRect(card(name));
-    await tester.tapAt(place.center + Offset(0, place.height * .2));
+    await tester.tapAt(place.center + Offset(0, -place.height * .2));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 20));
   }
@@ -182,7 +182,7 @@ void main() {
         (tester) async {
       await open(tester);
       final corner =
-          tester.getRect(card('dog')).topRight + const Offset(-30, 30);
+          tester.getRect(card('dog')).bottomRight - const Offset(30, 30);
       for (var i = 0; i < 12; i++) {
         await tester.tapAt(corner);
         await tester.pump(const Duration(milliseconds: 700));
