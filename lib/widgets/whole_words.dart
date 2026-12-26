@@ -3,6 +3,35 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+/// The share by which [painter]'s text has to be made smaller so that no word
+/// is wider than a line of [width]: 1 if all words fit. A line may also end
+/// after a hyphen and after a slash.
+///
+/// Letters below .7 of their normal size are harder to read than a word in two
+/// parts, so a word that would need them is left out of this.
+double shareForWholeWords(TextPainter painter, double width) {
+  final text = painter.text! as TextSpan;
+  final part = TextPainter(
+    textDirection: painter.textDirection,
+    textScaler: painter.textScaler,
+    locale: painter.locale,
+  );
+  final size = text.style!.fontSize!, large = painter.textScaler.scale(size);
+  var share = 1.0;
+  for (final word in text.text!.split(RegExp(r'(?<=[-/])|\s+'))) {
+    part
+      ..text = TextSpan(text: word, style: text.style)
+      ..layout();
+    if (part.width <= width) continue;
+    // A little less than the exact share: widths are rounded, and the distance
+    // between the letters stays as it is where only the letters get smaller.
+    final needed = width / part.width * .98;
+    if (large * needed >= size * .7) share = min(share, needed);
+  }
+  part.dispose();
+  return share;
+}
+
 /// A text of any number of lines in which no word is cut in two: where the
 /// longest word is wider than a line, the whole text is drawn smaller.
 class WholeWords extends SingleChildRenderObjectWidget {
@@ -21,8 +50,20 @@ class _RenderWholeWords extends RenderProxyBox {
   double _scale = 1;
 
   /// How wide the text is laid out to be drawn [width] wide.
-  double _full(double width) =>
-      max(width, child!.getMinIntrinsicWidth(double.infinity));
+  double _full(double width) {
+    // Quick, and right unless a word has a hyphen.
+    if (child!.getMinIntrinsicWidth(double.infinity) <= width) return width;
+    final paragraph = child! as RenderParagraph;
+    final painter = TextPainter(
+      text: paragraph.text,
+      textDirection: paragraph.textDirection,
+      textScaler: paragraph.textScaler,
+      locale: paragraph.locale,
+    );
+    final share = shareForWholeWords(painter, width);
+    painter.dispose();
+    return width / share;
+  }
 
   static double _share(double width, double full) =>
       full.isFinite && full > 0 ? width / full : 1;

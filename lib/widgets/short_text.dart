@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'whole_words.dart';
+
 /// Whether [text] fits into [lines] lines, or into [height], where a line is
 /// [width] wide.
 bool textFits(
@@ -34,14 +36,10 @@ TextStyle _wholeWords(
     textDirection: Directionality.of(context),
     textScaler: MediaQuery.textScalerOf(context),
     locale: Localizations.maybeLocaleOf(context),
-  )..layout();
-  final longest = painter.minIntrinsicWidth;
+  );
+  final share = shareForWholeWords(painter, width);
   painter.dispose();
-  // The distance between the letters stays as it is, so a little less than
-  // the exact share.
-  return longest <= width
-      ? style
-      : style.copyWith(fontSize: style.fontSize! * width / longest * .98);
+  return share == 1 ? style : style.copyWith(fontSize: style.fontSize! * share);
 }
 
 /// A text in at most [lines] lines: all of it, else its first sentence, else

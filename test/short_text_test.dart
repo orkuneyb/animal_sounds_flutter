@@ -57,6 +57,12 @@ void main() {
     expect(words, isNot(endsWith(',')));
   });
 
+  testWidgets('a line ends after a hyphen before letters get smaller',
+      (tester) async {
+    await shown(tester, 'Sou um cão-selvagem-africano.', 130);
+    expect(tester.widget<Text>(find.byType(Text)).style!.fontSize, 14);
+  });
+
   for (final language in languages) {
     final words = jsonDecode(
             File('assets/translations/$language.json').readAsStringSync())

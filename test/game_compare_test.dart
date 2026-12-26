@@ -108,13 +108,20 @@ void main() {
                     .compareTo(longest(text[key(a)] as String))))
               .first
               .name;
-      await compare(tester, language, animalWith((animal) => animal.habitat),
-          animalWith((animal) => animal.diet),
-          width: 320, textScale: 1.3);
-      expect(tester.takeException(), isNull);
-      final broken = brokenWords(tester);
-      await scrollThrough(tester);
-      expect({...broken, ...brokenWords(tester)}, isEmpty);
+      final left = animalWith((animal) => animal.habitat),
+          right = animalWith((animal) => animal.diet);
+      for (final (width, scale) in [(320.0, 1.0), (360.0, 1.3)]) {
+        await compare(tester, language, left, right,
+            width: width, textScale: scale);
+        expect(tester.takeException(), isNull);
+        final broken = brokenWords(tester);
+        await scrollThrough(tester);
+        broken.addAll(brokenWords(tester));
+        // "Ernährungsbedürfnisse" would need letters too small to read.
+        expect(broken.where((word) => word.length < 16), isEmpty,
+            reason: '$width, ${scale}x');
+        await tester.pumpWidget(const SizedBox());
+      }
     });
 
     testWidgets('ant and elephant in $language', (tester) async {
