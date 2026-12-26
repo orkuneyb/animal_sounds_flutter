@@ -20,6 +20,9 @@ import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+// Part of the plugin itself; only needed to keep it away from the phone.
+// ignore: depend_on_referenced_packages
+import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,14 +34,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The app walks through its pages by itself, with a finger made of pointer
 /// events, and writes one SPEED line for each to the log. The list of animals
 /// is the page to compare with: a plain list of pictures. Nothing is sent to
-/// Firebase, no ad is asked for, and nothing is saved: the records of a child
-/// who plays on the same phone stay as they are.
+/// Firebase, no ad is asked for, and nothing is saved: the records and the
+/// reminders of a child who plays on the same phone stay as they are
+/// (`test/speed_tool_test.dart`).
 ///
 /// It walks three rounds. With `--dart-define=minutes=10` it goes on for at
 /// least so long, to see whether the phone grows slower or the memory larger.
-Future<void> main() async {
+Future<void> main() => walk(rounds: 3);
+
+/// The walk itself, [rounds] times.
+Future<void> walk({required int rounds}) async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
+  // At its start the app cancels the reminders its records do not name.
+  FlutterLocalNotificationsPlatform.instance = _NoReminders();
   // The saved records live in memory from here on, before anything reads them.
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues({
@@ -60,8 +69,11 @@ Future<void> main() async {
     path: 'assets/translations',
     child: const MyApp(),
   ));
-  unawaited(_run());
+  await _run(rounds);
 }
+
+/// Stands in for Android's reminders, so that none is set or cancelled.
+class _NoReminders extends FlutterLocalNotificationsPlatform {}
 
 final List<FrameTiming> _timings = [];
 int _pointer = 900;
@@ -187,7 +199,7 @@ Future<void> _guess() async {
   await _drag(share, share, ms: 60);
 }
 
-Future<void> _run() async {
+Future<void> _run(int rounds) async {
   await _wait(6);
   final lion = AnimalRepository.animals.firstWhere((a) => a.name == 'lion');
   Future<void> swipe() async {
@@ -199,7 +211,7 @@ Future<void> _run() async {
 
   const minutes = int.fromEnvironment('minutes');
   final clock = Stopwatch()..start();
-  for (var round = 1; round <= 3 || clock.elapsed.inMinutes < minutes; round++) {
+  for (var round = 1; round <= rounds || clock.elapsed.inMinutes < minutes; round++) {
     await _measure('$round list', const AnimalListPage(), () async {
       for (var i = 0; i < 6; i++) {
         await _drag(const Offset(.5, .75), const Offset(.5, .25));
