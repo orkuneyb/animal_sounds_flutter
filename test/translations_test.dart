@@ -35,6 +35,14 @@ void main() {
     );
   });
 
+  test('the game of five questions has one name in Turkish', () {
+    final words = File('assets/translations/tr-TR.json').readAsLinesSync();
+    expect(
+        words.where((line) =>
+            line.split(': ').skip(1).join().toLowerCase().contains('quiz')),
+        isEmpty);
+  });
+
   test('reminder offer keys exist', () {
     expect(reference, containsPair('reminder_offer_accept', isNotEmpty));
     expect(reference, containsPair('reminder_offer_decline', isNotEmpty));

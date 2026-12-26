@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
+import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -127,9 +128,10 @@ class _Painting extends StatelessWidget {
                 ),
           fills: true,
           below: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(_nameOf(painting), style: inkText(16)),
+            // Room for two lines of a long name.
+            SizedBox(
+              height: 30,
+              child: FittedName(_nameOf(painting), style: inkText(16)),
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
