@@ -34,9 +34,9 @@ A version that asked Google Play for a missing language itself, with `feature-de
 | German, or any language not recorded yet | base, arm64, density | 34.4 to 34.6 MB | none, the phone's voice reads |
 | French, or any language the app does not speak | the same | 34.4 to 34.6 MB | none, the phone's voice reads English |
 
-**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; an update; a new installation. An APK installed by hand was tried on Android 16 and on Android 8.
+**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; an update; a new installation. An APK installed by hand was tried on Android 16; on Android 8 only with the version of the same night that still had `feature-delivery`.
 
-**From a tap to the voice** it takes as long as with the recordings among Flutter's assets. The two packages in turn on the emulator, six taps each: 44 and 49 ms in the middle, and in a busier minute 80 and 98 ms. The player wants a file, so each recording is unpacked once in a run into the cache.
+**From a tap to the voice** it takes about as long as with the recordings among Flutter's assets. The two packages in turn on the emulator, six taps each: 44 ms before and 49 ms now in the middle, in a busier minute 80 and 98 ms. The player wants a file, so each recording is unpacked once in a run into the cache.
 
 **With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 

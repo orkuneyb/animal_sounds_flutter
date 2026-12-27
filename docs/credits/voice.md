@@ -19,7 +19,9 @@ The voices are named by their id and not by their name: the catalogue has a seco
 
 ## Texts of the seven other languages
 
-On 27 December 2026 all texts of these languages were read for faults of language, one language at a time, and corrected; so were the words to say for numbers, quotes, brackets and short forms. Both was done by machine: no speaker of the languages has seen them. The numbers were checked in two ways, see `tool/voice/test_numbers.py`: against the ones Windows spells, and by reading every number sentence of Russian and Arabic again. For the Arabic numbers before feminine nouns there is only the second way.
+On 27 December 2026 all texts of these languages were read for faults of language, one language at a time, and corrected; so were the words to say for numbers, quotes, brackets and short forms. Both was done by machine: no speaker of the languages has seen them. The bare numbers were compared with the ones Windows spells, see `tool/voice/test_numbers.py`. What they do to the noun they count, and the Arabic numbers before feminine nouns, are not in Windows: there every number sentence of Russian and Arabic was only read again.
+
+The page that compares two animals reads its numbers out of these texts. A measure must stay in digits on the screen; `test/animal_data_parser_test.dart` watches over it.
 
 What can only be heard: Russian words whose stress decides the meaning (some carry a mark), animal sounds in all languages, rare Arabic names.
 
