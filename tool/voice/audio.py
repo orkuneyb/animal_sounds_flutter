@@ -39,6 +39,16 @@ def encode(sound, file, *options):
         input=np.asarray(sound, '<f4').tobytes(), check=True)
 
 
+def save(sound, file):
+    """A WAV file, the same as ffmpeg writes, without a second for its start."""
+    file = pathlib.Path(file)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    steps = np.clip(np.rint(np.asarray(sound, '<f4') * 32768), -32768, 32767)
+    with wave.open(str(file), 'wb') as out:
+        out.setparams((1, 2, RATE, 0, 'NONE', ''))
+        out.writeframes(steps.astype('<i2').tobytes())
+
+
 def letters(text):
     """Only what can be heard: no case, no marks, no signs."""
     text = unicodedata.normalize('NFKD', text.lower().replace('ı', 'i').replace('ß', 'ss'))

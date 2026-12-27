@@ -22,7 +22,7 @@ import sys
 import numpy as np
 
 import lines as script
-from audio import RATE, RAW, Ears, encode, envelope, letters, load
+from audio import RATE, RAW, Ears, envelope, letters, load, save
 from check import alike, in_words
 from cut import cuts_of, levelled, trimmed
 from melody import tone
@@ -68,7 +68,7 @@ def choose(language):
             if name != 'lead':
                 clip = levelled(trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud))
                 where = folder / f'takes/{name}-{file.stem[5:]}-{k}.wav'
-                encode(clip, where, '-c:a', 'pcm_s16le')
+                save(clip, where)
                 takes.setdefault(name, []).append(where)
     kept = folder / 'takes.json'
     before = json.loads(kept.read_text(encoding='utf-8')) if kept.exists() else {}

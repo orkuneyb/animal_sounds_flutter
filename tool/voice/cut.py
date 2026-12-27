@@ -13,7 +13,7 @@ import sys
 import numpy as np
 
 import lines as script
-from audio import RATE, RAW, Ears, encode, envelope, letters, load
+from audio import RATE, RAW, Ears, envelope, letters, load, save
 
 # As shares of the loud parts. The rests of a reading lie 60 dB below the voice,
 # the breath of an f or an s 30: what is trimmed off must be a rest.
@@ -45,6 +45,16 @@ def cuts_of(sound, said, words):
             if p - start >= 14:
                 gaps.append((start / 200, p / 200))
             start = None
+    # Two lines with hardly a breath between them: the quietest moment there.
+    for a, b in zip(last, first[1:]):
+        if a is None or b is None or b < a - .1 or b - a > 1:
+            continue
+        low, high = int((a - .12) * 200), int((b + .12) * 200)
+        if not any(x < b + .5 and y > a - .5 for x, y in gaps):
+            soft = np.convolve(level[low:high], np.ones(8) / 8, 'same')[4:-4]
+            at = (low + 4 + int(np.argmin(soft))) / 200
+            gaps.append((at - .01, at + .01))
+    gaps.sort()
     end = len(level) / 200
     if gaps[0][0] > 0:
         gaps.insert(0, (0.0, 0.0))
@@ -134,7 +144,7 @@ def main(language, wanted):
         odd = []
         for k, (name, text) in enumerate(zip(ids, said)):
             clip = levelled(trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud))
-            encode(clip, folder / f'clips/{name}.wav', '-c:a', 'pcm_s16le')
+            save(clip, folder / f'clips/{name}.wav')
             took, size = len(clip) / RATE, max(1, len(letters(text)))
             if share[k] < .72 or took < .3 or size > 5 and not .035 < took / size < .16 or size <= 5 and took > 1.4:
                 odd.append(f'{name} {took:.2f} s, {share[k]:.0%} found: {text}')

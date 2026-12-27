@@ -35,6 +35,8 @@ UNITS = {
     'es': {'kg': 'kilos', 'cm': 'centímetros', 'm': 'metros', 'g': 'gramos', 'km': 'kilómetros'},
     'pt': {'kg': 'quilos', 'cm': 'centímetros', 'm': 'metros', 'g': 'gramas', 'km': 'quilômetros'},
     'ru': {'кг': 'килограммов', 'см': 'сантиметров', 'м': 'метров', 'г': 'граммов', 'км': 'километров'},
+    'ar': {'كم': 'كيلومتراً', 'سم': 'سنتيمتراً', 'كغ': 'كيلوغراماً', 'كجم': 'كيلوغراماً'},
+    'hi': {'किमी': 'किलोमीटर', 'सेमी': 'सेंटीमीटर', 'किग्रा': 'किलो'},
     'tr': {'km': 'kilometre', 'cm': 'santimetre', 'm': 'metre', 'kg': 'kilo', 'gr': 'gram', 'g': 'gram'},
 }
 
@@ -114,7 +116,7 @@ def main(language, wanted):
     for line, x, h in zip(every, sounds, heard):
         name, shown, said, _, kind = line
         size, took = len(letters(said)), len(x) / RATE
-        words = in_words(language, h) if language in UNITS else h
+        words = in_words(language, h)
         found = max(alike(words, said), alike(h, shown))
         level = envelope(x)
         top = np.percentile(level, 95)
