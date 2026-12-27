@@ -14,6 +14,7 @@ import difflib
 import json
 import re
 import sys
+from unicodedata import normalize
 
 import numpy as np
 
@@ -27,6 +28,12 @@ from cut import LEVEL
 # Whisper writes numbers and units in the short way; said is the long one.
 # Said between the parts of a number, and in every other sentence.
 SMALL_WORDS = {'en': ['and'], 'es': ['y'], 'pt': ['e'], 'de': ['und']}
+# How Whisper spells Hindi number words by ear. None of these is another number.
+HEARD_AS = {'hi': {
+    'डेढ़': 'डेड़ डेड', 'ढाई': 'धाई', 'साढ़े': 'साड़े', 'दशमलव': 'दश्मलव', 'पाँच': 'पांच',
+    'छह': 'छे च्छे चह छा', 'सात': 'साथ', 'ग्यारह': 'ग्यारा', 'बारह': 'बारा',
+    'पंद्रह': 'पंद्र पंदरा', 'पच्चीस': 'पचीस', 'साठ': 'साट', 'छिहत्तर': 'चिहत्तर',
+    'अस्सी': 'असी', 'हज़ार': 'हजार', 'लाख': 'लाक'}}
 PERCENT = {'en': 'percent', 'de': 'Prozent', 'es': 'por ciento', 'pt': 'por cento',
            'ru': 'процентов', 'ar': 'بالمئة', 'hi': 'प्रतिशत'}
 UNITS = {
@@ -82,15 +89,22 @@ def _atoms(language, known={}):
                             words.setdefault(word, word)
         for word in SMALL_WORDS.get(language, ()):
             words.pop(word, None)
-        known[language] = words
+        for word, spellings in HEARD_AS.get(language, {}).items():
+            for spelling in spellings.split():
+                words.setdefault(spelling, words[word])
+        known[language] = {normalize('NFC', w): n for w, n in words.items()}
     return known[language]
 
 
 def numbers(language, text):
     """The numbers in the words of [text], one after the other."""
     words = _atoms(language)
+    if language == 'hi':
+        # A hundred with and without its one; Whisper also parts centimetres.
+        text = re.sub('(?:एक )?सौ ?', 'सौ ', text).replace('ी मीटर', 'ीमीटर').replace('ो मीटर', 'ोमीटर')
+        words = {**words, 'सौ': 100}
     return [words[w] for w in re.findall(r'[^\W\d_]+(?:[-\u0300-\u036f\u0900-\u097f]*[^\W\d_]*)*',
-                                         text.lower().replace('-', ' ')) if w in words]
+                                         normalize('NFC', text.lower().replace('-', ' '))) if w in words]
 
 
 def alike(a, b):

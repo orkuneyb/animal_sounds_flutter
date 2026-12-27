@@ -13,11 +13,11 @@ import sys
 import numpy as np
 
 import lines as script
-from audio import RATE, RAW, Ears, envelope, letters, load, save
+from audio import RATE, RAW, Ears, envelope, letters, load, rests, save
 
-# As shares of the loud parts. The rests of a reading lie 60 dB below the voice,
-# the breath of an f or an s 30: what is trimmed off must be a rest.
-REST, SILENT = .012, .004
+# As a share of the loud parts. The breath of an f or an s lies 30 dB below the
+# voice, a rest 60: what is trimmed off must be a rest.
+SILENT = .004
 BEFORE, AFTER = .04, .08
 LEVEL = -15.0
 
@@ -35,16 +35,10 @@ def cuts_of(sound, said, words):
     first = [words[min(h)][1] if h else None for h in hits]
     last = [words[max(h)][2] if h else None for h in hits]
 
+    share = [len(h) / n for h, n in zip(hits, sizes)]
+
     level = envelope(sound)
-    loud = np.percentile(level, 95)
-    gaps, start = [], None
-    for p, quiet in enumerate(list(level < loud * REST) + [False]):
-        if quiet and start is None:
-            start = p
-        if not quiet and start is not None:
-            if p - start >= 14:
-                gaps.append((start / 200, p / 200))
-            start = None
+    gaps = rests(sound)
     # Two lines with hardly a breath between them: the quietest moment there.
     for a, b in zip(last, first[1:]):
         if a is None or b is None or b < a - .1 or b - a > 1:
@@ -72,12 +66,16 @@ def cuts_of(sound, said, words):
         near = None
         if k < count - 1 and last[k] is not None and first[k + 1] is not None:
             near = (last[k] + first[k + 1]) / 2
+            # Where both lines were heard well and there is a rest between them,
+            # the words say it for certain. In one breath they only guess.
+            sure = min(share[k], share[k + 1]) > .7 and first[k + 1] - last[k] > .15
+            weight = 3 if sure else .8
         for j in range(k + 1, places):
             if k == count - 1 and j != places - 1:
                 continue
             cost = 0.0 if k == count - 1 else -1.6 * min(gaps[j][1] - gaps[j][0], .7)
             if near is not None:
-                cost += min(1.5, .8 * max(0, gaps[j][0] - near, near - gaps[j][1]))
+                cost += min(1.9 * weight, weight * max(0, gaps[j][0] - near, near - gaps[j][1]))
             for i in range(max(k, j - 18), j):
                 if best[k, i] >= 1e9:
                     continue
@@ -91,7 +89,6 @@ def cuts_of(sound, said, words):
         cuts[k] = sum(gaps[j]) / 2
         j = back[k, j]
     cuts[0], cuts[-1] = 0.0, len(sound) / RATE
-    share = [len(h) / n for h, n in zip(hits, sizes)]
     return cuts, share
 
 

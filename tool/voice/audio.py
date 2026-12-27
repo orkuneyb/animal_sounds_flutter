@@ -12,6 +12,8 @@ RAW = pathlib.Path('C:/projects/_releases/animal_sounds/voice-raw')
 os.environ.setdefault('HF_HOME', str(RAW / 'hf'))
 os.environ.setdefault('HF_HUB_OFFLINE', '1')
 MODEL = 'openai/whisper-large-v3-turbo'
+# The rests of a reading lie 60 dB below the voice; as a share of its loud parts.
+REST = .012
 
 
 def load(file, rate=RATE):
@@ -62,6 +64,20 @@ def envelope(sound):
     return np.convolve(e, np.ones(5) / 5, 'same')
 
 
+def rests(sound, shortest=14):
+    """[(start, end)] of the rests, in seconds; [shortest] in 200ths of one."""
+    level = envelope(sound)
+    found, start = [], None
+    for at, quiet in enumerate(list(level < np.percentile(level, 95) * REST) + [False]):
+        if quiet and start is None:
+            start = at
+        if not quiet and start is not None:
+            if at - start >= shortest:
+                found.append((start / 200, at / 200))
+            start = None
+    return found
+
+
 class Ears:
     """Whisper on this computer."""
 
@@ -74,27 +90,33 @@ class Ears:
             MODEL, dtype=torch.float16).to('cuda').eval()
 
     def words(self, file, language):
-        """[(word, start, end)] of a long reading."""
-        from transformers import pipeline
-        listen = pipeline(
-            'automatic-speech-recognition', model=self.model,
-            tokenizer=self.processor.tokenizer,
-            feature_extractor=self.processor.feature_extractor,
-            dtype=self.torch.float16, device='cuda')
-        heard = listen(
-            {'raw': load(file, 16000), 'sampling_rate': 16000}, chunk_length_s=28,
-            stride_length_s=4, batch_size=1, return_timestamps='word',
-            # One beam: five, the default here, took four times as long, and the
-            # words only have to say about where a line ends.
-            generate_kwargs={'language': language, 'task': 'transcribe', 'num_beams': 1})
-        found, last = [], 0.0
-        for part in heard['chunks']:
-            start, end = part['timestamp']
-            start = last if start is None else start
-            end = start + .3 if end is None else end
-            last = end
-            if letters(part['text']):
-                found.append((part['text'].strip(), start, end))
+        """[(word, start, end)] of a long reading, the times inside a piece
+        reckoned by its letters.
+
+        It is heard piece by piece, from rest to rest. In windows of half a
+        minute Whisper went round in circles, in Hindi for up to half of a
+        reading, and said nothing about where its lines end.
+        """
+        sound, slow = load(file), load(file, 16000)
+        pieces, at = [], 0.0
+        for start, end in [*rests(sound, 44), (len(sound) / RATE, None)]:
+            if start - at > .08:
+                pieces.append((at, start))
+            at = end
+        rest = np.zeros(6400, '<f4')
+        # Alike long ones together: what is heard at once is made equally long.
+        pieces.sort(key=lambda piece: piece[1] - piece[0])
+        heard = self.texts(
+            [np.concatenate([rest, slow[int(max(0, a - .05) * 16000):int((b + .05) * 16000)], rest])
+             for a, b in pieces], language)
+        found = []
+        for (at, end), text in sorted(zip(pieces, heard)):
+            parts = [part for part in text.split() if letters(part)]
+            # A digit takes as long as a word of five letters.
+            sizes = [sum(5 if c.isdigit() else 1 for c in letters(part)) for part in parts]
+            for part, size in zip(parts, sizes):
+                found.append((part, at, at + (end - at) * size / sum(sizes)))
+                at, sizes = found[-1][2], sizes[1:]
         return found
 
     def texts(self, sounds, language):
@@ -108,6 +130,6 @@ class Ears:
                 out = self.model.generate(
                     asked.input_features.to('cuda', self.torch.float16),
                     attention_mask=asked.attention_mask.to('cuda'),
-                    language=language, task='transcribe', max_new_tokens=120, num_beams=1)
+                    language=language, task='transcribe', max_new_tokens=400, num_beams=1)
             found += [x.strip() for x in self.processor.batch_decode(out, skip_special_tokens=True)]
         return found

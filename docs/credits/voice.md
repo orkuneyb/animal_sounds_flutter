@@ -21,7 +21,7 @@ The voices are named by their id and not by their name: the catalogue has a seco
 
 On 27 December 2026 the owner compared the other readings of the 14 Turkish recordings that seemed doubtful, and took another one for the name of the swan and for the description of the donkey, whose call is now said as "aa ii, aa ii". The other twelve stay. In `takes.json` these 14 are marked as picked, so that `retakes.py` leaves them alone.
 
-No person who grew up with English has heard the English recordings. Whisper wrote all 1516 down: the words are there, and in the 443 texts with numbers the numbers are the right ones.
+**Nobody who speaks English, German, Spanish, Portuguese, Russian, Hindi or Arabic as their own language has heard these recordings.** The owner chose the voices by one short film. Whisper wrote every recording down and the texts were compared: the words are there, and the numbers are the right ones. Whether a stress, an animal sound or a rare name is right, it cannot tell.
 
 ## Texts of the seven other languages
 
@@ -40,7 +40,9 @@ What can only be heard: Russian words whose stress decides the meaning (some car
 2. `batches.py` writes the readings, up to 2800 letters each, with `short` the names and facts before the rows below "More". Every animal is called and then tells its facts, so that no name is read from a list.
 3. The readings are made at OpenSpeaker and saved outside the repository.
 4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
+   A voice can say what is not in the text: the Portuguese one said a sentence about bread three times instead of the line, once five times in a row. Such a line is found in step 5 and read again.
 5. `check.py` listens to every clip with Whisper on this computer and reads the numbers back, in every language; `melody.py` measures the tone of the names.
+   Where Whisper wrote down another number, `which.py` asks it which of the two texts the recording fits better, and proves with `control` that it can tell.
 6. `retakes.py` reads weak names again and keeps the best take. `timbre.py` tells which of them stand out among the others: read in one row with short questions they came out higher and slower, between whole sentences they did not.
 7. `export.py` writes the Opus files (one channel, 24 kbit/s) and the index into the assets of Android, `android/app/src/main/assets/voice#lang_<language>`.
 
