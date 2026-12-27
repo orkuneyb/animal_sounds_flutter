@@ -31,6 +31,12 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+// Google Play gives a phone only the recorded voices of its languages. An APK
+// holds everything, and it is only made to try the app by hand: it gets these
+// two, and the voice of the phone reads the other languages there.
+def voicesInApk = ['voice#lang_tr', 'voice#lang_en']
+def makesBundle = gradle.startParameter.taskNames.any { it.toLowerCase().contains('bundle') }
+
 android {
     namespace "com.devork.animalsounds"
     compileSdkVersion 36
@@ -58,6 +64,10 @@ android {
     // Voices.kt plays the recordings where they lie in the package.
     androidResources {
         noCompress += 'ogg'
+        if (!makesBundle) {
+            def voices = file('src/main/assets').list().findAll { it.startsWith('voice#lang_') }
+            (voices - voicesInApk).each { ignoreAssetsPatterns.add("!$it".toString()) }
+        }
     }
 
     defaultConfig {
