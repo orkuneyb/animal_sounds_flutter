@@ -50,6 +50,6 @@ void main() {
 
   test('the app gives it to every page', () {
     expect(File('lib/main.dart').readAsStringSync(),
-        contains('builder: withSystemBars'));
+        contains('withSystemBars(context, child)'));
   });
 }

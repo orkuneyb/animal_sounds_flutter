@@ -17,6 +17,7 @@ import 'package:animal_sounds_flutter/providers/usage_stats_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
+import 'package:animal_sounds_flutter/widgets/in_one_language.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -124,6 +125,7 @@ class _AppBundle extends CachingAssetBundle {
 /// [clock] tells the day, its animal, the week and the cards that come now and
 /// then what time it is.
 /// [breaks] notes the breaks for a full-screen ad, [observer] the pages.
+/// With [allLanguages] the app can go on in another one, and keeps it.
 /// [systemBar] is what the navigation bar of the system covers at the bottom.
 Future<void> pumpPage(
   WidgetTester tester,
@@ -141,6 +143,7 @@ Future<void> pumpPage(
   DateTime Function() clock = DateTime.now,
   AdBreaks? breaks,
   NavigatorObserver? observer,
+  bool allLanguages = false,
 }) async {
   tester.view.devicePixelRatio = devicePixelRatio;
   tester.view.physicalSize = Size(width, height) * devicePixelRatio;
@@ -156,11 +159,18 @@ Future<void> pumpPage(
     EasyLocalization(
       key: UniqueKey(),
       supportedLocales: [
-        Locale(language.split('-').first, language.split('-').last),
+        // As in the app, English is the one for every other phone.
+        if (allLanguages) const Locale('en', 'US'),
+        for (final one in allLanguages ? languages : [language])
+          if (!allLanguages || one != 'en-US')
+            Locale(one.split('-').first, one.split('-').last),
       ],
+      startLocale: allLanguages
+          ? Locale(language.split('-').first, language.split('-').last)
+          : null,
       path: 'assets/translations',
       assetLoader: const _DiskLoader(),
-      saveLocale: false,
+      saveLocale: allLanguages,
       child: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => FavoritesProvider()),
@@ -193,7 +203,7 @@ Future<void> pumpPage(
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: TextScaler.linear(textScale)),
-              child: withSystemBars(context, child),
+              child: InOneLanguage(child: withSystemBars(context, child)),
             ),
             home: DefaultAssetBundle(
               bundle: _AppBundle(

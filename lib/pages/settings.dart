@@ -2,9 +2,11 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/nature/paper_rows.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
+import 'package:animal_sounds_flutter/pages/language_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
+import 'package:animal_sounds_flutter/services/app_language.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
@@ -110,6 +112,14 @@ class _SettingsPageState extends State<SettingsPage> {
     await restorePurchases(context);
   }
 
+  /// Parent-gated: a child who cannot read would not find the way back.
+  Future<void> _chooseLanguage() async {
+    final passed = await ParentGateWidget.showAsDialog(context);
+    if (!passed || !mounted) return;
+    await Navigator.push(context,
+        MaterialPageRoute<void>(builder: (_) => const LanguagePage()));
+  }
+
   /// Parent-gated, because the page opens outside the app.
   Future<void> _openPrivacyPolicy() async {
     final passed = await ParentGateWidget.showAsDialog(context);
@@ -141,6 +151,17 @@ class _SettingsPageState extends State<SettingsPage> {
               value: context.watch<SettingsProvider>().readNames,
               onChanged: (value) =>
                   context.read<SettingsProvider>().readNames = value,
+            ),
+          ]),
+          const SizedBox(height: 24),
+          PaperHeading('language_settings'.tr()),
+          PaperRows(seed: 6, children: [
+            PaperRow(
+              // Whoever cannot read the page finds it by this sign.
+              Icons.language_rounded,
+              color: const Color(0xFF1F5F96),
+              title: AppLanguage.nameOf(context.locale),
+              onTap: _chooseLanguage,
             ),
           ]),
           const SizedBox(height: 24),

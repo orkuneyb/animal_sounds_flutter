@@ -16,6 +16,7 @@ import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'audio_fakes.dart';
@@ -192,24 +193,59 @@ void main() {
     });
   }
 
-  test('without the recordings of a language the device reads', () async {
+  group('a language that is not on the phone', () {
     final calls = <String>[];
-    Voices.setForTest({});
-    TestWidgetsFlutterBinding.ensureInitialized()
-        .defaultBinaryMessenger
-        .setMockMethodCallHandler(Voices.channel, (call) async {
-      final arguments = call.arguments as Map;
-      calls.add('${call.method} ${arguments['language']}');
-      if (arguments['language'] == 'tr') return null;
-      return jsonEncode({'Löwe': 'lion'});
+    var there = false;
+
+    setUp(() {
+      calls.clear();
+      there = false;
+      Voices.setForTest({});
+      TestWidgetsFlutterBinding.ensureInitialized()
+          .defaultBinaryMessenger
+          .setMockMethodCallHandler(Voices.channel, (call) async {
+        calls.add('${call.method} ${(call.arguments as Map)['language']}');
+        return call.method == 'index' && there
+            ? jsonEncode({'Aslan': 'lion'})
+            : null;
+      });
     });
 
-    expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
-    expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
-    expect((await Voices.recordingOf('Löwe', 'de'))?.name, 'lion');
-    // A second time nobody needs to be asked.
-    expect((await Voices.recordingOf('Löwe', 'de'))?.name, 'lion');
-    expect(calls, ['index tr', 'index de']);
+    test('is asked for and read by the device until it is there', () async {
+      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+      expect(calls, ['index tr', 'fetch tr']);
+
+      // Google Play has brought it.
+      there = true;
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+        Voices.channel.name,
+        const StandardMethodCodec().encodeMethodCall(const MethodCall('arrived')),
+        (_) {},
+      );
+      expect((await Voices.recordingOf('Aslan', 'tr'))?.name, 'lion');
+      expect(calls.where((call) => call == 'fetch tr'), hasLength(1));
+    });
+
+    test('is not asked for when nobody has recorded it', () async {
+      expect(await Voices.recordingOf('Lion', 'en'), isNull);
+      expect(calls, isEmpty);
+    });
+
+    test('is asked for again when the app comes back', () async {
+      await Voices.prepare('tr');
+      await Voices.prepare('tr');
+      expect(calls.where((call) => call == 'fetch tr'), hasLength(2));
+      there = true;
+      await Voices.prepare('tr');
+      await Voices.prepare('tr');
+      expect(calls.where((call) => call == 'fetch tr'), hasLength(2));
+      expect(calls.where((call) => call == 'index tr'), hasLength(3));
+    });
+
+    test('is known to be recorded', () => expect(Voices.recorded,
+        recorded.keys.toSet(), reason: 'nobody else is fetched'));
   });
 
   testWidgets('a text without a recording is read by the device',

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -14,20 +15,38 @@ import 'package:flutter/services.dart';
 class Voices {
   Voices._();
 
+  /// The languages that were recorded. One of them that is not on the phone is
+  /// asked for at Google Play.
+  static const Set<String> recorded = {'tr'};
+
   @visibleForTesting
   static const MethodChannel channel =
       MethodChannel('com.devork.animalsounds/voices');
 
   static final Map<String, Map<String, String>> _indexes = {};
 
-  /// Reads the index of [language], so that the first text need not wait.
-  static Future<void> prepare(String language) async =>
-      _indexes[language] ??= await _load(language);
+  /// Reads the index of [language], so that the first text need not wait, or
+  /// fetches its recordings in the background. To be called again when there
+  /// may be a network by now; costs nothing once the recordings are there.
+  static Future<void> prepare(String language) async {
+    if (!recorded.contains(language)) return;
+    if (_indexes[language]?.isNotEmpty ?? false) return;
+    channel.setMethodCallHandler(_onCall);
+    final index = _indexes[language] = await _load(language);
+    if (index.isEmpty) unawaited(_ask('fetch', {'language': language}));
+  }
+
+  /// A language has arrived: look again for those that were missing.
+  static Future<void> _onCall(MethodCall call) async {
+    if (call.method == 'arrived') {
+      _indexes.removeWhere((_, index) => index.isEmpty);
+    }
+  }
 
   /// The recording of exactly this [text], or null.
   static Future<Recording?> recordingOf(String text, String language) async {
     if (!_indexes.containsKey(language)) await prepare(language);
-    final name = _indexes[language]![text];
+    final name = _indexes[language]?[text];
     return name == null ? null : Recording._(language, name);
   }
 

@@ -20,6 +20,7 @@ import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
+import 'package:animal_sounds_flutter/pages/language_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
@@ -131,6 +132,11 @@ void main() {
     RemoveAdsPage: [gear, () => find.byType(FilledButton)],
     ParentDashboardPage: [gear, () => word('parent_dashboard')],
     SettingsPage: [gear, () => word('settings')],
+    LanguagePage: [
+      gear,
+      () => word('settings'),
+      () => icon(Icons.language_rounded),
+    ],
     CreditsPage: [gear, () => word('sound_credits')],
   };
 

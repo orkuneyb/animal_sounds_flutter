@@ -26,6 +26,7 @@ import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/utils/picture_cache.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/badge_sign.dart';
+import 'package:animal_sounds_flutter/widgets/in_one_language.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -200,9 +201,20 @@ class _AppWithDependencies extends StatefulWidget {
 class _AppWithDependenciesState extends State<_AppWithDependencies> {
   bool _dependenciesWired = false;
 
+  /// A chosen language may still wait for a network.
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(
+      onResume: () => Voices.prepare(context.locale.languageCode));
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _lifecycle;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Sync the remove-ads entitlement with Google Play.
       context.read<PurchaseProvider>().initialize();
@@ -279,7 +291,8 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => "app_name".tr(),
       theme: natureTheme(),
-      builder: withSystemBars,
+      builder: (context, child) =>
+          InOneLanguage(child: withSystemBars(context, child)),
       initialRoute: "/homePage",
       routes: {
         '/homePage': (context) {

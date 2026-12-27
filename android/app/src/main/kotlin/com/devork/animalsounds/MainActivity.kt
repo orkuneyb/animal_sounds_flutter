@@ -30,7 +30,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        voices = Voices(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        voices = Voices(this, flutterEngine.dartExecutor.binaryMessenger)
         soundFocus = SoundFocusChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LINKS_CHANNEL).setMethodCallHandler { call, result ->

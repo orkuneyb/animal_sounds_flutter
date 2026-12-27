@@ -14,6 +14,7 @@ import 'package:animal_sounds_flutter/pages/animal_list_page.dart';
 import 'package:animal_sounds_flutter/pages/animals_page.dart';
 import 'package:animal_sounds_flutter/pages/credits_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
+import 'package:animal_sounds_flutter/pages/language_page.dart';
 import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/quiz_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
@@ -284,6 +285,7 @@ void main() {
         widget is RemoveAdsPage ||
         widget is ParentDashboardPage ||
         widget is SettingsPage ||
+        widget is LanguagePage ||
         widget is CreditsPage) {
       continue;
     }

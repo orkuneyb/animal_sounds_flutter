@@ -14,6 +14,7 @@ import 'package:animal_sounds_flutter/pages/front_page.dart';
 import 'package:animal_sounds_flutter/pages/gallery_page.dart';
 import 'package:animal_sounds_flutter/pages/games_page.dart';
 import 'package:animal_sounds_flutter/pages/gear_page.dart';
+import 'package:animal_sounds_flutter/pages/language_page.dart';
 import 'package:animal_sounds_flutter/pages/map_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_choice_page.dart';
 import 'package:animal_sounds_flutter/pages/paint_page.dart';
@@ -62,5 +63,6 @@ final appPages = <Widget Function()>[
   () => const RemoveAdsPage(),
   () => const ParentDashboardPage(),
   () => const SettingsPage(),
+  () => const LanguagePage(),
   () => const CreditsPage(),
 ];
