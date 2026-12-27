@@ -107,6 +107,29 @@ def trimmed(sound, loud):
     return clip
 
 
+def called(clip):
+    """A name without the breath before it: it is to be heard at the tap.
+
+    The breath is a soft sound of less than half a second, then a rest."""
+    level = envelope(clip)
+    quiet = level < np.percentile(level, 95) * .03
+    voice = np.nonzero(~quiet)[0]
+    start = voice[0]
+    while start < voice[-1] and not quiet[start:start + 18].all():
+        start += 1
+    if start == voice[-1] or start - voice[0] > 90:
+        return clip
+    hop = RATE // 200
+    after = start + int(np.argmin(quiet[start:]))
+    before = np.sqrt((clip[:start * hop] ** 2).mean())
+    if before * 6 > np.sqrt((clip[after * hop:] ** 2).mean()):
+        return clip
+    clip = clip[max(0, after * hop - int(BEFORE * RATE)):].copy()
+    fade = int(.008 * RATE)
+    clip[:fade] *= np.linspace(0, 1, fade)
+    return clip
+
+
 def levelled(clip):
     """The voiced part at [LEVEL] dB, no peak above -1.5 dB."""
     rms = np.sqrt((clip ** 2).mean())
@@ -140,7 +163,8 @@ def main(language, wanted):
         cuts, share = cuts_of(sound, said, words)
         odd = []
         for k, (name, text) in enumerate(zip(ids, said)):
-            clip = levelled(trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud))
+            clip = trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud)
+            clip = levelled(called(clip) if line[name][4] == 'name' else clip)
             save(clip, folder / f'clips/{name}.wav')
             took, size = len(clip) / RATE, max(1, len(letters(text)))
             if share[k] < .72 or took < .3 or size > 5 and not .035 < took / size < .16 or size <= 5 and took > 1.4:

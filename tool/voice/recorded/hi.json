@@ -519,7 +519,7 @@
    ],
    "said": "गोरिल्ला!",
    "reading": "02",
-   "seconds": 1.5
+   "seconds": 0.9
   },
   "gorilla_fun_fact_1": {
    "keys": [
@@ -527,7 +527,7 @@
    ],
    "said": "मैं इंसानों के सबसे क़रीबी रिश्तेदारों में से एक हूँ।",
    "reading": "02",
-   "seconds": 3.29
+   "seconds": 3.98
   },
   "gorilla_fun_fact_2": {
    "keys": [

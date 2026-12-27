@@ -24,7 +24,7 @@ import numpy as np
 import lines as script
 from audio import RATE, RAW, Ears, envelope, letters, load, save
 from check import alike, in_words
-from cut import cuts_of, levelled, trimmed
+from cut import called, cuts_of, levelled, trimmed
 from melody import tone
 import timbre
 
@@ -66,7 +66,8 @@ def choose(language):
         cuts, _ = cuts_of(sound, said, ears.words(reading, language))
         for k, name in enumerate(ids):
             if name != 'lead':
-                clip = levelled(trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud))
+                clip = trimmed(sound[int(cuts[k] * RATE):int(cuts[k + 1] * RATE)], loud)
+                clip = levelled(called(clip) if line[name][4] == 'name' else clip)
                 where = folder / f'takes/{name}-{file.stem[5:]}-{k}.wav'
                 save(clip, where)
                 takes.setdefault(name, []).append(where)

@@ -28,14 +28,21 @@ Decided on 27 December 2026: a package split by language. All eight languages ta
 
 **An APK** installed by hand holds Turkish and English only; in the other languages the phone's voice reads there. `voicesInApk` in `build.gradle` says so. A bundle for Google Play always holds all of them.
 
-**Measured** with bundletool, for an arm64 phone:
+**Measured** with bundletool on 28 December 2026, for an arm64 phone with one language, 480 dpi, Android 13:
 
-| Phone | Parts | Download | Recordings |
+| Phone in | Part with the voice | Download | Recordings |
 |---|---|---|---|
-| Turkish, or Turkish and another | base, arm64, density, `base-tr` (14.7 MB) | 48.6 to 48.9 MB | 1515 |
-| English, or English and another | base, arm64, density, `base-en` (about 14.5 MB) | about 49 MB, reckoned, not measured | 1516 |
-| German, or any language not recorded yet | base, arm64, density | 34.4 to 34.6 MB | none, the phone's voice reads |
-| French, or any language the app does not speak | the same | 34.4 to 34.6 MB | none, the phone's voice reads English |
+| Portuguese | 14.1 MB | 49.1 MB | 1515 |
+| Turkish | 14.7 MB | 49.8 MB | 1515 |
+| Spanish | 14.8 MB | 49.8 MB | 1518 |
+| English | 14.8 MB | 49.8 MB | 1516 |
+| German | 15.0 MB | 50.0 MB | 1526 |
+| Russian | 16.2 MB | 51.2 MB | 1528 |
+| Hindi | 16.2 MB | 51.3 MB | 1516 |
+| Arabic | 18.7 MB | 53.7 MB | 1529 |
+| French, or any language the app does not speak | none | 35.5 MB | none, the phone's voice reads English |
+
+Every voice lies in the part of its own language, uncompressed, and none in the parts that every phone gets. The bundle itself has 214 MB; nobody downloads it.
 
 **Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; on an English phone Turkish chosen in the app, with the part missing, then coming while the app is open (recorded voice without a new start), and at the next start; an update from the version that copied to the cache. An APK installed by hand was tried on Android 16 and on Android 8. There the log of Android 8 shows no players; that a second one ended 0.76 s after the sound of the dog, as long as its name takes, and that the phone's voice was not asked, is the evidence. On Android 7.0 the list of what is heard shows the recordings to their end. Not tried: a real phone, Google Play.
 

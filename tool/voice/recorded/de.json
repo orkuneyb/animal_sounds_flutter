@@ -329,7 +329,7 @@
    ],
    "said": "Pferd!",
    "reading": "take-a",
-   "seconds": 1.04
+   "seconds": 0.64
   },
   "horse_fun_fact_1": {
    "keys": [
@@ -626,7 +626,7 @@
    ],
    "said": "Wal!",
    "reading": "take-a",
-   "seconds": 1.14
+   "seconds": 0.73
   },
   "whale_fun_fact_1": {
    "keys": [
@@ -1022,7 +1022,7 @@
    ],
    "said": "Kamel!",
    "reading": "take-a",
-   "seconds": 1.06
+   "seconds": 0.76
   },
   "camel_fun_fact_1": {
    "keys": [
@@ -1600,7 +1600,7 @@
    ],
    "said": "Panda!",
    "reading": "04",
-   "seconds": 1.19
+   "seconds": 0.85
   },
   "panda_fun_fact_1": {
    "keys": [
@@ -1891,7 +1891,7 @@
    ],
    "said": "Hai!",
    "reading": "05",
-   "seconds": 0.91
+   "seconds": 0.62
   },
   "shark_fun_fact_1": {
    "keys": [
@@ -3141,7 +3141,7 @@
    ],
    "said": "Gürteltier!",
    "reading": "08",
-   "seconds": 1.15
+   "seconds": 0.79
   },
   "armadillo_fun_fact_1": {
    "keys": [

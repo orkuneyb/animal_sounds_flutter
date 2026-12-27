@@ -52,7 +52,7 @@ Names that Whisper wrote down differently in every reading, for a speaker to hea
    - `number_words.py` says the numbers. `python -m unittest discover tool/voice` compares them with the ones Windows spells and runs `check_said.py`, which looks at digits, dashes, fractions, thousands, units and line breaks one by one.
 2. `batches.py` writes the readings, up to 2800 letters each, with `short` the names and facts before the rows below "More". Every animal is called and then tells its facts, so that no name is read from a list.
 3. The readings are made at OpenSpeaker and saved outside the repository.
-4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
+4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level. A name begins at once, without the breath the voice sometimes takes before it.
    A voice can say what is not in the text: the Portuguese one said a sentence about bread three times instead of the line, once five times in a row. Such a line is found in step 5 and read again.
 5. `check.py` listens to every clip with Whisper on this computer and reads the numbers back, in every language; `melody.py` measures the tone of the names.
    Where Whisper wrote down another number, `which.py` asks it which of the two texts the recording fits better, and proves with `control` that it can tell.
