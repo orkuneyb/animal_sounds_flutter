@@ -162,7 +162,9 @@ class SoundPlayer {
   AudioPlayer _create() {
     SoundStopper.add(stop);
     return AudioPlayer()
-      // Asks for no focus itself, see [SoundFocus].
+      // Asks for no focus itself, see [SoundFocus]. With this call the plugin
+      // also sets the audio mode of the phone; Android refuses that, because the
+      // app does not have MODIFY_AUDIO_SETTINGS. Keep it so.
       ..setAudioContext(AudioContext(
         android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none),
       ))
