@@ -35,3 +35,52 @@ No acceptably licensed recording was found for **hippo**, **rhino** and **walrus
 ## Note on the original sounds
 
 The sources of the 30 sounds that shipped before this batch (lion, elephant, tiger, dog, cat, cow, horse, rooster, duck, pig, sheep, monkey, gorilla, penguin, dolphin, whale, cheetah, giraffe, zebra, kangaroo, owl, koala, bee, bear, wolf, snake, frog, camel, crocodile, fox) are not recorded in this file.
+
+## The start of the sounds, cut on 27 December 2026
+
+On a phone the dog and the cow were heard 0.3 s later than the cat after the same tap, because their files began with silence. Everything in front of the sound was cut from 38 files, so that 10 to 33 ms stay before it, with a fade in of 10 ms. The sound itself, its volume (within 0.04 dB) and its end are as before; the files were encoded again at 192 kbit/s. In the panda, the wolf and the coati a click stood in front, followed by silence again; it went, too. The files before this are in git (`fffbe17`).
+
+`tool/sounds/starts.py` measures and cuts, `test/sound_starts_test.dart` watches over all 153 files. The lion and the shark swell slowly from their first moment and are allowed to be heard later than 0.1 s.
+
+Chaffinch, budgerigar, parrot and swan are under CC BY 4.0, which asks to say that a work was changed: they were trimmed, their volume was adjusted, they were converted to MP3, and now their start was cut.
+
+| Animal | Cut (s) |
+|---|---|
+| wolf | 0.98 |
+| rooster | 0.72 |
+| panda | 0.65 |
+| shark | 0.64 |
+| elephant | 0.55 |
+| whale | 0.42 |
+| chaffinch | 0.31 |
+| hoopoe | 0.31 |
+| iguana | 0.31 |
+| dog | 0.29 |
+| snake | 0.29 |
+| skunk | 0.29 |
+| cow | 0.26 |
+| peacock | 0.22 |
+| coati | 0.22 |
+| budgerigar | 0.22 |
+| parrot | 0.22 |
+| starfish | 0.20 |
+| squirrel_monkey | 0.20 |
+| puma | 0.20 |
+| partridge | 0.18 |
+| mandrill | 0.17 |
+| zebra | 0.17 |
+| chameleon | 0.16 |
+| squirrel | 0.16 |
+| polar_bear | 0.16 |
+| magpie | 0.14 |
+| cheetah | 0.13 |
+| fox | 0.13 |
+| song_thrush | 0.13 |
+| llama | 0.12 |
+| swan | 0.12 |
+| giraffe | 0.10 |
+| toucan | 0.09 |
+| emu | 0.08 |
+| japanese_macaque | 0.08 |
+| kangaroo | 0.07 |
+| ibex | 0.05 |
