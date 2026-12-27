@@ -24,7 +24,7 @@ import 'layout_harness.dart';
 import 'quiz_harness.dart';
 
 /// The languages with a recorded voice, by the code of their locale.
-const recorded = {'tr': 'tr-TR', 'en': 'en-US'};
+const recorded = {'tr': 'tr-TR', 'en': 'en-US', 'es': 'es-ES', 'de': 'de-DE'};
 
 /// Every text the app reads aloud. Asked for on a page in the language that is
 /// meant.

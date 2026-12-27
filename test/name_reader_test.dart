@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_constants.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
+import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,7 +11,11 @@ import 'quiz_harness.dart' show finishSpeech;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late FakeAudio audio;
-  setUp(() => audio = FakeAudio.install());
+  setUp(() {
+    audio = FakeAudio.install();
+    // As long as Google Play has brought no recordings, the device reads.
+    Voices.setForTest({});
+  });
 
   const long = Duration(seconds: 12);
 
@@ -90,8 +95,10 @@ void main() {
   });
 
   group('with a recording', () {
-    setUp(() =>
-        SharedPreferences.setMockInitialValues({SPConstants.animalSoundLevel: .4}));
+    setUp(() {
+      audio = FakeAudio.install();
+      SharedPreferences.setMockInitialValues({SPConstants.animalSoundLevel: .4});
+    });
 
     testWidgets('it is over when the recording is, as loud as in Settings',
         (tester) async {
