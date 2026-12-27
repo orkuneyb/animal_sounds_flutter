@@ -113,6 +113,14 @@
   "26": {
    "task": "3d31de4c-11bb-4dc7-a0c9-2bf08a3cb323",
    "credits": 2175
+  },
+  "take-c": {
+   "task": "58c78942-89f0-44bf-84a3-2052b4d0360a",
+   "credits": 403
+  },
+  "take-d": {
+   "task": "97ada840-2da6-4e7e-b786-3a102f300e1b",
+   "credits": 371
   }
  },
  "clips": {
@@ -6573,8 +6581,8 @@
     "whale_diet"
    ],
    "said": "Plankton, küçük balıklar ve kriller.",
-   "reading": "13",
-   "seconds": 2.48
+   "reading": "take-c",
+   "seconds": 2.63
   },
   "zebra_desc": {
    "keys": [
@@ -11699,8 +11707,8 @@
     "reindeer_desc"
    ],
    "said": "Ben güçlü bir ren geyiğiyim. Soğuk ve karlı kuzeyde yaşarım.",
-   "reading": "25",
-   "seconds": 3.98
+   "reading": "take-d",
+   "seconds": 3.85
   },
   "reindeer_size": {
    "keys": [
@@ -11731,8 +11739,8 @@
     "reindeer_diet"
    ],
    "said": "Otçul. Likenler, otlar ve yapraklar.",
-   "reading": "25",
-   "seconds": 3.3
+   "reading": "take-c",
+   "seconds": 3.15
   },
   "okapi_desc": {
    "keys": [
@@ -12156,8 +12164,8 @@
     "cicada_diet"
    ],
    "said": "Bitki özsuyu.",
-   "reading": "26",
-   "seconds": 1.02
+   "reading": "take-c",
+   "seconds": 1.05
   },
   "katydid_desc": {
    "keys": [

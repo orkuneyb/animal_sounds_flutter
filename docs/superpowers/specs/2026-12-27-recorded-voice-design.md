@@ -14,7 +14,7 @@
 
 ## Only the own language: not decided
 
-By the letters to say, all eight languages take about 113 MB at 24 kbit/s. The app follows the language of the phone; it has no language switch of its own. Measured with bundletool on 27 December 2026, for an arm64 phone; the app without any voice is 34.1 MB.
+By the letters to say, all eight languages take about 113 MB at 24 kbit/s. The app follows the language of the phone. It has no language switch of its own, and it does not declare its languages to Android (`android:localeConfig`), so Android 13 and later do not offer one for it either (https://developer.android.com/guide/topics/resources/app-languages). Measured with bundletool on 27 December 2026, for an arm64 phone; the app without any voice is 34.1 MB.
 
 | | Download | First start without network | The phone changes its language | What it needs |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ What a trial app showed:
 
 - The Android build moves `assets/voice#lang_tr` into a package of its own. A Turkish phone gets only that one. A folder `voice` without a language goes to phones whose language the app does not speak, so a French phone gets the English voice.
 - Flutter itself refuses a folder with `#` in its name, therefore the files must lie on the Android side.
-- With the library `feature-delivery` an app can also ask for a language itself; a German voice arrived while the app was running and was still there after a restart. This is only needed if the app ever gets its own language switch.
+- With the library `feature-delivery` an app can also ask for a language itself; a German voice arrived while the app was running and was still there after a restart. This is needed as soon as the app gets a language switch of its own or declares its languages to Android: then the language of the app can be one the phone does not have, and Google asks such apps to fetch it themselves or to keep all languages in.
 - An asset pack arrived in the same way. A build with shrinking switched on crashed at the start because WorkManager lost a class; it would need a rule of its own.
 - What could not be tried without Google Play: a real download, a broken connection, a change of the language of the phone.
 
