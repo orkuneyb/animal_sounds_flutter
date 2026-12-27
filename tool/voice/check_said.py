@@ -106,10 +106,13 @@ FORMS = ['', 'f', 'nom', 'nom f', *(f'{case}{unit}' for case in ('', 'nom ')
 # Sentences that bend a number in a way number_words.py does not know. Their
 # numbers were compared with the screen by hand; a new one must be, too.
 BY_HAND = {
-    'de': ['quiz_description'],
+    'de': ['quiz_description', 'result_correct_answers-1'],
     'es': ['quiz_description'],
-    'ru': ['cat_fun_fact_1'],
-    'ar': ['lion_fun_fact_2', 'elephant_fun_fact_2', 'elephant_fun_fact_3', 'cat_fun_fact_3',
+    'tr': ['result_correct_answers-0', 'result_correct_answers-2', 'result_correct_answers-3',
+           'result_correct_answers-4'],
+    'ar': ['result_correct_answers-1', 'result_correct_answers-2',
+           'result_success_rate-20', 'result_success_rate-40', 'result_success_rate-60',
+           'result_success_rate-80', 'lion_fun_fact_2', 'elephant_fun_fact_2', 'elephant_fun_fact_3', 'cat_fun_fact_3',
            'giraffe_fun_fact_1', 'bee_fun_fact_1', 'bee_fun_fact_3', 'koala_fun_fact_3',
            'animal_facts-bee_fact2'],
     'hi': ['camel_fun_fact_2', 'nightingale_fun_fact_2'],

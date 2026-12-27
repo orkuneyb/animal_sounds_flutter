@@ -69,6 +69,11 @@ class SoundPlayer {
   Future<bool> playFile(String path) =>
       _start(DeviceFileSource(path), volume: () async => 1.0);
 
+  /// Plays the recorded voice at [path], a file on the device, at the volume
+  /// chosen in Settings. Returns the same as [play].
+  Future<bool> playVoice(String path) =>
+      _start(DeviceFileSource(path), volume: SPManager.getAnimalSoundLevel);
+
   /// Plays the sound at [soundPath] and waits for its end, but never longer
   /// than [limit]; a longer sound is then stopped. Returns false when it
   /// could not start or was stopped or replaced.

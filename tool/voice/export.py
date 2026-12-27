@@ -1,7 +1,7 @@
 """Puts the clips of a language into the app: export.py <language>
 
-assets/voice/<language>/<id>.ogg   Opus, one channel, 24 kbit/s
-assets/voice/<language>/index.json the text on the screen -> <id>
+<assets of Android>/voice#lang_<language>/<id>.ogg Opus, one channel, 24 kbit/s
+<assets of Android>/voice#lang_<language>/index.json the text on the screen -> <id>
 tool/voice/recorded/<language>.json where each recording comes from
 """
 import concurrent.futures as pool
@@ -17,7 +17,7 @@ BITRATE = '24k'
 
 def main(language):
     raw = RAW / language
-    out = script.ROOT / f'assets/voice/{language}'
+    out = script.ROOT / f'android/app/src/main/assets/voice#lang_{language}'
     source = json.loads((raw / 'sources.json').read_text(encoding='utf-8'))
     batch_of = {}
     for file in sorted(raw.glob('batch-*.json')):

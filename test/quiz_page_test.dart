@@ -200,14 +200,21 @@ void main() {
     testWidgets('the end of the quiz is read out once, with praise if earned',
         (tester) async {
       for (final (right, said) in [
-        (5, ['Quiz completed!', 'Great Job!']),
-        (4, ['Quiz completed!', 'Great Job!']),
-        (3, ['Quiz completed!']),
+        for (final n in [5, 4, 3, 0])
+          (
+            n,
+            [
+              'Quiz completed!',
+              'You got $n correct answers out of 5 questions',
+              'Your success rate is ${n * 20} percent',
+              if (n > 3) 'Great Job!',
+            ]
+          ),
       ]) {
         final h = await QuizHarness.pump(tester);
         await h.finishQuiz(right: right);
         expect(h.said, said.take(1));
-        for (var i = 0; i < 3; i++) {
+        for (var i = 0; i < 5; i++) {
           await finishSpeech();
           await tester.pump(const Duration(seconds: 1));
         }

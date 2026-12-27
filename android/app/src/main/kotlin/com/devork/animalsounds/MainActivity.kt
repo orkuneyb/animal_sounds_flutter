@@ -2,6 +2,7 @@ package com.devork.animalsounds
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaRecorder
@@ -9,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.android.play.core.splitcompat.SplitCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -19,9 +21,18 @@ class MainActivity : FlutterActivity() {
     private val PERMISSION_REQUEST_CODE = 200
     private var mediaRecorder: MediaRecorder? = null
     private var pendingResult: MethodChannel.Result? = null
+    private var voices: Voices? = null
+
+    /** Lets the app see the voices that came after it was installed. */
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        SplitCompat.install(base)
+        SplitCompat.installActivity(this)
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        voices = Voices(this, flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LINKS_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
@@ -163,6 +174,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         releaseRecorder()
+        voices?.dispose()
         super.onDestroy()
     }
 }

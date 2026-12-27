@@ -121,6 +121,14 @@
   "take-d": {
    "task": "97ada840-2da6-4e7e-b786-3a102f300e1b",
    "credits": 371
+  },
+  "take-e": {
+   "task": "ec379a04-ff69-4959-a34b-1b209680e43f",
+   "credits": 810
+  },
+  "take-f": {
+   "task": "81b6f652-746e-44f1-a196-89ca6a3cab3f",
+   "credits": 810
   }
  },
  "clips": {
@@ -236,9 +244,9 @@
    "keys": [
     "dog_fun_fact_1"
    ],
-   "said": "İnsanların duygularını çok iyi anlarım. Bazılarımız yaklaşık bin kelime öğrenebilir.",
-   "reading": "01",
-   "seconds": 5.17
+   "said": "İnsanların duygularını anlarım. Bazılarımız yüzlerce kelime öğrenir.",
+   "reading": "take-e",
+   "seconds": 4.52
   },
   "dog_fun_fact_2": {
    "keys": [
@@ -269,9 +277,9 @@
    "keys": [
     "cat_fun_fact_1"
    ],
-   "said": "Otuz iki farklı kas kullanarak kulaklarımı yüz seksen derece döndürebilirim ve düşerken her zaman ayaklarımın üzerine inebilirim.",
-   "reading": "01",
-   "seconds": 7.35
+   "said": "Kulaklarımı arkaya çevirebilirim. Düşerken ayaklarımın üstüne inerim.",
+   "reading": "take-e",
+   "seconds": 4.17
   },
   "cat_fun_fact_2": {
    "keys": [
@@ -533,9 +541,9 @@
    "keys": [
     "gorilla_fun_fact_1"
    ],
-   "said": "DNA'mız insanlarınkiyle yüzde doksan sekiz benzerdir.",
-   "reading": "02",
-   "seconds": 3.81
+   "said": "İnsanların en yakın akrabalarından biriyim.",
+   "reading": "take-e",
+   "seconds": 2.69
   },
   "gorilla_fun_fact_2": {
    "keys": [
@@ -889,7 +897,7 @@
     "animal_names.bear"
    ],
    "said": "Ayı!",
-   "reading": "take-a",
+   "reading": "take-e",
    "seconds": 0.53
   },
   "bear_fun_fact_1": {
@@ -923,7 +931,7 @@
    ],
    "said": "Kurt!",
    "reading": "take-b",
-   "seconds": 0.58
+   "seconds": 0.54
   },
   "wolf_fun_fact_1": {
    "keys": [
@@ -937,9 +945,9 @@
    "keys": [
     "wolf_fun_fact_2"
    ],
-   "said": "Bir ısırığımın gücü bin beş yüz pe se ı’dır.",
-   "reading": "03",
-   "seconds": 2.63
+   "said": "Çenem çok güçlüdür, kocaman kemikleri bile kırabilirim.",
+   "reading": "take-e",
+   "seconds": 3.41
   },
   "wolf_fun_fact_3": {
    "keys": [
@@ -955,7 +963,7 @@
     "animal_names.koala"
    ],
    "said": "Koala!",
-   "reading": "take-a",
+   "reading": "take-e",
    "seconds": 0.64
   },
   "koala_fun_fact_1": {
@@ -1183,8 +1191,8 @@
     "chicken"
    ],
    "said": "Tavuk!",
-   "reading": "take-a",
-   "seconds": 0.56
+   "reading": "take-b",
+   "seconds": 0.65
   },
   "chicken_fun_fact_1": {
    "keys": [
@@ -1281,8 +1289,8 @@
     "parrot"
    ],
    "said": "Papağan!",
-   "reading": "take-a",
-   "seconds": 0.68
+   "reading": "take-e",
+   "seconds": 0.66
   },
   "parrot_fun_fact_1": {
    "keys": [
@@ -2820,8 +2828,8 @@
     "hedgehog"
    ],
    "said": "Kirpi!",
-   "reading": "take-b",
-   "seconds": 0.66
+   "reading": "take-a",
+   "seconds": 0.7
   },
   "hedgehog_fun_fact_1": {
    "keys": [
@@ -3076,8 +3084,8 @@
     "beaver"
    ],
    "said": "Kunduz!",
-   "reading": "take-a",
-   "seconds": 0.76
+   "reading": "take-e",
+   "seconds": 0.66
   },
   "beaver_fun_fact_1": {
    "keys": [
@@ -3510,7 +3518,7 @@
    ],
    "said": "Puma!",
    "reading": "take-b",
-   "seconds": 0.56
+   "seconds": 0.57
   },
   "puma_fun_fact_1": {
    "keys": [
@@ -4221,8 +4229,8 @@
     "serval"
    ],
    "said": "Serval!",
-   "reading": "take-a",
-   "seconds": 0.85
+   "reading": "take-e",
+   "seconds": 0.76
   },
   "serval_fun_fact_1": {
    "keys": [
@@ -5638,8 +5646,8 @@
     "animal_names.bird"
    ],
    "said": "Kuş!",
-   "reading": "take-a",
-   "seconds": 0.52
+   "reading": "take-f",
+   "seconds": 0.57
   },
   "quiz_questions-adaptation": {
    "keys": [
@@ -5785,6 +5793,102 @@
    "said": "Sesi yakında.",
    "reading": "10",
    "seconds": 1.04
+  },
+  "result_correct_answers-0": {
+   "keys": [
+    "result_correct_answers-0"
+   ],
+   "said": "Bu kez doğru cevap çıkmadı. Hadi yeniden deneyelim!",
+   "reading": "take-e",
+   "seconds": 3.27
+  },
+  "result_success_rate-0": {
+   "keys": [
+    "result_success_rate-0"
+   ],
+   "said": "Başarı oranın yüzde sıfır.",
+   "reading": "take-e",
+   "seconds": 1.64
+  },
+  "result_correct_answers-1": {
+   "keys": [
+    "result_correct_answers-1"
+   ],
+   "said": "Beş sorudan birini doğru bildin.",
+   "reading": "take-e",
+   "seconds": 1.89
+  },
+  "result_success_rate-20": {
+   "keys": [
+    "result_success_rate-20"
+   ],
+   "said": "Başarı oranın yüzde yirmi.",
+   "reading": "take-e",
+   "seconds": 1.64
+  },
+  "result_correct_answers-2": {
+   "keys": [
+    "result_correct_answers-2"
+   ],
+   "said": "Beş sorudan ikisini doğru bildin.",
+   "reading": "take-f",
+   "seconds": 2.09
+  },
+  "result_success_rate-40": {
+   "keys": [
+    "result_success_rate-40"
+   ],
+   "said": "Başarı oranın yüzde kırk.",
+   "reading": "take-e",
+   "seconds": 1.67
+  },
+  "result_correct_answers-3": {
+   "keys": [
+    "result_correct_answers-3"
+   ],
+   "said": "Beş sorudan üçünü doğru bildin.",
+   "reading": "take-e",
+   "seconds": 1.95
+  },
+  "result_success_rate-60": {
+   "keys": [
+    "result_success_rate-60"
+   ],
+   "said": "Başarı oranın yüzde altmış.",
+   "reading": "take-e",
+   "seconds": 1.99
+  },
+  "result_correct_answers-4": {
+   "keys": [
+    "result_correct_answers-4"
+   ],
+   "said": "Beş sorudan dördünü doğru bildin.",
+   "reading": "take-e",
+   "seconds": 1.99
+  },
+  "result_success_rate-80": {
+   "keys": [
+    "result_success_rate-80"
+   ],
+   "said": "Başarı oranın yüzde seksen.",
+   "reading": "take-e",
+   "seconds": 1.77
+  },
+  "result_correct_answers-5": {
+   "keys": [
+    "result_correct_answers-5"
+   ],
+   "said": "Beş sorunun beşini de doğru bildin!",
+   "reading": "take-e",
+   "seconds": 2.04
+  },
+  "result_success_rate-100": {
+   "keys": [
+    "result_success_rate-100"
+   ],
+   "said": "Başarı oranın yüzde yüz.",
+   "reading": "take-e",
+   "seconds": 1.61
   },
   "lion_desc": {
    "keys": [

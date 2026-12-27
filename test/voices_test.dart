@@ -16,6 +16,7 @@ import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'audio_fakes.dart';
@@ -54,13 +55,19 @@ Set<String> spokenTexts() => {
         'sound_guess_description',
       ])
         key.tr(),
+      // The end of a quiz, with every number it can have.
+      for (var right = 0; right <= 5; right++) ...[
+        'result_correct_answers'
+            .tr(namedArgs: {'count': '$right', 'total': '5'}),
+        'result_success_rate'.tr(namedArgs: {'percent': '${right * 20}'}),
+      ],
     };
 
 void main() {
   setUpAll(loadAppFonts);
 
   for (final MapEntry(key: language, value: locale) in recorded.entries) {
-    final folder = 'assets/voice/$language';
+    final folder = FakeAudio.voiceFolder(language);
 
     testWidgets('every text that is read has its recording, $language',
         (tester) async {
@@ -70,7 +77,10 @@ void main() {
       final missing = <String>[];
       for (final text in texts) {
         final file = await Voices.recordingOf(text, language);
-        if (file == null || !File(file).existsSync()) missing.add(text);
+        final name = file?.split('/').last;
+        if (name == null || !File('$folder/$name').existsSync()) {
+          missing.add(text);
+        }
       }
       expect(missing, isEmpty);
       expect(texts.length, greaterThan(1490));
@@ -167,16 +177,73 @@ void main() {
         await tester.pump(const Duration(milliseconds: 200));
       }
       await quiz.finishQuiz(right: 5);
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 5; i++) {
         await finishSpeech();
         await tester.pump(const Duration(seconds: 1));
       }
       expect(quiz.said, containsAllInOrder(
-          ['quiz_completed'.tr(), 'achievement_great_job'.tr()]));
+          [
+            'quiz_completed'.tr(),
+            'result_correct_answers'
+                .tr(namedArgs: {'count': '5', 'total': '5'}),
+            'result_success_rate'.tr(namedArgs: {'percent': '100'}),
+            'achievement_great_job'.tr(),
+          ]));
       expect(quiz.audio.byDevice, 0);
       await quiz.close();
     });
   }
+
+  group('a language that is not on the phone', () {
+    final calls = <String>[];
+    var there = false;
+
+    setUp(() {
+      calls.clear();
+      there = false;
+      Voices.setForTest({});
+      TestWidgetsFlutterBinding.ensureInitialized()
+          .defaultBinaryMessenger
+          .setMockMethodCallHandler(Voices.channel, (call) async {
+        final arguments = call.arguments as Map;
+        calls.add('${call.method} ${arguments['language']}');
+        return switch (call.method) {
+          'index' when there => jsonEncode({'Aslan': 'lion'}),
+          'file' when there => 'cache/${arguments['name']}',
+          _ => null,
+        };
+      });
+    });
+
+    test('is asked for once and read by the device until it is there',
+        () async {
+      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+      expect(calls, ['index tr', 'fetch tr']);
+
+      // Google Play has brought it.
+      there = true;
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+        Voices.channel.name,
+        const StandardMethodCodec().encodeMethodCall(const MethodCall('arrived')),
+        (_) {},
+      );
+      expect(await Voices.recordingOf('Aslan', 'tr'), 'cache/lion.ogg');
+      expect(calls.where((call) => call == 'fetch tr'), hasLength(1));
+    });
+
+    test('is not asked for when nobody has recorded it', () async {
+      expect(await Voices.recordingOf('Lion', 'en'), isNull);
+      expect(calls, ['index en']);
+    });
+
+    test('is asked for again when the app starts anew', () async {
+      await Voices.prepare('tr');
+      await Voices.prepare('tr');
+      expect(calls.where((call) => call == 'fetch tr'), hasLength(2));
+    });
+  });
 
   testWidgets('a text without a recording is read by the device',
       (tester) async {

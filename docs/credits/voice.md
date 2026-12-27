@@ -4,7 +4,7 @@ Since 2.0 the names, the facts, the six rows below "More", the quiz and the shor
 
 | Language | Voice id at ElevenLabs | State |
 |---|---|---|
-| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1503 recordings |
+| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1515 recordings |
 | English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded |
 | German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded |
 | Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded |
@@ -27,7 +27,7 @@ The voices are named by their id and not by their name: the catalogue has a seco
 3. The readings are made at OpenSpeaker and saved outside the repository.
 4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
 5. `check.py` listens to every clip with Whisper on this computer; `melody.py` measures the tone of the names.
-6. `retakes.py` reads weak names again and keeps the best take.
-7. `export.py` writes the Opus files (one channel, 24 kbit/s) and the index into `assets/voice/<language>`.
+6. `retakes.py` reads weak names again and keeps the best take. `timbre.py` tells which of them stand out among the others: read in one row with short questions they came out higher and slower, between whole sentences they did not.
+7. `export.py` writes the Opus files (one channel, 24 kbit/s) and the index into the assets of Android, `android/app/src/main/assets/voice#lang_<language>`.
 
 A text that is changed afterwards is not found any more and is read by the phone until it is recorded again; `test/voices_test.dart` fails until then.

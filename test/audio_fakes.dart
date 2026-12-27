@@ -78,8 +78,12 @@ class FakeAudio {
     for (final language in const [
       'tr', 'en', 'de', 'es', 'pt', 'ru', 'ar', 'hi', //
     ])
-      language: _read(File('assets/voice/$language/index.json')),
+      language: _read(File('${voiceFolder(language)}/index.json')),
   };
+
+  /// Where the recordings of a [language] lie.
+  static String voiceFolder(String language) =>
+      'android/app/src/main/assets/voice#lang_$language';
 
   static Map<String, String> _read(File file) => file.existsSync()
       ? (jsonDecode(file.readAsStringSync()) as Map).cast<String, String>()
@@ -97,6 +101,13 @@ class FakeAudio {
   static FakeAudio install() {
     final audio = current = FakeAudio._();
     Voices.setForTest(_indexes);
+    _messenger.setMockMethodCallHandler(Voices.channel, (call) async {
+      final arguments = call.arguments as Map;
+      return switch (call.method) {
+        'file' => 'voice/${arguments['language']}/${arguments['name']}',
+        _ => null,
+      };
+    });
     AudioLogger.logLevel = AudioLogLevel.none;
     AudioCache.instance = _FakeCache(audio);
     // The plugin starts once per platform object and keeps that future. One

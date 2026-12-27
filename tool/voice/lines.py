@@ -21,6 +21,7 @@ OTHERS = [
     'quiz_description', 'sound_guess_description', 'movement_sound',
     'sound_coming_soon',
 ]
+QUESTIONS = 5
 # The rows below "More" on the page of an animal.
 DETAILS = ['desc', 'size', 'weight', 'lifespan', 'habitat', 'diet']
 
@@ -91,6 +92,13 @@ def lines(language):
         add(key, text[key], 'name' if key.startswith('animal_names.') else 'quiz')
     for key in OTHERS:
         add(key, text[key], 'other')
+    # A quiz has five questions, so its end has six sentences of each kind.
+    for right in range(QUESTIONS + 1):
+        rate = right * 100 // QUESTIONS
+        add(f'result_correct_answers-{right}',
+            text['result_correct_answers'].format(count=right, total=QUESTIONS), 'other')
+        add(f'result_success_rate-{rate}',
+            text['result_success_rate'].format(percent=rate), 'other')
     for name in names if details(language) else []:
         for row in DETAILS:
             shown = text[f'{name}_{row}']

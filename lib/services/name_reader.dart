@@ -45,7 +45,7 @@ class NameReader {
     final recording = await Voices.recordingOf(name, language);
     if (reading.isCompleted) return;
     if (recording != null &&
-        await _player.play(recording) &&
+        await _player.playVoice(recording) &&
         await _player.ended) {
       return _end(reading);
     }

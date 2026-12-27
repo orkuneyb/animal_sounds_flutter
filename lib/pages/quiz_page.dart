@@ -443,10 +443,12 @@ class _QuizPageState extends State<QuizPage> {
   void _showResults() {
     final score = _score;
     final total = questions.length;
-    // The numbers stand on the sheet; who cannot read them hears whether it
-    // went well.
     final textsToRead = [
       'quiz_completed'.tr(),
+      'result_correct_answers'
+          .tr(namedArgs: {'count': '$score', 'total': '$total'}),
+      'result_success_rate'
+          .tr(namedArgs: {'percent': '${(score / total * 100).round()}'}),
       if (score / total >= greatRate) 'achievement_great_job'.tr(),
     ];
 
