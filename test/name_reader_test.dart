@@ -47,6 +47,22 @@ void main() {
     expect(over, isTrue);
   });
 
+  testWidgets('a language the device cannot speak is not read in another one',
+      (tester) async {
+    audio.deviceLanguages = {'de'};
+    var over = false;
+    NameReader()
+        .read('कुत्ता', 'hi', limit: long)
+        .then((_) => over = true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(over, isTrue, reason: 'nobody waits for a voice that is not there');
+    expect(audio.spoken, isEmpty);
+    NameReader().read('Hund?', 'de');
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(audio.spoken, ['Hund?']);
+    await tester.pump(NameReader.limit);
+  });
+
   testWidgets('a call ends the voice of the device, too', (tester) async {
     var over = false;
     NameReader()

@@ -24,7 +24,7 @@ import 'layout_harness.dart';
 import 'quiz_harness.dart';
 
 /// The languages with a recorded voice, by the code of their locale.
-const recorded = {'tr': 'tr-TR'};
+const recorded = {'tr': 'tr-TR', 'en': 'en-US'};
 
 /// Every text the app reads aloud. Asked for on a page in the language that is
 /// meant.
@@ -229,7 +229,7 @@ void main() {
     });
 
     test('is not asked for when nobody has recorded it', () async {
-      expect(await Voices.recordingOf('Lion', 'en'), isNull);
+      expect(await Voices.recordingOf('Lion', 'fr'), isNull);
       expect(calls, isEmpty);
     });
 

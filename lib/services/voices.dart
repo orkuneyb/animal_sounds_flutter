@@ -17,7 +17,7 @@ class Voices {
 
   /// The languages that were recorded. One of them that is not on the phone is
   /// asked for at Google Play.
-  static const Set<String> recorded = {'tr'};
+  static const Set<String> recorded = {'tr', 'en'};
 
   @visibleForTesting
   static const MethodChannel channel =

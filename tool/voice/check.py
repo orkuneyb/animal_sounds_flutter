@@ -19,26 +19,76 @@ import numpy as np
 
 import check_said
 import lines as script
+import number_words
 import numbers_said
 from audio import RATE, RAW, Ears, envelope, letters, load
 from cut import LEVEL
 
 # Whisper writes numbers and units in the short way; said is the long one.
+# Said between the parts of a number, and in every other sentence.
+SMALL_WORDS = {'en': ['and'], 'es': ['y'], 'pt': ['e'], 'de': ['und']}
+PERCENT = {'en': 'percent', 'de': 'Prozent', 'es': 'por ciento', 'pt': 'por cento',
+           'ru': 'процентов', 'ar': 'بالمئة', 'hi': 'प्रतिशत'}
 UNITS = {
+    'en': {'kg': 'kilos', 'cm': 'centimeters', 'm': 'meters', 'g': 'grams', 'km': 'kilometers'},
+    'de': {'kg': 'Kilo', 'cm': 'Zentimeter', 'm': 'Meter', 'g': 'Gramm', 'km': 'Kilometer'},
+    'es': {'kg': 'kilos', 'cm': 'centímetros', 'm': 'metros', 'g': 'gramos', 'km': 'kilómetros'},
+    'pt': {'kg': 'quilos', 'cm': 'centímetros', 'm': 'metros', 'g': 'gramas', 'km': 'quilômetros'},
+    'ru': {'кг': 'килограммов', 'см': 'сантиметров', 'м': 'метров', 'г': 'граммов', 'км': 'километров'},
     'tr': {'km': 'kilometre', 'cm': 'santimetre', 'm': 'metre', 'kg': 'kilo', 'gr': 'gram', 'g': 'gram'},
 }
 
 
 def in_words(language, heard):
     """What was heard, its numbers and units in words."""
+    heard = re.sub(r'(\d+) ?(?:1[⁄/]2|½)', lambda m: m[1] + numbers_said.rules(language)['decimal'][0] + '5', heard)
     if not re.search(r'\d', heard):
         return heard
     # "%85" is said the other way round in no language but Turkish.
     heard = re.sub(r'%\s*(?=\d)', 'yüzde ' if language == 'tr' else '', heard)
+    heard = re.sub(r'(?<=\d)\s*%', ' ' + PERCENT.get(language, ''), heard)
     for short, full in UNITS.get(language, {}).items():
         heard = re.sub(rf"(?<=\d)\s*{short}(?!\w)", f' {full}', heard)
     return re.sub(numbers_said.number(language),
                   lambda m: numbers_said.say(language, m[0]), heard)
+
+
+def _atoms(language, known={}):
+    """{word: number} for every number that is one word, in every form it takes,
+    and the words between a number and its fraction for themselves."""
+    if language not in known:
+        words = {}
+        say = number_words.LANGUAGES[language]
+        for form in ('', 'f', 'm', 'n', 'nom'):
+            for n in [*range(1001), *range(2000, 10 ** 4, 1000), 10 ** 4, 10 ** 5, 10 ** 6]:
+                try:
+                    said = say(n, '', form).lower().split()
+                except (KeyError, IndexError):
+                    continue
+                if len(said) == 1:
+                    words.setdefault(said[0], n)
+                elif n >= 1000 and n % 1000 == 0:
+                    words.setdefault(said[-1], 10 ** 6 if n == 10 ** 6 else 1000)
+            for rest in ('5', '7'):
+                for n in (0, 1, 2, 7):
+                    try:
+                        said = say(n, rest, form).lower().split()
+                    except (KeyError, IndexError):
+                        continue
+                    for word in said:
+                        if len(word) > 1:
+                            words.setdefault(word, word)
+        for word in SMALL_WORDS.get(language, ()):
+            words.pop(word, None)
+        known[language] = words
+    return known[language]
+
+
+def numbers(language, text):
+    """The numbers in the words of [text], one after the other."""
+    words = _atoms(language)
+    return [words[w] for w in re.findall(r'[^\W\d_]+(?:[-\u0300-\u036f\u0900-\u097f]*[^\W\d_]*)*',
+                                         text.lower().replace('-', ' ')) if w in words]
 
 
 def alike(a, b):
@@ -74,8 +124,8 @@ def main(language, wanted):
         if found < (.85 if size > 12 else .75):
             why.append('words')
         # The numbers, read back from what was heard, must be the ones to say.
-        read = check_said.VALUES.get(language)
-        if read and re.search(r'\d', shown) and read(words) != read(said):
+        read = check_said.VALUES.get(language, lambda text: numbers(language, text))
+        if re.search(r'\d', shown) and read(words) != read(said):
             why.append('numbers')
         if level[:3].max() > top * .06 or level[-6:].max() > top * .06:
             why.append('edge')

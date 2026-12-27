@@ -5,9 +5,9 @@ Since 2.0 the names, the facts, the six rows below "More", the quiz and the shor
 | Language | Voice id at ElevenLabs | State |
 |---|---|---|
 | Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1515 recordings |
-| English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded; texts ready |
+| English | `oClOrzqamOXmtcB8iqTj` | recorded on 27 December 2026, 1516 recordings |
 | German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded; texts ready |
-| Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded; texts ready |
+| Spanish | `X0t9e6DEg7B4NA5JMICJ` | texts ready; the catalogue calls the accent Latin American, the texts are those of Spain: the owner chooses |
 | Portuguese | `hMc2b4AO5gqdy7LbEnrV` | chosen, not recorded; texts ready |
 | Russian | `Vubu6fZDKniKINiVlQNh` | chosen, not recorded; texts ready |
 | Hindi | `qmnEVKrkUxj0PLZ2phmC` | chosen, not recorded; texts ready |
@@ -20,6 +20,8 @@ The voices are named by their id and not by their name: the catalogue has a seco
 ## What a person has heard
 
 On 27 December 2026 the owner compared the other readings of the 14 Turkish recordings that seemed doubtful, and took another one for the name of the swan and for the description of the donkey, whose call is now said as "aa ii, aa ii". The other twelve stay. In `takes.json` these 14 are marked as picked, so that `retakes.py` leaves them alone.
+
+No person who grew up with English has heard the English recordings. Whisper wrote all 1516 down: the words are there, and in the 443 texts with numbers the numbers are the right ones.
 
 ## Texts of the seven other languages
 
@@ -35,10 +37,10 @@ What can only be heard: Russian words whose stress decides the meaning (some car
    - `tool/voice/spoken/<language>.json`, one entry for a text: facts with numbers, short forms;
    - `tool/voice/measures/<language>.json`, one sentence for each kind of measure line. "Males: 180-325 kg" is read as "Males weigh one hundred eighty to three hundred twenty-five kilos". The file also says which mark stands before a fraction and which one parts the thousands: that follows from the language, never from the text.
    - `number_words.py` says the numbers. `python -m unittest discover tool/voice` compares them with the ones Windows spells and runs `check_said.py`, which looks at digits, dashes, fractions, thousands, units and line breaks one by one.
-2. `batches.py` writes the readings, up to 2800 letters each. Every animal is called and then tells its facts, so that no name is read from a list.
+2. `batches.py` writes the readings, up to 2800 letters each, with `short` the names and facts before the rows below "More". Every animal is called and then tells its facts, so that no name is read from a list.
 3. The readings are made at OpenSpeaker and saved outside the repository.
 4. `cut.py` cuts them at their rests, trims both ends and brings all clips to one level.
-5. `check.py` listens to every clip with Whisper on this computer; `melody.py` measures the tone of the names.
+5. `check.py` listens to every clip with Whisper on this computer and reads the numbers back, in every language; `melody.py` measures the tone of the names.
 6. `retakes.py` reads weak names again and keeps the best take. `timbre.py` tells which of them stand out among the others: read in one row with short questions they came out higher and slower, between whole sentences they did not.
 7. `export.py` writes the Opus files (one channel, 24 kbit/s) and the index into the assets of Android, `android/app/src/main/assets/voice#lang_<language>`.
 

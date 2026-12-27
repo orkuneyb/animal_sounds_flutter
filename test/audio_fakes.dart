@@ -24,6 +24,9 @@ class FakeAudio {
   /// False for a device that cannot speak: nothing begins and nothing ends.
   bool voice = true;
 
+  /// The only languages the device can speak; null for all of them.
+  Set<String>? deviceLanguages;
+
   /// Texts handed to the speech engine, and how often it was stopped.
   final List<String> spoken = [];
   int speechStops = 0;
@@ -179,6 +182,9 @@ class FakeAudio {
       const MethodChannel('flutter_tts'),
       (call) async {
         if (call.method == 'setLanguage') {
+          // The engine then stays with the language it had.
+          final known = audio.deviceLanguages;
+          if (known != null && !known.contains(call.arguments)) return 0;
           audio._language = call.arguments as String;
         }
         if (call.method == 'speak') {

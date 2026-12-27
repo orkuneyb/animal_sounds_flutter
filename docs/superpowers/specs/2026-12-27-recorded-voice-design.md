@@ -55,7 +55,9 @@ So the last one is used. It was the quickest in each of the three rounds of run 
 
 **With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
-**When English is recorded**, its files go into `voice#lang_en` and once more into a folder `voice` without a language. bundletool gives that one to phones whose language the app does not speak; in a trial app a French phone got it. `Voices.kt` must then look there, too.
+**A phone in a language the app does not speak** shows the app in English. Its package has no English recordings; they are fetched like those of a chosen language. (A second copy in a folder without a language would come along at once, but make every APK 14 MB larger.)
+
+**A phone without a voice** for a language that is not recorded or not there yet stays silent and shows nothing. Tried on Android 16 without a network: Google's engine has no Russian there, tells so at once, and the button is as before within a second. If the engine does not know the language at all, nothing is read, instead of the text with the voice of another language.
 
 ### To try on Google Play
 
