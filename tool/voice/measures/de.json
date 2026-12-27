@@ -29,8 +29,8 @@
     "Körperlänge: #-# cm": "Mein Körper ist {0} bis {1:cm} lang.",
     "Schwanzlänge: #-# cm": "Mein Schwanz ist {0} bis {1:cm} lang.",
     "Schwanz: #-# cm": "Mein Schwanz ist {0} bis {1:cm} lang.",
-    "Schulterhöhe: #-# cm": "Meine Schulterhöhe ist {0} bis {1:cm}.",
-    "Schulterhöhe: #-# Meter": "Meine Schulterhöhe ist {0} bis {1:m}.",
+    "Schulterhöhe: #-# cm": "Meine Schulterhöhe beträgt {0} bis {1:cm}.",
+    "Schulterhöhe: #-# Meter": "Meine Schulterhöhe beträgt {0} bis {1:m}.",
     "Halslänge: #-# Meter": "Mein Hals ist {0} bis {1:m} lang.",
     "Männchen: #-# Meter Länge": "Männchen sind {0} bis {1:m} lang.",
     "Afrikanische Elefanten: #-# Meter Höhe": "Afrikanische Elefanten sind {0} bis {1:m} hoch.",
@@ -39,11 +39,10 @@
     "Kann je nach Rasse variieren": "Das kann je nach Rasse variieren.",
     "Mittel: Border Collie (#-# cm)": "Der mittelgroße Border Collie ist {0} bis {1:cm} hoch.",
     "Kleinste: Chihuahua (#-# cm)": "Der kleinste, der Chihuahua, ist {0} bis {1:cm} hoch.",
-    "Größte: Englische Mastiff (#-# cm)": "Der größte, der Englische Mastiff, ist {0} bis {1:cm} hoch.",
     "Blauwal: #-# Meter": "Der Blauwal ist {0} bis {1:m} lang.",
     "Buckelwal: #-# Meter": "Der Buckelwal ist {0} bis {1:m} lang.",
     "Viele Schlangen: #-# Meter": "Viele Schlangen sind {0} bis {1:m} lang.",
-    "Alle Arten: # cm-# Meter": "Alle Arten sind {0:cm} bis {1:m} lang.",
+    "Alle Arten: # cm-# Meter": "Je nach Art sind Schlangen {0:cm} bis {1:m} lang.",
     "#-# kg": "Ich wiege {0} bis {1:kg}.",
     "#-# g": "Ich wiege {0} bis {1:g}.",
     "# g": "Ich wiege {0:g}.",
@@ -67,11 +66,12 @@
     "Blauwal: #-# kg": "Der Blauwal wiegt {0} bis {1:kg}.",
     "Buckelwal: #-# kg": "Der Buckelwal wiegt {0} bis {1:kg}.",
     "Viele Schlangen: #-# kg": "Viele Schlangen wiegen {0} bis {1:kg}.",
-    "Alle Arten: # g-# kg": "Alle Arten wiegen {0:g} bis {1:kg}.",
+    "Alle Arten: # g-# kg": "Je nach Art wiegen Schlangen {0:g} bis {1:kg}.",
     "Ich bin ein reiner Pflanzenfresser. Ich kann täglich etwa # kg Blätter, Baumrinde, Früchte und Gras fressen. Ich trinke bis zu # Liter Wasser am Tag.": "Ich bin ein reiner Pflanzenfresser. Ich kann täglich etwa {0:kg} Blätter, Baumrinde, Früchte und Gras fressen. Ich trinke bis zu {1:litre} Wasser am Tag.",
     "Ich bin ein reiner Fleischfresser. Ich fresse Hirsche, Wildschweine, Antilopen und andere große Säugetiere. Bei einer Mahlzeit kann ich #-# kg Fleisch fressen.": "Ich bin ein reiner Fleischfresser. Ich fresse Hirsche, Wildschweine, Antilopen und andere große Säugetiere. Bei einer Mahlzeit kann ich {0} bis {1:kg} Fleisch fressen.",
     "Pflanzenfresser. Kann täglich #-# kg Gras fressen": "Pflanzenfresser. Ich kann täglich {0} bis {1:kg} Gras fressen.",
     "Pflanzenfresser. Ich fresse täglich #-# kg Gras und Getreide": "Pflanzenfresser. Ich fresse täglich {0} bis {1:kg} Gras und Getreide.",
-    "Pflanzenfresser. Ich fresse täglich #-# kg Gras.": "Pflanzenfresser. Ich fresse täglich {0} bis {1:kg} Gras."
+    "Pflanzenfresser. Ich fresse täglich #-# kg Gras.": "Pflanzenfresser. Ich fresse täglich {0} bis {1:kg} Gras.",
+    "Größte: Englischer Mastiff (#-# cm)": "Der größte, der Englische Mastiff, ist {0} bis {1:cm} hoch."
   }
 }

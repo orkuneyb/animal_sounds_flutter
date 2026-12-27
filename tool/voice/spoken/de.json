@@ -1,7 +1,7 @@
 {
  "lion_fun_fact_1": "Die Mähne eines männlichen Löwen kann bis zu sechzehn Zentimeter lang werden",
- "lion_fun_fact_2": "Löwinnen machen fünfundachtzig bis neunzig Prozent der Jagdbeute aus",
- "lion_fun_fact_3": "Ihr Brüllen ist aus acht Kilometern Entfernung zu hören",
+ "lion_fun_fact_2": "Löwinnen erlegen fünfundachtzig bis neunzig Prozent der Jagdbeute",
+ "lion_fun_fact_3": "Mein Brüllen ist aus acht Kilometern Entfernung zu hören",
  "elephant_fun_fact_1": "Mein Rüssel hat über vierzigtausend Muskeln und ich kann damit sogar ein einzelnes Reiskorn aufheben.",
  "elephant_fun_fact_2": "Obwohl meine Haut zweieinhalb Zentimeter dick ist, ist sie so empfindlich, dass ich sogar eine Fliege darauf spüren kann.",
  "elephant_fun_fact_3": "Mit zweiundzwanzig Monaten habe ich die längste Tragzeit aller Landtiere.",
@@ -32,7 +32,7 @@
  "giraffe_fun_fact_3": "Ich schlafe nur dreißig Minuten am Tag.",
  "crocodile_fun_fact_1": "Meine Beißkraft beträgt dreitausend Kilo, aber die Öffnungskraft ist sehr schwach.",
  "snake_fun_fact_1": "Ich häute mich drei bis sechs Mal im Jahr.",
- "snake_fun_fact_2": "Ich kann meinen Kiefer auf das Drei bis Vierfache der normalen Größe öffnen.",
+ "snake_fun_fact_2": "Ich kann meinen Kiefer auf das Drei- bis Vierfache der normalen Größe öffnen.",
  "owl_fun_fact_1": "Ich kann meinen Kopf um zweihundertsiebzig Grad drehen.",
  "frog_fun_fact_3": "Ich kann das Zwanzigfache meiner Körperlänge weit springen.",
  "bee_fun_fact_1": "Ich schlage zweihundert Mal pro Sekunde mit meinen Flügeln.",
@@ -74,5 +74,16 @@
  "result_correct_answers-4": "Du hast vier von fünf Fragen richtig beantwortet.",
  "result_success_rate-80": "Deine Erfolgsquote beträgt achtzig Prozent.",
  "result_correct_answers-5": "Du hast fünf von fünf Fragen richtig beantwortet.",
- "result_success_rate-100": "Deine Erfolgsquote beträgt hundert Prozent."
+ "result_success_rate-100": "Deine Erfolgsquote beträgt hundert Prozent.",
+ "donkey_fun_fact_3": "Mein lautes Ih-ah hört man schon von sehr weit weg.",
+ "goose_fun_fact_1": "Meine Freunde und ich fliegen zusammen in einer Vau-Form.",
+ "cuckoo_fun_fact_1": "Mein Name kommt von meinem Ruf: Kuckuck!",
+ "panda_fun_fact_3": "Ich habe einen besonderen Daumen, um Bambus zu halten.",
+ "opossum_fun_fact_1": "Ich bin das einzige Beuteltier in den Vereinigten Staaten und Kanada.",
+ "crane_fun_fact_3": "Meine Freunde und ich fliegen in Vau-Form über den Himmel.",
+ "hoopoe_fun_fact_1": "Mein Ruf klingt so: hup, hup, hup!",
+ "partridge_fun_fact_2": "Mein Ruf klingt wie tschuk, tschuk, tschukar.",
+ "animal_facts.lion_diet": "Fleisch von Antilopen, Zebras und Büffeln",
+ "bee_habitat": "Alle Kontinente außer der Antarktis",
+ "donkey_desc": "Ich bin ein freundlicher Esel. Ich habe lange Ohren und rufe: Ih-ah!"
 }

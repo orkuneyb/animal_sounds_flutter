@@ -5,17 +5,23 @@ Since 2.0 the names, the facts, the six rows below "More", the quiz and the shor
 | Language | Voice id at ElevenLabs | State |
 |---|---|---|
 | Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1515 recordings |
-| English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded |
-| German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded |
-| Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded |
-| Portuguese | `hMc2b4AO5gqdy7LbEnrV` | chosen, not recorded |
-| Russian | `Vubu6fZDKniKINiVlQNh` | chosen, not recorded |
-| Hindi | `qmnEVKrkUxj0PLZ2phmC` | chosen, not recorded |
-| Arabic | `R5kMoWNNTn84ezIJA53m` | chosen, not recorded |
+| English | `oClOrzqamOXmtcB8iqTj` | chosen, not recorded; texts ready |
+| German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded; texts ready |
+| Spanish | `X0t9e6DEg7B4NA5JMICJ` | chosen, not recorded; texts ready |
+| Portuguese | `hMc2b4AO5gqdy7LbEnrV` | chosen, not recorded; texts ready |
+| Russian | `Vubu6fZDKniKINiVlQNh` | chosen, not recorded; texts ready |
+| Hindi | `qmnEVKrkUxj0PLZ2phmC` | chosen, not recorded; texts ready |
+| Arabic | `R5kMoWNNTn84ezIJA53m` | chosen, not recorded; texts ready |
 
 The voices are named by their id and not by their name: the catalogue has a second Turkish voice of the same name.
 
 `tool/voice/recorded/<language>.json` says for every recording which texts it reads, the words that were given to the voice, the reading it was cut from and its length, and for every reading its task and its price in credits. The long raw readings are not in this repository.
+
+## Texts of the seven other languages
+
+On 27 December 2026 all texts of these languages were read for faults of language, one language at a time, and corrected; so were the words to say for numbers, quotes, brackets and short forms. Both was done by machine: no speaker of the languages has seen them. The numbers were checked in two ways, see `tool/voice/test_numbers.py`: against the ones Windows spells, and by reading every number sentence of Russian and Arabic again. For the Arabic numbers before feminine nouns there is only the second way.
+
+What can only be heard: Russian words whose stress decides the meaning (some carry a mark), animal sounds in all languages, rare Arabic names.
 
 ## How a language is recorded
 

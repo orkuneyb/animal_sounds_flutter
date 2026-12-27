@@ -6,6 +6,8 @@ litre), which is then said with it in the shape the number asks for. Russian
 says all numbers in the genitive, as "from ... to ..." wants it, and in the
 nominative after 'nom' ('nom f' for something feminine). Arabic says them in the genitive, too. 'f' is a number
 alone that counts something feminine; only some languages tell the difference.
+'~cm' is the first number of a range of centimeters: alone as a rule, but a half,
+and in Arabic one and two, cannot stand without what they count.
 """
 
 
@@ -88,6 +90,9 @@ def german(whole, rest, unit=''):
         said = f"{'eins' if whole == 1 else said} Komma " + _digits(rest, ['null', 'eins', *ones[2:10]])
     elif not unit and whole > 100 and whole % 100 == 1:
         said += 's'
+    if unit in ('cm', 'm') and whole == 1 and not rest:
+        # "einen Zentimeter lang": how long, how high.
+        said = 'einen'
     units = {'cm': ('Zentimeter',) * 2, 'm': ('Meter',) * 2, 'kg': ('Kilo',) * 2,
              'g': ('Gramm',) * 2, 'year': ('Jahr', 'Jahre'), 'week': ('Woche', 'Wochen'),
              'litre': ('Liter',) * 2}
@@ -172,6 +177,10 @@ def portuguese(whole, rest, unit=''):
 
 
 def russian(whole, rest, unit=''):
+    if unit.startswith('~'):
+        half = whole == 0 and rest == '5'
+        return russian(whole, rest, unit[1:] if half else 'week' if unit == '~week' else '').replace(
+            ' недель', '')
     nominative = unit.startswith('nom')
     unit = unit[3:].strip() if nominative else unit
     units = {'cm': 'сантиметр сантиметра сантиметров', 'm': 'метр метра метров',
@@ -263,6 +272,20 @@ def russian(whole, rest, unit=''):
 
 
 def arabic(whole, rest, unit=''):
+    if unit.startswith('~'):
+        unit = unit[1:]
+        if (whole <= 2 or rest == '5') and rest in ('', '5') and (whole or rest):
+            # "from a year to two years", "from two meters to ...".
+            said = arabic(whole, rest, unit)
+            return said.split()[0] if whole == 1 and not rest else said
+        if rest:
+            return arabic(whole, rest)
+        if unit == 'year' and whole == 8:
+            return 'ثمانٍ'
+        said = arabic(whole, rest, 'f' if unit == 'year' else '')
+        # Alone, a thousand after eleven to ninety-nine stands in the accusative.
+        many = whole % 1000 == 0 and whole // 1000 % 100 > 10
+        return said + 'اً' if many else said
     feminine = unit in ('f', 'year')
     unit = '' if unit == 'f' else unit
     masculine = 'صفر واحد اثنين ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة'.split()

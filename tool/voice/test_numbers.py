@@ -37,7 +37,7 @@ class Numbers(unittest.TestCase):
     def test_units_take_the_shape_of_the_number(self):
         for language, shown, form, said in [
             ('en', '1', 'year', 'one year'), ('en', '2.5', 'm', 'two and a half meters'),
-            ('de', '1', 'cm', 'ein Zentimeter'), ('de', '1,7', 'm', 'eins Komma sieben Meter'),
+            ('de', '1', 'cm', 'einen Zentimeter'), ('de', '1,7', 'm', 'eins Komma sieben Meter'),
             ('es', '21', 'kg', 'veintiún kilos'), ('es', '1', 'kg', 'un kilo'),
             ('pt', '1,5', 'm', 'um vírgula cinco metro'), ('pt', '1.200', 'g', 'mil e duzentos gramas'),
             ('ru', '1', 'year', 'одного года'), ('ru', '2,5', 'm', 'двух с половиной метров'),
@@ -45,6 +45,9 @@ class Numbers(unittest.TestCase):
             ('ru', '140 000', 'kg', 'ста сорока тысяч килограммов'),
             ('ar', '٢', 'm', 'مترين'), ('ar', '١٫٥', 'm', 'متر ونصف'),
             ('ar', '14', 'year', 'أربع عشرة سنة'), ('ar', '٤٬٠٠٠', 'kg', 'أربعة آلاف كيلوغرام'),
+            ('ar', '1', '~year', 'سنة'), ('ar', '2', '~m', 'مترين'), ('ar', '0.5', '~kg', 'نصف كيلوغرام'),
+            ('ar', '8', '~year', 'ثمانٍ'), ('ar', '8', '~cm', 'ثمانية'), ('ar', '140,000', '~kg', 'مئة وأربعين ألفاً'),
+            ('ru', '0,5', '~kg', 'половины килограмма'), ('ru', '3', '~kg', 'трёх'),
             ('hi', '1,40,000', 'kg', 'एक लाख चालीस हज़ार किलो'), ('hi', '3.5', 'm', 'साढ़े तीन मीटर'),
         ]:
             self.assertEqual(numbers_said.say(language, shown, form), said)

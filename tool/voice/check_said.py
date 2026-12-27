@@ -100,7 +100,8 @@ def _turkish_values(said):
 # test_numbers.py.
 VALUES = {'tr': _turkish_values}
 FORMS = ['', 'f', 'nom', 'nom f', *(f'{case}{unit}' for case in ('', 'nom ')
-                    for unit in ('cm', 'm', 'kg', 'g', 'year', 'week', 'litre'))]
+                    for unit in ('cm', 'm', 'kg', 'g', 'year', 'week', 'litre')),
+         *(f'~{unit}' for unit in ('cm', 'm', 'kg', 'g', 'year', 'week'))]
 
 
 # Sentences that bend a number in a way number_words.py does not know. Their
@@ -114,8 +115,8 @@ BY_HAND = {
            'result_success_rate-20', 'result_success_rate-40', 'result_success_rate-60',
            'result_success_rate-80', 'lion_fun_fact_2', 'elephant_fun_fact_2', 'elephant_fun_fact_3', 'cat_fun_fact_3',
            'giraffe_fun_fact_1', 'bee_fun_fact_1', 'bee_fun_fact_3', 'koala_fun_fact_3',
-           'animal_facts-bee_fact2'],
-    'hi': ['camel_fun_fact_2', 'nightingale_fun_fact_2'],
+           'animal_facts-bee_fact2', 'ladybug_weight'],
+    'hi': ['camel_fun_fact_2', 'nightingale_fun_fact_2', 'result_success_rate-100'],
 }
 
 
@@ -153,7 +154,8 @@ def faults(language, shown, said):
     if re.search(r'\d', said):
         wrong.append('digits')
     ranges = re.findall(rf'{number}\s*(?:\w+\s*)?[-–—]\s*(?={number})', shown)
-    if re.search(r'\w\s*[–—]\s*\w|\s-\s', said) or \
+    # Russian writes a long dash between subject and noun.
+    if re.search(r'\w\s*–\s*\w|\s-\s' + ('' if language == 'ru' else r'|\w\s*—\s*\w'), said) or \
             len(re.findall(BETWEEN[language], said)) < len(ranges):
         wrong.append('dash')
     if language not in VALUES:

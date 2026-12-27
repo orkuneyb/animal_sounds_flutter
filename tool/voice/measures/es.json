@@ -10,7 +10,7 @@
     "Las razas pequeñas generalmente viven más (#-# años)": "Las razas pequeñas generalmente viven más, de {0} a {1:year}.",
     "Gatos domésticos: #-# años": "Los gatos domésticos viven de {0} a {1:year}.",
     "Gatos callejeros: #-# años": "Los gatos callejeros viven de {0} a {1:year}.",
-    "Pueden superar los # años con buen cuidado": "Con buen cuidado pueden superar los {0:year}.",
+    "Pueden superar los # años con buen cuidado": "Con buenos cuidados pueden superar los {0:year}.",
     "Abejas obreras: #-# semanas": "Las abejas obreras viven de {0} a {1:week}.",
     "Abeja reina: #-# años": "La abeja reina vive de {0} a {1:year}.",
     "Largo: #-# cm": "Mido de {0} a {1:cm} de largo.",
@@ -44,7 +44,7 @@
     "Ballena Azul: #-# metros": "La ballena azul mide de {0} a {1:m}.",
     "Ballena Jorobada: #-# metros": "La ballena jorobada mide de {0} a {1:m}.",
     "Muchas serpientes: #-# metros": "Muchas serpientes miden de {0} a {1:m}.",
-    "Todas las especies: # cm-# metros": "Todas las especies miden de {0:cm} a {1:m}.",
+    "Todas las especies: # cm-# metros": "Según la especie, las serpientes miden de {0:cm} a {1:m}.",
     "#-# kg": "Peso de {0} a {1:kg}.",
     "#-# g": "Peso de {0} a {1:g}.",
     "# g": "Peso {0:g}.",
@@ -68,11 +68,11 @@
     "Ballena Azul: #-# kg": "La ballena azul pesa de {0} a {1:kg}.",
     "Ballena Jorobada: #-# kg": "La ballena jorobada pesa de {0} a {1:kg}.",
     "Muchas serpientes: #-# kg": "Muchas serpientes pesan de {0} a {1:kg}.",
-    "Todas las especies: # g-# kg": "Todas las especies pesan de {0:g} a {1:kg}.",
-    "Soy completamente herbívoro. Puedo consumir unos # kg de hojas, corteza de árboles, frutas y pasto al día. Puedo beber hasta # litros de agua por día.": "Soy completamente herbívoro. Puedo consumir unos {0:kg} de hojas, corteza de árboles, frutas y pasto al día. Puedo beber hasta {1:litre} de agua por día.",
+    "Todas las especies: # g-# kg": "Según la especie, las serpientes pesan de {0:g} a {1:kg}.",
     "Soy completamente carnívoro. Me alimento de ciervos, jabalíes, antílopes y otros grandes mamíferos. Puedo consumir #-# kg de carne en una sola comida.": "Soy completamente carnívoro. Me alimento de ciervos, jabalíes, antílopes y otros grandes mamíferos. Puedo consumir de {0} a {1:kg} de carne en una sola comida.",
-    "Herbívora. Puede consumir #-# kg de pasto al día": "Herbívora. Puedo consumir de {0} a {1:kg} de pasto al día.",
-    "Herbívoro. Consumo #-# kg de pasto y grano al día": "Herbívoro. Consumo de {0} a {1:kg} de pasto y grano al día.",
-    "Herbívora. Consumo #-# kg de pasto al día.": "Herbívora. Consumo de {0} a {1:kg} de pasto al día."
+    "Soy completamente herbívoro. Puedo consumir unos # kg de hojas, corteza de árboles, frutas y hierba al día. Puedo beber hasta # litros de agua por día.": "Soy completamente herbívoro. Puedo consumir unos {0:kg} de hojas, corteza de árboles, frutas y hierba al día. Puedo beber hasta {1:litre} de agua por día.",
+    "Herbívora. Puedo consumir #-# kg de hierba al día": "Herbívora. Puedo consumir de {0} a {1:kg} de hierba al día.",
+    "Herbívoro. Consumo #-# kg de hierba y grano al día": "Herbívoro. Consumo de {0} a {1:kg} de hierba y grano al día.",
+    "Herbívora. Consumo #-# kg de hierba al día.": "Herbívora. Consumo de {0} a {1:kg} de hierba al día."
   }
 }

@@ -205,7 +205,7 @@ void main() {
             n,
             [
               'Quiz completed!',
-              'You got $n correct answers out of 5 questions',
+              'You got $n of 5 questions right',
               'Your success rate is ${n * 20} percent',
               if (n > 3) 'Great Job!',
             ]
