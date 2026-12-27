@@ -15,9 +15,11 @@ import 'package:flutter/services.dart';
 class Voices {
   Voices._();
 
-  /// The languages that were recorded. One of them that is not on the phone is
-  /// asked for at Google Play.
-  static const Set<String> recorded = {'tr', 'en', 'es', 'de'};
+  /// The languages that were recorded, by now all of the app. One of them that
+  /// is not on the phone is asked for at Google Play.
+  static const Set<String> recorded = {
+    'tr', 'en', 'es', 'de', 'pt', 'ru', 'hi', 'ar', //
+  };
 
   @visibleForTesting
   static const MethodChannel channel =

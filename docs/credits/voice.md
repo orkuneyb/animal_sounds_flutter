@@ -2,16 +2,18 @@
 
 Since 2.0 the names, the facts, the six rows below "More", the quiz and the short notes are read by a recorded voice instead of the voice of the phone. The recordings are made by a machine: text to speech of OpenSpeaker (ElevenLabs voices). No person was recorded, and nothing in the app or the store may say so.
 
-| Language | Voice id at ElevenLabs | State |
-|---|---|---|
-| Turkish | `Hr3W7yWIljG9YBJn39oK` | recorded on 26 and 27 December 2026, 1515 recordings |
-| English | `oClOrzqamOXmtcB8iqTj` | recorded on 27 December 2026, 1516 recordings |
-| German | `yWJ7hVkexxVG70fCINyw` | chosen, not recorded; texts ready |
-| Spanish | `X0t9e6DEg7B4NA5JMICJ` | texts ready; the catalogue calls the accent Latin American, the texts are those of Spain: the owner chooses |
-| Portuguese | `hMc2b4AO5gqdy7LbEnrV` | chosen, not recorded; texts ready |
-| Russian | `Vubu6fZDKniKINiVlQNh` | chosen, not recorded; texts ready |
-| Hindi | `qmnEVKrkUxj0PLZ2phmC` | chosen, not recorded; texts ready |
-| Arabic | `R5kMoWNNTn84ezIJA53m` | chosen, not recorded; texts ready |
+| Language | Voice id at ElevenLabs | Recorded in December 2026 on the | Recordings | Minutes | MB |
+|---|---|---|---|---|---|
+| Turkish | `Hr3W7yWIljG9YBJn39oK` | 26 and 27 | 1515 | 72 | 14.4 |
+| English | `oClOrzqamOXmtcB8iqTj` | 27 | 1516 | 77 | 14.5 |
+| German | `yWJ7hVkexxVG70fCINyw` | 27 | 1526 | 76 | 14.7 |
+| Spanish | `Rc3MVkemMVOpFnIPZZUW` | 27 | 1518 | 74 | 14.5 |
+| Portuguese | `hMc2b4AO5gqdy7LbEnrV` | 27 and 28 | 1515 | 72 | 13.8 |
+| Russian | `Vubu6fZDKniKINiVlQNh` | 27 and 28 | 1528 | 83 | 15.9 |
+| Hindi | `qmnEVKrkUxj0PLZ2phmC` | 27 and 28 | 1516 | 83 | 16.0 |
+| Arabic | `R5kMoWNNTn84ezIJA53m` | 27 and 28 | 1529 | 97 | 18.4 |
+
+Together 12163 recordings, 122 MB and 632,812 credits.
 
 The voices are named by their id and not by their name: the catalogue has a second Turkish voice of the same name.
 
@@ -30,6 +32,17 @@ On 27 December 2026 all texts of these languages were read for faults of languag
 The page that compares two animals reads its numbers out of these texts. A measure must stay in digits on the screen; `test/animal_data_parser_test.dart` watches over it.
 
 What can only be heard: Russian words whose stress decides the meaning (some carry a mark), animal sounds in all languages, rare Arabic names.
+
+Names that Whisper wrote down differently in every reading, for a speaker to hear first. Many are only spelled by ear, such as "Lux" for Luchs or "Sizni" for Cisne:
+
+| Language | Names |
+|---|---|
+| Spanish | Cisne, Grulla, Tarsero |
+| German | Kuh, Emu, Biber, Luchs, Buchfink |
+| Portuguese | Cisne, Quati |
+| Russian | Ёж |
+| Hindi | कुत्ता, बतख, मेंढक, ऊँट, कौआ, लकलक, कठफोड़वा, इगुआना, मैगपाई, चैफ़िंच, कैटिडिड; and the English names क्लाउनफ़िश, लिंक्स, आइबेक्स, सॉन्ग थ्रश, स्टैग बीटल |
+| Arabic | فظ, نيص, نمر الثلوج |
 
 ## How a language is recorded
 

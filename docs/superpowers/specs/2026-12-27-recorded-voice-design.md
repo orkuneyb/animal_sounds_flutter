@@ -16,7 +16,7 @@
 
 ## Only the own language
 
-Decided on 27 December 2026: a package split by language. By the letters to say, all eight languages take about 113 MB at 24 kbit/s. In one package the app would be a download of about 147 MB; so everybody gets only the languages of their phone, and the one that a parent chooses in the app.
+Decided on 27 December 2026: a package split by language. All eight languages take 122 MB at 24 kbit/s. In one package the app would be a download of about 157 MB; so everybody gets only the languages of their phone, and the one that a parent chooses in the app.
 
 **On the phone.** The recordings lie among the assets of Android, one folder `voice#lang_<language>` for each language, with the index in the same folder. Flutter refuses a `#` in its own asset folders. Google Play makes a package of its own out of each and installs those of the phone's languages with the app, so the voice is there at the first start without a network. `Voices.kt` plays a recording where it lies in the package, without a copy; for that the files must not be compressed there, which `noCompress` in `build.gradle` says.
 

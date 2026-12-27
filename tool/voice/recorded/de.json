@@ -626,7 +626,7 @@
    ],
    "said": "Wal!",
    "reading": "take-a",
-   "seconds": 0.74
+   "seconds": 1.14
   },
   "whale_fun_fact_1": {
    "keys": [
@@ -3389,7 +3389,7 @@
    ],
    "said": "Mit meinem langen Schnabel stochere ich im Boden nach Käfern.",
    "reading": "08",
-   "seconds": 4.58
+   "seconds": 3.57
   },
   "pheasant": {
    "keys": [

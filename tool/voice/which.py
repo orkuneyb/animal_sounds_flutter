@@ -11,6 +11,7 @@ three to six and a half). Here it only has to judge both texts. The number
 printed is how far ahead the right one is; below 0 the other one fits better.
 """
 import random
+import re
 import sys
 
 import numpy as np
@@ -22,7 +23,8 @@ from audio import RAW, Ears, load
 class Judge:
     def __init__(self, language):
         self.folder = RAW / language / 'clips'
-        self.said = {x[0]: x[2] for x in script.lines(language)}
+        # Without the marks for stress and Arabic vowels, which nobody writes.
+        self.said = {x[0]: re.sub('[\u0301\u064b-\u0652]', '', x[2]) for x in script.lines(language)}
         self.ears = Ears()
         self.tokens = self.ears.processor.tokenizer
         self.tokens.set_prefix_tokens(language=language, task='transcribe', predict_timestamps=False)

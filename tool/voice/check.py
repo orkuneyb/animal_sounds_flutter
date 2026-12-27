@@ -103,7 +103,7 @@ def numbers(language, text):
         # A hundred with and without its one; Whisper also parts centimetres.
         text = re.sub('(?:एक )?सौ ?', 'सौ ', text).replace('ी मीटर', 'ीमीटर').replace('ो मीटर', 'ोमीटर')
         words = {**words, 'सौ': 100}
-    return [words[w] for w in re.findall(r'[^\W\d_]+(?:[-\u0300-\u036f\u0900-\u097f]*[^\W\d_]*)*',
+    return [words[w] for w in re.findall(r'[^\W\d_]+(?:[-\u0300-\u036f\u0900-\u0963\u0966-\u097f]*[^\W\d_]*)*',
                                          normalize('NFC', text.lower().replace('-', ' '))) if w in words]
 
 
@@ -145,7 +145,8 @@ def main(language, wanted):
             why.append('numbers')
         if level[:3].max() > top * .06 or level[-6:].max() > top * .06:
             why.append('edge')
-        if size > 12 and not .6 < took / size / usual < 1.75 or size <= 12 and not .35 < took < .5 + size * .13:
+        # Below .72 the voice had left out a sentence.
+        if size > 12 and not .72 < took / size / usual < 1.75 or size <= 12 and not .35 < took < .5 + size * .13:
             why.append('length')
         if abs(voiced - LEVEL) > 1.5:
             why.append('level')
