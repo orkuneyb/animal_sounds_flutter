@@ -16,7 +16,6 @@ import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/stage/stage_parts.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'audio_fakes.dart';
@@ -194,55 +193,26 @@ void main() {
     });
   }
 
-  group('a language that is not on the phone', () {
+  test('without the recordings of a language the device reads', () async {
     final calls = <String>[];
-    var there = false;
-
-    setUp(() {
-      calls.clear();
-      there = false;
-      Voices.setForTest({});
-      TestWidgetsFlutterBinding.ensureInitialized()
-          .defaultBinaryMessenger
-          .setMockMethodCallHandler(Voices.channel, (call) async {
-        final arguments = call.arguments as Map;
-        calls.add('${call.method} ${arguments['language']}');
-        return switch (call.method) {
-          'index' when there => jsonEncode({'Aslan': 'lion'}),
-          'file' when there => 'cache/${arguments['name']}',
-          _ => null,
-        };
-      });
+    Voices.setForTest({});
+    TestWidgetsFlutterBinding.ensureInitialized()
+        .defaultBinaryMessenger
+        .setMockMethodCallHandler(Voices.channel, (call) async {
+      final arguments = call.arguments as Map;
+      calls.add('${call.method} ${arguments['language']}');
+      if (arguments['language'] == 'tr') return null;
+      return call.method == 'index'
+          ? jsonEncode({'Löwe': 'lion'})
+          : 'cache/${arguments['name']}';
     });
 
-    test('is asked for once and read by the device until it is there',
-        () async {
-      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
-      expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
-      expect(calls, ['index tr', 'fetch tr']);
-
-      // Google Play has brought it.
-      there = true;
-      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .handlePlatformMessage(
-        Voices.channel.name,
-        const StandardMethodCodec().encodeMethodCall(const MethodCall('arrived')),
-        (_) {},
-      );
-      expect(await Voices.recordingOf('Aslan', 'tr'), 'cache/lion.ogg');
-      expect(calls.where((call) => call == 'fetch tr'), hasLength(1));
-    });
-
-    test('is not asked for when nobody has recorded it', () async {
-      expect(await Voices.recordingOf('Lion', 'en'), isNull);
-      expect(calls, ['index en']);
-    });
-
-    test('is asked for again when the app starts anew', () async {
-      await Voices.prepare('tr');
-      await Voices.prepare('tr');
-      expect(calls.where((call) => call == 'fetch tr'), hasLength(2));
-    });
+    expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+    expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
+    expect(await Voices.recordingOf('Löwe', 'de'), 'cache/lion.ogg');
+    // A second time nobody needs to be asked.
+    expect(await Voices.recordingOf('Löwe', 'de'), 'cache/lion.ogg');
+    expect(calls, ['index tr', 'index de', 'file de']);
   });
 
   testWidgets('a text without a recording is read by the device',

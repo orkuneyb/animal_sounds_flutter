@@ -16,32 +16,29 @@
 
 ## Only the own language
 
-Decided on 27 December 2026. By the letters to say, all eight languages take about 113 MB at 24 kbit/s. In one package the app would be a download of about 147 MB; so everybody gets only the languages of their phone.
+Decided on 27 December 2026: a package split by language, without another library. By the letters to say, all eight languages take about 113 MB at 24 kbit/s. In one package the app would be a download of about 147 MB; so everybody gets only the languages of their phone.
 
-**On the phone.** The recordings lie among the assets of Android, one folder `voice#lang_<language>` for each language, with the index in the same folder. Flutter refuses a `#` in its own asset folders. Google Play makes a package of its own out of each and installs those of the phone's languages with the app, so the voice is there at the first start without a network. `Voices.kt` hands the files over.
+**On the phone.** The recordings lie among the assets of Android, one folder `voice#lang_<language>` for each language, with the index in the same folder. Flutter refuses a `#` in its own asset folders. Google Play makes a package of its own out of each and installs those of the phone's languages with the app, so the voice is there at the first start without a network. `Voices.kt`, a reader of forty lines, hands the files over.
 
-**A language that is missing.** The app has no language switch of its own: it follows the phone. When the language it speaks was recorded but is not on the phone, `Voices` asks Google Play for it in the background (`feature-delivery`). Nobody sees that, no window opens. Until it is there, without a network or without Google Play, the voice of the phone reads as before; the next start asks again. If the phone is on mobile data and Google Play would have to ask, the download is left to Google Play for a quiet moment.
+**A language that is missing.** The app has no language switch of its own: it follows the phone. When the phone gets another language, Google Play brings the part for it. Until then the voice of the phone reads as before; the app finds the part when it is started the next time.
+
+A version that asked Google Play for a missing language itself, with `feature-delivery`, was built and tried the same night and taken out again: it is only needed if the app ever gets a language switch of its own. It is in the history, commit 57276c1.
 
 **An APK** installed by hand holds all languages.
 
-**Measured** with bundletool, the download for an arm64 phone:
+**Measured** with bundletool, for an arm64 phone:
 
-| Phone | Download |
-|---|---|
-| Turkish | 48.7 to 48.9 MB, of which 14.7 MB voice |
-| any other language | 34.4 to 34.6 MB, until its voice is recorded |
+| Phone | Parts | Download | Recordings |
+|---|---|---|---|
+| Turkish, or Turkish and another | base, arm64, density, `base-tr` (14.7 MB) | 48.6 to 48.9 MB | 1515 |
+| German, or any language not recorded yet | base, arm64, density | 34.4 to 34.6 MB | none, the phone's voice reads |
+| French, or any language the app does not speak | the same | 34.4 to 34.6 MB | none, the phone's voice reads English |
 
-**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made and its local test of the library:
+**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; an update; a new installation. An APK installed by hand was tried on Android 16 and on Android 8.
 
-- the Turkish part installed with the app: recordings at once, nothing asked for;
-- the part missing and nowhere to get it: the phone's voice reads, no window, no error;
-- the part missing and to be had: it arrives while the app runs, and the next animal speaks with the recorded voice; it is there after a restart;
-- an update with the part, an update of a phone whose voice came later (its first start included), a new installation;
-- an APK installed by hand, also over the one of the same night that still had the voice among Flutter's assets, and on Android 8.
+**From a tap to the voice** it takes as long as with the recordings among Flutter's assets. The two packages in turn on the emulator, six taps each: 44 and 49 ms in the middle, and in a busier minute 80 and 98 ms. The player wants a file, so each recording is unpacked once in a run into the cache.
 
-From a tap to the voice it takes 73 to 132 ms on the emulator, 176 the first time a recording is read: the player wants a file, so each one is unpacked once into the cache. Before the split it took 31 to 63 ms.
-
-Two things came to light. The web view of an ad makes Android list the assets anew, without what came later; `Voices.kt` therefore links the voice again when a file is not found. And with several languages on the phone Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
+**With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
 **When English is recorded**, its files go into `voice#lang_en` and once more into a folder `voice` without a language. bundletool gives that one to phones whose language the app does not speak; in a trial app a French phone got it. `Voices.kt` must then look there, too.
 
@@ -50,14 +47,11 @@ Two things came to light. The web view of an ad makes Android list the assets an
 Nothing of this can be tried without Google Play: a real download, a broken connection, a phone that changes its language. In the internal test track, with a phone that has the app from there:
 
 1. Phone in Turkish: install, switch the network off, open the app for the first time. The dog says its name with the recorded voice.
-2. Phone in German (German is not recorded yet): the phone's voice reads, nothing looks broken. Storage of the app is about 14 MB smaller than in step 1.
-3. Change the phone from German to Turkish with the network on, open the app. At first the phone's voice may read; within some minutes, at the latest after the next start, the recorded one.
-4. The same with the network off: the phone's voice reads. Network on, start the app again: as in step 3.
-5. Update to a higher version with the phone in Turkish: recorded voice without a new download by hand.
-6. Uninstall, install again: as in step 1.
+2. Phone in German only (not recorded yet): install. The phone's voice reads, nothing looks broken. The app is about 15 MB smaller than in step 1.
+3. Change the phone from German to Turkish with the network on and wait some minutes, then close the app and open it again. The recorded voice reads. Note how long Google Play took.
+4. The same with the network off: the phone's voice reads. Network on, wait, start the app again: as in step 3.
+5. Add Turkish as the second language of a German phone: the app stays German.
+6. Update to a higher version with the phone in Turkish: recorded voice at the first start.
+7. Uninstall, install again: as in step 1.
 
-### Licence
-
-`com.google.android.play:feature-delivery` 2.1.0 comes under the Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license). No other library of Google Play Core is named in our own build files; the owner should have read the terms before the release. It brings `core-common` 2.0.3 under the same terms and asks for no permission.
-
-Sources: https://developer.android.com/guide/app-bundle/configure-base, https://developer.android.com/guide/playcore/feature-delivery/on-demand, https://support.google.com/googleplay/android-developer/answer/9859372
+Sources: https://developer.android.com/guide/app-bundle/configure-base, https://developer.android.com/guide/topics/resources/app-languages, https://support.google.com/googleplay/android-developer/answer/9859372
