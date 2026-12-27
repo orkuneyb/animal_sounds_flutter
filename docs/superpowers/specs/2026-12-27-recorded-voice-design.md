@@ -33,6 +33,7 @@ Decided on 27 December 2026: a package split by language. By the letters to say,
 | Phone | Parts | Download | Recordings |
 |---|---|---|---|
 | Turkish, or Turkish and another | base, arm64, density, `base-tr` (14.7 MB) | 48.6 to 48.9 MB | 1515 |
+| English, or English and another | base, arm64, density, `base-en` (about 14.5 MB) | about 49 MB, reckoned, not measured | 1516 |
 | German, or any language not recorded yet | base, arm64, density | 34.4 to 34.6 MB | none, the phone's voice reads |
 | French, or any language the app does not speak | the same | 34.4 to 34.6 MB | none, the phone's voice reads English |
 
@@ -55,7 +56,7 @@ So the last one is used. It was the quickest in each of the three rounds of run 
 
 **With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
-**A phone in a language the app does not speak** shows the app in English. Its package has no English recordings; they are fetched like those of a chosen language. (A second copy in a folder without a language would come along at once, but make every APK 14 MB larger.)
+**A phone in a language the app does not speak** shows the app in English. Its package has no English recordings; they are to be fetched like those of a chosen language, and until then the phone's voice reads. This was not tried, neither on the emulator nor on Google Play. (A second copy in a folder without a language would come along at once, but make every APK 14 MB larger.)
 
 **A phone without a voice** for a language that is not recorded or not there yet stays silent and shows nothing. Tried on Android 16 without a network: Google's engine has no Russian there, tells so at once, and the button is as before within a second. If the engine does not know the language at all, nothing is read, instead of the text with the voice of another language.
 
@@ -75,5 +76,6 @@ Nothing of this can be tried without Google Play: a real download, a broken conn
 10. After an ad was seen, the voice that was fetched still reads (the web view of an ad makes Android list the assets anew).
 11. After an update the language that was fetched is still there.
 12. On mobile data only: no window comes up.
+13. Phone in French only, network on: the app is in English. Note whether and when the recorded voice reads.
 
 Sources: https://developer.android.com/guide/app-bundle/configure-base, https://developer.android.com/guide/topics/resources/app-languages, https://support.google.com/googleplay/android-developer/answer/9859372
