@@ -201,23 +201,9 @@ Bu emülatörde ekran kartı belleği sayılmaz; gerçek telefonda sınır daha 
 
 **Duraklar.** A: ana ekran, alt düğmeler ve boyama emülatörde çalışır; görüntüler, iki kayıt ve sayfa taramasının listesi gönderilir. B: beğenilirse öbür sayfalar, bütün testler, yeni deneme paketi.
 
-## Okuyan ses (27 Aralık 2026)
+## Recorded voice (27 December 2026)
 
-**İstek.** Uygulama sahibi 2.0'ı denedi; telefonun okuyan sesi çok yapay geldi. Bütün okumalar, dinleyip seçtiği seslerle kaydediliyor. Önce yalnızca Türkçe; öbür yedi dil, Türkçe telefonda dinlenip beğenildikten sonra.
-
-**Kapsam.** Adlar, üç bilgi, yaşadığı yer, yediği ve büyüklüğü, yarışmanın soruları ve şıkları, oyunların anlatımı, kutlama, kısa notlar, günün keşfi. Türkçede 703 ayrı metin, 28 dakika ses. "Daha fazlası" altındaki altı satır kapsam dışında; onları telefonun sesi okur, karar bekleniyor.
-
-**Nasıl çalışır.** `NameReader` her sayfada tek okuyucudur ve dışarıya davranışı değişmedi: durma, süre sınırı, bitince haber verme. İçeride önce kayıt aranır (`Voices`), telefonun sesi yalnızca kayıt yoksa ya da çalınamazsa konuşur. Kayıt, ekrandaki metnin kendisiyle bulunur: metin değişirse eski ses okunmaz. Kayıtlar uygulamanın ses düzeyine uyar; telefonun sesi buna uymuyordu.
-
-**Okunuş.** Rakam, birim ve kısaltma geçen metinler sese ayrı yazıldı (`tool/voice/spoken/tr.json`, 78 metin), ekrandaki yazı değişmedi.
-
-**Yarışma sonucu.** "5 sorudan 4 doğru" gibi sayılı cümleler okunmuyor, ekranda duruyor. Okunan: "Yarışma tamamlandı!", başarı %70 ve üstündeyse ardından "Harika!".
-
-**Biçim.** Opus, tek kanal, 24 kbit/sn: Türkçe 5,65 MB. 32 kbit/sn ölçümde yalnızca az daha yakın (1,8 MB fazlası var).
-
-**Dile göre bölünmüş paket.** Araştırıldı, uygulanmadı. Android tarafındaki `assets/voice#lang_tr` klasörü pakette ayrı parçaya (`base-tr.apk`) gidiyor; bir deneme uygulamasının paketinde bundletool ile görüldü. Flutter böyle adlı klasörü kabul etmiyor, dosyaların Android klasörüne konması ve yerel koddan okunması gerekir. Dili uygulama içinden değiştiren kullanıcının dili telefonda bulunmayabilir; o dil Play'den ayrıca istenmeli (`play:feature-delivery`, yeni paket) ve gelene kadar telefonun sesi okumalı.
-
-Kaynak, ses kimlikleri ve kayıt adımları: `docs/credits/voice.md`.
+See `2026-12-27-recorded-voice-design.md`.
 
 ## 2.1 için oyun fikirleri
 
