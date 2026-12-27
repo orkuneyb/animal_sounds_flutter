@@ -62,4 +62,4 @@
 
 ## Result
 
-All six tasks are done. What was tried, found, fixed and left open stands in `docs/release-notes/2.0.0-hazirlik.md`. Nothing went to Google Play, and the branch did not merge into `master`.
+All six tasks are done. What was tried, found, fixed and left open stands in `docs/release-notes/2.0.0-trials.md`. Nothing went to Google Play, and the branch did not merge into `master`.
