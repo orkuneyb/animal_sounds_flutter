@@ -12,7 +12,8 @@ retakes.py <language> choose
 
 The words come first: only the takes Whisper understands best are left. Among
 those the one is best whose tone moves most without standing out among the other
-names, see timbre.py. That is a measure, not an ear.
+names, see timbre.py. That is a measure, not an ear: what a person has chosen
+stands as "picked" in takes.json and is left alone.
 """
 import json
 import shutil
@@ -69,9 +70,12 @@ def choose(language):
                 where = folder / f'takes/{name}-{file.stem[5:]}-{k}.wav'
                 encode(clip, where, '-c:a', 'pcm_s16le')
                 takes.setdefault(name, []).append(where)
+    kept = folder / 'takes.json'
+    before = json.loads(kept.read_text(encoding='utf-8')) if kept.exists() else {}
+    chosen = {name: take for name, take in before.items() if take.get('picked')}
+    takes = {name: files for name, files in takes.items() if name not in chosen}
     standing, limit = timbre.usual(language, set(takes))
     rest = np.zeros(8000, '<f4')
-    chosen = {}
     for name, files in takes.items():
         used, old = folder / f'clips/{name}.wav', folder / f'clips-old/{name}.wav'
         first = old if old.exists() else used
@@ -102,7 +106,7 @@ def choose(language):
         print(f"{'?' if best[2] < .75 else ' '} {name} {said} <- {best[1].stem}")
         for row in rows:
             print('      ', *row)
-    (folder / 'takes.json').write_text(json.dumps(chosen, ensure_ascii=False, indent=1), encoding='utf-8')
+    kept.write_text(json.dumps(chosen, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
 if __name__ == '__main__':

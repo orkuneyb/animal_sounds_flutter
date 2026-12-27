@@ -17,6 +17,10 @@ The voices are named by their id and not by their name: the catalogue has a seco
 
 `tool/voice/recorded/<language>.json` says for every recording which texts it reads, the words that were given to the voice, the reading it was cut from and its length, and for every reading its task and its price in credits. The long raw readings are not in this repository.
 
+## What a person has heard
+
+On 27 December 2026 the owner compared the other readings of the 14 Turkish recordings that seemed doubtful, and took another one for the name of the swan and for the description of the donkey, whose call is now said as "aa ii, aa ii". The other twelve stay. In `takes.json` these 14 are marked as picked, so that `retakes.py` leaves them alone.
+
 ## Texts of the seven other languages
 
 On 27 December 2026 all texts of these languages were read for faults of language, one language at a time, and corrected; so were the words to say for numbers, quotes, brackets and short forms. Both was done by machine: no speaker of the languages has seen them. The bare numbers were compared with the ones Windows spells, see `tool/voice/test_numbers.py`. What they do to the noun they count, and the Arabic numbers before feminine nouns, are not in Windows: there every number sentence of Russian and Arabic was only read again.

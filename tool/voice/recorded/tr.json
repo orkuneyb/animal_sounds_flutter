@@ -129,6 +129,10 @@
   "take-f": {
    "task": "81b6f652-746e-44f1-a196-89ca6a3cab3f",
    "credits": 810
+  },
+  "take-g": {
+   "task": "762da27c-84d4-4353-8376-67d545a8f799",
+   "credits": 331
   }
  },
  "clips": {
@@ -1513,8 +1517,8 @@
     "swan"
    ],
    "said": "Kuğu!",
-   "reading": "04",
-   "seconds": 1.47
+   "reading": "take-e",
+   "seconds": 0.53
   },
   "swan_fun_fact_1": {
    "keys": [
@@ -7359,9 +7363,9 @@
    "keys": [
     "donkey_desc"
    ],
-   "said": "Ben sevimli bir eşeğim. Uzun kulaklarım var ve ai ai diye anırırım.",
-   "reading": "15",
-   "seconds": 4.54
+   "said": "Ben sevimli bir eşeğim. Uzun kulaklarım var ve aa ii, aa ii diye anırırım.",
+   "reading": "take-g",
+   "seconds": 6.31
   },
   "donkey_size": {
    "keys": [
