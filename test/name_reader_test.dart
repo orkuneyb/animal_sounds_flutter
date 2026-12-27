@@ -75,6 +75,23 @@ void main() {
       await tester.pump(NameReader.limit);
     });
 
+    testWidgets('a call ends it, and nothing takes it up again',
+        (tester) async {
+      var over = false;
+      NameReader()
+          .read('Köpek', 'tr', limit: long)
+          .then((_) => over = true);
+      await tester.pump();
+      audio.takeSoundAway();
+      await tester.pump();
+      expect(over, isTrue);
+      // Neither while it rings nor afterwards, and not by the device either.
+      await tester.pump(const Duration(minutes: 5));
+      expect(audio.voiceVolume, isNull);
+      expect(audio.spoken, ['Köpek']);
+      expect(audio.byDevice, 0);
+    });
+
     testWidgets('left in the middle, nobody goes on reading', (tester) async {
       final reader = NameReader()..read('Köpek', 'tr');
       await tester.pump();

@@ -60,6 +60,9 @@ class FakeAudio {
   /// The recorded voice reaches the end of what it reads.
   void finishRecording() => _endReading('ended');
 
+  /// A call, or another app, takes the sound away from the recorded voice.
+  void takeSoundAway() => _endReading('stopped');
+
   void _endReading(String how) {
     final reading = _reading;
     _reading = null;

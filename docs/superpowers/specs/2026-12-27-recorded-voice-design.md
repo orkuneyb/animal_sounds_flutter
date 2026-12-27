@@ -45,7 +45,9 @@ A version that asked Google Play for a missing language itself, with `feature-de
 | Handed to the plugin as bytes | 119 (36) | | |
 | **Played by `Voices.kt` out of the package** | | **119 (36)** | **114 (18)** |
 
-So the last one is used. It was the quickest in each of the three rounds of run 2, but the runs differ more from each other than the ways do: the certain gain is that up to 14 MB of cache are gone. A real phone was not measured. The player has the same sound level as before and stops when the page is left, when the app leaves the screen, and when an animal is heard. When another app or a call takes the sound, it stops for good, where the plugin would pause and go on; that was not tried. If a device cannot play the file, the voice of the phone reads the text.
+So the last one is used. It was the quickest in each of the three rounds of run 2, but the runs differ more from each other than the ways do: the certain gain is that up to 14 MB of cache are gone. A real phone was not measured. The player has the same sound level as before and stops when the page is left, when the app leaves the screen, and when an animal is heard. When a call or another app takes the sound, it stops for good, where the plugin would pause and go on. Tried with calls to the emulator (Android 16), with the app in front: it is silent as soon as it rings, a text asked for while it rings is not read, the game that asks and then plays an animal plays nothing, and nothing starts by itself after the call, whether it was answered or not. `test/name_reader_test.dart` holds the part of this that Dart decides. Another app that plays was not tried.
+
+The sound of an animal still comes from the plugin: after a call it goes on where it was, and the name follows. If a device cannot play the file, the voice of the phone reads the text.
 
 **With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
