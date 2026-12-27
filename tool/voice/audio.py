@@ -74,7 +74,9 @@ class Ears:
         heard = listen(
             {'raw': load(file, 16000), 'sampling_rate': 16000}, chunk_length_s=28,
             stride_length_s=4, batch_size=1, return_timestamps='word',
-            generate_kwargs={'language': language, 'task': 'transcribe'})
+            # One beam: five, the default here, took four times as long, and the
+            # words only have to say about where a line ends.
+            generate_kwargs={'language': language, 'task': 'transcribe', 'num_beams': 1})
         found, last = [], 0.0
         for part in heard['chunks']:
             start, end = part['timestamp']

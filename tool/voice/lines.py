@@ -73,6 +73,8 @@ def lines(language):
         say = said.get(key) or say or shown.strip()
         if kind == 'name':
             say = say.rstrip('.!') + '!'
+            if language == 'es':
+                say = '¡' + say.lstrip('¡')
         elif say[-1] not in '.!?।؟':
             say += '।' if language == 'hi' else '.'
         entry = [key.replace('.', '-'), shown, say, [key], kind]
