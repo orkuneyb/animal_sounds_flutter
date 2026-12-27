@@ -13,7 +13,7 @@ Since 2.0 the names, the facts, the six rows below "More", the quiz and the shor
 | Hindi | `qmnEVKrkUxj0PLZ2phmC` | 27 and 28 | 1516 | 83 | 16.0 |
 | Arabic | `R5kMoWNNTn84ezIJA53m` | 27 and 28 | 1529 | 97 | 18.4 |
 
-Together 12163 recordings, 122 MB and 632,812 credits.
+Together 12163 recordings, 122 MB and 632,812 credits; with the samples and one reading that waits for the owner 634,094.
 
 The voices are named by their id and not by their name: the catalogue has a second Turkish voice of the same name.
 
@@ -43,6 +43,8 @@ Names that Whisper wrote down differently in every reading, for a speaker to hea
 | Russian | Ёж |
 | Hindi | कुत्ता, बतख, मेंढक, ऊँट, कौआ, लकलक, कठफोड़वा, इगुआना, मैगपाई, चैफ़िंच, कैटिडिड; and the English names क्लाउनफ़िश, लिंक्स, आइबेक्स, सॉन्ग थ्रश, स्टैग बीटल |
 | Arabic | فظ, نيص, نمر الثلوج |
+
+Numbers that are right by the comparison, but by a small lead: Hindi "साठ प्रतिशत" at the end of the quiz and "साढ़े तीन किलो" of the sand cat, Arabic "ألفي بيضة" of the bee.
 
 ## How a language is recorded
 
