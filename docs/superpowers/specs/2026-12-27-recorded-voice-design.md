@@ -34,7 +34,7 @@ A version that asked Google Play for a missing language itself, with `feature-de
 | German, or any language not recorded yet | base, arm64, density | 34.4 to 34.6 MB | none, the phone's voice reads |
 | French, or any language the app does not speak | the same | 34.4 to 34.6 MB | none, the phone's voice reads English |
 
-**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; an update from the version that copied to the cache. An APK installed by hand was tried on Android 16 and on Android 8. Not tried: Android 7, a real phone, Google Play.
+**Tried** on the emulator (Android 16, Turkish only) with the parts bundletool made: the part installed with the app; the part missing (the phone's voice reads, no window, no error); the part added later and the app started again; an update from the version that copied to the cache. An APK installed by hand was tried on Android 16 and on Android 8. There the log of Android 8 shows no players; that a second one ended 0.76 s after the sound of the dog, as long as its name takes, and that the phone's voice was not asked, is the evidence. Not tried: Android 7, a real phone, Google Play.
 
 **From a tap to the voice.** The player of the animal sounds (`audioplayers`) takes a file or bytes, not a place inside a package. Four ways were measured on the emulator, in turn, on a computer that was busy with other work; only figures from the same run can be compared. Milliseconds in the middle, from the finger to the start of the sound:
 
@@ -45,7 +45,7 @@ A version that asked Google Play for a missing language itself, with `feature-de
 | Handed to the plugin as bytes | 119 (36) | | |
 | **Played by `Voices.kt` out of the package** | | **119 (36)** | **114 (18)** |
 
-So the last one is used: the quickest in each of the three rounds of run 2, and up to 14 MB of cache are gone. It has the same sound level, the same behaviour towards other apps that play, and stops when the page is left, when the app leaves the screen, and when an animal is heard. A call was not tried. If a device cannot play the file, the voice of the phone reads the text.
+So the last one is used. It was the quickest in each of the three rounds of run 2, but the runs differ more from each other than the ways do: the certain gain is that up to 14 MB of cache are gone. A real phone was not measured. The player has the same sound level as before and stops when the page is left, when the app leaves the screen, and when an animal is heard. When another app or a call takes the sound, it stops for good, where the plugin would pause and go on; that was not tried. If a device cannot play the file, the voice of the phone reads the text.
 
 **With several languages on the phone** Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
