@@ -26,7 +26,7 @@ Decided on 27 December 2026: a package split by language. By the letters to say,
 
 **What the library means for the forms.** Google says for the languages part that a list of the languages installed is collected, and for the library that device metadata and the version of the app are, encrypted, not given to third parties and deleted after a fixed time; how to answer the form of Google Play is the developer's own decision (https://developer.android.com/guide/playcore/feature-delivery, "Data Safety"). What "device metadata" holds is not said there. The rules for children's apps forbid libraries that are not approved for services directed to children, and libraries whose terms forbid that use (https://support.google.com/googleplay/android-developer/answer/9893335). The terms of the library (https://developer.android.com/guide/playcore/license) and of Google's APIs (https://developers.google.com/terms), read on 27 December 2026, do not speak of children; an explicit approval was not found either. Before the release the owner reads the terms and decides about the form.
 
-**An APK** installed by hand holds all languages.
+**An APK** installed by hand holds Turkish and English only; in the other languages the phone's voice reads there. `voicesInApk` in `build.gradle` says so. A bundle for Google Play always holds all of them.
 
 **Measured** with bundletool, for an arm64 phone:
 
@@ -65,17 +65,17 @@ So the last one is used. It was the quickest in each of the three rounds of run 
 Nothing of this can be tried without Google Play: a real download, a broken connection, a phone that changes its language. In the internal test track, with a phone that has the app from there:
 
 1. Phone in Turkish: install, switch the network off, open the app for the first time. The dog says its name with the recorded voice.
-2. Phone in German only (not recorded yet): install. The phone's voice reads, nothing looks broken. The app is about 15 MB smaller than in step 1.
-3. Change the phone from German to Turkish with the network on and wait some minutes, then close the app and open it again. The recorded voice reads. Note how long Google Play took.
+2. Phone in French only, which the app does not speak: install, network off, open the app. It is in English, the phone's voice reads, nothing looks broken. The app is about 15 MB smaller than in step 1.
+3. Change the phone from French to Turkish with the network on and wait some minutes, then close the app and open it again. The recorded voice reads. Note how long Google Play took.
 4. The same with the network off: the phone's voice reads. Network on, wait, start the app again: as in step 3.
 5. Add Turkish as the second language of a German phone: the app stays German.
 6. Update to a higher version with the phone in Turkish: recorded voice at the first start.
 7. Uninstall, install again: as in step 1.
-8. Phone in English only, network on: choose Turkish in the settings of the app. Note how long it takes until the recorded voice reads without a new start.
+8. Phone in English only, network on: choose Arabic in the settings of the app, then Hindi. Note how long it takes until the recorded voice reads without a new start.
 9. The same with the network off: the phone's voice reads, nothing looks broken. Network on, leave the app and come back: the recorded voice follows.
 10. After an ad was seen, the voice that was fetched still reads (the web view of an ad makes Android list the assets anew).
 11. After an update the language that was fetched is still there.
 12. On mobile data only: no window comes up.
-13. Phone in French only, network on: the app is in English. Note whether and when the recorded voice reads.
+13. The phone of step 2 with the network on: note whether and when the recorded English voice reads.
 
 Sources: https://developer.android.com/guide/app-bundle/configure-base, https://developer.android.com/guide/topics/resources/app-languages, https://support.google.com/googleplay/android-developer/answer/9859372

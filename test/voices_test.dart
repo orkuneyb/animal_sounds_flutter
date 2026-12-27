@@ -97,10 +97,14 @@ void main() {
     });
 
     test('nothing with a digit was left to the voice, $language', () {
-      final clips = (jsonDecode(
+      final made = jsonDecode(
               File('tool/voice/recorded/$language.json').readAsStringSync())
-          as Map<String, dynamic>)['clips'] as Map<String, dynamic>;
+          as Map<String, dynamic>;
+      final clips = made['clips'] as Map<String, dynamic>;
       expect(clips.length, greaterThan(1490));
+      expect({for (final clip in clips.values) clip['reading']}
+          .difference((made['readings'] as Map).keys.toSet()), isEmpty,
+          reason: 'every recording says which reading it was cut from');
       final digit = RegExp(r'[0-9٠-٩०-९%°]|\b(km|kg|cm|mm|hz|psi)\b',
           caseSensitive: false);
       for (final MapEntry(key: name, value: clip) in clips.entries) {
