@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/services/sound_focus.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_manager.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -9,7 +10,8 @@ import 'package:flutter/foundation.dart';
 ///
 /// Every screen with an animal sound uses this, so all of them behave alike:
 /// a new sound replaces the old one, [stop] also cancels a sound that is
-/// still loading, and nothing plays while the app is in the background.
+/// still loading, and nothing plays while the app is in the background or the
+/// phone rings. A call ends a sound; it does not go on afterwards.
 ///
 /// Usage: create it with the page, call [play] with `animal.soundPath`, and
 /// call [dispose] in the page's dispose.
@@ -32,6 +34,9 @@ class SoundPlayer {
   /// Completes with true when the current sound reaches its end and with
   /// false when it is stopped or replaced first.
   Completer<bool>? _ended;
+
+  /// Held while a sound plays.
+  SoundFocus? _focus;
 
   bool get isPlaying => _isPlaying;
 
@@ -96,7 +101,21 @@ class SoundPlayer {
       await player.stop();
       await prepare?.call(player);
       final level = await volume();
+      // Overtaken: it must not take the focus from the newer one.
       if (request != _request) return false;
+      // A newer sound of this player takes it from this one, too.
+      final focus = await SoundFocus.take(() {
+        if (request == _request) stop();
+      });
+      if (request != _request) {
+        focus?.leave();
+        return false;
+      }
+      _keep(focus);
+      if (focus == null) {
+        _setPlaying(false);
+        return false;
+      }
       _ended = Completer<bool>();
       _setPlaying(true);
       await player.play(source, volume: level);
@@ -104,6 +123,7 @@ class SoundPlayer {
     } catch (error) {
       debugPrint('Playing a sound failed: $error');
       if (request == _request) {
+        _keep(null);
         _finish(reachedEnd: false);
         _setPlaying(false);
       }
@@ -119,6 +139,7 @@ class SoundPlayer {
     final player = _player;
     if (_disposed || player == null) return;
     final request = ++_request;
+    _keep(null);
     _finish(reachedEnd: false);
     try {
       await player.stop();
@@ -132,6 +153,7 @@ class SoundPlayer {
     if (_disposed) return;
     _disposed = true;
     _request++;
+    _keep(null);
     _finish(reachedEnd: false);
     SoundStopper.remove(stop);
     _player?.dispose();
@@ -140,6 +162,10 @@ class SoundPlayer {
   AudioPlayer _create() {
     SoundStopper.add(stop);
     return AudioPlayer()
+      // Asks for no focus itself, see [SoundFocus].
+      ..setAudioContext(AudioContext(
+        android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none),
+      ))
       // No screen shows the position; do not ask for it on every frame.
       ..positionUpdater = null
       ..onPlayerComplete.listen(
@@ -151,8 +177,15 @@ class SoundPlayer {
   }
 
   void _onEnded({required bool reachedEnd}) {
+    _keep(null);
     _finish(reachedEnd: reachedEnd);
     _setPlaying(false);
+  }
+
+  /// Holds [focus] in place of the one before.
+  void _keep(SoundFocus? focus) {
+    _focus?.leave();
+    _focus = focus;
   }
 
   void _finish({required bool reachedEnd}) {

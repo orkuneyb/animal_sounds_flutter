@@ -157,6 +157,17 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('is not said when a call cut the sound short', (tester) async {
+      await open(tester);
+      await tap(tester, 'dog');
+      audio.takeSoundAway();
+      await tester.pump(const Duration(minutes: 5));
+      expect(audio.started, hasLength(1));
+      expect(audio.playing, isEmpty);
+      expect(audio.spoken, isEmpty);
+      await close(tester);
+    });
+
     testWidgets('can be switched off', (tester) async {
       await open(tester, saved: {...known, 'read_animal_names': false});
       expect(read<SettingsProvider>(tester).readNames, isFalse);

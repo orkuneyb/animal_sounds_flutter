@@ -47,6 +47,32 @@ void main() {
     expect(over, isTrue);
   });
 
+  testWidgets('a call ends the voice of the device, too', (tester) async {
+    var over = false;
+    NameReader()
+        .read('Welches Tier ist das?', 'de', limit: long)
+        .then((_) => over = true);
+    await tester.pump(const Duration(seconds: 1));
+    final stops = audio.speechStops;
+    audio.takeSoundAway();
+    await tester.pump();
+    expect(over, isTrue);
+    expect(audio.speechStops, stops + 1);
+    await tester.pump(const Duration(minutes: 5));
+    expect(audio.spoken, ['Welches Tier ist das?']);
+  });
+
+  testWidgets('the device says nothing while the phone rings', (tester) async {
+    audio.ringing = true;
+    var over = false;
+    NameReader()
+        .read('Welches Tier ist das?', 'de', limit: long)
+        .then((_) => over = true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(over, isTrue);
+    expect(audio.spoken, isEmpty);
+  });
+
   group('with a recording', () {
     setUp(() =>
         SharedPreferences.setMockInitialValues({SPConstants.animalSoundLevel: .4}));

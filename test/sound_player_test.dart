@@ -161,6 +161,61 @@ void main() {
     player.dispose();
   });
 
+  testWidgets('a call ends the sound, and it does not go on afterwards',
+      (tester) async {
+    final player = makePlayer();
+    await player.play(lion);
+    bool? ended;
+    unawaited(player.ended.then((value) => ended = value));
+    audio.takeSoundAway();
+    await tester.pump();
+    expect(ended, isFalse);
+    expect(player.isPlaying, isFalse);
+    await tester.pump(const Duration(minutes: 5));
+    expect(audio.playing, isEmpty);
+    expect(audio.started, ['lion.mp3']);
+    player.dispose();
+  });
+
+  testWidgets('nothing starts while the phone rings', (tester) async {
+    final changes = <bool>[];
+    final player = makePlayer(changes.add);
+    audio.ringing = true;
+    expect(await player.play(lion), isFalse);
+    expect(audio.started, isEmpty);
+    expect(player.isPlaying, isFalse);
+    audio.ringing = false;
+    await tester.pump(const Duration(minutes: 5));
+    expect(audio.started, isEmpty);
+    expect(changes, isEmpty);
+    expect(await player.play(lion), isTrue);
+    player.dispose();
+  });
+
+  testWidgets('a sound that takes the place of another keeps the sound',
+      (tester) async {
+    final player = makePlayer();
+    await player.play(lion);
+    // Android tells the older one that it has lost the sound to the newer.
+    expect(await player.play(cat), isTrue);
+    await tester.pump();
+    expect(audio.playing, ['cat.mp3']);
+    expect(player.isPlaying, isTrue);
+    player.dispose();
+  });
+
+  testWidgets('of many quick taps the last one is heard', (tester) async {
+    final player = makePlayer();
+    final started = [for (var i = 0; i < 5; i++) player.play(lion)];
+    started.add(player.play(cat));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(await Future.wait(started),
+        [false, false, false, false, false, true]);
+    expect(audio.playing, ['cat.mp3']);
+    player.dispose();
+  });
+
   testWidgets('stopAll reaches every sound until it is removed',
       (tester) async {
     final player = makePlayer();

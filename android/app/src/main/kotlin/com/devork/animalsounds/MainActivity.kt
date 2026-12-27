@@ -20,15 +20,18 @@ class MainActivity : FlutterActivity() {
     private var mediaRecorder: MediaRecorder? = null
     private var pendingResult: MethodChannel.Result? = null
     private var voices: Voices? = null
+    private var soundFocus: SoundFocusChannel? = null
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         voices?.dispose()
+        soundFocus?.dispose()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         voices = Voices(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        soundFocus = SoundFocusChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LINKS_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {

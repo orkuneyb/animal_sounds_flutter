@@ -60,8 +60,40 @@ class FakeAudio {
   /// The recorded voice reaches the end of what it reads.
   void finishRecording() => _endReading('ended');
 
-  /// A call, or another app, takes the sound away from the recorded voice.
-  void takeSoundAway() => _endReading('stopped');
+  /// A call, or another app, takes the sound away from whatever is heard.
+  void takeSoundAway() {
+    _endReading('stopped');
+    _loseFocus();
+  }
+
+  /// While the phone rings nobody else is given the sound.
+  bool ringing = false;
+
+  static const _focusChannel =
+      MethodChannel('com.devork.animalsounds/focus');
+
+  /// Who holds the sound; as in Android, a newer one takes it from the others.
+  final Set<int> _focused = {};
+
+  void _loseFocus() {
+    for (final id in _focused.toList()) {
+      _focused.remove(id);
+      _messenger.handlePlatformMessage(
+        _focusChannel.name,
+        const StandardMethodCodec().encodeMethodCall(MethodCall('lost', id)),
+        (_) {},
+      );
+    }
+  }
+
+  Future<Object?> _onFocusCall(MethodCall call) async {
+    final id = call.arguments as int;
+    if (call.method == 'leave') _focused.remove(id);
+    if (call.method != 'take') return null;
+    if (ringing) return false;
+    _loseFocus();
+    return _focused.add(id);
+  }
 
   void _endReading(String how) {
     final reading = _reading;
@@ -76,6 +108,8 @@ class FakeAudio {
       case 'play':
         _endReading('stopped');
         if (!playsRecordings) return 'failed';
+        if (ringing) return 'stopped';
+        _loseFocus();
         final language = arguments['language'] as String;
         spoken.add(_indexes[language]!
             .entries
@@ -122,6 +156,7 @@ class FakeAudio {
     final audio = current = FakeAudio._();
     Voices.setForTest(_indexes);
     _messenger.setMockMethodCallHandler(Voices.channel, audio._onVoicesCall);
+    _messenger.setMockMethodCallHandler(_focusChannel, audio._onFocusCall);
     AudioLogger.logLevel = AudioLogLevel.none;
     AudioCache.instance = _FakeCache(audio);
     // The plugin starts once per platform object and keeps that future. One

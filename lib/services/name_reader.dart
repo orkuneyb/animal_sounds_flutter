@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_manager.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'sound_focus.dart';
 import 'sound_stopper.dart';
 import 'voices.dart';
 
@@ -23,6 +24,9 @@ class NameReader {
   /// Made anew for every text: the voice tells only the one made last when it
   /// is done, and other pages make their own.
   FlutterTts? _voice;
+
+  /// Held while the voice of the device reads; a recording has its own.
+  SoundFocus? _focus;
   Completer<void>? _reading;
   Timer? _silent;
 
@@ -56,6 +60,13 @@ class NameReader {
 
   Future<void> _sayByDevice(
       String name, String language, Completer<void> reading) async {
+    final focus = await SoundFocus.take(() {
+      if (identical(_reading, reading)) stop();
+    });
+    if (reading.isCompleted) return focus?.leave();
+    // The phone rings.
+    if (focus == null) return _end(reading);
+    _focus = focus;
     _silent = Timer(patience, () => _end(reading));
     try {
       final voice = _voice = FlutterTts()
@@ -85,6 +96,8 @@ class NameReader {
     if (reading == null) return;
     _reading = null;
     _silent?.cancel();
+    _focus?.leave();
+    _focus = null;
     SoundStopper.remove(stop);
     _end(reading);
     _recording?.stop();

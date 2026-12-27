@@ -1,11 +1,7 @@
 package com.devork.animalsounds
 
 import android.content.Context
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
-import android.media.AudioManager
 import android.media.MediaPlayer
-import android.os.Build
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.io.IOException
@@ -26,30 +22,8 @@ class Voices(private val context: Context, messenger: BinaryMessenger) {
     /** One recording that is played, and who waits for its end. */
     private class Reading(val id: Int, val player: MediaPlayer, val answer: MethodChannel.Result)
 
-    private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-
-    /** The same as for the sounds of the animals: the system lowers it for a short tone. */
-    private val attributes = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-        .build()
     private var reading: Reading? = null
-
-    /** A call, or something else that plays. */
-    private val onFocus = AudioManager.OnAudioFocusChangeListener { change ->
-        if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-            end(reading, STOPPED)
-        }
-    }
-    private val focus: AudioFocusRequest? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                .setAudioAttributes(attributes)
-                .setOnAudioFocusChangeListener(onFocus)
-                .build()
-        } else {
-            null
-        }
+    private val focus = SoundFocus(context) { end(reading, STOPPED) }
 
     init {
         MethodChannel(messenger, "com.devork.animalsounds/voices").setMethodCallHandler { call, result ->
@@ -89,7 +63,7 @@ class Voices(private val context: Context, messenger: BinaryMessenger) {
         val mine = Reading(id, player, answer)
         reading = mine
         try {
-            player.setAudioAttributes(attributes)
+            player.setAudioAttributes(SoundFocus.ATTRIBUTES)
             player.setVolume(volume, volume)
             player.setOnCompletionListener { end(mine, ENDED) }
             player.setOnErrorListener { _, _, _ ->
@@ -107,34 +81,15 @@ class Voices(private val context: Context, messenger: BinaryMessenger) {
 
     private fun begin(mine: Reading) {
         // Refused during a call: silent, as with every other sound of the app.
-        if (requestFocus()) mine.player.start() else end(mine, STOPPED)
+        if (focus.take()) mine.player.start() else end(mine, STOPPED)
     }
 
     private fun end(which: Reading?, how: String) {
         if (which == null || which !== reading) return
         reading = null
         which.player.release()
-        leaveFocus()
+        focus.leave()
         which.answer.success(how)
-    }
-
-    private fun requestFocus(): Boolean {
-        val granted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            audio.requestAudioFocus(focus!!)
-        } else {
-            @Suppress("DEPRECATION")
-            audio.requestAudioFocus(onFocus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
-        }
-        return granted == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-    }
-
-    private fun leaveFocus() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            audio.abandonAudioFocusRequest(focus!!)
-        } else {
-            @Suppress("DEPRECATION")
-            audio.abandonAudioFocus(onFocus)
-        }
     }
 
     private companion object {
