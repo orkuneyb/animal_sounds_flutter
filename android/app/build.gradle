@@ -55,6 +55,11 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
+    // Voices.kt plays the recordings where they lie in the package.
+    androidResources {
+        noCompress += 'ogg'
+    }
+
     defaultConfig {
         applicationId "com.devork.animalsounds"
         minSdk flutter.minSdkVersion

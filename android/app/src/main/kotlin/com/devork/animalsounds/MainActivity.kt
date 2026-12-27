@@ -19,10 +19,16 @@ class MainActivity : FlutterActivity() {
     private val PERMISSION_REQUEST_CODE = 200
     private var mediaRecorder: MediaRecorder? = null
     private var pendingResult: MethodChannel.Result? = null
+    private var voices: Voices? = null
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        voices?.dispose()
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        Voices(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        voices = Voices(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LINKS_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {

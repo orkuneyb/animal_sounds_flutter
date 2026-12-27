@@ -1,5 +1,7 @@
+import 'package:animal_sounds_flutter/utils/shared_preferences/sp_constants.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_fakes.dart';
 import 'quiz_harness.dart' show finishSpeech;
@@ -43,5 +45,67 @@ void main() {
     expect(over, isFalse);
     await tester.pump(const Duration(milliseconds: 200));
     expect(over, isTrue);
+  });
+
+  group('with a recording', () {
+    setUp(() =>
+        SharedPreferences.setMockInitialValues({SPConstants.animalSoundLevel: .4}));
+
+    testWidgets('it is over when the recording is, as loud as in Settings',
+        (tester) async {
+      var over = false;
+      NameReader().read('Köpek', 'tr').then((_) => over = true);
+      await tester.pump();
+      expect(audio.spoken, ['Köpek']);
+      expect(audio.voiceVolume, .4);
+      expect(over, isFalse);
+      audio.finishRecording();
+      await tester.pump();
+      expect(over, isTrue);
+      expect(audio.byDevice, 0);
+    });
+
+    testWidgets('one the device cannot play is read by its own voice',
+        (tester) async {
+      audio.playsRecordings = false;
+      NameReader().read('Köpek', 'tr');
+      await tester.pump();
+      expect(audio.byDevice, 1);
+      expect(audio.spoken, ['Köpek']);
+      await tester.pump(NameReader.limit);
+    });
+
+    testWidgets('left in the middle, nobody goes on reading', (tester) async {
+      final reader = NameReader()..read('Köpek', 'tr');
+      await tester.pump();
+      reader.dispose();
+      await tester.pump(NameReader.limit);
+      expect(audio.voiceVolume, isNull);
+      expect(audio.byDevice, 0);
+    });
+
+    testWidgets('left before the recording was found, it does not start',
+        (tester) async {
+      final reader = NameReader()..read('Köpek', 'tr');
+      reader.dispose();
+      await tester.pump(NameReader.limit);
+      expect(audio.spoken, isEmpty);
+    });
+
+    testWidgets('the reader of the last page does not stop the next one',
+        (tester) async {
+      var over = false;
+      final last = NameReader()..read('Köpek', 'tr').then((_) => over = true);
+      await tester.pump();
+      NameReader().read('Kedi', 'tr');
+      await tester.pump();
+      expect(over, isTrue, reason: 'only one is heard at a time');
+      last.dispose();
+      await tester.pump();
+      expect(audio.voiceVolume, .4);
+      expect(audio.spoken, ['Köpek', 'Kedi']);
+      expect(audio.byDevice, 0);
+      await tester.pump(NameReader.limit);
+    });
   });
 }

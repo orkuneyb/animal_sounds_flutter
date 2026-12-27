@@ -75,9 +75,8 @@ void main() {
       final texts = spokenTexts();
       final missing = <String>[];
       for (final text in texts) {
-        final file = await Voices.recordingOf(text, language);
-        final name = file?.split('/').last;
-        if (name == null || !File('$folder/$name').existsSync()) {
+        final name = (await Voices.recordingOf(text, language))?.name;
+        if (name == null || !File('$folder/$name.ogg').existsSync()) {
           missing.add(text);
         }
       }
@@ -202,17 +201,15 @@ void main() {
       final arguments = call.arguments as Map;
       calls.add('${call.method} ${arguments['language']}');
       if (arguments['language'] == 'tr') return null;
-      return call.method == 'index'
-          ? jsonEncode({'Löwe': 'lion'})
-          : 'cache/${arguments['name']}';
+      return jsonEncode({'Löwe': 'lion'});
     });
 
     expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
     expect(await Voices.recordingOf('Aslan', 'tr'), isNull);
-    expect(await Voices.recordingOf('Löwe', 'de'), 'cache/lion.ogg');
+    expect((await Voices.recordingOf('Löwe', 'de'))?.name, 'lion');
     // A second time nobody needs to be asked.
-    expect(await Voices.recordingOf('Löwe', 'de'), 'cache/lion.ogg');
-    expect(calls, ['index tr', 'index de', 'file de']);
+    expect((await Voices.recordingOf('Löwe', 'de'))?.name, 'lion');
+    expect(calls, ['index tr', 'index de']);
   });
 
   testWidgets('a text without a recording is read by the device',

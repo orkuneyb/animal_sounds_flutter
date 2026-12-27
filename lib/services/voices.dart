@@ -20,52 +20,70 @@ class Voices {
 
   static final Map<String, Map<String, String>> _indexes = {};
 
-  /// Files that were unpacked in this run, by language and name.
-  static final Map<String, String> _files = {};
-
   /// Reads the index of [language], so that the first text need not wait.
   static Future<void> prepare(String language) async =>
       _indexes[language] ??= await _load(language);
 
-  /// The file with the recording of exactly this [text], or null.
-  static Future<String?> recordingOf(String text, String language) async {
+  /// The recording of exactly this [text], or null.
+  static Future<Recording?> recordingOf(String text, String language) async {
     if (!_indexes.containsKey(language)) await prepare(language);
     final name = _indexes[language]![text];
-    if (name == null) return null;
-    final key = '$language/$name';
-    final known = _files[key];
-    if (known != null) return known;
-    final file = await _ask('file', language, {'name': '$name.ogg'});
-    if (file != null) _files[key] = file;
-    return file;
+    return name == null ? null : Recording._(language, name);
   }
 
   /// Gives tests the [indexes] by language.
   @visibleForTesting
   static void setForTest(Map<String, Map<String, String>> indexes) {
-    _files.clear();
     _indexes
       ..clear()
       ..addAll(indexes);
   }
 
   static Future<Map<String, String>> _load(String language) async {
-    final index = await _ask('index', language);
+    final index = await _ask('index', {'language': language});
     return index == null
         ? const {}
         : (jsonDecode(index) as Map).cast<String, String>();
   }
 
   /// Null as well when there is nobody to ask, as in tests.
-  static Future<String?> _ask(String method, String language,
-      [Map<String, String> more = const {}]) async {
+  static Future<String?> _ask(
+      String method, Map<String, Object> arguments) async {
     try {
-      return await channel
-          .invokeMethod<String>(method, {'language': language, ...more});
+      return await channel.invokeMethod<String>(method, arguments);
     } on PlatformException {
       return null;
     } on MissingPluginException {
       return null;
     }
   }
+}
+
+/// One recording of the voice. Android plays it where it lies in the package
+/// of the app, without a copy, and only one at a time.
+class Recording {
+  Recording._(this.language, this.name);
+
+  final String language;
+
+  /// The file in the folder of the [language], without its ending.
+  final String name;
+
+  static int _count = 0;
+  final int _id = ++_count;
+
+  /// Reads it at this [volume]. Completes when it is over, also when it was
+  /// stopped; with false if this device cannot play it.
+  Future<bool> play(double volume) async {
+    final end = await Voices._ask('play', {
+      'id': _id,
+      'language': language,
+      'name': '$name.ogg',
+      'volume': volume,
+    });
+    return end == 'ended' || end == 'stopped';
+  }
+
+  /// Silent at once. Leaves another recording alone that plays by now.
+  Future<void> stop() => Voices._ask('stop', {'id': _id});
 }

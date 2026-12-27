@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/utils/shared_preferences/sp_manager.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
-import 'sound_player.dart';
 import 'sound_stopper.dart';
 import 'voices.dart';
 
@@ -18,7 +18,7 @@ class NameReader {
   /// came after two seconds.
   static const Duration patience = Duration(seconds: 3);
 
-  final SoundPlayer _player = SoundPlayer();
+  Recording? _recording;
 
   /// Made anew for every text: the voice tells only the one made last when it
   /// is done, and other pages make their own.
@@ -43,14 +43,15 @@ class NameReader {
   Future<void> _say(
       String name, String language, Completer<void> reading) async {
     final recording = await Voices.recordingOf(name, language);
-    if (reading.isCompleted) return;
-    if (recording != null &&
-        await _player.playVoice(recording) &&
-        await _player.ended) {
-      return _end(reading);
+    if (recording != null) {
+      final volume = await SPManager.getAnimalSoundLevel();
+      if (reading.isCompleted) return;
+      _recording = recording;
+      if (await recording.play(volume)) return _end(reading);
+      // This device cannot play it.
     }
-    // Stopped, or a recording this device cannot play.
-    if (!reading.isCompleted) await _sayByDevice(name, language, reading);
+    if (reading.isCompleted) return;
+    await _sayByDevice(name, language, reading);
   }
 
   Future<void> _sayByDevice(
@@ -86,14 +87,12 @@ class NameReader {
     _silent?.cancel();
     SoundStopper.remove(stop);
     _end(reading);
-    _player.stop();
+    _recording?.stop();
+    _recording = null;
     _voice?.stop().catchError((Object _) {});
     _voice = null;
   }
 
   /// Silent for good; the page calls this when it is left.
-  void dispose() {
-    stop();
-    _player.dispose();
-  }
+  void dispose() => stop();
 }
