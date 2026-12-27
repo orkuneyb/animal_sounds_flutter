@@ -36,8 +36,10 @@ Decided on 27 December 2026. By the letters to say, all eight languages take abo
 - the Turkish part installed with the app: recordings at once, nothing asked for;
 - the part missing and nowhere to get it: the phone's voice reads, no window, no error;
 - the part missing and to be had: it arrives while the app runs, and the next animal speaks with the recorded voice; it is there after a restart;
-- an update with the part, an update of a phone whose voice came later, a new installation;
-- an APK installed by hand.
+- an update with the part, an update of a phone whose voice came later (its first start included), a new installation;
+- an APK installed by hand, also over the one of the same night that still had the voice among Flutter's assets, and on Android 8.
+
+From a tap to the voice it takes 73 to 132 ms on the emulator, 176 the first time a recording is read: the player wants a file, so each one is unpacked once into the cache. Before the split it took 31 to 63 ms.
 
 Two things came to light. The web view of an ad makes Android list the assets anew, without what came later; `Voices.kt` therefore links the voice again when a file is not found. And with several languages on the phone Android keeps an app in one it has resources for, so the texts change to the new language only when Google Play has brought its part. That is how Android treats every app that is split by language.
 
@@ -56,6 +58,6 @@ Nothing of this can be tried without Google Play: a real download, a broken conn
 
 ### Licence
 
-`com.google.android.play:feature-delivery` 2.1.0 comes under the Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license). It is the first library under these terms in the app; the owner should have read them before the release. It brings `core-common` 2.0.3 under the same terms and asks for no permission.
+`com.google.android.play:feature-delivery` 2.1.0 comes under the Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license). No other library of Google Play Core is named in our own build files; the owner should have read the terms before the release. It brings `core-common` 2.0.3 under the same terms and asks for no permission.
 
 Sources: https://developer.android.com/guide/app-bundle/configure-base, https://developer.android.com/guide/playcore/feature-delivery/on-demand, https://support.google.com/googleplay/android-developer/answer/9859372
