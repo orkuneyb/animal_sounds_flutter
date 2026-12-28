@@ -58,7 +58,7 @@ They were made from the MP3 previews of Freesound: the part named below was cut 
 
 ## Sounds without a known source
 
-The sources of **cheetah, crocodile, giraffe, kangaroo and koala** are not known; they came with the first versions of the app. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard.
+The sources of **cheetah, crocodile, giraffe, kangaroo and koala** are not known; they came with the first versions of the app. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard. The owner decided on the same day that these five stay as they are.
 
 ## The start of the sounds, cut on 27 December 2026
 
