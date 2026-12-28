@@ -48,6 +48,13 @@ void main() {
     expect(soundAlike('duck', 'cow'), isFalse);
   });
 
+  test('a zebra barks like a small dog, so neither is offered for the other',
+      () {
+    expect(soundAlike('zebra', 'dog'), isTrue);
+    expect(soundAlike('zebra', 'horse'), isTrue);
+    expect(soundAlike('dog', 'horse'), isFalse);
+  });
+
   test('Guess the Sound never asks for a sound nobody can guess', () {
     final offered = <String>{};
     play(5000, (game) {

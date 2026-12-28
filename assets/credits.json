@@ -49,6 +49,13 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "bear",
+  "kind": "sound",
+  "author": "National Park Service (ABD) (Freesound)",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ {
   "animal": "bearded_dragon",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -61,6 +68,13 @@
   "author": "Mobius_Play109 (Freesound)",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "animal": "bee",
+  "kind": "sound",
+  "author": "nigelcoop (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "bison",
@@ -94,6 +108,13 @@
   "animal": "butterfly",
   "kind": "sound",
   "author": "Yuval (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "camel",
+  "kind": "sound",
+  "author": "jlseagull (Freesound)",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
@@ -189,6 +210,13 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "cow",
+  "kind": "sound",
+  "author": "felix.blume (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "crane",
   "kind": "sound",
   "author": "Hugo.arg (Wikimedia Commons)",
@@ -231,6 +259,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "dog",
+  "kind": "sound",
+  "author": "rodrigocswm (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "dolphin",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -252,11 +287,25 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
+  "animal": "duck",
+  "kind": "sound",
+  "author": "squashy555 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "eagle",
   "kind": "sound",
   "author": "U.S. National Park Service",
   "license": "Public domain",
   "license_url": ""
+ },
+ {
+  "animal": "elephant",
+  "kind": "sound",
+  "author": "ikbenraar (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "emu",
@@ -320,6 +369,13 @@
   "author": "U.S. Fish and Wildlife Service",
   "license": "Public domain",
   "license_url": ""
+ },
+ {
+  "animal": "gorilla",
+  "kind": "sound",
+  "author": "J0ck0 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "grasshopper",
@@ -609,6 +665,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "penguin",
+  "kind": "sound",
+  "author": "GirlWithSoundRecorder (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "peregrine_falcon",
   "kind": "sound",
   "author": "digifishmusic (Freesound)",
@@ -621,6 +684,13 @@
   "author": "National Park Service (ABD) (Wikimedia Commons)",
   "license": "Public domain",
   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ {
+  "animal": "pig",
+  "kind": "sound",
+  "author": "zachrau (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "pigeon",
@@ -714,6 +784,13 @@
   "license_url": ""
  },
  {
+  "animal": "rooster",
+  "kind": "sound",
+  "author": "cabled_mess (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "salamander",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -782,6 +859,13 @@
   "author": "OpenSpeaker (ElevenLabs sound effects)",
   "license": "AI-generated",
   "license_url": ""
+ },
+ {
+  "animal": "snake",
+  "kind": "sound",
+  "author": "florianreichelt (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "snow_leopard",
@@ -917,6 +1001,13 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
  },
  {
+  "animal": "whale",
+  "kind": "sound",
+  "author": "KEVOY (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "wild_boar",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -924,10 +1015,24 @@
   "license_url": ""
  },
  {
+  "animal": "wolf",
+  "kind": "sound",
+  "author": "betchkal (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
   "animal": "woodpecker",
   "kind": "sound",
   "author": "InspectorJ (Freesound)",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "animal": "zebra",
+  "kind": "sound",
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  }
 ]

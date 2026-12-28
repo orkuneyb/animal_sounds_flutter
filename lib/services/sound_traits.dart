@@ -87,6 +87,7 @@ const List<Set<String>> soundAlikeGroups = [
   {'duck', 'gazelle'},
   {'chicken', 'rooster', 'partridge', 'guineafowl', 'pheasant', 'quail'},
   {'horse', 'donkey', 'zebra'},
+  {'dog', 'zebra'},
   {'bear', 'polar_bear', 'panda'},
   {'mouse', 'hamster', 'chinchilla', 'squirrel'},
   {'crow', 'magpie'},

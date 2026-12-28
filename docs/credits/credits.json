@@ -75,6 +75,17 @@
   "note": "movement sound of the animal, not its call"
  },
  {
+  "animal": "bear",
+  "kind": "sound",
+  "author": "National Park Service (ABD) (Freesound)",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source_page": "https://freesound.org/people/Nivatius/sounds/519518/",
+  "file_url": "https://cdn.freesound.org/previews/519/519518_7143328-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Grizzly bear, Yellowstone National Park. The file on Freesound is the file of the National Park Service byte for byte (same size and MD5). Original: https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLGrizzlyBearVocalizations20160520Android1.mp3; uploaded to Freesound as CC0 by Nivatius."
+ },
+ {
   "animal": "bearded_dragon",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -95,6 +106,17 @@
   "file_url": "https://cdn.freesound.org/previews/685/685527_14284969-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "movement sound of the animal, not its call"
+ },
+ {
+  "animal": "bee",
+  "kind": "sound",
+  "author": "nigelcoop (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/nigelcoop/sounds/96966/",
+  "file_url": "https://cdn.freesound.org/previews/96/96966_1088850-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Honey bee flying from flower to flower; birds in the background."
  },
  {
   "animal": "bison",
@@ -148,6 +170,17 @@
   "file_url": "https://cdn.freesound.org/previews/198/198818_770707-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "movement sound of the animal, not its call"
+ },
+ {
+  "animal": "camel",
+  "kind": "sound",
+  "author": "jlseagull (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/jlseagull/sounds/685761/",
+  "file_url": "https://cdn.freesound.org/previews/685/685761_2892555-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "One camel at an animal auction, Ohio, USA."
  },
  {
   "animal": "canary",
@@ -286,6 +319,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "cow",
+  "kind": "sound",
+  "author": "felix.blume (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/felix.blume/sounds/163727/",
+  "file_url": "https://cdn.freesound.org/previews/163/163727_1661766-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "One cow, recorded close, Limousin, France."
+ },
+ {
   "animal": "crane",
   "kind": "sound",
   "author": "Hugo.arg (Wikimedia Commons)",
@@ -346,6 +390,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "dog",
+  "kind": "sound",
+  "author": "rodrigocswm (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/rodrigocswm/sounds/449490/",
+  "file_url": "https://cdn.freesound.org/previews/449/449490_8667144-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "The uploader's own middle-sized dog."
+ },
+ {
   "animal": "dolphin",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -378,6 +433,17 @@
   "note": "movement sound of the animal, not its call"
  },
  {
+  "animal": "duck",
+  "kind": "sound",
+  "author": "squashy555 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/squashy555/sounds/244329/",
+  "file_url": "https://cdn.freesound.org/previews/244/244329_1149179-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Several ducks being fed in a park."
+ },
+ {
   "animal": "eagle",
   "kind": "sound",
   "author": "U.S. National Park Service",
@@ -386,6 +452,17 @@
   "source_page": "see docs/credits/sounds.md",
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "elephant",
+  "kind": "sound",
+  "author": "ikbenraar (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/ikbenraar/sounds/819668/",
+  "file_url": "https://cdn.freesound.org/previews/819/819668_754558-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Elephant in a zoo."
  },
  {
   "animal": "emu",
@@ -479,6 +556,17 @@
   "source_page": "see docs/credits/sounds.md",
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "gorilla",
+  "kind": "sound",
+  "author": "J0ck0 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/J0ck0/sounds/397054/",
+  "file_url": "https://cdn.freesound.org/previews/397/397054_2884295-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Gorilla in a zoo in Germany; a short scream."
  },
  {
   "animal": "grasshopper",
@@ -912,6 +1000,17 @@
   "note": "licence or species could not be verified at the source; approved by the owner"
  },
  {
+  "animal": "penguin",
+  "kind": "sound",
+  "author": "GirlWithSoundRecorder (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/GirlWithSoundRecorder/sounds/700949/",
+  "file_url": "https://cdn.freesound.org/previews/700/700949_7834424-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Humboldt penguins in the Lithuanian Sea Museum, Klaipeda."
+ },
+ {
   "animal": "peregrine_falcon",
   "kind": "sound",
   "author": "digifishmusic (Freesound)",
@@ -930,6 +1029,17 @@
   "source_page": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus.ogg",
   "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Phasianus_colchicus.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "pig",
+  "kind": "sound",
+  "author": "zachrau (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/zachrau/sounds/449577/",
+  "file_url": "https://cdn.freesound.org/previews/449/449577_676927-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Several pigs on a farm; a street is faint in the background."
  },
  {
   "animal": "pigeon",
@@ -1069,6 +1179,17 @@
   "note": "generated sound, not a recording"
  },
  {
+  "animal": "rooster",
+  "kind": "sound",
+  "author": "cabled_mess (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/cabled_mess/sounds/391313/",
+  "file_url": "https://cdn.freesound.org/previews/391/391313_5450487-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Early morning, Austria; the uploader removed noise."
+ },
+ {
   "animal": "salamander",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -1174,6 +1295,17 @@
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut",
   "note": "generated sound, not a recording"
+ },
+ {
+  "animal": "snake",
+  "kind": "sound",
+  "author": "florianreichelt (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/florianreichelt/sounds/423454/",
+  "file_url": "https://cdn.freesound.org/previews/423/423454_6253486-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "A cobra, according to the uploader."
  },
  {
   "animal": "snow_leopard",
@@ -1376,6 +1508,17 @@
   "changes": "trimmed, volume adjusted, converted to MP3"
  },
  {
+  "animal": "whale",
+  "kind": "sound",
+  "author": "KEVOY (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/KEVOY/sounds/82325/",
+  "file_url": "https://cdn.freesound.org/previews/82/82325_1299633-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "The page says only that it was recorded in French Polynesia and does not name the species; two sound models hear a whale."
+ },
+ {
   "animal": "wild_boar",
   "kind": "sound",
   "author": "OpenSpeaker (ElevenLabs sound effects)",
@@ -1387,6 +1530,17 @@
   "note": "generated sound, not a recording"
  },
  {
+  "animal": "wolf",
+  "kind": "sound",
+  "author": "betchkal (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/betchkal/sounds/500646/",
+  "file_url": "https://cdn.freesound.org/previews/500/500646_339183-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "One wild wolf, Wrangell-St. Elias National Park, Alaska."
+ },
+ {
   "animal": "woodpecker",
   "kind": "sound",
   "author": "InspectorJ (Freesound)",
@@ -1395,5 +1549,16 @@
   "source_page": "https://freesound.org/people/InspectorJ/sounds/418738/",
   "file_url": "https://cdn.freesound.org/previews/418/418738_5121236-hq.ogg",
   "changes": "trimmed, volume adjusted, converted to MP3"
+ },
+ {
+  "animal": "zebra",
+  "kind": "sound",
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/TheKingOfGeeks360/sounds/850661/",
+  "file_url": "https://cdn.freesound.org/previews/850/850661_15895934-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "Grant's zebra."
  }
 ]

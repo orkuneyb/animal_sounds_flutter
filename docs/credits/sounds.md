@@ -32,15 +32,41 @@ Licenses were read from each file's own source page on 2026-11-15/16. Entries ma
 
 No acceptably licensed recording was found for **hippo**, **rhino** and **walrus**. The only candidates on Wikimedia Commons ("… sound effect.wav", uploaded as CC0 by a single account; the hippo and rhino pages claim "own work", are uncategorized and give no recording details) were rejected because their provenance could not be trusted. A Commons copy of a black swan call labelled CC BY 4.0 was also rejected: its xeno-canto source page (XC674008) states CC BY-NC-ND.
 
-## Note on the original sounds
+## Fifteen recordings of 28 December 2026
 
-The sources of the 30 sounds that shipped before this batch (lion, elephant, tiger, dog, cat, cow, horse, rooster, duck, pig, sheep, monkey, gorilla, penguin, dolphin, whale, cheetah, giraffe, zebra, kangaroo, owl, koala, bee, bear, wolf, snake, frog, camel, crocodile, fox) are not recorded in this file.
+Twenty sounds of the first app versions had no known source. The owner was given 38 new recordings in two films, each beside the sound of the app, and accepted these fifteen. All were found on Freesound, the licence was read on the page of each sound on 28 December 2026, and all are CC0 1.0; the bear is a file of the U.S. National Park Service, which is in the public domain.
+
+They were made from the MP3 previews of Freesound: the part named below was cut out, mixed to one channel, freed of everything below 40 Hz, faded (0.01 s in, up to 0.35 s out), brought to about -16.5 LUFS and saved as MP3 with 192 kbit/s. The sharpest peaks of the dog, the duck, the penguin, the pig, the snake and the zebra were lowered by 0.7 to 4 dB.
+
+| Animal | Source page | Author | Used segment (s) | Notes |
+|---|---|---|---|---|
+| bear | https://freesound.org/people/Nivatius/sounds/519518/ | U.S. National Park Service, uploaded by Nivatius | 64.55–68.1 | Grizzly bear, Yellowstone National Park. The file on Freesound is the file of the National Park Service byte for byte (same size and MD5). Original: https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLGrizzlyBearVocalizations20160520Android1.mp3 |
+| bee | https://freesound.org/people/nigelcoop/sounds/96966/ | nigelcoop | 36.2–39.6 | Honey bee flying from flower to flower; birds in the background. |
+| camel | https://freesound.org/people/jlseagull/sounds/685761/ | jlseagull | 11.95–16.0 | One camel at an animal auction, Ohio, USA. |
+| cow | https://freesound.org/people/felix.blume/sounds/163727/ | felix.blume | 0.24–2.4 | One cow, recorded close, Limousin, France. |
+| dog | https://freesound.org/people/rodrigocswm/sounds/449490/ | rodrigocswm | 7.08–8.68 | The uploader's own middle-sized dog. |
+| duck | https://freesound.org/people/squashy555/sounds/244329/ | squashy555 | 1.17–4.0 | Several ducks being fed in a park. |
+| elephant | https://freesound.org/people/ikbenraar/sounds/819668/ | ikbenraar | 0.0–1.05 | Elephant in a zoo. |
+| gorilla | https://freesound.org/people/J0ck0/sounds/397054/ | J0ck0 | 0.14–1.5 | Gorilla in a zoo in Germany; a short scream. |
+| penguin | https://freesound.org/people/GirlWithSoundRecorder/sounds/700949/ | GirlWithSoundRecorder | 28.0–31.6 | Humboldt penguins in the Lithuanian Sea Museum, Klaipeda. |
+| pig | https://freesound.org/people/zachrau/sounds/449577/ | zachrau | 2.52–5.6 | Several pigs on a farm; a street is faint in the background. |
+| rooster | https://freesound.org/people/cabled_mess/sounds/391313/ | cabled_mess | 0.0–2.2 | Early morning, Austria; the uploader removed noise. |
+| snake | https://freesound.org/people/florianreichelt/sounds/423454/ | florianreichelt | 13.9–16.35 | A cobra, according to the uploader. |
+| whale | https://freesound.org/people/KEVOY/sounds/82325/ | KEVOY | 51.0–54.8 | The page says only that it was recorded in French Polynesia and does not name the species; two sound models hear a whale. |
+| wolf | https://freesound.org/people/betchkal/sounds/500646/ | betchkal | 41.62–45.62 | One wild wolf, Wrangell-St. Elias National Park, Alaska. |
+| zebra | https://freesound.org/people/TheKingOfGeeks360/sounds/850661/ | TheKingOfGeeks360 | 0.06–3.25 | Grant's zebra. |
+
+## Sounds without a known source
+
+The sources of **cheetah, crocodile, giraffe, kangaroo and koala** are not known; they came with the first versions of the app. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard.
 
 ## The start of the sounds, cut on 27 December 2026
 
 On a phone the dog and the cow were heard 0.3 s later than the cat after the same tap, because their files began with silence. Everything in front of the sound was cut from 38 files, so that 10 to 33 ms stay before it, with a fade in of 10 ms. The sound itself, its volume (within 0.04 dB) and its end are as before; the files were encoded again at 192 kbit/s. In the panda, the wolf and the coati a click stood in front, followed by silence again; it went, too. The files before this are in git (`fffbe17`).
 
 `tool/sounds/starts.py` measures and cuts, `test/sound_starts_test.dart` watches over all 153 files. The lion and the shark swell slowly from their first moment and are allowed to be heard later than 0.1 s.
+
+Eight animals of the table below (wolf, rooster, elephant, whale, dog, snake, cow, zebra) have had another sound since 28 December 2026; their rows belong to the earlier files.
 
 Chaffinch, budgerigar, parrot and swan are under CC BY 4.0, which asks to say that a work was changed: they were trimmed, their volume was adjusted, they were converted to MP3, and now their start was cut.
 

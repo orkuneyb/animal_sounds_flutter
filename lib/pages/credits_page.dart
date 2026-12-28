@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/paper_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/widgets/animal_picture.dart';
+import 'package:animal_sounds_flutter/widgets/whole_words.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/foundation.dart' show Unicode;
 import 'package:flutter/material.dart';
@@ -165,7 +166,8 @@ class _CreditTile extends StatelessWidget {
                   for (final credit in credits)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Text(
+                      // The name of an uploader may be one long word.
+                      child: WholeWords(
                         '${(credit.kind == 'image' ? 'credit_photo' : 'credit_sound').tr()}: '
                         '${_text(credit)}',
                         style: readText(14),
