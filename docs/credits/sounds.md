@@ -28,6 +28,12 @@ Licenses were read from each file's own source page on 2026-11-15/16. Entries ma
 | swan | https://commons.wikimedia.org/wiki/File:Whooper_Swan_(Cygnus_cygnus)_(W_CYGNUS_CYGNUS_R1_C6).ogg | https://upload.wikimedia.org/wikipedia/commons/4/4d/Whooper_Swan_%28Cygnus_cygnus%29_%28W_CYGNUS_CYGNUS_R1_C6%29.ogg | Richard Ridgeway / The British Library Board | **CC BY 4.0** – https://creativecommons.org/licenses/by/4.0/ | 3.3–8.3 | Whooper swan calls, Co. Cork, Ireland, 1979. Backup animal. |
 | squirrel | https://www.nps.gov/subjects/sound/sounds-squirrel.htm | https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-SquirrelYELL.mp3 | U.S. National Park Service | Public domain (NPS Sound Gallery) – https://www.nps.gov/subjects/sound/gallery.htm | 0.0–3.9 | Red squirrel chatter, Yellowstone National Park. Backup animal. |
 
+## Who may give a recording away
+
+A CC0 mark counts only when the person who set it made the recording, or clearly holds the rights to it. An uploader who only digitised, copied or collected the recordings of others does not count as CC0, whatever the page says. An example is a collection of old film sound effects that was transferred from tape and uploaded for preservation: nobody but the first owner can give those sounds away.
+
+So the description on the page is read before a sound is proposed, not only the licence. Good signs are the recorder that was used, the place, the day, or the animal the uploader stood in front of. A page that names a studio, a film, a tape library or a sound effects collection is a reason to leave the sound out.
+
 ## Not sourced
 
 No acceptably licensed recording was found for **hippo**, **rhino** and **walrus**. The only candidates on Wikimedia Commons ("… sound effect.wav", uploaded as CC0 by a single account; the hippo and rhino pages claim "own work", are uncategorized and give no recording details) were rejected because their provenance could not be trusted. A Commons copy of a black swan call labelled CC BY 4.0 was also rejected: its xeno-canto source page (XC674008) states CC BY-NC-ND.
