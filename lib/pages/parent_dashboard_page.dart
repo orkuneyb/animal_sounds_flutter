@@ -14,6 +14,7 @@ import '../repositories/animal_repository.dart';
 import '../services/analytics_service.dart';
 import '../services/external_links.dart';
 import '../services/share_service.dart';
+import '../utils/local_numbers.dart';
 import '../widgets/animal_picture.dart';
 import '../widgets/link_failed_message.dart';
 import '../widgets/more_apps_card.dart';
@@ -190,7 +191,9 @@ class _LearningProgress extends StatelessWidget {
             Icons.quiz_rounded,
             Tones.leafDark,
             'dashboard_quiz_average'.tr(namedArgs: {
-              'score': stats.getQuizAverage().toStringAsFixed(1),
+              'score': localNumber(
+                  stats.getQuizAverage(), context.locale.toString(),
+                  always: true),
             }),
           ),
           _line(

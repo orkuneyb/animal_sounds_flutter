@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
+import 'package:animal_sounds_flutter/utils/local_numbers.dart';
 import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -107,7 +108,7 @@ class _Painting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final file = File(painting.filePath);
-    final date = DateFormat('dd/MM/yyyy HH:mm').format(painting.createdAt);
+    final date = localMoment(painting.createdAt, context.locale.toString());
     return GestureDetector(
       onLongPress: onLongPress,
       child: Pressable(
