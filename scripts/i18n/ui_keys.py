@@ -44,18 +44,19 @@ KEYS = {
     "size_smaller": ("Smaller than you", "Senden küçük", "Меньше тебя", "Menor que você", "तुमसे छोटा", "Más pequeño que tú", "أصغر منك", "Kleiner als du"),
     "size_same": ("About your size", "Senin kadar", "Примерно как ты", "Do seu tamanho", "तुम्हारे जितना", "De tu tamaño", "بحجمك تقريبًا", "So groß wie du"),
     "size_bigger": ("Bigger than you", "Senden büyük", "Больше тебя", "Maior que você", "तुमसे बड़ा", "Más grande que tú", "أكبر منك", "Größer als du"),
-    "info_lives": ("Where I live", "Nerede yaşarım", "Где я живу", "Onde eu moro", "मैं कहाँ रहता हूँ", "Dónde vivo", "أين أعيش", "Wo ich wohne"),
-    "info_eats": ("What I eat", "Ne yerim", "Что я ем", "O que eu como", "मैं क्या खाता हूँ", "Qué como", "ماذا آكل", "Was ich fresse"),
-    "info_size": ("How big I am", "Ne kadar büyüğüm", "Какой я большой", "Qual é o meu tamanho", "मैं कितना बड़ा हूँ", "Qué tan grande soy", "كم حجمي", "Wie groß ich bin"),
+    "info_lives": ("Where I live", "Nerede yaşarım", "Где я живу", "Onde eu moro", "मेरे रहने की जगह", "Dónde vivo", "أين أعيش", "Wo ich wohne"),
+    "info_eats": ("What I eat", "Ne yerim", "Что я ем", "O que eu como", "मेरा खाना", "Qué como", "ماذا آكل", "Was ich fresse"),
+    "info_size": ("How big I am", "Ne kadar büyüğüm", "Какого я размера", "Qual é o meu tamanho", "मेरा आकार", "Cómo soy de grande", "كم حجمي", "Wie groß ich bin"),
     "info_more": ("More details", "Daha fazla bilgi", "Подробнее", "Mais detalhes", "और जानकारी", "Más detalles", "تفاصيل أكثر", "Mehr Details"),
     "animal_info": ("Learn", "Öğren", "Узнать", "Aprender", "जानो", "Aprender", "تعلّم", "Lernen"),
     "sound_credits": ("Sources and licences", "Kaynaklar ve lisanslar", "Источники и лицензии", "Fontes e licenças", "स्रोत और लाइसेंस", "Fuentes y licencias", "المصادر والتراخيص", "Quellen und Lizenzen"),
     "sound_credits_note": ("Thank you to the people and institutions whose sound recordings are used in this app. The sounds were shortened and their volume adjusted. Some sounds were generated with AI because there was no suitable recording.", "Ses kayıtları bu uygulamada kullanılan kişi ve kurumlara teşekkür ederiz. Sesler kısaltıldı ve seviyeleri ayarlandı. Uygun kaydı bulunmayan bazı sesler yapay zekâ ile üretildi.", "Спасибо людям и организациям, чьи звукозаписи используются в этом приложении. Звуки укорочены, их громкость выровнена. Некоторые звуки созданы с помощью ИИ, потому что подходящей записи не нашлось.", "Obrigado às pessoas e instituições cujas gravações de som são usadas neste aplicativo. Os sons foram encurtados e o volume ajustado. Alguns sons foram gerados por IA porque não havia uma gravação adequada.", "उन लोगों और संस्थाओं का धन्यवाद जिनकी ध्वनि रिकॉर्डिंग इस ऐप में इस्तेमाल हुई हैं। ध्वनियाँ छोटी की गईं और उनका स्तर ठीक किया गया। कुछ ध्वनियाँ एआई से बनाई गई हैं, क्योंकि उनकी कोई उपयुक्त रिकॉर्डिंग नहीं मिली।", "Gracias a las personas e instituciones cuyas grabaciones de sonido se usan en esta aplicación. Los sonidos se acortaron y se ajustó su volumen. Algunos sonidos se generaron con IA porque no había una grabación adecuada.", "شكرًا للأشخاص والمؤسسات الذين نستخدم تسجيلاتهم الصوتية في هذا التطبيق. قُصّرت الأصوات وضُبط مستواها. بعض الأصوات مُولَّدة بالذكاء الاصطناعي لعدم وجود تسجيل مناسب.", "Danke an die Menschen und Einrichtungen, deren Tonaufnahmen in dieser App verwendet werden. Die Töne wurden gekürzt und in der Lautstärke angepasst. Einige Töne wurden mit KI erzeugt, weil es keine passende Aufnahme gab."),
     "credit_photo": ("Photo", "Fotoğraf", "Фото", "Foto", "तस्वीर", "Foto", "الصورة", "Foto"),
-    "sound_coming_soon": ("Sound coming soon", "Sesi yakında", "Звук скоро появится", "Som em breve", "आवाज़ जल्द आएगी", "Sonido muy pronto", "الصوت قريبًا", "Ton kommt bald"),
+    "sound_coming_soon": ("Sound coming soon", "Sesi yakında", "Звук скоро появится", "Som em breve", "आवाज़ जल्द आएगी", "El sonido llegará muy pronto", "الصوت قريبًا", "Ton kommt bald"),
     "credit_sound": ("Sound", "Ses", "Звук", "Som", "ध्वनि", "Sonido", "الصوت", "Ton"),
     "movement_sound": ("Movement sound", "Hareket sesi", "Звук движения", "Som de movimento", "चलने-फिरने की आवाज़", "Sonido de movimiento", "صوت الحركة", "Bewegungsgeräusch"),
     "ai_generated_sound": ("AI-generated", "Yapay zekâ ile üretildi", "Создано с помощью ИИ", "Gerado por IA", "एआई से बनाई गई", "Generado con IA", "مُولَّد بالذكاء الاصطناعي", "KI-generiert"),
+    "put_together_sound": ("Put together from several sounds", "Birkaç sesten birleştirildi", "Собрано из нескольких звуков", "Montado a partir de vários sons", "कई आवाज़ों को जोड़कर बनाई गई", "Compuesto de varios sonidos", "مُركَّب من عدة أصوات", "Aus mehreren Geräuschen zusammengesetzt"),
 }
 
 

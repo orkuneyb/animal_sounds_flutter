@@ -50,5 +50,43 @@ void main() {
         }
       }
     });
+
+    testWidgets('sounds put together are marked in the words of $language',
+        (tester) async {
+      const makers = 'fcsimba, bajko, Mikes-MultiMedia (Freesound), earshot';
+      for (final scale in textScales) {
+        await pumpPage(
+          tester,
+          const CreditsPage(),
+          language: language,
+          width: 320,
+          textScale: scale,
+          credits: jsonEncode([
+            {
+              'animal': 'chameleon',
+              'kind': 'sound',
+              'author': makers,
+              'license': 'CC0',
+              'license_url': '',
+              'put_together': true,
+            },
+            {
+              'animal': 'lion',
+              'kind': 'sound',
+              'author': 'Ana (Freesound)',
+              'license': 'CC0',
+              'license_url': '',
+            },
+          ]),
+        );
+        final label = 'put_together_sound'.tr();
+        expect(label, isNot('put_together_sound'));
+        // Once, with the names and the licence, and not at the other sound.
+        final line =
+            tester.widget<Text>(find.textContaining(label)).data!;
+        expect(label.allMatches(line), hasLength(1), reason: line);
+        expect(line, contains('$makers · CC0'));
+      }
+    });
   }
 }

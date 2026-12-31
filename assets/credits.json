@@ -156,9 +156,10 @@
  {
   "animal": "chameleon",
   "kind": "sound",
-  "author": "Put together from recordings by fcsimba, bajko, Mikes-MultiMedia (Freesound) and earshot",
+  "author": "fcsimba, bajko, Mikes-MultiMedia (Freesound), earshot",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true
  },
  {
   "animal": "chicken",
@@ -443,9 +444,10 @@
  {
   "animal": "iguana",
   "kind": "sound",
-  "author": "Put together from a recording by chestnutjam (Freesound) and earshot",
+  "author": "chestnutjam (Freesound), earshot",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true
  },
  {
   "animal": "jaguar",

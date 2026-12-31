@@ -39,14 +39,17 @@ void main() {
     });
   }
 
-  test('a sound put together from recordings says so', () {
+  test('a sound put together from several is marked, its makers are names', () {
     for (final path in ['assets/credits.json', 'docs/credits/credits.json']) {
-      final authors = {
-        for (final row in rows(path)) row['animal']: row['author'] as String,
+      final marked = {
+        for (final row in rows(path))
+          if (row['put_together'] == true) row['animal']: row['author'],
       };
-      for (final animal in ['chameleon', 'iguana']) {
-        expect(authors[animal], startsWith('Put together from'),
-            reason: '$animal in $path');
+      expect(marked.keys, unorderedEquals(['chameleon', 'iguana']),
+          reason: path);
+      // The page says it in the parent's language, not the credit in English.
+      for (final row in rows(path)) {
+        expect(row['author'], isNot(contains('ut together')), reason: path);
       }
     }
   });

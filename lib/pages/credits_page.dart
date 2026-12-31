@@ -19,6 +19,7 @@ class Credit {
     required this.author,
     required this.license,
     required this.licenseUrl,
+    this.putTogether = false,
   });
 
   factory Credit.fromJson(Map<String, dynamic> json) => Credit(
@@ -27,6 +28,7 @@ class Credit {
         author: json['author'] as String? ?? '',
         license: json['license'] as String? ?? '',
         licenseUrl: json['license_url'] as String? ?? '',
+        putTogether: json['put_together'] == true,
       );
 
   /// Animal key, as in [AnimalRepository].
@@ -37,6 +39,10 @@ class Credit {
   final String author;
   final String license;
   final String licenseUrl;
+
+  /// The sound was put together from several, so it is no recording of the
+  /// animal; [author] names who made the parts.
+  final bool putTogether;
 
   /// Author, licence and, for attribution licences, the licence address.
   /// The licence is left out when the author already says it, as in
@@ -136,6 +142,9 @@ class _CreditTile extends StatelessWidget {
   /// their brackets stay in place in Arabic.
   static String _text(Credit credit) {
     String isolated(String text) => '${Unicode.LRI}$text${Unicode.PDI}';
+    if (credit.putTogether) {
+      return '${'put_together_sound'.tr()} · ${isolated(credit.line)}';
+    }
     if (credit.license != Credit.generated) return isolated(credit.line);
 
     // That a sound is generated is said in the parent's language, once.

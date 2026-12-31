@@ -237,13 +237,14 @@
  {
   "animal": "chameleon",
   "kind": "sound",
-  "author": "Put together from recordings by fcsimba, bajko, Mikes-MultiMedia (Freesound) and earshot",
+  "author": "fcsimba, bajko, Mikes-MultiMedia (Freesound), earshot",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_page": "https://freesound.org/people/fcsimba/sounds/114300/ https://freesound.org/people/bajko/sounds/328398/ https://freesound.org/people/Mikes-MultiMedia/sounds/368711/",
   "file_url": "https://cdn.freesound.org/previews/114/114300_2024458-hq.mp3 https://cdn.freesound.org/previews/328/328398_2341984-hq.mp3 https://cdn.freesound.org/previews/368/368711_5632532-hq.mp3",
   "changes": "trimmed, volume adjusted, converted to MP3, put together",
-  "note": "put together, not a recording of a chameleon: a twig snaps, a fly buzzes, the tongue snaps, a small gulp; movement or surroundings, not a call"
+  "note": "put together, not a recording of a chameleon: a twig snaps, a fly buzzes, the tongue snaps, a small gulp; movement or surroundings, not a call",
+  "put_together": true
  },
  {
   "animal": "chicken",
@@ -666,13 +667,14 @@
  {
   "animal": "iguana",
   "kind": "sound",
-  "author": "Put together from a recording by chestnutjam (Freesound) and earshot",
+  "author": "chestnutjam (Freesound), earshot",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_page": "https://freesound.org/people/chestnutjam/sounds/404691/",
   "file_url": "https://cdn.freesound.org/previews/404/404691_2955613-hq.mp3",
   "changes": "trimmed, volume adjusted, converted to MP3, put together",
-  "note": "put together, not a recording of an iguana: a person bites and chews cabbage, then a computed hiss; movement or surroundings, not a call"
+  "note": "put together, not a recording of an iguana: a person bites and chews cabbage, then a computed hiss; movement or surroundings, not a call",
+  "put_together": true
  },
  {
   "animal": "jaguar",
