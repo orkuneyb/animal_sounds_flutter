@@ -80,6 +80,36 @@ void main() {
     expect(movementSounds, containsAll(['chameleon', 'iguana']));
   });
 
+  test('the sounds chosen on 1 January 2027 know what they sound like', () {
+    const alike = {
+      'monkey': ['chimpanzee', 'mandrill', 'owl', 'crow'],
+      'tiger': ['bear', 'crocodile', 'orangutan'],
+      'polar_bear': ['giraffe', 'lion', 'tiger'],
+      'cheetah': ['cat', 'lion', 'bear'],
+      'squirrel': ['cricket', 'grasshopper', 'mouse'],
+      'ostrich': ['emu', 'hippopotamus', 'owl'],
+      'reindeer': ['deer', 'hippopotamus', 'pig'],
+      'bustard': ['crow'],
+      'eagle': ['otter', 'seagull'],
+      'giraffe': ['pig'],
+      'pelican': ['stork'],
+      'tarsier': ['mouse'],
+    };
+    for (final MapEntry(key: a, value: others) in alike.entries) {
+      for (final b in others) {
+        expect(soundAlike(a, b), isTrue, reason: '$a and $b');
+      }
+    }
+  });
+
+  test('a rabbit that nibbles has no voice, a badger that growls has one', () {
+    expect(movementSounds,
+        containsAll(['rabbit', 'bearded_dragon', 'praying_mantis']));
+    expect(movementSounds, isNot(contains('badger')));
+    // A child still cannot know a badger by its growl.
+    expect(notGuessable, contains('badger'));
+  });
+
   test('Guess the Sound never asks for a sound nobody can guess', () {
     final offered = <String>{};
     play(5000, (game) {

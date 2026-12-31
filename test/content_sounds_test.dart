@@ -45,8 +45,11 @@ void main() {
         for (final row in rows(path))
           if (row['put_together'] == true) row['animal']: row['author'],
       };
-      expect(marked.keys, unorderedEquals(['chameleon', 'iguana']),
-          reason: path);
+      expect(
+        marked.keys,
+        unorderedEquals(['bearded_dragon', 'chameleon', 'iguana', 'ostrich']),
+        reason: path,
+      );
       // The page says it in the parent's language, not the credit in English.
       for (final row in rows(path)) {
         expect(row['author'], isNot(contains('ut together')), reason: path);

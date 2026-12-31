@@ -382,7 +382,7 @@ class QuizRepository {
         options: _shuffleOptions(
           [
             "animal_names.lion".tr(),
-            "animal_names.cow".tr(),
+            "animal_names.bird".tr(),
             "animal_names.wolf".tr(),
             "animal_names.bear".tr(),
           ],
@@ -439,8 +439,8 @@ class QuizRepository {
           [
             "animal_names.monkey".tr(),
             "animal_names.cat".tr(),
-            "animal_names.bird".tr(),
-            "animal_names.owl".tr(),
+            "animal_names.cow".tr(),
+            "animal_names.horse".tr(),
           ],
         ),
         soundPath: "assets/animal_sounds/monkey.mp3",

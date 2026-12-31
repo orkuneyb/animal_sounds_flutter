@@ -4,7 +4,7 @@ Sources and licenses for the animal sounds added in November 2026. Every clip wa
 
 Licenses were read from each file's own source page on 2026-11-15/16. Entries marked **CC BY** require attribution (author + license) wherever the app credits its content.
 
-Peacock and seal have had another sound since 31 December 2026 (see below); their rows belong to the earlier files.
+Peacock and seal have had another sound since 31 December 2026, rabbit, eagle, hyena and squirrel since 1 January 2027 (see below); their rows belong to the earlier files.
 
 | Animal | Source page | Direct file | Author | License | Used segment (s) | Notes |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Twenty sounds of the first app versions had no known source. The owner was given
 
 They were made from the MP3 previews of Freesound: the part named below was cut out, mixed to one channel, freed of everything below 40 Hz, faded (0.01 s in, up to 0.35 s out), brought to about -16.5 LUFS and saved as MP3 with 192 kbit/s. The sharpest peaks of the dog, the duck, the penguin, the pig, the snake and the zebra were lowered by 0.7 to 4 dB.
 
-Elephant and gorilla have had another sound since 31 December 2026 (see below); their rows belong to the earlier files.
+Elephant and gorilla have had another sound since 31 December 2026, the snake since 1 January 2027 (see below); their rows belong to the earlier files.
 
 | Animal | Source page | Author | Used segment (s) | Notes |
 |---|---|---|---|---|
@@ -126,18 +126,81 @@ The chameleon and the iguana hold no generated voice: they are put together from
 
 The task numbers of OpenSpeaker stand in `animal-sound-research/generated/generated_sounds.json`.
 
+## Twenty-seven sounds of 1 January 2027
+
+These are the animals the owner was not sure about on 30 December 2026. They were given 75 candidates for 33 animals, each beside the sound of the app, and answered on 1 January 2027: 27 new sounds, lion, deer, koala, tarantula and gazelle stay as they are, the jaguar is still open and stays until then. Three of the new sounds are recordings, two are put together from recordings, 22 are generated.
+
+The files were finished like those of 31 December 2026: one channel, nothing below 40 Hz, faded, about -16.5 LUFS, MP3 with 192 kbit/s. Rabbit, salamander and bearded dragon are made of short clicks and stay quieter (-23.3, -18.8 and -18.3 LUFS), because their peaks reach full scale first. The licence of every recording named here was read again on its own Freesound page on 1 January 2027: all are CC0 1.0.
+
+### Recordings of 1 January 2027
+
+| Animal | Source page | Author | Used segment (s) | Notes |
+|---|---|---|---|---|
+| ladybug | https://freesound.org/people/jaegrover/sounds/240549/ | jaegrover | 6.5–9.2 | The wings of a dragonfly caught in a net, not a ladybug; movement or surroundings, not a call. Kept: above 300 Hz, sharp peaks lowered by up to 8 dB. |
+| squirrel | https://freesound.org/people/BullSam/sounds/509507/ | BullSam | 0.05–2.6 | Red squirrel, northern Wisconsin, USA. Kept: above 500 Hz. |
+| tiger | https://freesound.org/people/schots/sounds/439280/ | schots | 2.9–5.15 | Tiger in a cage, growling and snarling; the echo of the room is heard. Kept: above 90 Hz, noise lowered by 10 dB. |
+
+The tiger is the recording the app had before, cut at another place.
+
+### Made sounds of 1 January 2027
+
+None of these is a recording of the animal as it called. The words mean the same as in the table of 31 December 2026; "whole sound" is what was done after the parts were put together.
+
+| Animal | Part | Used segment (s) | Changes |
+|---|---|---|---|
+| badger | OpenSpeaker, v3: "Badger digging and sniffing, wet nose snorts, soft churring purr in its throat, night forest, close-up" | 0.1–2.65 | none |
+| bearded_dragon | earshot, fly | 0.2–1.1 | whole sound: sharp peaks lowered by up to 5 dB |
+| bearded_dragon | earshot, slap | 0–0.12 | starts at 0.88 s, -3 dB |
+| bearded_dragon | CC0 recording "Eat_Crunchy.mp3" by schoman3, https://freesound.org/people/schoman3/sounds/507453/ | 0–0.78 | starts at 1.05 s |
+| bearded_dragon | CC0 recording "Eat_Crunchy.mp3" by schoman3, https://freesound.org/people/schoman3/sounds/507453/ | 0.45–0.78 | starts at 1.95 s, speed 0.9, -3 dB |
+| bustard | OpenSpeaker, v3: "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording" | 0.1–0.55 | speed 0.86 |
+| bustard | OpenSpeaker, v3: "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording" | 1.1–1.55 | starts at 0.75 s, speed 0.86 |
+| bustard | OpenSpeaker, v3: "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording" | 0.1–0.55 | starts at 1.5 s, speed 0.82 |
+| cat | OpenSpeaker, v2: "A house cat says meow, meow, meow: three clear friendly bright meows with short pauses, one cat, close, quiet room" | 0–0.56 | none |
+| cat | OpenSpeaker, v2: "A house cat says meow, meow, meow: three clear friendly bright meows with short pauses, one cat, close, quiet room" | 1.78–2.75 | starts at 0.85 s |
+| cheetah | OpenSpeaker, v3: "Cheetah purring loudly, deep rhythmic breathing purr in and out, with one high chirp, close-up, zoo" | 0.2–3.1 | whole sound: 13 dB more above 350 Hz, overtones added to the low voice (amount 0.3) |
+| chimpanzee | OpenSpeaker, v3: "Chimpanzee calling, breathy hoo hoo hoo hoo that speeds up and climbs into loud waa waa screams, wildlife recording" | 0.1–2.9 | whole sound: sharp peaks lowered by up to 10 dB |
+| eagle | OpenSpeaker, v3: "Red-tailed hawk scream, classic eagle cry of the films, high raspy kee-eeeee-arr, falling at the end, twice" | 0.05–2.4 | none |
+| emu | OpenSpeaker, v2: "An emu drums in its throat: slow deep hollow thumps, boom, boom, boom, boom, like a soft bongo, one bird, close, outback" | 0.1–3.35 | whole sound: overtones added to the low voice (amount 0.7), 8 dB more above 350 Hz, sharp peaks lowered by up to 8 dB |
+| giraffe | OpenSpeaker, v2: "A giraffe: one soft snort through big nostrils, then a low quiet humming, mmmm, gentle huge animal, close, no horse" | 0.2–2.75 | whole sound: 12 dB more above 350 Hz, overtones added to the low voice (amount 0.2) |
+| hyena | OpenSpeaker, v2: "A hyena laughs: fast high animal giggle, hee-hee-hee-hee-hee, wild and funny, one spotted hyena, close, no human" | 0.05–2.45 | whole sound: sharp peaks lowered by up to 4 dB |
+| mandrill | OpenSpeaker, v2: "Baboon troop leader: deep soft rhythmic grunts, hoh, hoh, hoh, hoh, big monkey voice, close, not a pig, not a person" | 0.55–2.85 | speed 0.75; whole sound: sharp peaks lowered by up to 7 dB |
+| monkey | OpenSpeaker, v3: "Capuchin monkey excited hooting, ooh-ooh-ah-ah, getting faster and higher, single animal, close-up" | 0.35–2.9 | whole sound: sharp peaks lowered by up to 7 dB |
+| orangutan | OpenSpeaker, v3: "Orangutan long call: low bubbling grumble growing into deep groaning roars, big throat, one ape, close" | 0.3–3.1 | whole sound: 13 dB more above 350 Hz, overtones added to the low voice (amount 0.3) |
+| ostrich | CC0 recording "Ratites - Ostrich; Male, Single" by TheKingOfGeeks360, https://freesound.org/people/TheKingOfGeeks360/sounds/846529/ | 0.15–0.42 | whole sound: overtones added to the low voice (amount 0.6), 9 dB more above 350 Hz |
+| ostrich | CC0 recording "Ratites - Ostrich; Male, Single" by TheKingOfGeeks360, https://freesound.org/people/TheKingOfGeeks360/sounds/846529/ | 0.15–0.42 | starts at 0.55 s, speed 0.95 |
+| ostrich | CC0 recording "Ratites - Ostrich; Male, Single" by TheKingOfGeeks360, https://freesound.org/people/TheKingOfGeeks360/sounds/846529/ | 0.15–0.42 | starts at 1.1 s, speed 0.42 |
+| pelican | OpenSpeaker, v2: "A pelican claps its huge bill quickly: hollow wooden clack-clack-clack, then one low hoarse grunt, close, a little water" | 0–2.25 | whole sound: sharp peaks lowered by up to 10 dB, 4 dB more above 350 Hz |
+| peregrine_falcon | OpenSpeaker, v3: "Falcon alarm call, rapid sharp cackling kak kak kak kak rising in anger, single bird, close" | 0.25–2.45 | none |
+| polar_bear | OpenSpeaker, v2: "A sleepy bear grumbles, soft throaty rrrraaah, breathy and warm, then a gentle snort, big furry animal, close, calm" | 0.25–3.0 | whole sound: 4 dB more above 350 Hz |
+| praying_mantis | OpenSpeaker, v2: "A large insect on a dry leaf: raspy wing flutter, trrrr, then slow ticking clicks, tik, tik, tik, very close" | 0.1–2.9 | none |
+| rabbit | OpenSpeaker, v2: "A rabbit nibbles a carrot: very quick tiny crunchy bites, extremely close, then one soft thump of a hind foot on the ground" | 0.05–2.62 | whole sound: sharp peaks lowered by up to 13 dB |
+| reindeer | OpenSpeaker, v3: "Reindeer rut grunting, rapid hoarse breathing grunts, huh-huh-huh-huh-huh, deer, close microphone, snow" | 0.45–0.85 | whole sound: sharp peaks lowered by up to 3 dB |
+| reindeer | OpenSpeaker, v3: "Reindeer rut grunting, rapid hoarse breathing grunts, huh-huh-huh-huh-huh, deer, close microphone, snow" | 1.1–2.15 | starts at 0.55 s |
+| salamander | OpenSpeaker, v2: "A salamander walks over wet moss: small soft sticky steps, pit pat pit pat, a clear drop falls into a pool, quiet cave" | 0.1–2.55 | whole sound: sharp peaks lowered by up to 20 dB |
+| shark | OpenSpeaker, v3: "Swimming under water, slow strong tail strokes push the water, whoosh, whoosh, gurgling bubbles rise, close hydrophone" | 0.5–2.3 | none |
+| shark | earshot, bubble | 0–0.8 | starts at 1.5 s, -6 dB |
+| shark | OpenSpeaker, v3: "Swimming under water, slow strong tail strokes push the water, whoosh, whoosh, gurgling bubbles rise, close hydrophone" | 0.5–2.3 | starts at 1.6 s, speed 0.85, -3 dB |
+| shark | earshot, bubble | 0–0.8 | starts at 2.7 s, -8 dB |
+| snake | OpenSpeaker, v2: "A snake hisses: one long steady sharp sssss, a short pause, then a second shorter hiss, very close, no rattle" | 0–2.65 | none |
+| tarsier | OpenSpeaker, v2: "A tiny animal squeaks very high and thin, tsee, tsee, tsee, like a mouse with big eyes, three short calls, night, close" | 0.15–2.75 | none |
+
+Ostrich and bearded dragon hold no generated voice, and the app says in its credits that they are put together. The ostrich is one short call of a real male ostrich, played three times, the last one much slower. The bearded dragon catches a computed fly and eats it with the crunchy bites of the recording.
+
+Rabbit, shark, salamander, praying mantis, ladybug and bearded dragon are sounds of movement or eating, not calls, and the app calls them so. The badger, which was only heard moving before, now has a voice.
+
 ## Sounds without a known source
 
-The sources of **cheetah, crocodile, giraffe, kangaroo and koala** are not known; they came with the first versions of the app. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard. The owner decided on the same day that these five stay as they are.
+The sources of **crocodile, kangaroo and koala** are not known; they came with the first versions of the app. The same was true of cheetah and giraffe until 1 January 2027. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard. The owner decided on the same day that these five stay as they are, and on 1 January 2027, with a made koala beside it, that the koala stays.
 
 ## The start of the sounds, cut on 27 December 2026
 
 On a phone the dog and the cow were heard 0.3 s later than the cat after the same tap, because their files began with silence. Everything in front of the sound was cut from 38 files, so that 10 to 33 ms stay before it, with a fade in of 10 ms. The sound itself, its volume (within 0.04 dB) and its end are as before; the files were encoded again at 192 kbit/s. In the panda, the wolf and the coati a click stood in front, followed by silence again; it went, too. The files before this are in git (`fffbe17`).
 
-`tool/sounds/starts.py` measures and cuts, `test/sound_starts_test.dart` watches over all 153 files. The lion and the shark swell slowly from their first moment and are allowed to be heard later than 0.1 s.
+`tool/sounds/starts.py` measures and cuts, `test/sound_starts_test.dart` watches over all 153 files. The lion swells slowly from its first moment and is allowed to be heard later than 0.1 s.
 
 Eight animals of the table below (wolf, rooster, elephant, whale, dog, snake, cow, zebra) have had another sound since 28 December 2026; their rows belong to the earlier files.
-The same is true of peacock, iguana, partridge, chameleon and llama since 31 December 2026.
+The same is true of peacock, iguana, partridge, chameleon and llama since 31 December 2026, and of shark, mandrill, squirrel, polar_bear, cheetah, giraffe and emu since 1 January 2027.
 
 Chaffinch, budgerigar, parrot and swan are under CC BY 4.0, which asks to say that a work was changed: they were trimmed, their volume was adjusted, they were converted to MP3, and now their start was cut.
 

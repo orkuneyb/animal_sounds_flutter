@@ -162,24 +162,24 @@ const Map<String, StageBox> stageBoxes = {
 const Map<String, String> stageCalls = {
   'lion': '0122233347afjlmongfcffgjkmopprttxyvuyzwvyxvzwutvutrpnmmma42211124454321104eb7fqzzxwvwrmuprrqtqrria521211113424211000', // 63573 bytes
   'elephant': '688adikmntupqqpossrtuvusuxzvsswrvuuvvwywvsysorstsuwszzuuqvmlia865555543322111', // 63991 bytes
-  'tiger': '38aaccfmuzzvstqpnnkheegecdbcdcbbcccaaelqtwzvyzzuzvxuxvrnrnpopjjliihhjghjlijjkeeebbcecbca9a8767cea9a9aaeegjizvtlhcaflputuusvxrvxupssoqnqmnlonrolkjmmghjkijigfjdgfdegfeefdfbdgcbddcaba99653343211', // 103279 bytes
+  'tiger': '3277adnuuommlnonpptzznoxwzvrle96befgijkjffkijgkgkhhggfhmkifed886522', // 55841 bytes
   'dog': '08kpnh8432111100amsuea5321110212jzzlf6311100000', // 40168 bytes
-  'cat': '14579bgfeeehmlrqwuyurswxmnmied965432211111100000000012212212497aa655669egdhcghkgdehopfzqzzzpzkgjnplgnmhc664232111100', // 63573 bytes
+  'cat': 'wuvwwvrqighea87210000000012249elmszzvqnkhdb99876553210', // 45183 bytes
   'cow': '47acfjqzzwwuxwttstrtvvwuwwvuwwvxwxxyxwwvvvstrssttttutxvstmhf7200', // 53333 bytes
   'horse': '26mzzzzzuyvoqpoourrsvuuxvzyxvwywusvystxwvvxtxrvwvrwyutxyutwvvsuxvvwvxwxvxvwuvvwsxutsvvvrqwuspvsusutsstrsrtrsquvuqpwspmtrpppususpmsmgdb9bb96543211', // 78620 bytes
   'rooster': '6ioilb733hvzoeekjxzyztrkeddeebc8a996bgfdccbaa77565477864552110000', // 54587 bytes
   'duck': '6dzsh8lttjmdjealg74d9222agb44bfxqqqe7bzzl94abmusieg65iuwoni533335ie665523bhb9mf41126', // 69634 bytes
   'pig': '3bjlllkd5cbedhffehhihhgec844444643348hgefbbc979cjkndwzzuzwyvyzzyzvc544347878afdeceeb77643211', // 75276 bytes
   'sheep': '3659a8bkqzxyxzzwxyxzzzxwxvvvvvwusuutuuuttsrrtrrrnhaedj8857aa98877868964543', // 41004 bytes
-  'monkey': '234445555777665568ehd88glkgb98krmlhdaopqrogdfpuzogddqwywpjgfhzzvtolgekzzvqfhdbhtztmhgcacnsqkbca89a8bgkgdba7766666465443333444322222223332221111111100', // 81128 bytes
+  'monkey': '22bsmg9844bxsf985fwwpif98543brvvyyvpjc9755dtwzwxoie9653asxuzxxzwoic754211100', // 62737 bytes
   'gorilla': '2ra554jd743432ic7433je7432215euxkgha554232211111000000018frzzzniid73321', // 58976 bytes
   'penguin': 'jzm54578bjrtgbforddb9b9986899agiiilida8a96649jmlxnlwo53344555555558789a89677889a988778mzzqzzppeacirspma2110', // 87815 bytes
   'dolphin': '6hbgzzqzheogxvfikjfjpmryofifwjfegdcecbtbhluqqqgkfdlplb9fdec88dckcgligfa64431', // 62737 bytes
   'whale': 'kmnjkhghikihhhjjhgfdcecabd9abeaaabccbccdcegfigfkppyzzzzra68987787798a99cbbdeijiihhihkhohhkllkhihegkfdfcbba9785532', // 92831 bytes
   'zebra': '6ba8767ivqf98a9756666soe8a9a97789kzjd999a88677fzibea9b9987zubibab99887czobdb999887btyesfaa75421', // 78411 bytes
-  'giraffe': '129ekkozyzyyzxtuxusutvqtwstsrrlnlpmknnnjkkjkljiigjgkjigefhlggfifiggdfhdb87875300', // 67129 bytes
+  'giraffe': '346beihihfhhigjhihiiimmnmlnmljgjgc86533333333347bhouxwxzzzyzyyxvvtnmjgca6421', // 62737 bytes
   'crocodile': '035hnontrssrquttsuqnomklgfffffdfefghgecfdbba988aadeghqommojpikba5368fjlmklkijgighkajzniggfjhgjimkjh9789clfljnpnvtzzmhtzzzic8jd9986746a427hhhcekljk823abje34tugd8757aaa93123321', // 101089 bytes
-  'snake': '87a9abcdcbabaeccecdefffffhghgghhjkhilkmknkkorroqstsvvtuvyzzyyzyume5432221', // 60230 bytes
+  'snake': '3kvzyxsrojkigfffedeedefffgfgiikmqsvxuxxwwwvtuvxwyxywyzzyyzzyyyxzxyyxvurpjeb7321', // 65245 bytes
   'owl': '033345bmrnmg98885885555545554444554444443333344347ftzwtjjdakzzzxhxlhc9986776868876444544555544545444444444448ckyzpwphgd9a8776797768654455555553332110', // 83566 bytes
   'frog': '27flntwzzp43321111110011111110011144gnsueu8321111114fnxzxrx943211111000000', // 61484 bytes
   'bee': '9ba9788acgigklopuxyzzyzzzzuuuutrsnkfehgedddefggfeffbehfmjihhjigijikjphiebhgcacddbhnkjnnmhhlfddb855442', // 83426 bytes
@@ -188,7 +188,7 @@ const Map<String, String> stageCalls = {
   'koala': '13aefikijmnkrxmfb9fjhcj58cbaaeihksyzzzmeb2indoronmqlg24flmmmllic45lqrl516eiifehmpmlkihkmmg72bjjotpj655312adehjkhjmnkqxphc9ahifcj428cba9bgjhntyzzzpee368gkvnmf421111fmeorommql9apqq94giosqf564118kmnlmlkg735cbb9bgjhnsyzzzmdc15dhigegmomkkihkmmh71', // 136616 bytes
   'kangaroo': '124cnqrxuxuoi84332333222434222333324432345hjnsuttuplg743323434556544554568agnqwzzzwung97555532210', // 80295 bytes
   'camel': '6hijjlkmkjhffgjlmoqrttuwxxxyzzyzxvvvuvtssssrrsrrqoqqqrrqpqssttrqrrstutuuuvxxyzzyyzyzxuuuuvvvwwvyxyxxyyxwvvwwwwvrnmljhea21', // 99100 bytes
-  'cheetah': '12druixxtmzwppqsfxxmhovouspvzuklnmjeeccdqquonvusgvvqigejeaeqzqrsoeddcb7id9abba98aa500', // 70261 bytes
+  'cheetah': '7776mgvtuqoywvkrfpujujphjjj7j85ahafokmpefaej9hd8dejbme6a66ilrpwxzstzzuytrpoptng57748441', // 71515 bytes
   'fox': '18gopnkhea9a8432221111110110001107jxtzyzridc854322111111110001000001001001006ipzyskgb7664332211100', // 80292 bytes
   'goat': '2465fd5brhqzuxzwyq885675467754656456686ibce6a85asijyqxzuzywzmwwbrr76ac7lfa7nqhgkillf98c98ada9ahaccbaaa9aaaaba8cagba96667458bfd7e96ba772', // 73186 bytes
   'donkey': '1236agujihjrxzvwtkdefgfeeeedddccdfeeeecdddbeb6311122111223455565555556621124323344469dsmkjhfghhglqpprtvyzzzyyuuutrpoppyohlzwrqvzwigfhea87779adddcca86321102211112', // 87525 bytes
@@ -196,25 +196,25 @@ const Map<String, String> stageCalls = {
   'turkey': '03jmyzbsrftus9jl93mm6i9523jd3210000000000000001b9fwz7pfjpzs7khl79m9f732100000', // 42675 bytes
   'goose': '14inrmi6655agildpnupffbhlfbaiompmornicqvnuzzzpll7984349jiie6465btyzupsorlb65334ckzqdc5433369jmoffikpqmhhf934bea55bouse99hjjkd48c68e5fhhjmptwoc7488744', // 81128 bytes
   'parrot': 'dum6dqkkc4322up86lpll74bgfa6564dvm86mmjhille63233335333etstj633ozoghjmba9958bb9ec42228vvvse532zzsmnpmmj6bjgi943pucazzrt84323222222222111arljc21', // 116027 bytes
-  'eagle': '02477ahmqgaa989ajovzodbaaabcjtzxpdba9baaanzrlb9abbcbhqhb8b999a9bccaa83210', // 40168 bytes
+  'eagle': '29djuurvjizzztjsslplikmqlgnikhlpnrvpekggjdeffccbabcbbaa989987654411100', // 57722 bytes
   'crow': '3677lxjola988aapzrqp987787876iwosnb887d8878mzxrb898777876666iztxt988778766666jrqreb976554322', // 50617 bytes
   'seagull': '2lihgnmwqqzskgekuptzpjkgjwqqzreajssnqzigcinulswkdedsqosvlgefutpovghfhvrmtxjgfjvnlvxjngkvsszxggpkwsqpungdivqopwgcgjxrnttigimrlbb5210', // 74107 bytes
   'cuckoo': '3788777888998889aaa99888pvibgfba999uzzzvhebbab9787787888777787787bujfehb9999ewhabe9acaca99888888888877777878gznlficdffemznadc88aacbdcc9988887787888izqeglfd986eb3', // 87397 bytes
   'peacock': '67665799adegecfhfeccmkltzzzzwqidaaa899aeehhgfhdfjntyoyospikjeda99aa9889998989adbccbcfefeilkjrkzojdefbb99aba88666321', // 93457 bytes
   'pigeon': '38arpifggfhkllqzf999aligmrsvxkd998a99899srozzskbatvtzsrjfc98788888889abkvrlfgqccaelbslmhkoqnonnnkkqzdb8aaknnmpzuvida98889989asqxwvmhd9guwyzztojda9ba9998a999aclogfc9c43', // 90741 bytes
   'swan': '49bbegiiffgffd65euxwtrrtysqzzncieciiga8bcdffgc9677665a83235456adcdeecabbbca79ba9db9cc889b93226a9cdfbccdccdb64bijklorsyzzxzzxsjhngjea998557ca988532', // 118535 bytes
-  'hyena': '388bbbdefgjjponllpsrsrosrsuuuxyxxzyyzzxwuvuqojornnnnqrppruhfkijiidaaa88898766767gec9aa998755432', // 52288 bytes
+  'hyena': '5518f71hd1ctbizt3qxhfvudlzzfluzqfmxyflxrqmsrjklswneesxn6llb9lwm116cb841', // 58976 bytes
   'deer': '1223455555568cfgf976556ededddehijmonpsouusrssqqtpnnrpnommpmnnpopmolklknzzymccirzzldgc9643346675557432', // 58070 bytes
   'panda': '1698fflmjosiktiosnpuqvzvzwjjlllwoc843321125ejvzrfyuj864421000000000000000', // 60230 bytes
   'seal': '15ehnrzzme32111111111111bnvtwskc92111110107439ptouyzkea664343331225333211100', // 62737 bytes
   'cricket': '3psz20buzz20cuxzb13pzxt10dpvza100dsvw21fwxz20asww71buxxc10000brtw3100arux41009svy2000drvx310007svw21002rvve1008svy4100atwx20000arvz20000dttw20005gec1', // 81128 bytes
   'mouse': 'gc11114cm11iz5gq3p618z5gu3w811n8114511621ko7s23x7xd2o51bz28t3ft5p43n512311111cn4t45t62o5z721001631110000', // 56886 bytes
-  'squirrel': 'qtyzxkuzwprzylvxyeyzosxuhyx7xxhuwgtxewx7uw6ywfytnwjsw5xvfxmsv5xukx8vt7sevsat4vplu5tplu4vsjyftw6womt6u3t7qje9f100', // 94015 bytes
+  'squirrel': '8ihnqpqpurwtttvxywuwuvvtyxyxxzxzzruuxzzxzxxquyyxywvpsywyxtnrvuvmpuspgkkiea65', // 62737 bytes
   'rhinoceros': '38kxzzxzzxzxrwzspkg8755444333332333379fjmqmqqoopnmolea77544444358efccdbbedfd85555544bkjhdeb9865544444533443445akjid9a6444544368flgja77', // 73186 bytes
   'hippopotamus': '223332256698hkrmtffa9dcfea4579bddeimqztjjmiccdcb888bbaccccca89caddfgmtnhppvsulvuztvtrzztyzzzvvuomdcaba777988535556653234456689dgf9644433477yxmbcfka51', // 81128 bytes
   'sea_turtle': '01223334546566756666676788bdopptrpsplknkmkzzzzuvpwzsnlkilknfcbcea878676666666666566666566665665665545555545444433334333323222221111100', // 72768 bytes
   'clownfish': '322222ypbabef727788m73y424546325zizzc8h4zal77ea43144jajfj8831223211212m952l7822642nd7t7p8fbdbn9g5cpb4dg7f9ff95434620000', // 65245 bytes
-  'shark': '112233456799bdfgioprsxtzxuzxzyvuoookjfbcfaa756743343542211211221111111111111110010000000000000000000', // 82173 bytes
+  'shark': '124b988bqkxpnnoyzzozurnoqhjkhjlebcdc986679723oyc3345a5gqyeluojhhhjttzmppnjiikgdefpfge97kla76ghbuuf4221111111000', // 90950 bytes
   'starfish': '122223233564944347c7db665554d98d79899775c4589le9ddwsqehezzqqzwxzxqrugghcdrz95554454443343442333333333232222233222233344232222110', // 104115 bytes
   'seahorse': '222222111aw2121222zkz232232213221122zn644233342qz445322225z8565443836342323213334vc332332233333327z31222223287533223210', // 65245 bytes
   'stork': 'lbb6xcsaivtb9zfdazdbtwdbzbata8zcvirxdqxenucazbtsbvlawjdvakv9ku8at7cr6sf6qc6qf6mmcftj8tkbr8ot9ntblbsak9k975h764m985oc754q674ka5364575333222222122221510', // 81128 bytes
@@ -222,21 +222,21 @@ const Map<String, String> stageCalls = {
   'woodpecker': '5665q9ztrziznwvgrnjfgfc754443333221', // 20106 bytes
   'flamingo': '3444443clnvvzzqij97645433333ksnlknma88632222223nztszzyncc5432226b8cba997532222222222222122222222443112122222mnbqxtka86322222332232349cb9ccgc733212111', // 81128 bytes
   'kingfisher': '339zzzzyrc976534433434443434443443444465553445454454344544335444444343444543343443344333apj887558innruga865533221', // 61902 bytes
-  'rabbit': '232551112241112761112ae1222dv5234ma1112tq2223zx2225jpc21236322223lh22478222238rk2224pa111135zz222234rzz222362655422111127b6312116cc111', // 73186 bytes
+  'rabbit': 'exzsf5343e24hzd8r9f97365skfg64fh334543346xze57555965a93454556xh753533f7337210', // 63364 bytes
   'chameleon': '1131000c100178ltuquzlmhkjc88fnhglwsppmmxnmneaa87678755dosurkzyl7200000000000kruzncg8952111', // 74022 bytes
   'iguana': '631cd9h7b8a7111000000012ic611001aak61100000000000000001456cokbemmi74311110004bvwuvvzyzzungc7310', // 77784 bytes
   'tortoise': '225tgs68z9i9mlzzxwvmkmcaddzf7b5451111001331235dfpd9ddc9aa96522110101210000001432110000000011133211000000000000332100000', // 65245 bytes
   'poison_dart_frog': '1a2111e43h2n4n4u5s7p5wdodrglfhs5q55n47t3ts2z9kmdv6s2q3j3ic1k2ok5u4s4v5x9xdpaup3z4yg2si3kk2hw3z6z7t732211111111110000000', // 65245 bytes
-  'salamander': '8bdbikiede9bwfgbgfdzcxhgigohbbbffmcel9abad9ermydmdaukebabcfffnjrffdcbiftyymcabcdrepf99qsjdaidigrdu8gepczhmbzgbmcszogfjheece9kzmqee8f73', // 72768 bytes
-  'bearded_dragon': '8bippstvvwxvwxwwxwwwvvvwvvtssuvvvtutuwwttvwvqusroononnljhfeeba8521000000007pzzzzq41000000', // 48945 bytes
-  'ladybug': '234445455656668756acbbcccggmjkpppnmmryzyqssonoomnmppskghmtusrvqlnnompkkhjknpqdgjkryzzzfhpica679756665454443343333222100', // 65245 bytes
+  'salamander': '33zzd336nwi8897646564565369qwdb76774453322zqoc98krwc9765544634535865kc642', // 60230 bytes
+  'bearded_dragon': 'sszopqnkljehjkmhegddgjfgjlzi720gdnhrjgb66221003dzrtj530000005hslfb210', // 57095 bytes
+  'ladybug': 'annkgbcghtolpkhlozpssiqnporzovvunqyvrqxtpsswtvzuqvookhwmqslsqtnojwrqlzosuhlj8c31', // 66499 bytes
   'butterfly': 'iwwruqpnpopmolkksrfqtojigfthplilkgfecabvrd98dbdb9caa9aabzbdovowzzvzrqqknkfygilmkoomhfhjzycdb888565655544322223333344334443322223232222233222222333211', // 81128 bytes
   'grasshopper': '24445777acb9hlmepsokwxyjzzzmyzzzqzyyqh4433333233333beha33bhgfb4edgca43efgcd43eece933fffda33dbfc933dfca73bfcfdc44ffed733cgeb73333333333233333233333333333323333333333221', // 90741 bytes
   'ant': '01449bgutubej9a58d7dbf89besrlef8888eoznklbgf65688bn9kjpprzokllulcgaa5i7aglzvzsqmtzype55735dgjopmck858849356363221', // 61902 bytes
   'dragonfly': '3dba6433223jvuuwzzzvjsjojkljjpmrpvimjohd8b432221221e32221111a87hpneobgfmbc3f3g86ezknzxzoszhj55543334433333atbh7433335433322222222223ia7c5433433343611', // 81128 bytes
   'tarantula': '0016684248cb5545242d9154465cda89gd8657a794jjd31a9gkj41fqmb3119b98529dcjcfgfhb5gpdfpz79zzs8211zzy42111000', // 56886 bytes
   'rhinoceros_beetle': '0291001akmf7103105fgfeedfdcbb9bcflomic6amkkkjihhiecbcbddc9acddbba8bdgihgfjcgcjjihjfjnkhjc98eggestiilmruwwzzzurrzzzn1000', // 65245 bytes
-  'praying_mantis': '01235579cedzgc9ntrzznzf8dehmllllqpqqrqvrwvsquwxwxttusstvwvywvutuuspnnompkjjlkhghhefc75343221', // 50617 bytes
+  'praying_mantis': '8b6cgeccgpmrhoutnbtqzwqsuxxknqttzgqxytmfvszuuctuywlgqpolmqhm7obkprcnn8srjesk8gd7751', // 69007 bytes
   'centipede': '223356686699aaad8f7fadbebbjbj9dj8o7gfckcjcm9ggsfkiphlqnkotkrtorswxrttxwwzmwzrzsztzrutlyximyderhflmbguaerb9pc89l637b2211', // 65245 bytes
   'llama': '3img54wzyxxvpmkffagklptxzzzwxs8333334633334433322233333222333322225ccefbccb85110', // 65872 bytes
   'alpaca': '6cjnqtwzzzzzxxupe6766866667879667768887777877898a6a88978988878a868889cippsuvwxxyyxwsqg87777a7767778666767677688bdhigdb8', // 65245 bytes
@@ -245,7 +245,7 @@ const Map<String, String> stageCalls = {
   'wild_boar': '2ervyuztrnnhigca753479988778b9gde5aquvxxzzvzqqlhjigb74115hdfomslea6643333432222111100', // 69634 bytes
   'hedgehog': 'agb9gbzdzfsabageonb9zs98b9967aa87a88c8c8a8b9a9a99b8b87da667abcabbgqacldda89baezb677876b88a77698767ab8421', // 56886 bytes
   'raccoon': '33fnizw94c8443435433335m4443333jrvzzzvb353gnlabab67767adea499cb9caa7898955322389d76635211', // 73395 bytes
-  'chimpanzee': 'nzvsssseegeed6xywuspcomnhjzruwt98bbhcjzievba79b9pyinuutpvrtszyzpkhcetqyynftvxttwvtvmfebltwtpfzuuuvvzwsldaiqrsrdftvvwuzxpeclqsstmsrlop7cjc', // 74858 bytes
+  'chimpanzee': '1169611111119931114a8211aqn3212dd41foa32atra45vym63kyut864jn63qwzxzxwzzvxvussojg731', // 69007 bytes
   'gibbon': '149ajvqpuokba7664447uzwqokgbc7675awsuomkge81001279cqvpovnec9574444hzzuoikec87665ismgea742', // 73395 bytes
   'walrus': '7cqzjipoonplorntrqooonmompjwzzsfb9768665775559ejooqwsimntsqovxxkuwtnuvqpjkgfadb78543211111000', // 75903 bytes
   'otter': '2346aejwzvvpe788887dcaadiwzspl96432233368bfmzzvvpj95531002346bflvslhc4210', // 60230 bytes
@@ -267,14 +267,14 @@ const Map<String, String> stageCalls = {
   'lynx': '22359baizxxwvvrosqtvzzzusstvvwwxxyxxustuutsroonnljihggffffeeddcdcbba9a7420', // 60857 bytes
   'puma': '2324669ejnmsrrsttnnuzzzzzpg97654321101011211101111011358edkkfeeilhjqonmoohilnkkmlpolkjhhfb863679863111000000', // 87815 bytes
   'snow_leopard': '12222336668867alnjgfimmhjlkkpqqtvzywzyzzytqmnnmjecb9aa98887688434433233222232322211', // 46019 bytes
-  'polar_bear': '4kxzuxuuvssyrtrurontmqlvvwwvwxwyxvuotyzvvttmqmhebfinrorwywzzwzutwsqqjuxuuuvtxwsutrqqnuqtqrpromeqmfhhjltqsqqsqopskiieb875644cnnpqtupuqrnmtywtzszsuvrtstrtqppkgb74', // 129820 bytes
+  'polar_bear': 'hkmnprvxwrnpmopqvtoruzzvwzzvtutvvutpppnomhkkjfjhghfffedgjigghfdgfedccecacb88754210', // 67753 bytes
   'red_panda': '138szzl5000019de510000038a972000000001awyvync20004rzwa22a60008cbg000002313', // 61484 bytes
   'meerkat': '35667uo7bbeb978987zzn689785ezh767547a5uzj456768ru685566766556668zz776a6966rta878755mwa79b8lt867aa8lr95666746d643445443gp7a77c975be64454545dd857a64345', // 81128 bytes
   'lemur': '343jutvxvtvuwtvuvuwvutstrpptswyywwxzywxzvusreb8769sxxuwxxzuyststywzzzzzyvrsrtttsrttsuuuvtqsuwuutssssrruxwtttrsttrrrrtsqstrtutuvwwzuxywwyzxxtttrntquqpqmgbb876555etvuwvxxzxxvtuvwphd', // 97010 bytes
   'baboon': '3588huzzrbcdc964635654656874445455445754536cllmoca88786744358755537566755357qzzzvgfogb87587666546544344445675574338764786565564367755464343353334444a', // 81128 bytes
-  'mandrill': '23214kuwb941115kuw76412aqztb5411gto754117szt88321artd6321atoe5421erwm77523aif95211big95313jwa7321czzs5621000', // 88442 bytes
+  'mandrill': '06cdb30000005gre300009rqh9410007kqtn6200004wyvuf3000110etwzwo7100003htxzzuk3000001gomki9100', // 75276 bytes
   'buffalo': '233444556788999aabcdefffghimpqqqrstwvwuuutssstsurnnlmmmmlnoppponnmmmnorsttvvvxwxxxxyzzzzzzzywxwvvtqmia42121100000000000000000000000000', // 72768 bytes
-  'orangutan': '06jqhdeghjknsvwwuvxwvutttuuzl10kzzxzzj10atuoqxr3108fegkoi1007aacfgf2003befgik20019efhjjmf1003aefghfdb100028bccee7100000', // 65245 bytes
+  'orangutan': '47895e8ichggffghhihhgffggdddbbcdcg8glkkftfosjohsxfzhzwqzkyorpyhtqsvmzjqlitbia887634', // 69007 bytes
   'tapir': '2hwzzyxylntxzvxwohnqtuumrouqkkjmloobbfhihfcigbdjjnblejhelpili8afaacc986432221100', // 44347 bytes
   'ibex': '122783ed6shjygvuixhoybxpgzgmzfozimyggqgimc5db22520000000000000000026fjrrrpnmnqnmmmkjkkllopn910000000', // 82173 bytes
   'musk_ox': '13557afoufgnzzvupqssromkqnoopsrtrommmnrwvyzzzrrmjozxzqbb864432111111100000', // 41004 bytes
@@ -283,7 +283,7 @@ const Map<String, String> stageCalls = {
   'squirrel_monkey': '16b542221128a7532221euvjea755332ezyg97547zzse8754fojb976433ile76436lnd85433328lmd975322221110000', // 78411 bytes
   'capuchin': '23333433343333343mdezeazc7654444344333443444434433433346444443333443joaih6zzd7644443443333333334333333334435433433334333333433333333346344333333333333t78za9zfa85322', // 89069 bytes
   'japanese_macaque': '1333666799aaakhdenrtrj9649jmmumyzzzxo96668759djsrwzxrccb98543332255echfgec53222224479bfiijkllxe6533221110', // 85934 bytes
-  'tarsier': '9001swm1000bzzp300003m6000000i900000bme00001iq3000010000001lo2000007sg100001ko10000100qzv20000lti00000hzq10004zzoko1000', // 65245 bytes
+  'tarsier': '3hmb3boztjswnxxuvruuqwxpytszpymuql5311001c3210002monyzzxvwvuwpxrtvnwwe88gga32', // 63991 bytes
   'coati': '5nzvzzzi20000000000000000000001730000000000000020ad200002puhc1330000004a3000000000007db2000006d400000000000', // 87188 bytes
   'african_wild_dog': '544ebfsvvwwzzvfvo211112jzzq94elomehlihcaowug1110009txqh5004knj9210004uzol910003wztwl810000000arwsmd5100alrysc7521133100001000000000000', // 72768 bytes
   'dingo': 'jrqppqprsrqqppprqrqqsrqqqprswsrpqpqopnnprqqqqqpoonnnmmmopppoonnnonnnnnnnnnnmmmmmlmmljhgfccdddca9a99accbbbabbaaaaa9ceefcdddb87789997777a7acfdeplijnoqonnnomlijozzzzzzznjlnmmmnoollea', // 97010 bytes
@@ -297,18 +297,18 @@ const Map<String, String> stageCalls = {
   'chaffinch': '223112222116b7941dk5f2gshf3euqibczunak6k4lblkenam9lzle46zlb51l7jvc2rr9uae29eigfcba9642111110111000', // 80292 bytes
   'song_thrush': '23bidbeurzf75334cokc87ckrzpi854221111111111111111111111111111111111111111111111111118ivnfehnzzoa55437lllebblmpzpb564221110', // 99100 bytes
   'nightjar': '7eijjfjkllmlelpnmlginnnlhcnomnlmhnopnndqprrpqjtrssthwtuuvluuuuvulvwxuwpswxwwzpvxzwwvmxzzxyxjyxzzzttxyyyviwyyxxxkvxywyzlxxzxxyizyyyxxjxyxxvwkyxwwwrmne', // 81128 bytes
-  'pelican': '66aggfd7ica4847djmnrqlktfcdijnnb97ge9767agngijlwztttpmmkc9a979cba98mnlkllnlhnjfhjifjvjb54465fopqupmwsnrzzuzg54575655686544452', // 68171 bytes
-  'reindeer': 'nh42111100000015aktus7211110000000025ahnuzwi4221115bkke52111000000017boszzt83221116eke6311110000117bjwzrt62211100000000', // 65245 bytes
+  'pelican': '6d526c627c429c43id6b84bf96d42b95832102a4211000000000101mzzzupd84100', // 55841 bytes
+  'reindeer': '36hquxvzzn54000011579bbcdfhrvwvvyyusqqonkgcbc40', // 40168 bytes
   'okapi': '4447lzzxzzszqrpi94200000000000000338nvvzyrohdb510', // 40795 bytes
-  'badger': '4uzhff96r8z49g6jkav57gccfaded5c7nd568769lh8zi9t86pv57o76a86qfte7j77mhw7ca5p77z4a77r69s676am967hh569666677o96b6667656c5555565ic67c7n55666778b7z66ta4321', // 81128 bytes
-  'ostrich': '754crzub7kzzl9aqzvja9oxsfa7436kvzzna754329mwzwc6543321221111111111100000000011111127lvyyvuqb754432221111111111000000', // 63573 bytes
-  'emu': '1369aeklwvxuzwwzwyzmd753111110100100000122566536655444465354433321110000000000000000000000', // 74022 bytes
+  'badger': '115668867chkjfc5434oqbfgfldo9ojbwjpqfueqpd44rawkzugxqrqnvzkzmpgcvqhwhzbmc821', // 62737 bytes
+  'ostrich': 'hzyxwf95000000004tzzwre740000000024nnlpnmilnd7573110', // 43302 bytes
+  'emu': '0tya311000001112zwb411000124321rzd3110011100000000rzq8211000000110jq721000100000001y9131000002200', // 79665 bytes
   'kiwi': 'dhd76643322211112443248ckehpzlozzptleeh97544222211222222137chcmzokzrpmkjjkcb84444332111112222248ikjzysutnoorurokf8665433322112222224abfwrlstpklozyupke85433223233222222247dfkzqslea', // 97010 bytes
   'guineafowl': '123211eoe8bfkouosowpznzzspul7qh7hn74mb45sf63mn8324zj742twb5hkosoqrnlgie73rq95sh5azc53yt74221112d8glllklgedasg6oe7qb9ra9yk66842110000100221fge8leoncl4', // 81128 bytes
   'quail': '3534p63344y48js43333343355444435z4445zg87z33334355453344334hr3343u588n4343434333355544343k54332', // 52288 bytes
   'partridge': '5ax9bnspgag98msqkaa865555gt98prj87665stnhb76658a9ug9kzxsi99izzzofjc95575jy77qui786555gpj9696696a59462412', // 85307 bytes
-  'bustard': '45foqmjkljjnkkjihlhrzztzzywxxvututnpnolqoporqonpmonlonmomkmlmomnnpnomqkkjljnllkgglkeknostqoqpimlmqqtrnjjghkmkhjgjgfhptytroi9dfgvzgmojlniorrpsrnmtophd', // 81128 bytes
-  'peregrine_falcon': '233cm74tx965333565zt966454333333333nj64zk754333333333dl8zztda755432110', // 38496 bytes
+  'bustard': '17hdkstwvujc522100000014lkgzywxzxod322000000015hehrtsqpea4110', // 50826 bytes
+  'peregrine_falcon': '3ih53ej38js66gwk5asx96bzu75evq65izj68py86ctk56ftk65bnm5438g621100', // 54587 bytes
   'cicada': 'blxuhhtwjfrynhowpgjvxhfqypilwrfivvjgsyiknypkkwwglpxsflxxoioysnhmzwmmjxwjnswmgtzlnkuyrlkwziiuznljxzinpwphlyvokhwztngozslityjivzooivzpmkwwjivyjliwxqicb', // 81128 bytes
   'katydid': 'ijaghhjboeikizczytxczoptbifgfbliefblgqxcvqvtbrmlnajldjbjhbmcqqbzkrsbvmrtbqleebdchobqmlnbrgnxbzvmpbigdfbnjmobmdkkbwluvbypkrbmnjqbopgl66', // 73186 bytes
   'wasp': 'b99hrrtrccgrvyzmaozpksjhsxrsyztvkhoyzvlmfddoikqjf86ajebacaa78976j8b7656867657778757866566hc766678878977766568aa76978556jmda8bmqopqkfvuwxpkltuzzvvb985', // 81128 bytes

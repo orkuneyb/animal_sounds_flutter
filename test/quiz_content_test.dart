@@ -62,8 +62,9 @@ void main() {
         if (option == answer) continue;
         expect(soundAlike(answer, option), isFalse,
             reason: 'question ${question.id}: $answer and $option');
-        // A rooster is a bird, too.
+        // A rooster is a bird, too, and the monkey sounds a little like a crow.
         expect([answer, option], isNot(['rooster', 'bird']));
+        expect([answer, option], isNot(['monkey', 'bird']));
       }
     }
   });

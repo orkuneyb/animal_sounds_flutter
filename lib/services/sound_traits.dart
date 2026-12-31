@@ -30,6 +30,7 @@ const Set<String> notGuessable = {
   'tarantula',
   'praying_mantis',
   'rhinoceros_beetle',
+  'rabbit', // It nibbles, as many others do.
 };
 
 /// Animals whose sound is not a voice but how they move or eat, or what is
@@ -46,11 +47,13 @@ const Set<String> movementSounds = {
   'centipede',
   'butterfly',
   'dragonfly',
-  'badger',
   'beaver',
   'stag_beetle',
   'chameleon',
   'iguana',
+  'rabbit',
+  'bearded_dragon',
+  'praying_mantis',
 };
 
 /// Animals a child cannot tell apart by ear. An animal may be in more than
@@ -77,6 +80,19 @@ const List<Set<String>> soundAlikeGroups = [
   },
   {'lion', 'tiger', 'leopard', 'jaguar', 'puma', 'snow_leopard', 'cheetah'},
   {'lion', 'walrus'},
+  {'lion', 'polar_bear'},
+  // Growls from deep in the throat; the cheetah purrs.
+  {
+    'tiger',
+    'leopard',
+    'cheetah',
+    'crocodile',
+    'bear',
+    'polar_bear',
+    'orangutan',
+    'badger',
+  },
+  {'cat', 'cheetah'},
   {'cat', 'lynx', 'serval', 'sand_cat', 'snow_leopard', 'puma'},
   {'cat', 'otter'},
   {
@@ -90,10 +106,13 @@ const List<Set<String>> soundAlikeGroups = [
   },
   {'sheep', 'goat', 'ibex'},
   {'cow', 'buffalo', 'bison', 'musk_ox', 'llama', 'walrus'},
-  {'pig', 'wild_boar', 'reindeer', 'porcupine', 'okapi'},
+  {'pig', 'wild_boar', 'reindeer', 'porcupine', 'okapi', 'giraffe'},
+  {'giraffe', 'polar_bear'},
+  {'reindeer', 'ostrich', 'hippopotamus', 'kangaroo'},
   {'frog', 'poison_dart_frog'},
   {'owl', 'ostrich', 'hoopoe'},
   {'owl', 'gibbon'},
+  {'owl', 'monkey', 'mandrill'},
   {'llama', 'alpaca'},
   {'duck', 'goose', 'swan'},
   {'duck', 'gazelle'},
@@ -109,10 +128,22 @@ const List<Set<String>> soundAlikeGroups = [
   {'turkey', 'partridge', 'raccoon'},
   {'horse', 'donkey', 'zebra'},
   {'dog', 'zebra'},
+  {'mandrill', 'zebra'},
   {'bear', 'polar_bear', 'panda'},
   {'bear', 'polar_bear', 'walrus'},
-  {'mouse', 'hamster', 'chinchilla', 'squirrel'},
+  {'mouse', 'hamster', 'chinchilla', 'squirrel', 'tarsier'},
+  // One fast trill.
+  {
+    'squirrel',
+    'cricket',
+    'grasshopper',
+    'katydid',
+    'nightjar',
+    'praying_mantis',
+  },
   {'crow', 'magpie'},
+  {'crow', 'bustard', 'monkey'},
+  {'stork', 'pelican'},
   {
     'canary',
     'budgerigar',
@@ -124,6 +155,9 @@ const List<Set<String>> soundAlikeGroups = [
   },
   {'parrot', 'cockatoo'},
   {'gorilla', 'chimpanzee', 'orangutan', 'baboon', 'mandrill'},
+  {'monkey', 'chimpanzee', 'mandrill', 'baboon'},
+  {'monkey', 'arctic_fox'},
+  {'hyena', 'chimpanzee'},
   {
     'monkey',
     'capuchin',
@@ -137,6 +171,7 @@ const List<Set<String>> soundAlikeGroups = [
   {'deer', 'reindeer', 'moose'},
   {'emu', 'ostrich'},
   {'seagull', 'eagle', 'peregrine_falcon'},
+  {'eagle', 'otter'},
 ];
 
 /// Whether [a] and [b] sound alike, so that a game must not offer one as a

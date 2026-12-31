@@ -44,9 +44,9 @@
  {
   "animal": "badger",
   "kind": "sound",
-  "author": "TEDAgame (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "bear",
@@ -58,9 +58,10 @@
  {
   "animal": "bearded_dragon",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "schoman3 (Freesound), earshot",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true
  },
  {
   "animal": "beaver",
@@ -100,9 +101,9 @@
  {
   "animal": "bustard",
   "kind": "sound",
-  "author": "rockeso3 (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "butterfly",
@@ -135,9 +136,9 @@
  {
   "animal": "cat",
   "kind": "sound",
-  "author": "PantheraLeo1359531 (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "centipede",
@@ -162,6 +163,13 @@
   "put_together": true
  },
  {
+  "animal": "cheetah",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
+ },
+ {
   "animal": "chicken",
   "kind": "sound",
   "author": "alys (PDSounds.org)",
@@ -171,9 +179,9 @@
  {
   "animal": "chimpanzee",
   "kind": "sound",
-  "author": "Pawel Fedurek ve ark. (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "chinchilla",
@@ -297,8 +305,8 @@
  {
   "animal": "eagle",
   "kind": "sound",
-  "author": "U.S. National Park Service",
-  "license": "Public domain",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
   "license_url": ""
  },
  {
@@ -356,6 +364,13 @@
   "author": "TheKingOfGeeks360 (Freesound)",
   "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "animal": "giraffe",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "goat",
@@ -430,9 +445,9 @@
  {
   "animal": "hyena",
   "kind": "sound",
-  "author": "David Watts / The British Library",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "ibex",
@@ -487,9 +502,9 @@
  {
   "animal": "ladybug",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "jaegrover (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "lemur",
@@ -613,9 +628,10 @@
  {
   "animal": "ostrich",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true
  },
  {
   "animal": "otter",
@@ -662,9 +678,9 @@
  {
   "animal": "pelican",
   "kind": "sound",
-  "author": "Marco Dragonetti (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "penguin",
@@ -676,9 +692,9 @@
  {
   "animal": "peregrine_falcon",
   "kind": "sound",
-  "author": "digifishmusic (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "pheasant",
@@ -711,9 +727,9 @@
  {
   "animal": "polar_bear",
   "kind": "sound",
-  "author": "Zagzav12 (Wikimedia Commons)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "porcupine",
@@ -746,9 +762,9 @@
  {
   "animal": "rabbit",
   "kind": "sound",
-  "author": "kessir (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "raccoon",
@@ -844,7 +860,7 @@
  {
   "animal": "shark",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "author": "OpenSpeaker (ElevenLabs sound effects), earshot",
   "license": "AI-generated",
   "license_url": ""
  },
@@ -865,9 +881,9 @@
  {
   "animal": "snake",
   "kind": "sound",
-  "author": "florianreichelt (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "snow_leopard",
@@ -893,9 +909,9 @@
  {
   "animal": "squirrel",
   "kind": "sound",
-  "author": "U.S. National Park Service",
-  "license": "Public domain",
-  "license_url": ""
+  "author": "BullSam (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "squirrel_monkey",
@@ -964,7 +980,7 @@
   "animal": "tiger",
   "kind": "sound",
   "author": "schots (Freesound)",
-  "license": "CC0 1.0",
+  "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {

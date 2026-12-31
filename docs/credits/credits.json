@@ -66,13 +66,13 @@
  {
   "animal": "badger",
   "kind": "sound",
-  "author": "TEDAgame (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://freesound.org/people/TEDAgame/sounds/527390/",
-  "file_url": "https://cdn.freesound.org/previews/527/527390_9311684-hq.ogg",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "movement sound of the animal, not its call"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "bear",
@@ -88,13 +88,14 @@
  {
   "animal": "bearded_dragon",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": "",
-  "source_page": "animal-sound-research/generated/generated_sounds.json",
-  "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "generated sound, not a recording"
+  "author": "schoman3 (Freesound), earshot",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true,
+  "source_page": "https://freesound.org/people/schoman3/sounds/507453/",
+  "file_url": "https://cdn.freesound.org/previews/507/507453_4129624-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3, put together, speed changed",
+  "note": "put together, not a recording of a bearded dragon: a computed fly and slap, then two crunchy bites; movement or surroundings, not a call"
  },
  {
   "animal": "beaver",
@@ -152,13 +153,13 @@
  {
   "animal": "bustard",
   "kind": "sound",
-  "author": "rockeso3 (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://freesound.org/people/rockeso3/sounds/521446/",
-  "file_url": "https://cdn.freesound.org/previews/521/521446_3454578-hq.ogg",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "butterfly",
@@ -206,12 +207,13 @@
  {
   "animal": "cat",
   "kind": "sound",
-  "author": "PantheraLeo1359531 (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "centipede",
@@ -247,6 +249,17 @@
   "put_together": true
  },
  {
+  "animal": "cheetah",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
+ },
+ {
   "animal": "chicken",
   "kind": "sound",
   "author": "alys (PDSounds.org)",
@@ -259,12 +272,13 @@
  {
   "animal": "chimpanzee",
   "kind": "sound",
-  "author": "Pawel Fedurek ve ark. (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Pant-hoot_call_made_by_a_male_chimpanzee.ogg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Pant-hoot_call_made_by_a_male_chimpanzee.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "chinchilla",
@@ -447,12 +461,13 @@
  {
   "animal": "eagle",
   "kind": "sound",
-  "author": "U.S. National Park Service",
-  "license": "Public domain",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
   "license_url": "",
-  "source_page": "see docs/credits/sounds.md",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "elephant",
@@ -473,7 +488,7 @@
   "license_url": "",
   "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut",
+  "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "generated sound, not a recording"
  },
  {
@@ -539,6 +554,17 @@
   "file_url": "https://cdn.freesound.org/previews/879/879231_15895934-hq.mp3",
   "changes": "trimmed, volume adjusted, converted to MP3, filtered",
   "note": "White-handed gibbon; three short calls, played twice; birds in the background were lowered."
+ },
+ {
+  "animal": "giraffe",
+  "kind": "sound",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "goat",
@@ -646,12 +672,13 @@
  {
   "animal": "hyena",
   "kind": "sound",
-  "author": "David Watts / The British Library",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "see docs/credits/sounds.md",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "ibex",
@@ -730,13 +757,13 @@
  {
   "animal": "ladybug",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": "",
-  "source_page": "animal-sound-research/generated/generated_sounds.json",
-  "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "generated sound, not a recording; movement or surroundings, not a call"
+  "author": "jaegrover (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/jaegrover/sounds/240549/",
+  "file_url": "https://cdn.freesound.org/previews/240/240549_4337854-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3, filtered",
+  "note": "The wings of a dragonfly caught in a net, not a ladybug; movement or surroundings, not a call"
  },
  {
   "animal": "lemur",
@@ -811,7 +838,7 @@
   "license_url": "",
   "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut",
+  "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "generated sound, not a recording"
  },
  {
@@ -924,13 +951,14 @@
  {
   "animal": "ostrich",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": "",
-  "source_page": "animal-sound-research/generated/generated_sounds.json",
-  "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "generated sound, not a recording"
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "put_together": true,
+  "source_page": "https://freesound.org/people/TheKingOfGeeks360/sounds/846529/",
+  "file_url": "https://cdn.freesound.org/previews/846/846529_15895934-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3, put together, speed changed",
+  "note": "put together from one short call of a real male ostrich, played three times, the last one much slower"
  },
  {
   "animal": "otter",
@@ -998,13 +1026,13 @@
  {
   "animal": "pelican",
   "kind": "sound",
-  "author": "Marco Dragonetti (Wikimedia Commons)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Great_White_Pelican_(Pelecanus_onocrotalus)_sounds.ogg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "penguin",
@@ -1020,12 +1048,13 @@
  {
   "animal": "peregrine_falcon",
   "kind": "sound",
-  "author": "digifishmusic (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source_page": "https://freesound.org/people/digifishmusic/sounds/54083/",
-  "file_url": "https://cdn.freesound.org/previews/54/54083_29541-hq.ogg",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "pheasant",
@@ -1072,13 +1101,13 @@
  {
   "animal": "polar_bear",
   "kind": "sound",
-  "author": "Zagzav12 (Wikimedia Commons)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Polar_bear_sound_effect.wav",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Polar_bear_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut",
-  "note": "licence or species could not be verified at the source; approved by the owner"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "porcupine",
@@ -1100,7 +1129,7 @@
   "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "generated sound, not a recording"
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
   "animal": "puma",
@@ -1126,12 +1155,13 @@
  {
   "animal": "rabbit",
   "kind": "sound",
-  "author": "kessir (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Rabbit_oinks_and_squeaks.wav",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Rabbit_oinks_and_squeaks.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
   "animal": "raccoon",
@@ -1277,12 +1307,12 @@
  {
   "animal": "shark",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "author": "OpenSpeaker (ElevenLabs sound effects), earshot",
   "license": "AI-generated",
   "license_url": "",
   "source_page": "animal-sound-research/generated/generated_sounds.json",
   "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut",
+  "changes": "trimmed, volume adjusted, converted to MP3",
   "note": "generated sound, not a recording; movement or surroundings, not a call"
  },
  {
@@ -1309,13 +1339,13 @@
  {
   "animal": "snake",
   "kind": "sound",
-  "author": "florianreichelt (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://freesound.org/people/florianreichelt/sounds/423454/",
-  "file_url": "https://cdn.freesound.org/previews/423/423454_6253486-hq.mp3",
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
   "changes": "trimmed, volume adjusted, converted to MP3",
-  "note": "A cobra, according to the uploader."
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "snow_leopard",
@@ -1352,12 +1382,13 @@
  {
   "animal": "squirrel",
   "kind": "sound",
-  "author": "U.S. National Park Service",
-  "license": "Public domain",
-  "license_url": "",
-  "source_page": "see docs/credits/sounds.md",
-  "file_url": "",
-  "changes": "trimmed, volume adjusted, converted to MP3, the wait at its start cut"
+  "author": "BullSam (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_page": "https://freesound.org/people/BullSam/sounds/509507/",
+  "file_url": "https://cdn.freesound.org/previews/509/509507_10449307-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3, filtered",
+  "note": "Red squirrel, northern Wisconsin, USA."
  },
  {
   "animal": "squirrel_monkey",
@@ -1459,11 +1490,12 @@
   "animal": "tiger",
   "kind": "sound",
   "author": "schots (Freesound)",
-  "license": "CC0 1.0",
+  "license": "CC0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/439280_schots_angry-tiger.wav",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "source_page": "https://freesound.org/people/schots/sounds/439280/",
+  "file_url": "https://cdn.freesound.org/previews/439/439280_954919-hq.mp3",
+  "changes": "trimmed, volume adjusted, converted to MP3, filtered",
+  "note": "Tiger in a cage, growling and snarling; the echo of the room is heard."
  },
  {
   "animal": "tortoise",

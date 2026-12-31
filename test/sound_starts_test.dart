@@ -15,7 +15,6 @@ void main() {
   /// Sounds that swell from their first moment; there is nothing to cut.
   const swelling = {
     'lion': 'a growl that rises for 0.4 s',
-    'shark': 'water that comes nearer for 0.8 s',
   };
 
   final starts = jsonDecode(

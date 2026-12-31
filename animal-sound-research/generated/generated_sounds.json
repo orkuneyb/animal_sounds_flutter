@@ -58,22 +58,25 @@
   "lufs": -19.4,
   "peak_db": -1.0
  },
- "bearded_dragon": {
+ "badger": {
   "kind": "voice",
-  "prompt": "Bearded dragon lizard hissing: puffed-up lizard, one long soft breathy hiss followed by a shorter hiss, close-up, dry room, no music, no voices",
-  "model": "eleven_text_to_sound_v2",
-  "task": "23798f77-643a-484e-a008-5a080a041ad8",
-  "segment": [
-   0,
-   3.0
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Badger digging and sniffing, wet nose snorts, soft churring purr in its throat, night forest, close-up",
+    "model": "eleven_text_to_sound_v3",
+    "task": "b7c3ee87-30e6-4e7a-96a6-22ebd7aeb5d0",
+    "segment": [
+     0.1,
+     2.65
+    ]
+   }
   ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings none to compare, name 110, second model 75; heard as Snake 0.48; Hiss 0.41; Animal 0.16",
-  "seconds": 3.0,
-  "gain_db": -9.5,
-  "lufs": -16.9,
-  "peak_db": -5.2
+  "replaces": "a real badger that is only heard moving",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.55,
+  "lufs": -16.8,
+  "peak_db": -1.2
  },
  "buffalo": {
   "kind": "voice",
@@ -89,6 +92,51 @@
   "lufs": -16.9,
   "peak_db": -6.5
  },
+ "bustard": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "4de87641-9ba0-45e1-84ab-62bbecb3faa3",
+    "segment": [
+     0.1,
+     0.55
+    ],
+    "speed": 0.86
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "4de87641-9ba0-45e1-84ab-62bbecb3faa3",
+    "segment": [
+     1.1,
+     1.55
+    ],
+    "at": 0.75,
+    "speed": 0.86
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Common raven croaking deeply, three slow rolling krrok, krrok, krrok, large black bird, close, clean field recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "4de87641-9ba0-45e1-84ab-62bbecb3faa3",
+    "segment": [
+     0.1,
+     0.55
+    ],
+    "at": 1.5,
+    "speed": 0.82
+   }
+  ],
+  "replaces": "licence and species never confirmed",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.05,
+  "lufs": -16.7,
+  "peak_db": -1.2
+ },
  "canary": {
   "kind": "voice",
   "prompt": "canary singing, bright rolling trills and fast sweet chirps, single pet canary bird, natural recording",
@@ -103,6 +151,37 @@
   "lufs": -17.0,
   "peak_db": -1.5
  },
+ "cat": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A house cat says meow, meow, meow: three clear friendly bright meows with short pauses, one cat, close, quiet room",
+    "model": "eleven_text_to_sound_v2",
+    "task": "b8369916-01b7-4edf-b540-19d147ec795b",
+    "segment": [
+     0,
+     0.56
+    ]
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A house cat says meow, meow, meow: three clear friendly bright meows with short pauses, one cat, close, quiet room",
+    "model": "eleven_text_to_sound_v2",
+    "task": "b8369916-01b7-4edf-b540-19d147ec795b",
+    "segment": [
+     1.78,
+     2.75
+    ],
+    "at": 0.85
+   }
+  ],
+  "replaces": "a real cat that asks for food",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 1.82,
+  "lufs": -17.0,
+  "peak_db": -6.9
+ },
  "centipede": {
   "kind": "movement",
   "prompt": "Foley: many insect legs skittering fast on dry wood, run, stop, run, loud, close, crisp",
@@ -116,6 +195,53 @@
   "gain_db": 15.4,
   "lufs": -17.8,
   "peak_db": -0.8
+ },
+ "cheetah": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Cheetah purring loudly, deep rhythmic breathing purr in and out, with one high chirp, close-up, zoo",
+    "model": "eleven_text_to_sound_v3",
+    "task": "4beed043-0d36-4fdb-b39c-9edf5b4496dd",
+    "segment": [
+     0.2,
+     3.1
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tilt": 13,
+   "warm": 0.3
+  },
+  "replaces": "came with the first versions of the app, source never known",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.9,
+  "lufs": -16.9,
+  "peak_db": -1.2
+ },
+ "chimpanzee": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Chimpanzee calling, breathy hoo hoo hoo hoo that speeds up and climbs into loud waa waa screams, wildlife recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "2cc01e80-faf8-42af-91cb-e4e8a9cd7e88",
+    "segment": [
+     0.1,
+     2.9
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 10
+  },
+  "replaces": "a real male chimpanzee",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.8,
+  "lufs": -16.5,
+  "peak_db": -6.1
  },
  "chinchilla": {
   "kind": "voice",
@@ -162,6 +288,26 @@
   "lufs": -17.2,
   "peak_db": -0.8
  },
+ "eagle": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Red-tailed hawk scream, classic eagle cry of the films, high raspy kee-eeeee-arr, falling at the end, twice",
+    "model": "eleven_text_to_sound_v3",
+    "task": "e7cc6560-d10c-4ea0-ba1e-a31f65077127",
+    "segment": [
+     0.05,
+     2.4
+    ]
+   }
+  ],
+  "replaces": "a real bald eagle with a thin voice",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.35,
+  "lufs": -16.7,
+  "peak_db": -7.2
+ },
  "elephant": {
   "kind": "voice",
   "parts": [
@@ -184,20 +330,28 @@
  },
  "emu": {
   "kind": "voice",
-  "prompt": "emu grunting and growling, short raspy throaty bird grunts, big flightless bird close to the microphone, farm, natural recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "e65ae21c-4917-427f-8ac5-d99f42bb3dd1",
-  "segment": [
-   0.5,
-   3.1
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "An emu drums in its throat: slow deep hollow thumps, boom, boom, boom, boom, like a soft bongo, one bird, close, outback",
+    "model": "eleven_text_to_sound_v2",
+    "task": "7bda8004-d674-48ec-b6dd-f2291c2a37f1",
+    "segment": [
+     0.1,
+     3.35
+    ]
+   }
   ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 62, name 50, second model 64; heard as Grunt 0.44; Animal 0.23; Roar 0.17",
-  "seconds": 3.1,
-  "gain_db": 4.3,
-  "lufs": -17.0,
-  "peak_db": -1.4
+  "whole_sound": {
+   "warm": 0.7,
+   "tilt": 8,
+   "tame": 8
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 3.25,
+  "lufs": -17.8,
+  "peak_db": -1.3
  },
  "fox": {
   "kind": "voice",
@@ -253,6 +407,30 @@
   "lufs": -17.0,
   "peak_db": -3.8
  },
+ "giraffe": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A giraffe: one soft snort through big nostrils, then a low quiet humming, mmmm, gentle huge animal, close, no horse",
+    "model": "eleven_text_to_sound_v2",
+    "task": "829efbac-4336-4288-9ed5-91ebcc274f39",
+    "segment": [
+     0.2,
+     2.75
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tilt": 12,
+   "warm": 0.2
+  },
+  "replaces": "came with the first versions of the app, source never known",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.55,
+  "lufs": -16.3,
+  "peak_db": -3.2
+ },
  "gorilla": {
   "kind": "voice",
   "parts": [
@@ -304,6 +482,29 @@
   "lufs": -16.9,
   "peak_db": -4.2
  },
+ "hyena": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A hyena laughs: fast high animal giggle, hee-hee-hee-hee-hee, wild and funny, one spotted hyena, close, no human",
+    "model": "eleven_text_to_sound_v2",
+    "task": "674bd049-c519-4e5b-9a4a-fb8151c8ce6c",
+    "segment": [
+     0.05,
+     2.45
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 4
+  },
+  "replaces": "a real spotted hyena",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.4,
+  "lufs": -16.7,
+  "peak_db": -7.2
+ },
  "ibex": {
   "kind": "voice",
   "prompt": "Alpine ibex wild mountain goat: short goat-like bleats and a sharp nasal whistling snort warning call, single animal, open rocky mountain with light echo, no bells, no music, no voices",
@@ -337,20 +538,6 @@
   "gain_db": -0.1,
   "lufs": -16.9,
   "peak_db": -1.3
- },
- "ladybug": {
-  "kind": "movement",
-  "prompt": "small beetle flying past, low soft buzzing drone of insect wings, bzzzz, starts, circles close to the microphone and stops, quiet garden",
-  "model": "eleven_text_to_sound_v2",
-  "task": "9881d964-321d-4097-a83b-9063822b803c",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 5, name 24, second model 6; heard as Spray 0.36; Hiss 0.26; Snake 0.13",
-  "seconds": 4.0,
-  "gain_db": 20.6,
-  "lufs": -16.9,
-  "peak_db": -3.6
  },
  "leopard": {
   "kind": "voice",
@@ -423,34 +610,50 @@
  },
  "mandrill": {
   "kind": "voice",
-  "prompt": "Big monkey grunting fast and rhythmically, short hoarse grunts, uh-uh-uh-uh-uh-uh, about three per second, mandrill or baboon troop, loud and close, zoo recording, no dog, no people, no music",
-  "model": "eleven_text_to_sound_v2",
-  "task": "cf9e658a-977b-4e49-aba9-acb7eb4f3f45",
-  "segment": [
-   0,
-   3.8
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Baboon troop leader: deep soft rhythmic grunts, hoh, hoh, hoh, hoh, big monkey voice, close, not a pig, not a person",
+    "model": "eleven_text_to_sound_v2",
+    "task": "c9b436ac-f09b-47ea-9931-999b561b7668",
+    "segment": [
+     0.55,
+     2.85
+    ],
+    "speed": 0.75
+   }
   ],
-  "highpass": 250,
-  "replaces": null,
-  "check": "place among 153: real recordings 8, name 62, second model 124; heard as Owl 0.08; Hoot 0.07; Sound effect 0.05. The owner rejected mandrill/03.mp3 and chose this one by ear on 2026-12-23",
-  "seconds": 3.8,
-  "gain_db": -3.7,
-  "lufs": -17.0,
-  "peak_db": -2.3
+  "whole_sound": {
+   "tame": 7
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 3.07,
+  "lufs": -16.6,
+  "peak_db": -3.4
  },
  "monkey": {
   "kind": "voice",
-  "prompt": "howler monkey roaring, deep hoarse guttural howl echoing in the jungle, natural field recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "0d17a274-7ab4-4529-b684-4bf9a5cc702e",
-  "segment": null,
-  "highpass": 30,
-  "replaces": "the call did not match the howler monkey in the picture (place among 153: real recordings 103, name 91, second model 31)",
-  "check": "place among 153: real recordings 2, name 16, second model 17; heard as Bow-wow 0.11; Sound effect 0.06; Animal 0.04",
-  "seconds": 5.0,
-  "gain_db": -3.2,
-  "lufs": -17.0,
-  "peak_db": -1.5
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Capuchin monkey excited hooting, ooh-ooh-ah-ah, getting faster and higher, single animal, close-up",
+    "model": "eleven_text_to_sound_v3",
+    "task": "091bb017-4528-4761-a7e0-30a7b1eaeefc",
+    "segment": [
+     0.35,
+     2.9
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 7
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.55,
+  "lufs": -16.4,
+  "peak_db": -5.5
  },
  "mouse": {
   "kind": "voice",
@@ -518,34 +721,27 @@
  },
  "orangutan": {
   "kind": "voice",
-  "prompt": "Young orangutan calling: soft whimpering ape hoots, hoo-hoo-hoo, rising to a squealing cry, playful ape voice, close, clean, no birds, no music, no people",
-  "model": "eleven_text_to_sound_v2",
-  "task": "23ce74bc-fdf5-4fb1-97c5-5586ae40e1e8",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 93, name 57, second model 101; heard as Whistle 0.08; Screaming 0.05; Bird 0.04. The owner rejected orangutan/05.mp3 and chose this one by ear on 2026-12-23",
-  "seconds": 4.0,
-  "gain_db": 1.8,
-  "lufs": -16.9,
-  "peak_db": -4.7
- },
- "ostrich": {
-  "kind": "voice",
-  "prompt": "male ostrich booming call on the savanna, deep hollow animal hooting, ooh ooh oooooh, like a distant lion, natural wildlife recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "b277de42-250d-4651-8a89-e05c01c2670f",
-  "segment": [
-   0,
-   3.9
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Orangutan long call: low bubbling grumble growing into deep groaning roars, big throat, one ape, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "52a36e56-c391-40b4-8714-e7afea8e26f2",
+    "segment": [
+     0.3,
+     3.1
+    ]
+   }
   ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 1, name 18, second model 12; heard as Owl 0.95; Hoot 0.94; Sound effect 0.00",
-  "seconds": 3.9,
-  "gain_db": -8.2,
-  "lufs": -16.9,
-  "peak_db": -6.2
+  "whole_sound": {
+   "tilt": 13,
+   "warm": 0.3
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.8,
+  "lufs": -16.8,
+  "peak_db": -1.2
  },
  "otter": {
   "kind": "voice",
@@ -617,6 +813,50 @@
   "lufs": -16.5,
   "peak_db": -4.9
  },
+ "pelican": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A pelican claps its huge bill quickly: hollow wooden clack-clack-clack, then one low hoarse grunt, close, a little water",
+    "model": "eleven_text_to_sound_v2",
+    "task": "10de3725-ba36-4776-8fd9-b44d6035dfe3",
+    "segment": [
+     0,
+     2.25
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 10,
+   "tilt": 4
+  },
+  "replaces": "licence and species never confirmed",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.25,
+  "lufs": -17.1,
+  "peak_db": -0.7
+ },
+ "peregrine_falcon": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Falcon alarm call, rapid sharp cackling kak kak kak kak rising in anger, single bird, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "a91f7d83-d89a-46c1-83bd-f44d8f4c3b97",
+    "segment": [
+     0.25,
+     2.45
+    ]
+   }
+  ],
+  "replaces": "a real peregrine falcon",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.2,
+  "lufs": -16.4,
+  "peak_db": -2.7
+ },
  "poison_dart_frog": {
   "kind": "voice",
   "prompt": "Poison dart frog calling: rapid high-pitched insect-like buzzing chirps repeated quickly, small tropical frog trill in the rainforest, close-up, no birds, no music, no voices",
@@ -630,6 +870,29 @@
   "gain_db": 1.3,
   "lufs": -17.0,
   "peak_db": -1.8
+ },
+ "polar_bear": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A sleepy bear grumbles, soft throaty rrrraaah, breathy and warm, then a gentle snort, big furry animal, close, calm",
+    "model": "eleven_text_to_sound_v2",
+    "task": "4487413e-23d7-4de2-9c85-0feacf4772d8",
+    "segment": [
+     0.25,
+     3.0
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tilt": 4
+  },
+  "replaces": "licence and species never confirmed",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.75,
+  "lufs": -16.6,
+  "peak_db": -1.9
  },
  "porcupine": {
   "kind": "voice",
@@ -700,21 +963,24 @@
   "peak_db": -0.9
  },
  "praying_mantis": {
-  "kind": "voice",
-  "prompt": "Praying mantis spreads its dry papery wings and rubs them: a soft rustling hiss, shhh, pause, shhh, close and clear",
-  "model": "eleven_text_to_sound_v3",
-  "task": "14042639-fc68-481c-ae67-4c3afca2cde1",
-  "segment": [
-   0.15,
-   3.1
+  "kind": "movement",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A large insect on a dry leaf: raspy wing flutter, trrrr, then slow ticking clicks, tik, tik, tik, very close",
+    "model": "eleven_text_to_sound_v2",
+    "task": "e92b8706-aba6-4fcb-8e5f-876a07724a97",
+    "segment": [
+     0.1,
+     2.9
+    ]
+   }
   ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 7, name 13, second model 48; heard as Hiss 0.21; Snake 0.14; Owl 0.06",
-  "seconds": 3.1,
-  "gain_db": 23.1,
-  "lufs": -20.9,
-  "peak_db": -1.2
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.8,
+  "lufs": -16.9,
+  "peak_db": -0.7
  },
  "puma": {
   "kind": "voice",
@@ -732,6 +998,29 @@
   "gain_db": -7.6,
   "lufs": -17.0,
   "peak_db": -5.5
+ },
+ "rabbit": {
+  "kind": "movement",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A rabbit nibbles a carrot: very quick tiny crunchy bites, extremely close, then one soft thump of a hind foot on the ground",
+    "model": "eleven_text_to_sound_v2",
+    "task": "a696c245-c81e-43eb-a4ec-a9e365b48f72",
+    "segment": [
+     0.05,
+     2.62
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 13
+  },
+  "replaces": "a real rabbit whose quiet squeaks nobody knows",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.57,
+  "lufs": -23.3,
+  "peak_db": -0.9
  },
  "red_panda": {
   "kind": "voice",
@@ -782,17 +1071,37 @@
  },
  "reindeer": {
   "kind": "voice",
-  "prompt": "deer grunts, short nasal snorting animal grunts of a caribou calling its calf, wildlife field recording, one animal",
-  "model": "eleven_text_to_sound_v2",
-  "task": "5c974158-9d71-49ef-b3f4-6cd700cdb4d4",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings none to compare, name 44, second model 7; heard as Grunt 0.56; Oink 0.29; Pig 0.10",
-  "seconds": 4.0,
-  "gain_db": 2.5,
-  "lufs": -19.5,
-  "peak_db": -1.3
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Reindeer rut grunting, rapid hoarse breathing grunts, huh-huh-huh-huh-huh, deer, close microphone, snow",
+    "model": "eleven_text_to_sound_v3",
+    "task": "2281e8d4-6331-44e4-977c-02614997624d",
+    "segment": [
+     0.45,
+     0.85
+    ]
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Reindeer rut grunting, rapid hoarse breathing grunts, huh-huh-huh-huh-huh, deer, close microphone, snow",
+    "model": "eleven_text_to_sound_v3",
+    "task": "2281e8d4-6331-44e4-977c-02614997624d",
+    "segment": [
+     1.1,
+     2.15
+    ],
+    "at": 0.55
+   }
+  ],
+  "whole_sound": {
+   "tame": 3
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 1.6,
+  "lufs": -16.2,
+  "peak_db": -3.1
  },
  "rhinoceros_beetle": {
   "kind": "voice",
@@ -810,15 +1119,24 @@
  },
  "salamander": {
   "kind": "movement",
-  "prompt": "Salamander creeping through wet leaves beside a small forest stream: soft squishy wet rustles, clear water drops plinking into a puddle, close and clear",
-  "model": "eleven_text_to_sound_v3",
-  "task": "823aac84-f531-418e-8224-e2e30c076ff8",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 82, name 8, second model 126; heard as Liquid 0.22; Water 0.12; Trickle, dribble 0.09",
-  "seconds": 4.48,
-  "gain_db": 33.4,
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A salamander walks over wet moss: small soft sticky steps, pit pat pit pat, a clear drop falls into a pool, quiet cave",
+    "model": "eleven_text_to_sound_v2",
+    "task": "eb7e8281-8c5f-4434-8e77-e720b7c2538a",
+    "segment": [
+     0.1,
+     2.55
+    ]
+   }
+  ],
+  "whole_sound": {
+   "tame": 20
+  },
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.45,
   "lufs": -18.8,
   "peak_db": -1.0
  },
@@ -900,17 +1218,56 @@
  },
  "shark": {
   "kind": "movement",
-  "prompt": "Underwater: a shark swims past, one smooth deep swoosh of water from left to right with a stream of bubbles, calm sea ambience, friendly not scary",
-  "model": "eleven_text_to_sound_v3",
-  "task": "c46a6cdd-bc57-4e4a-bf4a-abaeedc685df",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 47, name 52, second model 13; heard as Sound effect 0.32; Whoosh, swoosh, swish 0.12; Explosion 0.08",
-  "seconds": 4.0,
-  "gain_db": -0.2,
-  "lufs": -17.5,
-  "peak_db": -1.4
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Swimming under water, slow strong tail strokes push the water, whoosh, whoosh, gurgling bubbles rise, close hydrophone",
+    "model": "eleven_text_to_sound_v3",
+    "task": "a40e65ac-ad73-4cb6-8f27-99dc0f61c831",
+    "segment": [
+     0.5,
+     2.3
+    ]
+   },
+   {
+    "tool": "earshot make",
+    "part": "bubble-0",
+    "segment": [
+     0,
+     0.8
+    ],
+    "at": 1.5,
+    "gain_db": -6
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Swimming under water, slow strong tail strokes push the water, whoosh, whoosh, gurgling bubbles rise, close hydrophone",
+    "model": "eleven_text_to_sound_v3",
+    "task": "a40e65ac-ad73-4cb6-8f27-99dc0f61c831",
+    "segment": [
+     0.5,
+     2.3
+    ],
+    "at": 1.6,
+    "gain_db": -3,
+    "speed": 0.85
+   },
+   {
+    "tool": "earshot make",
+    "part": "bubble-1",
+    "segment": [
+     0,
+     0.8
+    ],
+    "at": 2.7,
+    "gain_db": -8
+   }
+  ],
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 3.72,
+  "lufs": -17.0,
+  "peak_db": -0.8
  },
  "skunk": {
   "kind": "voice",
@@ -928,6 +1285,26 @@
   "gain_db": 10.3,
   "lufs": -18.6,
   "peak_db": -1.0
+ },
+ "snake": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A snake hisses: one long steady sharp sssss, a short pause, then a second shorter hiss, very close, no rattle",
+    "model": "eleven_text_to_sound_v2",
+    "task": "fd1fb4db-cb49-4c71-a065-265e3126af7e",
+    "segment": [
+     0,
+     2.65
+    ]
+   }
+  ],
+  "replaces": "a real cobra",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.65,
+  "lufs": -16.5,
+  "peak_db": -5.6
  },
  "snow_leopard": {
   "kind": "voice",
@@ -1041,17 +1418,23 @@
  },
  "tarsier": {
   "kind": "voice",
-  "prompt": "Cute thin high-pitched squeaks of a very small furry animal, eek, eek, eek, eek, each squeak short and falling in pitch, regular rhythm, silent night, close microphone",
-  "model": "eleven_text_to_sound_v2",
-  "task": "4a382a8d-5b37-469c-bf5d-f7beb9456474",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 1, name 48, second model 148; heard as Sound effect 0.20; Scissors 0.14; Tick-tock 0.14. The owner rejected tarsier/05.mp3 and chose this one by ear on 2026-12-23",
-  "seconds": 4.0,
-  "gain_db": 1.3,
-  "lufs": -17.1,
-  "peak_db": -0.9
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A tiny animal squeaks very high and thin, tsee, tsee, tsee, like a mouse with big eyes, three short calls, night, close",
+    "model": "eleven_text_to_sound_v2",
+    "task": "8fdf505a-5805-4492-9de9-522312e743e4",
+    "segment": [
+     0.15,
+     2.75
+    ]
+   }
+  ],
+  "replaces": "the first made sound",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.6,
+  "lufs": -16.5,
+  "peak_db": -5.4
  },
  "tortoise": {
   "kind": "movement",
