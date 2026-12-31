@@ -21,6 +21,9 @@ animal-sound-research/generated/<id>.mp3, the app file is written to
 assets/animal_sounds/<id>.mp3, and the credit says plainly that the sound
 was generated and is not a recording.
 
+Sounds with "parts" in generated_sounds.json (since 31 December 2026) were put
+together elsewhere and are not in choices.json; this script leaves them alone.
+
 An existing app sound is only replaced when the choice says why; the old
 file is kept in animal-sound-research/rejected/<id>/.
 

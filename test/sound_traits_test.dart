@@ -55,6 +55,31 @@ void main() {
     expect(soundAlike('dog', 'horse'), isFalse);
   });
 
+  test('the sounds chosen on 31 December 2026 know what they sound like', () {
+    const pairs = {
+      'chameleon': 'bee',
+      'llama': 'cow',
+      'gibbon': 'owl',
+      'otter': 'cat',
+      'porcupine': 'pig',
+      'okapi': 'pig',
+      'peacock': 'rooster',
+      'walrus': 'lion',
+      'raccoon': 'turkey',
+      'partridge': 'turkey',
+    };
+    for (final MapEntry(key: a, value: b) in pairs.entries) {
+      expect(soundAlike(a, b), isTrue, reason: '$a and $b');
+    }
+    expect(soundAlike('walrus', 'bear'), isTrue);
+    // The wild boar no longer barks.
+    expect(soundAlike('wild_boar', 'dog'), isFalse);
+  });
+
+  test('a fly being caught and leaves being eaten are no voices', () {
+    expect(movementSounds, containsAll(['chameleon', 'iguana']));
+  });
+
   test('Guess the Sound never asks for a sound nobody can guess', () {
     final offered = <String>{};
     play(5000, (game) {

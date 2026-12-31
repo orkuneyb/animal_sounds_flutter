@@ -39,6 +39,18 @@ void main() {
     });
   }
 
+  test('a sound put together from recordings says so', () {
+    for (final path in ['assets/credits.json', 'docs/credits/credits.json']) {
+      final authors = {
+        for (final row in rows(path)) row['animal']: row['author'] as String,
+      };
+      for (final animal in ['chameleon', 'iguana']) {
+        expect(authors[animal], startsWith('Put together from'),
+            reason: '$animal in $path');
+      }
+    }
+  });
+
   test('sounds of movement are named so in the app', () {
     for (final MapEntry(key: animal, value: sound) in generated.entries) {
       expect(movementSounds.contains(animal), sound['kind'] == 'movement',

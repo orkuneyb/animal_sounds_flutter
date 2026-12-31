@@ -4,6 +4,8 @@ Sources and licenses for the animal sounds added in November 2026. Every clip wa
 
 Licenses were read from each file's own source page on 2026-11-15/16. Entries marked **CC BY** require attribution (author + license) wherever the app credits its content.
 
+Peacock and seal have had another sound since 31 December 2026 (see below); their rows belong to the earlier files.
+
 | Animal | Source page | Direct file | Author | License | Used segment (s) | Notes |
 |---|---|---|---|---|---|---|
 | goat | https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg | https://upload.wikimedia.org/wikipedia/commons/b/bc/Herd_of_goats_bleating.ogg | stephan (PDSounds.org #161) | Public domain (PD-author / PD-pdsounds.org) – https://commons.wikimedia.org/wiki/Template:PD-author | 2.8–7.3 | Herd of about 30 goats, several animals bleating. |
@@ -44,6 +46,8 @@ Twenty sounds of the first app versions had no known source. The owner was given
 
 They were made from the MP3 previews of Freesound: the part named below was cut out, mixed to one channel, freed of everything below 40 Hz, faded (0.01 s in, up to 0.35 s out), brought to about -16.5 LUFS and saved as MP3 with 192 kbit/s. The sharpest peaks of the dog, the duck, the penguin, the pig, the snake and the zebra were lowered by 0.7 to 4 dB.
 
+Elephant and gorilla have had another sound since 31 December 2026 (see below); their rows belong to the earlier files.
+
 | Animal | Source page | Author | Used segment (s) | Notes |
 |---|---|---|---|---|
 | bear | https://freesound.org/people/Nivatius/sounds/519518/ | U.S. National Park Service, uploaded by Nivatius | 64.55–68.1 | Grizzly bear, Yellowstone National Park. The file on Freesound is the file of the National Park Service byte for byte (same size and MD5). Original: https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLGrizzlyBearVocalizations20160520Android1.mp3 |
@@ -62,6 +66,66 @@ They were made from the MP3 previews of Freesound: the part named below was cut 
 | wolf | https://freesound.org/people/betchkal/sounds/500646/ | betchkal | 41.62–45.62 | One wild wolf, Wrangell-St. Elias National Park, Alaska. |
 | zebra | https://freesound.org/people/TheKingOfGeeks360/sounds/850661/ | TheKingOfGeeks360 | 0.06–3.25 | Grant's zebra. |
 
+## Nineteen sounds of 31 December 2026
+
+On 30 December 2026 the owner listened to all 153 sounds. In 19 of them they did not hear the animal, although about half were real recordings of it: the question for a small child is not whether a sound is real but whether it names the animal at once. They were given 38 candidates, each beside the sound of the app, and chose one for every animal on 31 December. Six are recordings, thirteen are made.
+
+All files are mixed to one channel, freed of everything below 40 Hz, faded, brought to about -16.5 LUFS and saved as MP3 with 192 kbit/s; the sharpest peaks were lowered by up to 6 dB. The licence of every recording named here was read on its own Freesound page on 31 December 2026: all are CC0 1.0.
+
+### Recordings
+
+| Animal | Source page | Author | Used segment (s) | Notes |
+|---|---|---|---|---|
+| dolphin | https://freesound.org/people/felix.blume/sounds/161691/ | felix.blume | 16.2–18.75 | Several dolphins under water, recorded from a boat with a hydrophone, Caribbean coast of Mexico; the sea is heard, too. Kept: above 400 Hz. |
+| gibbon | https://freesound.org/people/TheKingOfGeeks360/sounds/879231/ | TheKingOfGeeks360 | 7.88–9.32 | White-handed gibbon; three short calls, played twice; birds in the background were lowered. Kept: above 350 Hz, noise lowered by 8 dB. |
+| llama | https://freesound.org/people/TheKingOfGeeks360/sounds/839524/ | TheKingOfGeeks360 | 0.17–2.85 | This is an alpaca, a close relative of the llama, not a llama. Kept: above 90 Hz. |
+| partridge | https://freesound.org/people/danielcascales/sounds/428670/ | danielcascales | 52.1–55.6 | A partridge in a mountain village, Sierra Nevada, Spain. Kept: above 900 Hz. |
+| peacock | https://freesound.org/people/pete668/sounds/75298/ | pete668 | 0.13–3.97 | A few peacocks calling one after another; small birds far away. Kept: above 350 Hz, below 3000 Hz. |
+| raccoon | https://freesound.org/people/TheKingOfGeeks360/sounds/808010/ | TheKingOfGeeks360 | 0.2–3.2 | Two raccoon cubs; frogs in the background were filtered out. Kept: above 450 Hz, below 1750 Hz, noise lowered by 20 dB. |
+
+### Made sounds
+
+None of these is a recording of the animal. OpenSpeaker is the service that made the sound effects from the text in the table (ElevenLabs models `eleven_text_to_sound_v2` and `v3`); earshot is a program that computes sounds on the own computer. "Starts at" is the place in the finished sound.
+
+| Animal | Part | Used segment (s) | Changes |
+|---|---|---|---|
+| chameleon | CC0 recording by fcsimba, https://freesound.org/people/fcsimba/sounds/114300/ | 0.27–0.72 | -9 dB |
+| chameleon | CC0 recording by bajko, https://freesound.org/people/bajko/sounds/328398/ | 0.55–2.2 | starts at 0.4 s |
+| chameleon | earshot, swish | 0–0.12 | starts at 1.98 s, speed 1.4, -6 dB |
+| chameleon | earshot, slap | 0–0.12 | starts at 2.05 s, -2 dB |
+| chameleon | CC0 recording by Mikes-MultiMedia, https://freesound.org/people/Mikes-MultiMedia/sounds/368711/ | 0.24–0.7 | starts at 2.55 s, -3 dB |
+| elephant | OpenSpeaker, v3: "Angry wild African elephant: one full raspy screaming blast through its trunk, rough distorted edge, sudden start, savanna, followed by a deep throat rumble, animal, not music" | 0.3–2.9 | none |
+| frog | OpenSpeaker, v2: "A frog croaking: ribbit, ribbit, ribbit. Three clear wet throaty croaks with short pauses, one frog very close, quiet pond" | 0.5–3 | none |
+| gorilla | OpenSpeaker, v3: "Gorilla chest beating: eight quick hollow thumps of cupped hands on a big chest, pok-pok-pok-pok, then two deep belly grunts, "hoo, hoo", jungle, close" | 0.35–2.75 | none |
+| iguana | CC0 recording by chestnutjam, https://freesound.org/people/chestnutjam/sounds/404691/ | 1.38–3.85 | none |
+| iguana | earshot, hiss | 0.35–1.05 | starts at 2.55 s, speed 1.1, -5 dB, above 900 Hz |
+| lynx | OpenSpeaker, v2: "Bobcat caterwauling at night: deep hoarse wailing meow, rough and growling, two calls, forest, wildlife recording" | 0.02–2.2 | speed 0.88 |
+| okapi | OpenSpeaker, v3: "Okapi: a big gentle deer-like animal snorts softly through its nose twice, lips fluttering, then a quiet low bleat, close, forest" | 0.52–1.15 | none |
+| okapi | OpenSpeaker, v3: "Okapi: a big gentle deer-like animal snorts softly through its nose twice, lips fluttering, then a quiet low bleat, close, forest" | 0.55–1.15 | starts at 1.1 s, speed 1.12, -2 dB |
+| otter | OpenSpeaker, v3: "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording" | 0.22–0.5 | speed 0.5 |
+| otter | OpenSpeaker, v3: "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording" | 0.22–0.5 | starts at 0.62 s, speed 0.55, -1 dB |
+| otter | OpenSpeaker, v3: "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording" | 0.22–0.5 | starts at 1.2 s, speed 0.45 |
+| otter | OpenSpeaker, v3: "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording" | 0.22–0.5 | starts at 1.9 s, speed 0.52 |
+| otter | OpenSpeaker, v3: "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording" | 1.05–2.0 | starts at 0.4 s, -9 dB |
+| porcupine | OpenSpeaker, v3: "Porcupine warning: dry hollow quills rattle fast like a bundle of thin bamboo sticks shaken, stop, then two small pig-like grunts and quick sniffing, close" | 0.15–1.15 | above 500 Hz |
+| porcupine | OpenSpeaker, v3: "Porcupine warning: dry hollow quills rattle fast like a bundle of thin bamboo sticks shaken, stop, then two small pig-like grunts and quick sniffing, close" | 1.4–2.0 | starts at 1.2 s, -1 dB, above 500 Hz |
+| porcupine | earshot, pig | 0–0.32 | starts at 1.95 s, speed 0.8, -3 dB |
+| porcupine | earshot, pig | 0–0.5 | starts at 2.4 s, speed 0.85, -3 dB |
+| porcupine | CC0 recording by fthgurdy, https://freesound.org/people/fthgurdy/sounds/528177/ | 0.75–1.5 | starts at 3.0 s, -6 dB, above 300 Hz |
+| red_panda | OpenSpeaker, v2: "A red panda: soft high twittering squeaks and small breathy huffs, a cute gentle furry mammal very close, quiet, not a bird, no music" | 0.85–2.25 | speed 0.72 |
+| red_panda | OpenSpeaker, v2: "Big gentle hoofed forest animal: soft low cough, "huff, huff", breath through wide nostrils, leaves rustle, then a tiny whimpering whistle-like bleat of a calf" | 0.0–0.2 | starts at 2.05 s, speed 1.7, -7 dB |
+| red_panda | OpenSpeaker, v2: "Big gentle hoofed forest animal: soft low cough, "huff, huff", breath through wide nostrils, leaves rustle, then a tiny whimpering whistle-like bleat of a calf" | 0.3–0.55 | starts at 2.35 s, speed 1.7, -7 dB |
+| seal | OpenSpeaker, v3: "Seal barking for fish at the zoo pool: short hoarse honking barks, "urk urk urk urk", animal voice, then a splash of water" | 0.05–2.6 | none |
+| walrus | OpenSpeaker, v2: "A huge walrus: one deep long bellow from the throat with a wet rumbling, blubbery vibration, then a short snort. One heavy animal, very close, icy beach, not a cow, not an engine" | 0.3–3.15 | none |
+| walrus | OpenSpeaker, v3: "Huge walrus on ice: very deep long guttural bellow with a wet gurgling throat rumble, chest resonance, ends with a heavy blow of air from the nose, close" | 0.1–3.0 | starts at 0.05 s, speed 0.95, -9 dB |
+| wild_boar | OpenSpeaker, v2: "Wild boar grunting and snorting, deep, aggressive breath, close up" | 0.05–2.35 | none |
+| wild_boar | earshot, leaves | 0–0.75 | starts at 0.65 s, speed 0.9, -9 dB |
+| wild_boar | earshot, leaves | 0–0.75 | starts at 1.9 s, speed 0.8, -8 dB |
+
+The chameleon and the iguana hold no generated voice: they are put together from the recordings above and parts computed by earshot, and the app says so in its credits. Both are sounds of movement and eating, not calls.
+
+The task numbers of OpenSpeaker stand in `animal-sound-research/generated/generated_sounds.json`.
+
 ## Sounds without a known source
 
 The sources of **cheetah, crocodile, giraffe, kangaroo and koala** are not known; they came with the first versions of the app. On 28 December 2026 no CC0 recording was found on Freesound that is surely the right animal: what is called a crocodile there is almost certainly a young caiman, and the uploader of the only "koala" is not sure what was heard. The owner decided on the same day that these five stay as they are.
@@ -73,6 +137,7 @@ On a phone the dog and the cow were heard 0.3 s later than the cat after the sam
 `tool/sounds/starts.py` measures and cuts, `test/sound_starts_test.dart` watches over all 153 files. The lion and the shark swell slowly from their first moment and are allowed to be heard later than 0.1 s.
 
 Eight animals of the table below (wolf, rooster, elephant, whale, dog, snake, cow, zebra) have had another sound since 28 December 2026; their rows belong to the earlier files.
+The same is true of peacock, iguana, partridge, chameleon and llama since 31 December 2026.
 
 Chaffinch, budgerigar, parrot and swan are under CC BY 4.0, which asks to say that a work was changed: they were trimmed, their volume was adjusted, they were converted to MP3, and now their start was cut.
 

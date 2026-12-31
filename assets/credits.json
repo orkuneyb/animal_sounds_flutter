@@ -156,9 +156,9 @@
  {
   "animal": "chameleon",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "Put together from recordings by fcsimba, bajko, Mikes-MultiMedia (Freesound) and earshot",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "chicken",
@@ -268,9 +268,9 @@
  {
   "animal": "dolphin",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "felix.blume (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "donkey",
@@ -303,9 +303,9 @@
  {
   "animal": "elephant",
   "kind": "sound",
-  "author": "ikbenraar (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "emu",
@@ -338,9 +338,9 @@
  {
   "animal": "frog",
   "kind": "sound",
-  "author": "NPS / Theresa Thom",
-  "license": "Public domain",
-  "license_url": "https://www.nps.gov/aboutus/disclaimer.htm"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "gazelle",
@@ -352,9 +352,9 @@
  {
   "animal": "gibbon",
   "kind": "sound",
-  "author": "Koda H, Lemasson A, Oyakawa C, Rizaldi, Pamungkas J, Masataka N (Wikimedia Commons)",
-  "license": "CC BY",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "goat",
@@ -373,9 +373,9 @@
  {
   "animal": "gorilla",
   "kind": "sound",
-  "author": "J0ck0 (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "grasshopper",
@@ -443,9 +443,9 @@
  {
   "animal": "iguana",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "Put together from a recording by chestnutjam (Freesound) and earshot",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "jaguar",
@@ -513,16 +513,16 @@
  {
   "animal": "llama",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "lynx",
   "kind": "sound",
-  "author": "YleArkisto (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "magpie",
@@ -618,9 +618,9 @@
  {
   "animal": "otter",
   "kind": "sound",
-  "author": "Motion_S (Freesound)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "owl",
@@ -646,16 +646,16 @@
  {
   "animal": "partridge",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
-  "license": "AI-generated",
-  "license_url": ""
+  "author": "danielcascales (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "peacock",
   "kind": "sound",
-  "author": "Ke4roh (Wikimedia Commons)",
-  "license": "Public domain",
-  "license_url": ""
+  "author": "pete668 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "pelican",
@@ -716,9 +716,9 @@
  {
   "animal": "porcupine",
   "kind": "sound",
-  "author": "craigsmith (Freesound)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects), earshot, fthgurdy (Freesound, CC0)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "praying_mantis",
@@ -751,16 +751,16 @@
  {
   "animal": "raccoon",
   "kind": "sound",
-  "author": "jnargus (Wikimedia Commons)",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  "author": "TheKingOfGeeks360 (Freesound)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
  },
  {
   "animal": "red_panda",
   "kind": "sound",
-  "author": "Mizunoryu (varsayılan) (Wikimedia Commons)",
-  "license": "Public domain",
-  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "reindeer",
@@ -828,9 +828,9 @@
  {
   "animal": "seal",
   "kind": "sound",
-  "author": "Department of Conservation (New Zealand)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "serval",
@@ -989,9 +989,9 @@
  {
   "animal": "walrus",
   "kind": "sound",
-  "author": "Zagzav12 (Wikimedia Commons)",
-  "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": ""
  },
  {
   "animal": "wasp",
@@ -1010,7 +1010,7 @@
  {
   "animal": "wild_boar",
   "kind": "sound",
-  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "author": "OpenSpeaker (ElevenLabs sound effects), earshot",
   "license": "AI-generated",
   "license_url": ""
  },

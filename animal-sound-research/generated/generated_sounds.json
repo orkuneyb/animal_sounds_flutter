@@ -117,20 +117,6 @@
   "lufs": -17.8,
   "peak_db": -0.8
  },
- "chameleon": {
-  "kind": "voice",
-  "prompt": "Chameleon hissing: small reptile, two short soft airy hisses with mouth open, among rustling leaves, close-up, quiet, no music, no voices",
-  "model": "eleven_text_to_sound_v2",
-  "task": "f50c58ff-5f29-45fe-938f-7c79db89af57",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 124, name 86, second model 89; heard as Hiss 0.41; Snake 0.38; Steam 0.23",
-  "seconds": 3.48,
-  "gain_db": -6.3,
-  "lufs": -16.9,
-  "peak_db": -6.5
- },
  "chinchilla": {
   "kind": "voice",
   "prompt": "pet chinchilla call, soft nasal squeaky honks repeated slowly, small rodent in its cage at night, natural recording",
@@ -176,19 +162,25 @@
   "lufs": -17.2,
   "peak_db": -0.8
  },
- "dolphin": {
+ "elephant": {
   "kind": "voice",
-  "prompt": "dolphin whistles, cheerful squeaky dolphin chatter and clicks at the water surface, natural recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "edeb198a-f24b-414e-b4a7-1d2be5fac431",
-  "segment": null,
-  "highpass": 30,
-  "replaces": "heard as a jackhammer; whistles missing (place among 153: real recordings 37, name 87, second model 13)",
-  "check": "place among 153: real recordings 3, name 66, second model 24; heard as Squeak 0.16; Squawk 0.09; Squeal 0.06",
-  "seconds": 4.0,
-  "gain_db": 0.9,
-  "lufs": -16.9,
-  "peak_db": -3.6
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Angry wild African elephant: one full raspy screaming blast through its trunk, rough distorted edge, sudden start, savanna, followed by a deep throat rumble, animal, not music",
+    "model": "eleven_text_to_sound_v3",
+    "task": "03b9a351-7ced-4c8a-8248-50b86560408e",
+    "segment": [
+     0.3,
+     2.9
+    ]
+   }
+  ],
+  "replaces": "the owner did not hear an elephant in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.6,
+  "lufs": -16.6,
+  "peak_db": -5.2
  },
  "emu": {
   "kind": "voice",
@@ -224,6 +216,26 @@
   "lufs": -16.9,
   "peak_db": -2.0
  },
+ "frog": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A frog croaking: ribbit, ribbit, ribbit. Three clear wet throaty croaks with short pauses, one frog very close, quiet pond",
+    "model": "eleven_text_to_sound_v2",
+    "task": "29631537-c0a5-435f-99b4-1979d9205896",
+    "segment": [
+     0.5,
+     3
+    ]
+   }
+  ],
+  "replaces": "the owner heard a car horn in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.5,
+  "lufs": -17.0,
+  "peak_db": -1.2
+ },
  "gazelle": {
   "kind": "voice",
   "prompt": "Dorcas gazelle alarm call: short nasal quacking grunts, a bit like a duck but deeper and softer, small desert antelope, three calls with pauses, close and clear, no birds",
@@ -240,6 +252,26 @@
   "gain_db": -1.9,
   "lufs": -17.0,
   "peak_db": -3.8
+ },
+ "gorilla": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Gorilla chest beating: eight quick hollow thumps of cupped hands on a big chest, pok-pok-pok-pok, then two deep belly grunts, \"hoo, hoo\", jungle, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "a42dc17e-1711-4d76-b5ae-09ec4389c8d0",
+    "segment": [
+     0.35,
+     2.75
+    ]
+   }
+  ],
+  "replaces": "the owner did not hear a gorilla in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.4,
+  "lufs": -16.7,
+  "peak_db": -1.3
  },
  "hamster": {
   "kind": "voice",
@@ -288,23 +320,6 @@
   "gain_db": -7.0,
   "lufs": -16.9,
   "peak_db": -4.0
- },
- "iguana": {
-  "kind": "voice",
-  "prompt": "Green iguana sneezes: two quick wet snorts through the nose, tshh, tshh, then a low airy lizard hiss, close and clear",
-  "model": "eleven_text_to_sound_v3",
-  "task": "d689bf43-48ae-4355-9454-dafb698fef6f",
-  "segment": [
-   1.1,
-   2.0
-  ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 74, name 5, second model 137; heard as Sneeze 0.47; Breathing 0.06; Gasp 0.05",
-  "seconds": 2.0,
-  "gain_db": 10.6,
-  "lufs": -18.0,
-  "peak_db": -1.2
  },
  "japanese_macaque": {
   "kind": "voice",
@@ -371,19 +386,26 @@
   "lufs": -17.0,
   "peak_db": -5.6
  },
- "llama": {
+ "lynx": {
   "kind": "voice",
-  "prompt": "guanaco alarm call, repeated staccato bleating laughter, high raspy \"eh-eh-eh-eh-eh-eh\", steppe wind, natural wildlife recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "24590919-4cbe-438b-ba5c-243097e3b740",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 4, name 42, second model 44; heard as Snicker 0.38; Giggle 0.20; Laughter 0.17",
-  "seconds": 4.0,
-  "gain_db": -6.5,
-  "lufs": -16.9,
-  "peak_db": -3.6
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Bobcat caterwauling at night: deep hoarse wailing meow, rough and growling, two calls, forest, wildlife recording",
+    "model": "eleven_text_to_sound_v2",
+    "task": "6919e0a2-52e1-460d-ac55-31a48e82163b",
+    "segment": [
+     0.02,
+     2.2
+    ],
+    "speed": 0.88
+   }
+  ],
+  "replaces": "the owner wanted a deeper voice",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.48,
+  "lufs": -16.6,
+  "peak_db": -5.9
  },
  "magpie": {
   "kind": "voice",
@@ -463,20 +485,36 @@
  },
  "okapi": {
   "kind": "voice",
-  "prompt": "okapi blowing softly through its lips and nose, breathy horse-like flutter and gentle chuffs, calm big animal in a stable",
-  "model": "eleven_text_to_sound_v2",
-  "task": "aa1728e5-b16c-47d5-99b1-54c3fb03dd9b",
-  "segment": [
-   0.3,
-   3.3
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Okapi: a big gentle deer-like animal snorts softly through its nose twice, lips fluttering, then a quiet low bleat, close, forest",
+    "model": "eleven_text_to_sound_v3",
+    "task": "2b110837-9585-41ac-b4c1-ad2eefd015f6",
+    "segment": [
+     0.52,
+     1.15
+    ]
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Okapi: a big gentle deer-like animal snorts softly through its nose twice, lips fluttering, then a quiet low bleat, close, forest",
+    "model": "eleven_text_to_sound_v3",
+    "task": "2b110837-9585-41ac-b4c1-ad2eefd015f6",
+    "segment": [
+     0.55,
+     1.15
+    ],
+    "at": 1.1,
+    "gain_db": -2,
+    "speed": 1.12
+   }
   ],
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings none to compare, name 128, second model 76; heard as Gasp 0.24; Snort 0.19; Sound effect 0.07",
-  "seconds": 3.3,
-  "gain_db": 17.6,
-  "lufs": -17.1,
-  "peak_db": -1.4
+  "replaces": "the owner did not hear an okapi in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 1.64,
+  "lufs": -16.8,
+  "peak_db": -1.2
  },
  "orangutan": {
   "kind": "voice",
@@ -509,19 +547,75 @@
   "lufs": -16.9,
   "peak_db": -6.2
  },
- "partridge": {
+ "otter": {
   "kind": "voice",
-  "prompt": "Chukar partridge Alectoris chukar: loud rhythmic cackling, chuk-chuk-chuk, chukar, chukar, chukar, one bird close and clear on a stony hill",
-  "model": "eleven_text_to_sound_v3",
-  "task": "cd0882e3-8643-42fa-92b1-a6e3f5e13105",
-  "segment": null,
-  "highpass": 30,
-  "replaces": null,
-  "check": "place among 153: real recordings 1, name 11, second model 84; heard as Owl 0.19; Squawk 0.18; Squeak 0.02",
-  "seconds": 4.48,
-  "gain_db": 1.9,
-  "lufs": -17.9,
-  "peak_db": -1.0
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "3c3163e8-8b4f-4422-9065-4bfc6e1dd1c1",
+    "segment": [
+     0.22,
+     0.5
+    ],
+    "speed": 0.5
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "3c3163e8-8b4f-4422-9065-4bfc6e1dd1c1",
+    "segment": [
+     0.22,
+     0.5
+    ],
+    "at": 0.62,
+    "gain_db": -1,
+    "speed": 0.55
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "3c3163e8-8b4f-4422-9065-4bfc6e1dd1c1",
+    "segment": [
+     0.22,
+     0.5
+    ],
+    "at": 1.2,
+    "speed": 0.45
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "3c3163e8-8b4f-4422-9065-4bfc6e1dd1c1",
+    "segment": [
+     0.22,
+     0.5
+    ],
+    "at": 1.9,
+    "speed": 0.52
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Sea otter pup crying for its mother in the water, short high peeping animal cries, three times, gentle waves, wildlife documentary recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "3c3163e8-8b4f-4422-9065-4bfc6e1dd1c1",
+    "segment": [
+     1.05,
+     2.0
+    ],
+    "at": 0.4,
+    "gain_db": -9
+   }
+  ],
+  "replaces": "the owner did not hear an otter in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.44,
+  "lufs": -16.5,
+  "peak_db": -4.9
  },
  "poison_dart_frog": {
   "kind": "voice",
@@ -536,6 +630,74 @@
   "gain_db": 1.3,
   "lufs": -17.0,
   "peak_db": -1.8
+ },
+ "porcupine": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Porcupine warning: dry hollow quills rattle fast like a bundle of thin bamboo sticks shaken, stop, then two small pig-like grunts and quick sniffing, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "9b215142-0079-4ecd-bc4d-c5fbe68f1a5e",
+    "segment": [
+     0.15,
+     1.15
+    ],
+    "high_pass": 500
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Porcupine warning: dry hollow quills rattle fast like a bundle of thin bamboo sticks shaken, stop, then two small pig-like grunts and quick sniffing, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "9b215142-0079-4ecd-bc4d-c5fbe68f1a5e",
+    "segment": [
+     1.4,
+     2.0
+    ],
+    "at": 1.2,
+    "gain_db": -1,
+    "high_pass": 500
+   },
+   {
+    "tool": "earshot make",
+    "part": "pig-1",
+    "segment": [
+     0,
+     0.32
+    ],
+    "at": 1.95,
+    "gain_db": -3,
+    "speed": 0.8
+   },
+   {
+    "tool": "earshot make",
+    "part": "pig-0",
+    "segment": [
+     0,
+     0.5
+    ],
+    "at": 2.4,
+    "gain_db": -3,
+    "speed": 0.85
+   },
+   {
+    "tool": "Freesound recording, CC0",
+    "page": "https://freesound.org/people/fthgurdy/sounds/528177/",
+    "uploader": "fthgurdy",
+    "segment": [
+     0.75,
+     1.5
+    ],
+    "at": 3.0,
+    "gain_db": -6,
+    "high_pass": 300
+   }
+  ],
+  "replaces": "the owner did not hear a porcupine in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 3.75,
+  "lufs": -16.9,
+  "peak_db": -0.9
  },
  "praying_mantis": {
   "kind": "voice",
@@ -570,6 +732,53 @@
   "gain_db": -7.6,
   "lufs": -17.0,
   "peak_db": -5.5
+ },
+ "red_panda": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A red panda: soft high twittering squeaks and small breathy huffs, a cute gentle furry mammal very close, quiet, not a bird, no music",
+    "model": "eleven_text_to_sound_v2",
+    "task": "13501d80-63d3-4fbe-b11a-eb8c3d0f452c",
+    "segment": [
+     0.85,
+     2.25
+    ],
+    "speed": 0.72
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Big gentle hoofed forest animal: soft low cough, \"huff, huff\", breath through wide nostrils, leaves rustle, then a tiny whimpering whistle-like bleat of a calf",
+    "model": "eleven_text_to_sound_v2",
+    "task": "b232d6e5-595a-4926-bfee-e7415a229fdc",
+    "segment": [
+     0.0,
+     0.2
+    ],
+    "at": 2.05,
+    "gain_db": -7,
+    "speed": 1.7
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Big gentle hoofed forest animal: soft low cough, \"huff, huff\", breath through wide nostrils, leaves rustle, then a tiny whimpering whistle-like bleat of a calf",
+    "model": "eleven_text_to_sound_v2",
+    "task": "b232d6e5-595a-4926-bfee-e7415a229fdc",
+    "segment": [
+     0.3,
+     0.55
+    ],
+    "at": 2.35,
+    "gain_db": -7,
+    "speed": 1.7
+   }
+  ],
+  "replaces": "the owner did not hear a red panda in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.5,
+  "lufs": -16.9,
+  "peak_db": -3.5
  },
  "reindeer": {
   "kind": "voice",
@@ -654,6 +863,26 @@
   "gain_db": 13.6,
   "lufs": -24.2,
   "peak_db": -1.4
+ },
+ "seal": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Seal barking for fish at the zoo pool: short hoarse honking barks, \"urk urk urk urk\", animal voice, then a splash of water",
+    "model": "eleven_text_to_sound_v3",
+    "task": "94548386-80c9-4f82-b1ea-6cdd882f7d61",
+    "segment": [
+     0.05,
+     2.6
+    ]
+   }
+  ],
+  "replaces": "the owner heard a bird in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.55,
+  "lufs": -16.8,
+  "peak_db": -1.2
  },
  "serval": {
   "kind": "voice",
@@ -841,18 +1070,79 @@
   "lufs": -21.1,
   "peak_db": -0.7
  },
+ "walrus": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "A huge walrus: one deep long bellow from the throat with a wet rumbling, blubbery vibration, then a short snort. One heavy animal, very close, icy beach, not a cow, not an engine",
+    "model": "eleven_text_to_sound_v2",
+    "task": "5dbce57a-2d56-4f27-b3e5-e3ba805eb048",
+    "segment": [
+     0.3,
+     3.15
+    ]
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Huge walrus on ice: very deep long guttural bellow with a wet gurgling throat rumble, chest resonance, ends with a heavy blow of air from the nose, close",
+    "model": "eleven_text_to_sound_v3",
+    "task": "732df50c-7e70-4740-9b9b-8565539ec302",
+    "segment": [
+     0.1,
+     3.0
+    ],
+    "at": 0.05,
+    "gain_db": -9,
+    "speed": 0.95
+   }
+  ],
+  "replaces": "the owner did not hear a walrus in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 3.1,
+  "lufs": -16.5,
+  "peak_db": -5.8
+ },
  "wild_boar": {
   "kind": "voice",
-  "prompt": "wild boar grunting and snuffling while rooting in the forest ground, a short squeal, natural wildlife recording",
-  "model": "eleven_text_to_sound_v2",
-  "task": "7820d43e-ac14-49b0-8c37-aa7ed180bfb2",
-  "segment": null,
-  "highpass": 30,
-  "replaces": "heard as human speech and birds (place among 153: real recordings 86, name 8, second model 5)",
-  "check": "place among 153: real recordings 5, name 1, second model 6; heard as Animal 0.46; Dog 0.37; Domestic animals, pets 0.22",
-  "seconds": 4.48,
-  "gain_db": 5.8,
-  "lufs": -18.1,
-  "peak_db": -1.3
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Wild boar grunting and snorting, deep, aggressive breath, close up",
+    "model": "eleven_text_to_sound_v2",
+    "task": "be93fa6b-53f4-4228-a6ba-a176d2bf1a24",
+    "segment": [
+     0.05,
+     2.35
+    ]
+   },
+   {
+    "tool": "earshot make",
+    "part": "leaves-0",
+    "segment": [
+     0,
+     0.75
+    ],
+    "at": 0.65,
+    "gain_db": -9,
+    "speed": 0.9
+   },
+   {
+    "tool": "earshot make",
+    "part": "leaves-1",
+    "segment": [
+     0,
+     0.75
+    ],
+    "at": 1.9,
+    "gain_db": -8,
+    "speed": 0.8
+   }
+  ],
+  "replaces": "the owner did not hear a wild boar in it",
+  "check": "heard by the owner beside other candidates and chosen on 31 December 2026",
+  "seconds": 2.84,
+  "lufs": -16.9,
+  "peak_db": -1.2
  }
 }

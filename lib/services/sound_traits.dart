@@ -49,12 +49,22 @@ const Set<String> movementSounds = {
   'badger',
   'beaver',
   'stag_beetle',
+  'chameleon',
+  'iguana',
 };
 
 /// Animals a child cannot tell apart by ear. An animal may be in more than
 /// one group; two animals sound alike when any group holds both.
 const List<Set<String>> soundAlikeGroups = [
-  {'bee', 'wasp', 'ladybug', 'stag_beetle', 'dragonfly', 'butterfly'},
+  {
+    'bee',
+    'wasp',
+    'ladybug',
+    'stag_beetle',
+    'dragonfly',
+    'butterfly',
+    'chameleon', // It catches a fly.
+  },
   {'cricket', 'katydid', 'cicada', 'grasshopper', 'poison_dart_frog'},
   {
     'snake',
@@ -66,7 +76,9 @@ const List<Set<String>> soundAlikeGroups = [
     'rhinoceros_beetle',
   },
   {'lion', 'tiger', 'leopard', 'jaguar', 'puma', 'snow_leopard', 'cheetah'},
+  {'lion', 'walrus'},
   {'cat', 'lynx', 'serval', 'sand_cat', 'snow_leopard', 'puma'},
+  {'cat', 'otter'},
   {
     'dog',
     'wolf',
@@ -77,18 +89,28 @@ const List<Set<String>> soundAlikeGroups = [
     'african_wild_dog',
   },
   {'sheep', 'goat', 'ibex'},
-  {'cow', 'buffalo', 'bison', 'musk_ox'},
-  {'pig', 'wild_boar', 'reindeer'},
-  {'dog', 'wild_boar'},
+  {'cow', 'buffalo', 'bison', 'musk_ox', 'llama', 'walrus'},
+  {'pig', 'wild_boar', 'reindeer', 'porcupine', 'okapi'},
   {'frog', 'poison_dart_frog'},
   {'owl', 'ostrich', 'hoopoe'},
+  {'owl', 'gibbon'},
   {'llama', 'alpaca'},
   {'duck', 'goose', 'swan'},
   {'duck', 'gazelle'},
-  {'chicken', 'rooster', 'partridge', 'guineafowl', 'pheasant', 'quail'},
+  {
+    'chicken',
+    'rooster',
+    'partridge',
+    'guineafowl',
+    'pheasant',
+    'quail',
+    'peacock',
+  },
+  {'turkey', 'partridge', 'raccoon'},
   {'horse', 'donkey', 'zebra'},
   {'dog', 'zebra'},
   {'bear', 'polar_bear', 'panda'},
+  {'bear', 'polar_bear', 'walrus'},
   {'mouse', 'hamster', 'chinchilla', 'squirrel'},
   {'crow', 'magpie'},
   {

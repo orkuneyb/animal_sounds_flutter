@@ -25,20 +25,6 @@
   "squeeze": 12,
   "check": "place among 153: real recordings 1, name 36, second model 6; heard as Gurgling 0.09; Plop 0.08; Drip 0.08"
  },
- "chameleon": {
-  "candidate": "chameleon/01.mp3",
-  "kind": "voice",
-  "check": "place among 153: real recordings 124, name 86, second model 89; heard as Hiss 0.41; Snake 0.38; Steam 0.23"
- },
- "iguana": {
-  "candidate": "iguana/02.mp3",
-  "kind": "voice",
-  "segment": [
-   1.1,
-   2.0
-  ],
-  "check": "place among 153: real recordings 74, name 5, second model 137; heard as Sneeze 0.47; Breathing 0.06; Gasp 0.05"
- },
  "tortoise": {
   "candidate": "tortoise/01.mp3",
   "kind": "movement",
@@ -108,11 +94,6 @@
   "squeeze": 12,
   "kind": "movement",
   "check": "place among 153: real recordings none, name 29, second model 42; heard as Sound effect 0.29; Rattle 0.09; Maraca 0.09. The owner rejected centipede/02.mp3 and chose this one by ear on 2026-12-23"
- },
- "llama": {
-  "candidate": "llama/07.mp3",
-  "kind": "voice",
-  "check": "place among 153: real recordings 4, name 42, second model 44; heard as Snicker 0.38; Giggle 0.20; Laughter 0.17"
  },
  "gazelle": {
   "candidate": "gazelle/13.mp3",
@@ -287,15 +268,6 @@
   "kind": "voice",
   "check": "place among 153: real recordings none to compare, name 44, second model 7; heard as Grunt 0.56; Oink 0.29; Pig 0.10"
  },
- "okapi": {
-  "candidate": "okapi/06.mp3",
-  "kind": "voice",
-  "segment": [
-   0.3,
-   3.3
-  ],
-  "check": "place among 153: real recordings none to compare, name 128, second model 76; heard as Gasp 0.24; Snort 0.19; Sound effect 0.07"
- },
  "ostrich": {
   "candidate": "ostrich/04.mp3",
   "kind": "voice",
@@ -313,11 +285,6 @@
    0.5,
    3.1
   ]
- },
- "partridge": {
-  "candidate": "partridge/02.mp3",
-  "kind": "voice",
-  "check": "place among 153: real recordings 1, name 11, second model 84; heard as Owl 0.19; Squawk 0.18; Squeak 0.02"
  },
  "stag_beetle": {
   "candidate": "stag_beetle/04.mp3",
@@ -372,12 +339,6 @@
   "replaces": "a single whistle, not the song of a canary (place among 153: real recordings 75, name 30, second model 1)",
   "check": "place among 153: real recordings 1, name 1, second model 1; heard as Bird 0.40; Chirp, tweet 0.26; Bird vocalization, bird call, bird song 0.15"
  },
- "dolphin": {
-  "candidate": "dolphin/02.mp3",
-  "kind": "voice",
-  "replaces": "heard as a jackhammer; whistles missing (place among 153: real recordings 37, name 87, second model 13)",
-  "check": "place among 153: real recordings 3, name 66, second model 24; heard as Squeak 0.16; Squawk 0.09; Squeal 0.06"
- },
  "puma": {
   "candidate": "puma/02.mp3",
   "kind": "voice",
@@ -387,12 +348,6 @@
   ],
   "replaces": "engine-like, almost silent on a phone speaker, licence and species never confirmed (place among 153: real recordings 54, name 66, second model 12)",
   "check": "place among 153: real recordings 13, name 63, second model 38; heard as Animal 0.60; Cat 0.35; Meow 0.30"
- },
- "wild_boar": {
-  "candidate": "wild_boar/01.mp3",
-  "kind": "voice",
-  "replaces": "heard as human speech and birds (place among 153: real recordings 86, name 8, second model 5)",
-  "check": "place among 153: real recordings 5, name 1, second model 6; heard as Animal 0.46; Dog 0.37; Domestic animals, pets 0.22"
  },
  "lion": {
   "candidate": "lion/01.mp3",
