@@ -122,6 +122,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Saves, and waits for the words of [key]; a busy computer takes its time.
+  Future<void> saveUntilToldOf(WidgetTester tester, String key) async {
+    await tester.runAsync(() => tester.tap(tool('save_painting')));
+    for (var i = 0; i < 200 && find.text(key.tr()).evaluate().isEmpty; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+
   Future<void> systemBack(WidgetTester tester) async {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -337,12 +348,7 @@ void main() {
     File('${folder.path}/paintings').writeAsStringSync('');
     await openPage(tester);
     await stroke(tester, corner(tester));
-    await tester.runAsync(() async {
-      await tester.tap(tool('save_painting'));
-      await Future<void>.delayed(const Duration(seconds: 1));
-    });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
+    await saveUntilToldOf(tester, 'painting_save_error');
     expect(find.text('painting_save_error'.tr()), findsOneWidget);
     expect(find.text('painting_saved'.tr()), findsNothing);
     await tester.pump(const Duration(seconds: 5));
@@ -367,12 +373,7 @@ void main() {
   testWidgets('says that the picture is saved', (tester) async {
     await openPage(tester);
     await stroke(tester, corner(tester));
-    await tester.runAsync(() async {
-      await tester.tap(tool('save_painting'));
-      await Future<void>.delayed(const Duration(seconds: 1));
-    });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
+    await saveUntilToldOf(tester, 'painting_saved');
     expect(find.text('painting_saved'.tr()), findsOneWidget);
     for (var i = 0; i < 34; i++) {
       await tester.pump(const Duration(milliseconds: 100));

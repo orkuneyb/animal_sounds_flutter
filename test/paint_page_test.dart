@@ -184,11 +184,15 @@ void main() {
     expect(audio.started, ['lion.mp3']);
     await tester.pump(const Duration(seconds: 1));
     expect(next, findsOneWidget);
-    expect(files(), hasLength(1));
-    expect(files().single.path, matches(r'painting_lion_\d+\.png$'));
     final gallery =
         tester.element(find.byType(PaintPage)).read<ColoringProvider>();
+    // A busy computer writes the file more slowly than the page goes on.
+    for (var i = 0; i < 200 && gallery.paintedAnimals.isEmpty; i++) {
+      await outside(tester, times: 1);
+    }
     expect(gallery.paintedAnimals, {'lion'});
+    expect(files(), hasLength(1));
+    expect(files().single.path, matches(r'painting_lion_\d+\.png$'));
 
     // The lion stands in the savanna, on the page and in the gallery.
     expect(tester.widget<Backdrop>(find.byType(Backdrop)).scene, Scene.savanna);
