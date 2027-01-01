@@ -9,6 +9,7 @@ import 'package:animal_sounds_flutter/providers/favorites_provider.dart';
 import 'package:animal_sounds_flutter/providers/listening.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/services/ad_breaks.dart';
+import 'package:animal_sounds_flutter/services/audio_recorder_service.dart';
 import 'package:animal_sounds_flutter/services/name_reader.dart';
 import 'package:animal_sounds_flutter/services/sound_player.dart';
 import 'package:animal_sounds_flutter/services/sound_traits.dart';
@@ -313,7 +314,7 @@ class _StagePageState extends State<StagePage>
           onTap: () => _open(PaintPage(animal: _animal)),
         ),
         // The recorder compares the child's voice with the animal's sound.
-        if (_animal.hasSound)
+        if (_animal.hasSound && AudioRecorderService.isSupported)
           LogButton(
             size: size,
             icon: Icons.mic_rounded,

@@ -4,6 +4,7 @@ import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/services/ad_service.dart';
+import 'package:animal_sounds_flutter/services/ad_units.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/widgets/after_rest.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -82,7 +83,7 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
     super.initState();
     // Ensure a rewarded ad is loading (never when ads are removed).
     final adsRemoved = context.read<PurchaseProvider>().adsRemoved;
-    if (!adsRemoved && !_adService.isRewardedAdReady) {
+    if (!adsRemoved && AdUnits.exist && !_adService.isRewardedAdReady) {
       _adService.loadRewardedAd();
     }
   }
@@ -146,7 +147,9 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
 
   @override
   Widget build(BuildContext context) {
-    final premium = context.watch<PurchaseProvider>().adsRemoved;
+    // Where there are no ads the gift is free, as for who removed them.
+    final premium =
+        context.watch<PurchaseProvider>().adsRemoved || !AdUnits.exist;
     final label = premium
         ? RewardedAdButton.premiumLabelKey(widget.placement).tr()
         : widget.rewardDescription;

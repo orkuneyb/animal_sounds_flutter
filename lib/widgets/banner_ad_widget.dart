@@ -133,7 +133,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget>
   Widget build(BuildContext context) {
     final adsRemoved = context.watch<PurchaseProvider>().adsRemoved;
     final ad = _bannerAd;
-    if (adsRemoved) return const SizedBox.shrink();
+    if (adsRemoved || !AdUnits.exist) return const SizedBox.shrink();
     if (!_isBannerAdReady || ad == null) {
       return widget.reserveSpace
           ? SizedBox(height: AdSize.banner.height.toDouble())

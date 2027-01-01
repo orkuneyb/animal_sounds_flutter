@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/pages/language_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
 import 'package:animal_sounds_flutter/providers/settings_provider.dart';
+import 'package:animal_sounds_flutter/services/ad_units.dart';
 import 'package:animal_sounds_flutter/services/app_language.dart';
 import 'package:animal_sounds_flutter/services/external_links.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
@@ -13,6 +14,7 @@ import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/link_failed_message.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:app_settings/app_settings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -135,13 +137,15 @@ class _SettingsPageState extends State<SettingsPage> {
         child: PaperScroll(children: [
           PaperHeading('sound_settings'.tr()),
           PaperRows(seed: 3, children: [
-            PaperRow(
-              Icons.speaker_rounded,
-              color: Tones.plankDark,
-              title: 'system_volume'.tr(),
-              text: 'adjust_system_volume'.tr(),
-              onTap: _openVolume,
-            ),
+            // iOS has no panel for it that an app could open.
+            if (defaultTargetPlatform != TargetPlatform.iOS)
+              PaperRow(
+                Icons.speaker_rounded,
+                color: Tones.plankDark,
+                title: 'system_volume'.tr(),
+                text: 'adjust_system_volume'.tr(),
+                onTap: _openVolume,
+              ),
             _buildLoudness(context.watch<SettingsProvider>()),
             PaperSwitch(
               Icons.record_voice_over_rounded,
@@ -168,23 +172,26 @@ class _SettingsPageState extends State<SettingsPage> {
           PaperHeading('notifications'.tr()),
           _buildReminders(context),
           const SizedBox(height: 24),
-          PaperHeading('purchases'.tr()),
-          PaperRows(seed: 5, children: [
-            if (!context.watch<PurchaseProvider>().adsRemoved)
+          // Without ads there is nothing to remove, and nothing to restore.
+          if (AdUnits.exist) ...[
+            PaperHeading('purchases'.tr()),
+            PaperRows(seed: 5, children: [
+              if (!context.watch<PurchaseProvider>().adsRemoved)
+                PaperRow(
+                  Icons.block_rounded,
+                  color: Tones.leafDark,
+                  title: 'remove_ads'.tr(),
+                  onTap: () => openRemoveAds(context, source: 'settings'),
+                ),
               PaperRow(
-                Icons.block_rounded,
-                color: Tones.leafDark,
-                title: 'remove_ads'.tr(),
-                onTap: () => openRemoveAds(context, source: 'settings'),
+                Icons.restore_rounded,
+                title: 'restore_purchases'.tr(),
+                end: const SizedBox.shrink(),
+                onTap: () => _restorePurchases(context),
               ),
-            PaperRow(
-              Icons.restore_rounded,
-              title: 'restore_purchases'.tr(),
-              end: const SizedBox.shrink(),
-              onTap: () => _restorePurchases(context),
-            ),
-          ]),
-          const SizedBox(height: 24),
+            ]),
+            const SizedBox(height: 24),
+          ],
           PaperHeading('app_info'.tr()),
           PaperRows(seed: 8, children: [
             PaperRow(

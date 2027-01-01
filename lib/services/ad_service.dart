@@ -63,6 +63,7 @@ class AdService {
   /// Awaits the entitlement decision once per launch, then reports whether
   /// ads may be requested right now (true = ads on).
   Future<bool> ensureAdsEnabled() async {
+    if (!AdUnits.exist) return false;
     final removed = await (_adsRemovedFuture ??= adsRemovedDecision());
     return !removed && !adsDisabled;
   }

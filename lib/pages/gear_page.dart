@@ -7,6 +7,7 @@ import 'package:animal_sounds_flutter/pages/parent_dashboard_page.dart';
 import 'package:animal_sounds_flutter/pages/remove_ads_page.dart';
 import 'package:animal_sounds_flutter/pages/settings.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
+import 'package:animal_sounds_flutter/services/ad_units.dart';
 import 'package:animal_sounds_flutter/utils/app_version.dart';
 import 'package:animal_sounds_flutter/utils/system_bars.dart';
 import 'package:animal_sounds_flutter/widgets/parent_gate_widget.dart';
@@ -53,7 +54,7 @@ class GearPage extends StatelessWidget {
     return PaperPage(
       title: 'rating_invite_label'.tr(),
       child: PaperScroll(children: [
-        if (!adsRemoved) ...[
+        if (!adsRemoved && AdUnits.exist) ...[
           const _WithoutAds(),
           const SizedBox(height: 18),
         ],
