@@ -148,6 +148,17 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('is said on a phone without any room, too', (tester) async {
+      audio.noRoom = true;
+      await open(tester);
+      await tap(tester, 'dog');
+      expect(audio.playing, ['dog.mp3']);
+      expect(audio.fromMemory, ['dog.mp3']);
+      await hearOut(tester);
+      expect(audio.spoken, ['Köpek']);
+      await close(tester);
+    });
+
     testWidgets('is not said when another animal is tapped', (tester) async {
       await open(tester);
       await tap(tester, 'dog');

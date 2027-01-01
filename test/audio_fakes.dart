@@ -9,6 +9,7 @@ import 'package:audioplayers_platform_interface/src/global_audioplayers_platform
 // ignore: depend_on_referenced_packages
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
 import 'package:animal_sounds_flutter/services/voices.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,15 @@ class FakeAudio {
 
   /// When set, sounds take until this completes to load.
   Completer<void>? slowLoad;
+
+  /// True for a phone without any room: no sound can be unpacked to a file.
+  bool noRoom = false;
+
+  /// True when a file must lie where the plugin is sent, as on a phone.
+  bool looksForFiles = false;
+
+  /// The sounds that were handed over as bytes, by file name.
+  final List<String> fromMemory = [];
 
   /// File names of the sounds playing right now, without the voice.
   List<String> get playing => [
@@ -247,7 +257,20 @@ class FakeAudio {
     final player = _players[id]!;
     switch (call.method) {
       case 'setSourceUrl':
-        player.fileName = (arguments['url'] as String).split('/').last;
+        final url = arguments['url'] as String;
+        // On Windows, where the tests run, the path begins with "/C:".
+        final file = File(url.replaceFirst(RegExp('^/(?=[A-Za-z]:)'), ''));
+        if (looksForFiles && !file.existsSync()) {
+          // Nothing tells that it is prepared, so that the plugin passes this
+          // on only when it has waited for that in vain, after 30 seconds.
+          throw PlatformException(
+              code: 'AndroidAudioError', message: 'Failed to set source.');
+        }
+        player.fileName = url.split('/').last;
+        player.events?.success({'event': 'audio.onPrepared', 'value': true});
+      case 'setSourceBytes':
+        player.fileName = _nameOf(arguments['bytes'] as Uint8List);
+        fromMemory.add(player.fileName);
         player.events?.success({'event': 'audio.onPrepared', 'value': true});
       case 'setVolume':
         player.volume = arguments['volume'] as double;
@@ -260,6 +283,17 @@ class FakeAudio {
     return null;
   }
 }
+
+/// The sound of the app that consists of these [bytes].
+String _nameOf(Uint8List bytes) => Directory('assets/animal_sounds')
+    .listSync()
+    .whereType<File>()
+    .firstWhere((file) =>
+        file.lengthSync() == bytes.length &&
+        listEquals(file.readAsBytesSync(), bytes))
+    .uri
+    .pathSegments
+    .last;
 
 class _FakePlayer {
   MockStreamHandlerEventSink? events;
@@ -285,6 +319,10 @@ class _FakeCache extends AudioCache {
   @override
   Future<Uri> load(String fileName) async {
     await _audio.slowLoad?.future;
+    if (_audio.noRoom) {
+      throw FileSystemException('Creation failed', '/cache/$fileName',
+          const OSError('No space left on device', 28));
+    }
     return Uri.parse('/cache/$fileName');
   }
 }

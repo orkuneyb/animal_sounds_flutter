@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:animal_sounds_flutter/services/sound_cache.dart';
 import 'package:animal_sounds_flutter/services/sound_focus.dart';
 import 'package:animal_sounds_flutter/services/sound_stopper.dart';
 import 'package:animal_sounds_flutter/utils/shared_preferences/sp_manager.dart';
@@ -48,7 +49,7 @@ class SoundPlayer {
   /// is ready already costs nothing.
   static Future<void> prepare(String soundPath) async {
     try {
-      await AudioCache.instance.load(soundPath.replaceFirst('assets/', ''));
+      await SoundCache.unpack(soundPath.replaceFirst('assets/', ''));
     } catch (error) {
       debugPrint('Preparing a sound failed: $error');
     }
@@ -59,12 +60,10 @@ class SoundPlayer {
   /// Returns true once it plays, false when it could not start or was
   /// stopped or replaced before it did.
   Future<bool> play(String soundPath) async {
-    final asset = soundPath.replaceFirst('assets/', '');
     return _start(
-      AssetSource(asset),
       // Unpacked before the player is touched, so that a slow first load can
       // never end up on top of a sound asked for later.
-      prepare: (player) => player.audioCache.load(asset),
+      () => SoundCache.source(soundPath.replaceFirst('assets/', '')),
       volume: SPManager.getAnimalSoundLevel,
     );
   }
@@ -72,7 +71,7 @@ class SoundPlayer {
   /// Plays a sound file on the device, such as the child's own recording, at
   /// full volume. Returns the same as [play].
   Future<bool> playFile(String path) =>
-      _start(DeviceFileSource(path), volume: () async => 1.0);
+      _start(() async => DeviceFileSource(path), volume: () async => 1.0);
 
   /// Plays the sound at [soundPath] and waits for its end, but never longer
   /// than [limit]; a longer sound is then stopped. Returns false when it
@@ -89,9 +88,8 @@ class SoundPlayer {
   }
 
   Future<bool> _start(
-    Source source, {
+    Future<Source> Function() prepare, {
     required Future<double> Function() volume,
-    Future<void> Function(AudioPlayer player)? prepare,
   }) async {
     if (_disposed || !SoundStopper.appOnScreen) return false;
     final request = ++_request;
@@ -99,7 +97,7 @@ class SoundPlayer {
     final player = _player ??= _create();
     try {
       await player.stop();
-      await prepare?.call(player);
+      final source = await prepare();
       final level = await volume();
       // Overtaken: it must not take the focus from the newer one.
       if (request != _request) return false;
