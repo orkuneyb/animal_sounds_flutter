@@ -66,6 +66,8 @@ void main() {
 
     testWidgets('lead to the volume of the phone', (tester) async {
       await open(tester, const SettingsPage());
+      // The page itself has asked whether notifications are allowed.
+      FakePhone.asked.clear();
       await tester.tap(find.text('system_volume'.tr()));
       await tester.pumpAndSettle();
       expect(FakePhone.asked.single.arguments.toString(), contains('volume'));
