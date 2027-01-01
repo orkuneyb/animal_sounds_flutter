@@ -108,7 +108,7 @@ class _Painting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final file = File(painting.filePath);
-    final date = localMoment(painting.createdAt, context.locale.toString());
+    final date = localMoment(painting.createdAt, localeOf(context));
     return GestureDetector(
       onLongPress: onLongPress,
       child: Pressable(

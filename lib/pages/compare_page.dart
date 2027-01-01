@@ -357,7 +357,7 @@ class _Comparison extends StatelessWidget {
                 AnimalDataParser.parseSize(left.size.tr()),
                 AnimalDataParser.parseSize(right.size.tr()),
                 (value) => _shortNumericLabel(
-                    value, 'cm', context.locale.toString()),
+                    value, 'cm', localeOf(context)),
               ),
             ),
             (
@@ -366,7 +366,7 @@ class _Comparison extends StatelessWidget {
               _buildBars(
                 AnimalDataParser.parseWeight(left.weight.tr()),
                 AnimalDataParser.parseWeight(right.weight.tr()),
-                (value) => weightLabel(value, context.locale.toString()),
+                (value) => weightLabel(value, localeOf(context)),
               ),
             ),
             (
@@ -376,7 +376,7 @@ class _Comparison extends StatelessWidget {
                 AnimalDataParser.parseLifespan(left.lifespan.tr()),
                 AnimalDataParser.parseLifespan(right.lifespan.tr()),
                 (value) => _shortNumericLabel(value, 'compare_years'.tr(),
-                    context.locale.toString()),
+                    localeOf(context)),
               ),
             ),
             (

@@ -192,7 +192,7 @@ class _LearningProgress extends StatelessWidget {
             Tones.leafDark,
             'dashboard_quiz_average'.tr(namedArgs: {
               'score': localNumber(
-                  stats.getQuizAverage(), context.locale.toString(),
+                  stats.getQuizAverage(), localeOf(context),
                   always: true),
             }),
           ),
