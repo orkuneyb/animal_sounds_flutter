@@ -9,7 +9,7 @@ A feature-rich educational Flutter application designed to help children (ages 2
 ## Features
 
 ### Core
-- **153 Animals** - Every one with a sound and playback controls (nearly 100 recordings, the others AI-generated and credited as such)
+- **153 Animals** - Every one with a sound and playback controls (about half of the sounds are AI-generated and credited as such, most of the others are recordings)
 - **Animal Info Pages** - Descriptions, size, weight, lifespan, habitat, diet, fun facts
 - **Text-to-Speech** - All content is narrated in every supported language
 - **Planet Map** - A small planet turned by a finger, with the 12 homes of the animals on it

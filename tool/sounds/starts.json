@@ -66,7 +66,7 @@
  "hyena": {"silent": 0.017, "heard": 0.02, "crc": 4030182624},
  "ibex": {"silent": 0.016, "heard": 0.09, "crc": 49278708},
  "iguana": {"silent": 0.009, "heard": 0.02, "crc": 4092311824},
- "jaguar": {"silent": 0.021, "heard": 0.02, "crc": 3962995844},
+ "jaguar": {"silent": 0.008, "heard": 0.01, "crc": 1567691758},
  "japanese_macaque": {"silent": 0.011, "heard": 0.03, "crc": 2018965561},
  "kangaroo": {"silent": 0.017, "heard": 0.07, "crc": 1531902691},
  "katydid": {"silent": 0.003, "heard": 0.01, "crc": 489513581},

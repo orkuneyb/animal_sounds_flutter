@@ -126,9 +126,9 @@ The chameleon and the iguana hold no generated voice: they are put together from
 
 The task numbers of OpenSpeaker stand in `animal-sound-research/generated/generated_sounds.json`.
 
-## Twenty-seven sounds of 1 January 2027
+## Twenty-eight sounds of 1 January 2027
 
-These are the animals the owner was not sure about on 30 December 2026. They were given 75 candidates for 33 animals, each beside the sound of the app, and answered on 1 January 2027: 27 new sounds, lion, deer, koala, tarantula and gazelle stay as they are, the jaguar is still open and stays until then. Three of the new sounds are recordings, two are put together from recordings, 22 are generated.
+These are the animals the owner was not sure about on 30 December 2026. They were given 75 candidates for 33 animals, each beside the sound of the app, and answered on 1 January 2027: 28 new sounds, lion, deer, koala, tarantula and gazelle stay as they are. The jaguar was the last one; its recording was a cut of 1.4 seconds that sounded like a cough. Three of the new sounds are recordings, two are put together from recordings, 23 are generated.
 
 The files were finished like those of 31 December 2026: one channel, nothing below 40 Hz, faded, about -16.5 LUFS, MP3 with 192 kbit/s. Rabbit, salamander and bearded dragon are made of short clicks and stay quieter (-23.3, -18.8 and -18.3 LUFS), because their peaks reach full scale first. The licence of every recording named here was read again on its own Freesound page on 1 January 2027: all are CC0 1.0.
 
@@ -164,6 +164,10 @@ None of these is a recording of the animal as it called. The words mean the same
 | emu | OpenSpeaker, v2: "An emu drums in its throat: slow deep hollow thumps, boom, boom, boom, boom, like a soft bongo, one bird, close, outback" | 0.1–3.35 | whole sound: overtones added to the low voice (amount 0.7), 8 dB more above 350 Hz, sharp peaks lowered by up to 8 dB |
 | giraffe | OpenSpeaker, v2: "A giraffe: one soft snort through big nostrils, then a low quiet humming, mmmm, gentle huge animal, close, no horse" | 0.2–2.75 | whole sound: 12 dB more above 350 Hz, overtones added to the low voice (amount 0.2) |
 | hyena | OpenSpeaker, v2: "A hyena laughs: fast high animal giggle, hee-hee-hee-hee-hee, wild and funny, one spotted hyena, close, no human" | 0.05–2.45 | whole sound: sharp peaks lowered by up to 4 dB |
+| jaguar | OpenSpeaker, v3: "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording" | 0.5–1.03 | whole sound: 5 dB more above 350 Hz |
+| jaguar | OpenSpeaker, v3: "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording" | 0.5–1.03 | starts at 0.6 s, speed 0.9, -2 dB |
+| jaguar | OpenSpeaker, v3: "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording" | 0.5–1.03 | starts at 1.25 s |
+| jaguar | OpenSpeaker, v3: "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording" | 0.5–1.03 | starts at 1.85 s, speed 0.88, -2 dB |
 | mandrill | OpenSpeaker, v2: "Baboon troop leader: deep soft rhythmic grunts, hoh, hoh, hoh, hoh, big monkey voice, close, not a pig, not a person" | 0.55–2.85 | speed 0.75; whole sound: sharp peaks lowered by up to 7 dB |
 | monkey | OpenSpeaker, v3: "Capuchin monkey excited hooting, ooh-ooh-ah-ah, getting faster and higher, single animal, close-up" | 0.35–2.9 | whole sound: sharp peaks lowered by up to 7 dB |
 | orangutan | OpenSpeaker, v3: "Orangutan long call: low bubbling grumble growing into deep groaning roars, big throat, one ape, close" | 0.3–3.1 | whole sound: 13 dB more above 350 Hz, overtones added to the low voice (amount 0.3) |

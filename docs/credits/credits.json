@@ -706,12 +706,13 @@
  {
   "animal": "jaguar",
   "kind": "sound",
-  "author": "About Zoos (Wikimedia Commons)",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/",
-  "source_page": "https://commons.wikimedia.org/wiki/File:Jaguar_saw.flac",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Jaguar_saw.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "changes": "trimmed, volume adjusted, converted to MP3"
+  "author": "OpenSpeaker (ElevenLabs sound effects)",
+  "license": "AI-generated",
+  "license_url": "",
+  "source_page": "animal-sound-research/generated/generated_sounds.json",
+  "file_url": "",
+  "changes": "trimmed, volume adjusted, converted to MP3",
+  "note": "generated sound, not a recording"
  },
  {
   "animal": "japanese_macaque",

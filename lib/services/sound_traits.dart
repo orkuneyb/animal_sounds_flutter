@@ -79,12 +79,13 @@ const List<Set<String>> soundAlikeGroups = [
     'rhinoceros_beetle',
   },
   {'lion', 'tiger', 'leopard', 'jaguar', 'puma', 'snow_leopard', 'cheetah'},
-  {'lion', 'walrus'},
+  {'lion', 'jaguar', 'walrus'},
   {'lion', 'polar_bear'},
   // Growls from deep in the throat; the cheetah purrs.
   {
     'tiger',
     'leopard',
+    'jaguar',
     'cheetah',
     'crocodile',
     'bear',
@@ -143,6 +144,7 @@ const List<Set<String>> soundAlikeGroups = [
   },
   {'crow', 'magpie'},
   {'crow', 'bustard', 'monkey'},
+  {'jaguar', 'bustard'}, // Short hoarse bursts, one after the other.
   {'stork', 'pelican'},
   {
     'canary',

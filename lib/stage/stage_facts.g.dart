@@ -263,7 +263,7 @@ const Map<String, String> stageCalls = {
   'hoopoe': '3dnf2239rza344mzt234lxw834431111111111111000', // 37033 bytes
   'pheasant': 'kk64bl53322un73fd332333qz9447', // 17180 bytes
   'leopard': '13345535545545556454654665545243321000000448878bdhqxtutzzzspswvwxysrsqrnpljmijjhhcf9a7410000', // 50617 bytes
-  'jaguar': '136izoia654222222222htzpifaa9bec942111100', // 23449 bytes
+  'jaguar': '38iswxuxyzzvn8410026dkprqntstsrmb431025douyuvyzzztf5300148gnpsoopnliea410', // 60230 bytes
   'lynx': '22359baizxxwvvrosqtvzzzusstvvwwxxyxxustuutsroonnljihggffffeeddcdcbba9a7420', // 60857 bytes
   'puma': '2324669ejnmsrrsttnnuzzzzzpg97654321101011211101111011358edkkfeeilhjqonmoohilnkkmlpolkjhhfb863679863111000000', // 87815 bytes
   'snow_leopard': '12222336668867alnjgfimmhjlkkpqqtvzywzyzzytqmnnmjecb9aa98887688434433233222232322211', // 46019 bytes

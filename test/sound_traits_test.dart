@@ -94,6 +94,7 @@ void main() {
       'giraffe': ['pig'],
       'pelican': ['stork'],
       'tarsier': ['mouse'],
+      'jaguar': ['lion', 'tiger', 'walrus', 'crocodile', 'bustard'],
     };
     for (final MapEntry(key: a, value: others) in alike.entries) {
       for (final b in others) {

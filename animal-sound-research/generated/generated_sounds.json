@@ -522,6 +522,66 @@
   "lufs": -16.9,
   "peak_db": -4.0
  },
+ "jaguar": {
+  "kind": "voice",
+  "parts": [
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "fb0e81ab-5ea8-4edd-8cd2-5f31f1e731fa",
+    "segment": [
+     0.5,
+     1.03
+    ]
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "fb0e81ab-5ea8-4edd-8cd2-5f31f1e731fa",
+    "segment": [
+     0.5,
+     1.03
+    ],
+    "at": 0.6,
+    "gain_db": -2,
+    "speed": 0.9
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "fb0e81ab-5ea8-4edd-8cd2-5f31f1e731fa",
+    "segment": [
+     0.5,
+     1.03
+    ],
+    "at": 1.25
+   },
+   {
+    "tool": "OpenSpeaker",
+    "prompt": "Jaguar sawing call, hoarse repeated grunting roar, short raspy bursts in and out, deep, wildlife recording",
+    "model": "eleven_text_to_sound_v3",
+    "task": "fb0e81ab-5ea8-4edd-8cd2-5f31f1e731fa",
+    "segment": [
+     0.5,
+     1.03
+    ],
+    "at": 1.85,
+    "gain_db": -2,
+    "speed": 0.88
+   }
+  ],
+  "whole_sound": {
+   "tilt": 5
+  },
+  "replaces": "a real jaguar, short and quiet, that sounds like a cough",
+  "check": "heard by the owner beside other candidates and chosen on 1 January 2027",
+  "seconds": 2.45,
+  "lufs": -16.6,
+  "peak_db": -2.6
+ },
  "japanese_macaque": {
   "kind": "voice",
   "prompt": "snow monkeys Macaca fuscata squabbling, shrill squeals and quick chattering screeches, primates, close and clear",
