@@ -53,6 +53,22 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+        <!-- Google's ads bring WorkManager along, and it opens a database at
+             every start of the app. On a phone without any room that fails on a
+             thread of its own and ends the app, at every start. WorkManagerStart
+             starts it in place of its own initializer and lets it fail alone. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                tools:node="remove" />
+            <meta-data
+                android:name="com.devork.animalsounds.WorkManagerStart"
+                android:value="androidx.startup" />
+        </provider>
         <!-- Children's app: Analytics must not use the advertising ID or
              ad-personalization signals (Google Play Families policy). -->
         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />

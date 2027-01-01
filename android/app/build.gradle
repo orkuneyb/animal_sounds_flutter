@@ -83,6 +83,10 @@ android {
         coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
         // Fetches the recorded voice of a language that a parent chose.
         implementation 'com.google.android.play:feature-delivery:2.1.0'
+        // These two come with Google's ads in just these versions, see
+        // WorkManagerStart.kt. Look them up again when google_mobile_ads changes.
+        implementation 'androidx.startup:startup-runtime:1.1.1'
+        implementation 'androidx.work:work-runtime:2.7.0'
     }
 
     signingConfigs {
