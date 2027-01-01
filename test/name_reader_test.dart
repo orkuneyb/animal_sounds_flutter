@@ -19,6 +19,16 @@ void main() {
 
   const long = Duration(seconds: 12);
 
+  testWidgets('the device reads as loud as the animals are', (tester) async {
+    SharedPreferences.setMockInitialValues({SPConstants.animalSoundLevel: .2});
+    NameReader().read('Hund', 'de');
+    await tester.pump();
+    await tester.pump();
+    expect(audio.spoken, ['Hund']);
+    expect(audio.speechVolume, .2);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
   testWidgets('a text ends when it was read', (tester) async {
     var over = false;
     NameReader().read('Welches Tier ist das?', 'de', limit: long)

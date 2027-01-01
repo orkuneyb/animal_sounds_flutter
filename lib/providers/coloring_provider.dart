@@ -146,6 +146,7 @@ class ColoringProvider extends ChangeNotifier {
   /// Saves a painting that always looks the same, as the new colouring makes
   /// it, unless the gallery has just this one already.
   Future<void> keepOnce(Uint8List imageData, String animalName) async {
+    if (!_isLoaded) await loadSavedPaintings();
     for (final painting in _savedPaintings) {
       if (painting.animalName != animalName) continue;
       final file = File(painting.filePath);

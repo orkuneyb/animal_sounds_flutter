@@ -31,6 +31,9 @@ class FakeAudio {
   final List<String> spoken = [];
   int speechStops = 0;
 
+  /// How loud the voice of the device was asked to speak.
+  double? speechVolume;
+
   /// The language each spoken text was read in.
   final List<String?> spokenIn = [];
   String? _language;
@@ -202,6 +205,9 @@ class FakeAudio {
                   (_) {},
                 ));
           }
+        }
+        if (call.method == 'setVolume') {
+          audio.speechVolume = (call.arguments as num).toDouble();
         }
         if (call.method == 'stop') audio.speechStops++;
         return 1;

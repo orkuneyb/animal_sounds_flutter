@@ -103,6 +103,10 @@ void main() {
       expect(find.text('4/5'), findsOneWidget);
       expect(find.text('80%'), findsOneWidget);
       expect(find.text('score_doubled'.tr()), findsNothing);
+      // A note at the lower edge of the page would lie behind the results.
+      final noAd = name == 'did not load' || name == 'could not be shown';
+      expect(find.text('ad_not_ready'.tr()).hitTestable(),
+          noAd ? findsOneWidget : findsNothing);
 
       await h.tapText('Play Again');
       await tester.pump(const Duration(seconds: 1));

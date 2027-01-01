@@ -21,6 +21,7 @@ import 'package:animal_sounds_flutter/services/ad_breaks.dart';
 import 'package:animal_sounds_flutter/services/analytics_service.dart';
 import 'package:animal_sounds_flutter/services/notification_service.dart';
 import 'package:animal_sounds_flutter/services/purchase_service.dart';
+import 'package:animal_sounds_flutter/services/sound_cache.dart';
 import 'package:animal_sounds_flutter/services/sound_library.dart';
 import 'package:animal_sounds_flutter/services/voices.dart';
 import 'package:animal_sounds_flutter/utils/picture_cache.dart';
@@ -46,6 +47,7 @@ void main() async {
   GoogleFonts.config.allowRuntimeFetching = false;
   await EasyLocalization.ensureInitialized();
   await SoundLibrary.load();
+  SoundCache.install();
   await _initFirebase();
 
   // The remove-ads entitlement is read from the cache before the first frame
@@ -218,6 +220,7 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Sync the remove-ads entitlement with Google Play.
       context.read<PurchaseProvider>().initialize();
+      SoundCache.sweep();
     });
   }
 

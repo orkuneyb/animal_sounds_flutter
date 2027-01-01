@@ -187,6 +187,7 @@ class PurchaseProvider extends ChangeNotifier {
             purchase.status == PurchaseStatus.canceled) {
           _purchasePending = false;
         }
+        if (purchase.status == PurchaseStatus.error) _sayFailed(purchase);
         continue;
       }
       if (purchase.productID != productId) continue;
@@ -209,9 +210,7 @@ class PurchaseProvider extends ChangeNotifier {
           break;
         case PurchaseStatus.error:
           _purchasePending = false;
-          _lastErrorKey = 'purchase_failed';
-          AnalyticsService()
-              .removeAdsPurchaseFailed(purchase.error?.code ?? 'unknown');
+          _sayFailed(purchase);
           break;
         case PurchaseStatus.canceled:
           _purchasePending = false;
@@ -219,6 +218,12 @@ class PurchaseProvider extends ChangeNotifier {
       }
     }
     notifyListeners();
+  }
+
+  void _sayFailed(PurchaseDetails purchase) {
+    _lastErrorKey = 'purchase_failed';
+    AnalyticsService()
+        .removeAdsPurchaseFailed(purchase.error?.code ?? 'unknown');
   }
 
   Future<void> _grant({required bool restored}) async {
