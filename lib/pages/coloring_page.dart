@@ -369,11 +369,14 @@ class _ColoringPageState extends State<ColoringPage> {
         setState(() => _savedVersion = version);
         showNote(context, 'painting_saved'.tr(),
             icon: Icons.check_circle_rounded, duration: _noteTime);
+      } else {
+        _sayNotSaved();
       }
     } catch (e) {
-      if (!mounted) return;
-      showNote(context, 'painting_save_error'.tr(),
-          icon: Icons.error_rounded, duration: _noteTime);
+      if (mounted) _sayNotSaved();
     }
   }
+
+  void _sayNotSaved() => showNote(context, 'painting_save_error'.tr(),
+      icon: Icons.error_rounded, duration: _noteTime);
 }

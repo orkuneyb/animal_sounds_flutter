@@ -39,11 +39,17 @@ class ColoringProvider extends ChangeNotifier {
     return paintingsDir;
   }
 
+  /// The ending of a file that is still being written.
+  static const String _unfinished = '.part';
+
   /// Loads all saved paintings from the storage directory.
   Future<void> loadSavedPaintings() async {
     try {
       final dir = await _getPaintingsDirectory();
-      final files = dir.listSync().whereType<File>().toList();
+      final files = [
+        for (final file in dir.listSync().whereType<File>())
+          if (!file.path.endsWith(_unfinished)) file,
+      ];
 
       // Sort by modification time, newest first.
       files.sort((a, b) => b.statSync().modified.compareTo(a.statSync().modified));
@@ -108,7 +114,16 @@ class ColoringProvider extends ChangeNotifier {
       final fileName = 'painting_${sanitizedName}_$timestamp.png';
       final file = File('${dir.path}/$fileName');
 
-      await file.writeAsBytes(imageData);
+      // Only a whole picture gets its name: a full phone or a closed app must
+      // not leave half a one in the gallery.
+      final part = File('${file.path}$_unfinished');
+      try {
+        await part.writeAsBytes(imageData, flush: true);
+        await part.rename(file.path);
+      } catch (_) {
+        if (await part.exists()) await part.delete();
+        rethrow;
+      }
 
       _savedPaintings.insert(
         0,

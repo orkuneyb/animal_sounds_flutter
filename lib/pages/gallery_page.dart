@@ -119,14 +119,11 @@ class _Painting extends StatelessWidget {
               // The file is three times as large as the page it was made on.
               ? Image.file(file,
                   fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const _Broken(),
                   cacheWidth: (_GalleryPageState._widest *
                           MediaQuery.devicePixelRatioOf(context))
                       .ceil())
-              : const ColoredBox(
-                  color: SheetPainter.color,
-                  child: Icon(Icons.broken_image_rounded,
-                      size: 44, color: Tones.plank),
-                ),
+              : const _Broken(),
           fills: true,
           below: [
             // Room for two lines of a long name.
@@ -161,9 +158,25 @@ class _Large extends StatelessWidget {
           child: SizedBox.expand(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
-              child: Image.file(File(painting.filePath), fit: BoxFit.contain),
+              child: Image.file(File(painting.filePath),
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => const _Broken()),
             ),
           ),
+        ),
+      );
+}
+
+/// Stands for a painting that cannot be shown.
+class _Broken extends StatelessWidget {
+  const _Broken();
+
+  @override
+  Widget build(BuildContext context) => const ColoredBox(
+        color: SheetPainter.color,
+        child: Center(
+          child:
+              Icon(Icons.broken_image_rounded, size: 44, color: Tones.plank),
         ),
       );
 }
