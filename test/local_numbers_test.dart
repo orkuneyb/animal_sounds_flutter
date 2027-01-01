@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/utils/local_numbers.dart';
 import 'package:flutter_test/flutter_test.dart';
+// Comes with easy_localization, which calls this itself at the start.
+// ignore: depend_on_referenced_packages
 import 'package:intl/date_symbol_data_local.dart';
 
 /// Numbers and days are written as a parent of that language writes them.
