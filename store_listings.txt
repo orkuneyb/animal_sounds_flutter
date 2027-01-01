@@ -19,7 +19,7 @@ Animal Sounds – 153 animals to meet, hear and learn!
 Turn screen time into learning time. Animal Sounds is a colourful, safe and fun learning app for toddlers and preschoolers (ages 2–6). Children tap an animal, hear its sound, listen to fun facts read aloud and play simple games.
 
 153 ANIMALS IN 3D
-Every animal has a brand-new 3D cartoon picture: farm animals, wild animals, birds, sea animals, insects and more – from the lion and the elephant to the red panda, flamingo, toucan and snow leopard.
+Every animal has its own 3D cartoon picture: farm animals, wild animals, birds, sea animals, insects and more – from the lion and the elephant to the red panda, flamingo, toucan and snow leopard.
 
 12 HOMES TO EXPLORE
 Turn the planet and visit 12 homes, from the farm to the ice. Animals hide there: tap to find them all and fill an album with 153 stickers.
@@ -32,7 +32,7 @@ Where does it live? What does it eat? Is it bigger than me? Every animal has a p
 
 GAMES
 • Guess the Sound – hear a sound, pick the animal
-• Quiz – 5 questions with helpful hints
+• Quiz – 5 questions, read aloud
 • Who Is Bigger? – compare two animals by size, weight and lifespan
 • Colouring – paint the animals with your finger
 • You Try! – record your own animal impression
@@ -68,7 +68,7 @@ Hayvan Sesleri – tanışılacak, dinlenecek ve öğrenilecek 153 hayvan!
 Ekran süresini öğrenme süresine dönüştürün. Hayvan Sesleri, 2–6 yaş arası çocuklar için hazırlanmış renkli, güvenli ve eğlenceli bir öğrenme uygulamasıdır. Çocuklar hayvana dokunur, sesini dinler, sesli anlatılan bilgileri öğrenir ve basit oyunlar oynar.
 
 3D ÇİZİMLİ 153 HAYVAN
-Her hayvanın yepyeni bir 3D çizgi film resmi var: çiftlik hayvanları, vahşi hayvanlar, kuşlar, deniz canlıları, böcekler ve daha fazlası – aslandan file, kızıl pandadan flamingoya, tukandan kar leoparına.
+Her hayvanın kendi 3D çizgi film resmi var: çiftlik hayvanları, vahşi hayvanlar, kuşlar, deniz canlıları, böcekler ve daha fazlası – aslandan file, kızıl pandadan flamingoya, tukandan kar leoparına.
 
 KEŞFEDİLECEK 12 YAŞAM ALANI
 Gezegeni çevir, çiftlikten buzullara 12 yaşam alanını gez. Hayvanlar evlerinde saklanıyor: dokun, hepsini bul ve 153 çıkartmalık albümü doldur.
@@ -81,10 +81,10 @@ Nerede yaşar? Ne yer? Benden büyük mü? Her hayvanın resimli bir bilgi sayfa
 
 OYUNLAR
 • Sesi Tahmin Et – sesi dinle, hayvanı bul
-• Yarışma – ipuçlu 5 soru
+• Yarışma – sesli okunan 5 soru
 • Hangisi Daha Büyük? – iki hayvanı boy, ağırlık ve ömre göre karşılaştır
 • Boyama – hayvanları parmağınla boya
-• Sen Dene! – kendi hayvan taklidini kaydet
+• Sen de Söyle! – kendi hayvan taklidini kaydet
 
 HER GÜN YENİ BİR HAYVAN
 Her gün bir hayvan keşfet, serini sürdür ve koleksiyonunu doldur. 153 hayvanın hepsini bulabilir misin?
@@ -109,7 +109,7 @@ TITLE:
 Звуки животных для малышей
 
 SHORT DESCRIPTION:
-153 животных в 3D: голоса зверей, факты, викторины, игры и раскраски!
+153 животных в 3D: звуки зверей, факты, викторины, игры и раскраски!
 
 FULL DESCRIPTION:
 Звуки животных – 153 животных, которых можно увидеть, услышать и узнать!
@@ -117,7 +117,7 @@ FULL DESCRIPTION:
 Превратите экранное время в время для обучения. «Звуки животных» – яркое, безопасное и весёлое обучающее приложение для малышей и дошкольников (2–6 лет). Ребёнок нажимает на животное, слышит его звук, слушает интересные факты и играет в простые игры.
 
 153 ЖИВОТНЫХ В 3D
-У каждого животного новая мультяшная 3D-картинка: домашние и дикие животные, птицы, морские обитатели, насекомые и другие – от льва и слона до красной панды, фламинго, тукана и снежного барса.
+У каждого животного своя мультяшная 3D-картинка: домашние и дикие животные, птицы, морские обитатели, насекомые и другие – от льва и слона до красной панды, фламинго, тукана и снежного барса.
 
 12 ДОМОВ ЖИВОТНЫХ
 Крути планету и загляни в 12 домов: от фермы до льдов. Животные там прячутся: нажимай, найди всех и собери альбом на 153 наклейки.
@@ -130,7 +130,7 @@ FULL DESCRIPTION:
 
 ИГРЫ
 • Угадай звук – послушай и выбери животное
-• Викторина – 5 вопросов с подсказками
+• Викторина – 5 вопросов с озвучкой
 • Кто больше? – сравни двух животных по размеру, весу и продолжительности жизни
 • Раскраска – рисуй животных пальцем
 • Попробуй сам! – запиши, как ты изображаешь животное
@@ -166,7 +166,7 @@ Sons de Animais – 153 animais para conhecer, ouvir e aprender!
 Transforme o tempo de tela em tempo de aprendizado. Sons de Animais é um app educativo colorido, seguro e divertido para crianças pequenas e em idade pré-escolar (2 a 6 anos). A criança toca no animal, ouve seu som, escuta curiosidades narradas e brinca com jogos simples.
 
 153 ANIMAIS EM 3D
-Cada animal tem uma imagem 3D novinha em estilo desenho animado: animais da fazenda, selvagens, aves, animais marinhos, insetos e muito mais – do leão e do elefante ao panda-vermelho, flamingo, tucano e leopardo-das-neves.
+Cada animal tem sua própria imagem 3D em estilo desenho animado: animais da fazenda, selvagens, aves, animais marinhos, insetos e muito mais – do leão e do elefante ao panda-vermelho, flamingo, tucano e leopardo-das-neves.
 
 12 LARES PARA EXPLORAR
 Gire o planeta e visite 12 lares, da fazenda ao gelo. Os animais se escondem: toque, encontre todos e complete um álbum com 153 figurinhas.
@@ -179,7 +179,7 @@ Onde ele vive? O que ele come? Ele é maior do que eu? Cada animal tem uma pági
 
 JOGOS
 • Adivinhe o Som – ouça e escolha o animal
-• Quiz – 5 perguntas com dicas
+• Quiz – 5 perguntas lidas em voz alta
 • Quem é Maior? – compare dois animais por tamanho, peso e tempo de vida
 • Pintura – pinte os animais com o dedo
 • Sua Vez! – grave a sua imitação
@@ -215,7 +215,7 @@ FULL DESCRIPTION:
 स्क्रीन टाइम को सीखने के समय में बदलिए। जानवरों की आवाज़ें 2–6 साल के बच्चों के लिए बना एक रंगीन, सुरक्षित और मज़ेदार ऐप है। बच्चा जानवर को छूता है, उसकी आवाज़ सुनता है, बोलकर सुनाई गई रोचक बातें सीखता है और आसान खेल खेलता है।
 
 3D में 153 जानवर
-हर जानवर की बिल्कुल नई 3D कार्टून तस्वीर है: खेत के जानवर, जंगली जानवर, पक्षी, समुद्री जीव, कीड़े और भी बहुत कुछ – शेर और हाथी से लेकर लाल पांडा, फ़्लेमिंगो, टूकन और हिम तेंदुए तक।
+हर जानवर की अपनी 3D कार्टून तस्वीर है: खेत के जानवर, जंगली जानवर, पक्षी, समुद्री जीव, कीड़े और भी बहुत कुछ – शेर और हाथी से लेकर लाल पांडा, फ़्लेमिंगो, टूकन और हिम तेंदुए तक।
 
 घूमने के लिए 12 घर
 धरती को घुमाओ और खेत से बर्फ़ तक 12 घर देखो। जानवर वहाँ छिपे हैं: छूकर सबको ढूँढो और 153 स्टिकर वाला एल्बम भरो।
@@ -228,10 +228,10 @@ FULL DESCRIPTION:
 
 खेल
 • आवाज़ पहचानो – आवाज़ सुनो, जानवर चुनो
-• क्विज़ – संकेतों के साथ 5 सवाल
+• क्विज़ – 5 सवाल, जो पढ़कर सुनाए जाते हैं
 • कौन बड़ा है? – दो जानवरों की लंबाई, वज़न और उम्र की तुलना करो
 • रंग भरो – उँगली से जानवरों में रंग भरो
-• तुम करो! – अपनी आवाज़ में जानवर की नकल रिकॉर्ड करो
+• तुम भी करो! – अपनी आवाज़ में जानवर की नकल रिकॉर्ड करो
 
 हर दिन एक नया जानवर
 रोज़ एक जानवर खोजो, अपनी लड़ी बनाए रखो और संग्रह पूरा करो। क्या तुम सभी 153 खोज सकते हो?
@@ -264,7 +264,7 @@ Sonidos de Animales: ¡153 animales para conocer, escuchar y aprender!
 Convierte el tiempo de pantalla en tiempo de aprendizaje. Sonidos de Animales es una app educativa colorida, segura y divertida para niños pequeños y en edad preescolar (de 2 a 6 años). El niño toca un animal, escucha su sonido, oye datos curiosos leídos en voz alta y juega a juegos sencillos.
 
 153 ANIMALES EN 3D
-Cada animal tiene una imagen 3D totalmente nueva, estilo dibujo animado: animales de granja, salvajes, aves, animales marinos, insectos y más: del león y el elefante al panda rojo, el flamenco, el tucán y el leopardo de las nieves.
+Cada animal tiene su propia imagen 3D, estilo dibujo animado: animales de granja, salvajes, aves, animales marinos, insectos y más: del león y el elefante al panda rojo, el flamenco, el tucán y el leopardo de las nieves.
 
 12 HOGARES POR EXPLORAR
 Gira el planeta y visita 12 hogares, de la granja al hielo. Los animales se esconden: toca, encuéntralos a todos y completa un álbum con 153 pegatinas.
@@ -277,10 +277,10 @@ DATOS CURIOSOS LEÍDOS EN VOZ ALTA
 
 JUEGOS
 • Adivina el Sonido: escucha y elige el animal
-• Quiz: 5 preguntas con pistas
+• Prueba: 5 preguntas leídas en voz alta
 • ¿Quién es Más Grande?: compara dos animales por tamaño, peso y esperanza de vida
 • Pintura: pinta los animales con el dedo
-• ¡Tu Turno!: graba tu propia imitación
+• ¡Inténtalo!: graba tu propia imitación
 
 UN ANIMAL NUEVO CADA DÍA
 Descubre un animal al día, mantén tu racha y completa tu colección. ¿Puedes encontrar los 153?
@@ -313,7 +313,7 @@ FULL DESCRIPTION:
 حوّل وقت الشاشة إلى وقت تعلّم. أصوات الحيوانات تطبيق تعليمي ملوّن وآمن وممتع للأطفال الصغار ومرحلة ما قبل المدرسة (من 2 إلى 6 سنوات). يلمس الطفل الحيوان فيسمع صوته، ويستمع إلى معلومات ممتعة تُقرأ بصوت مسموع، ويلعب ألعابًا بسيطة.
 
 153 حيوانًا بتصميم ثلاثي الأبعاد
-لكل حيوان صورة كرتونية ثلاثية الأبعاد جديدة تمامًا: حيوانات المزرعة والحيوانات البرية والطيور وحيوانات البحر والحشرات وغيرها – من الأسد والفيل إلى الباندا الحمراء والفلامنغو والطوقان ونمر الثلوج.
+لكل حيوان صورته الكرتونية ثلاثية الأبعاد: حيوانات المزرعة والحيوانات البرية والطيور وحيوانات البحر والحشرات وغيرها – من الأسد والفيل إلى الباندا الحمراء والفلامنغو والطوقان ونمر الثلوج.
 
 12 موطنًا للاستكشاف
 أدر الكوكب وزُر 12 موطنًا، من المزرعة إلى الجليد. الحيوانات تختبئ هناك: المسها لتجدها كلها واملأ ألبومًا فيه 153 ملصقًا.
@@ -326,7 +326,7 @@ FULL DESCRIPTION:
 
 الألعاب
 • خمّن الصوت – استمع واختر الحيوان
-• المسابقة – 5 أسئلة مع تلميحات
+• اختبار – 5 أسئلة تُقرأ بصوت مسموع
 • من الأكبر؟ – قارن بين حيوانين في الحجم والوزن والعمر
 • التلوين – لوّن الحيوانات بإصبعك
 • جرّب أنت! – سجّل تقليدك لصوت الحيوان
@@ -354,7 +354,7 @@ TITLE:
 Tiergeräusche für Kinder
 
 SHORT DESCRIPTION:
-153 Tiere in 3D: Tierstimmen, Fakten, Quiz, Spiele und Ausmalen!
+153 Tiere in 3D: Tiergeräusche, Fakten, Quiz, Spiele und Ausmalen!
 
 FULL DESCRIPTION:
 Tiergeräusche – 153 Tiere zum Kennenlernen, Hören und Lernen!
@@ -362,7 +362,7 @@ Tiergeräusche – 153 Tiere zum Kennenlernen, Hören und Lernen!
 Machen Sie aus Bildschirmzeit Lernzeit. Tiergeräusche ist eine farbenfrohe, sichere und unterhaltsame Lern-App für Kleinkinder und Vorschulkinder (2–6 Jahre). Kinder tippen ein Tier an, hören, wie es klingt, lassen sich spannende Fakten vorlesen und spielen einfache Spiele.
 
 153 TIERE IN 3D
-Jedes Tier hat ein brandneues 3D-Bild im Cartoon-Stil: Bauernhoftiere, Wildtiere, Vögel, Meerestiere, Insekten und mehr – vom Löwen und Elefanten bis zum Roten Panda, Flamingo, Tukan und Schneeleoparden.
+Jedes Tier hat sein eigenes 3D-Bild im Cartoon-Stil: Bauernhoftiere, Wildtiere, Vögel, Meerestiere, Insekten und mehr – vom Löwen und Elefanten bis zum Roten Panda, Flamingo, Tukan und Schneeleoparden.
 
 12 LEBENSRÄUME ZUM ENTDECKEN
 Dreh den Planeten und besuche 12 Lebensräume, vom Bauernhof bis zum Eis. Die Tiere verstecken sich: Tippe, finde alle und fülle ein Album mit 153 Stickern.
@@ -375,7 +375,7 @@ Wo lebt es? Was frisst es? Ist es größer als ich? Jedes Tier hat eine Infoseit
 
 SPIELE
 • Errate das Geräusch – hören und das Tier wählen
-• Quiz – 5 Fragen mit hilfreichen Tipps
+• Quiz – 5 Fragen, die vorgelesen werden
 • Wer ist größer? – zwei Tiere nach Größe, Gewicht und Lebensdauer vergleichen
 • Ausmalen – die Tiere mit dem Finger bemalen
 • Du bist dran! – die eigene Tierstimme aufnehmen
