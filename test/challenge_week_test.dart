@@ -51,6 +51,60 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(() => SoundLibrary.setForTest(null));
 
+  group('five new animals', () {
+    /// The first [found] animals are discovered already.
+    Map<String, Object> knowing(int found) => {
+          'animal_discoveries': jsonEncode({
+            for (var id = 0; id < found; id++)
+              '$id': {
+                'animalId': id,
+                'soundListened': true,
+                'infoVisited': true,
+                'discoveredAt': '2026-11-02T10:00:00.000',
+              },
+          }),
+        };
+    final all = AnimalRepository.animals.length;
+
+    /// A week whose first three tasks hold this one.
+    Future<DateTime> itsWeek() async {
+      for (var week = 0; week < 60; week++) {
+        final now = DateTime(2026, 1, 5 + week * 7, 12);
+        SharedPreferences.setMockInitialValues({});
+        if (ids(await _Clock(now).open()).any((id) => id.startsWith('discover_5'))) {
+          return now;
+        }
+      }
+      throw StateError('no such week');
+    }
+
+    test('are only asked for while there are five', () async {
+      final now = await itsWeek();
+      for (final (found, asked) in [
+        (0, true), (all - 5, true), (all - 4, false), (all, false), //
+      ]) {
+        SharedPreferences.setMockInitialValues(knowing(found));
+        final provider = await _Clock(now).open();
+        expect(provider.challenges, hasLength(3), reason: '$found found');
+        expect(ids(provider).any((id) => id.startsWith('discover_5')), asked,
+            reason: '$found found');
+        expect(ids(provider).toSet(), hasLength(3));
+      }
+    });
+
+    test('nor when the week changes while the app is open', () async {
+      final now = await itsWeek();
+      SharedPreferences.setMockInitialValues(knowing(all));
+      final clock = _Clock(now.subtract(const Duration(days: 7)));
+      final provider = await clock.open();
+      clock.now = now;
+      provider.recordEvent('game', score: 1);
+      await settle();
+      expect(provider.challenges, hasLength(3));
+      expect(ids(provider).any((id) => id.startsWith('discover_5')), isFalse);
+    });
+  });
+
   group('ChallengeWeek', () {
     test('a week runs from Monday to Sunday', () {
       final monday = ChallengeWeek.keyOf(DateTime(2026, 11, 16));

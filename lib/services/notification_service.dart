@@ -1,3 +1,4 @@
+import 'package:animal_sounds_flutter/models/daily_streak.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -10,6 +11,15 @@ DateTime nextLocalInstanceOf(DateTime now, int hour, int minute) {
   final today = DateTime(now.year, now.month, now.day, hour, minute);
   if (today.isAfter(now)) return today;
   return DateTime(now.year, now.month, now.day + 1, hour, minute);
+}
+
+/// The evening on which a streak ends unless the child comes back before, as
+/// seen from [now]; null when there is no streak to lose, or when that evening
+/// is over. [lastDone] is the last day the child did.
+DateTime? streakEndsAt(DateTime now, DateTime? lastDone) {
+  if (lastDone == null) return null;
+  final evening = DateTime(lastDone.year, lastDone.month, lastDone.day + 1, 20);
+  return evening.isAfter(now) ? evening : null;
 }
 
 /// Whether the first-launch parent dialog should offer the daily reminder.
@@ -49,6 +59,10 @@ class NotificationService {
 
   bool _initialized = false;
 
+  /// The current time; tests set it.
+  @visibleForTesting
+  DateTime Function() clock = DateTime.now;
+
   // ---------------------------------------------------------------------------
   // Initialization
   // ---------------------------------------------------------------------------
@@ -87,6 +101,21 @@ class NotificationService {
     }
     // iOS permissions are handled via initialization settings
     return true;
+  }
+
+  /// Whether the phone lets the notifications of this app through. A parent can
+  /// take that back at any time in the settings of the phone.
+  Future<bool> areAllowed() async {
+    try {
+      return await _plugin
+              .resolvePlatformSpecificImplementation<
+                  AndroidFlutterLocalNotificationsPlugin>()
+              ?.areNotificationsEnabled() ??
+          true;
+    } catch (_) {
+      // Nobody to ask: then nothing may say that they are off.
+      return true;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -142,14 +171,32 @@ class NotificationService {
   // Streak reminder (evening notification)
   // ---------------------------------------------------------------------------
 
+  /// Switches the reminder on.
   Future<void> scheduleStreakReminder() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_prefStreakEnabled, true);
+    await planStreakReminder();
+  }
+
+  /// Plans the reminder for the one evening that would end the streak, see
+  /// [streakEndsAt]. To be called at every start and whenever the child has
+  /// done the day. Does nothing while the reminder is switched off.
+  ///
+  /// It does not repeat: the plugin would begin with today, also when the day
+  /// is done, and after that evening there is no streak left to be saved.
+  Future<void> planStreakReminder() async {
+    if (!await isStreakReminderEnabled()) return;
+    final prefs = await SharedPreferences.getInstance();
+    final evening =
+        streakEndsAt(clock(), DailyStreak.saved(prefs)?.lastVisitDate);
     await _ensureInitialized();
+    if (evening == null) return _plugin.cancel(_streakReminderId);
 
     await _plugin.zonedSchedule(
       _streakReminderId,
       'app_name'.tr(),
       'streak_reminder_body'.tr(),
-      _nextInstanceOf(20, 0), // 8 PM — evening reminder
+      tz.TZDateTime.from(evening, tz.UTC),
       NotificationDetails(
         android: AndroidNotificationDetails(
           'streak_reminder',
@@ -169,11 +216,7 @@ class NotificationService {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
     );
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_prefStreakEnabled, true);
   }
 
   Future<void> cancelStreakReminder() async {
@@ -202,7 +245,7 @@ class NotificationService {
       await _plugin.cancel(_dailyReminderId);
     }
     if (await isStreakReminderEnabled()) {
-      await scheduleStreakReminder();
+      await planStreakReminder();
     } else {
       await _plugin.cancel(_streakReminderId);
     }
@@ -254,7 +297,7 @@ class NotificationService {
   /// local clock, so no timezone database has to be loaded.
   tz.TZDateTime _nextInstanceOf(int hour, int minute) {
     return tz.TZDateTime.from(
-      nextLocalInstanceOf(DateTime.now(), hour, minute),
+      nextLocalInstanceOf(clock(), hour, minute),
       tz.UTC,
     );
   }

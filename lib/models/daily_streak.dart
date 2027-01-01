@@ -1,4 +1,22 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
 class DailyStreak {
+  /// Where the streak is kept on the phone.
+  static const String prefsKey = 'daily_streak_data';
+
+  /// The streak as it was saved last; null if there is none that can be read.
+  static DailyStreak? saved(SharedPreferences prefs) {
+    final json = prefs.getString(prefsKey);
+    if (json == null) return null;
+    try {
+      return DailyStreak.fromJson(jsonDecode(json) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
   final int currentStreak;
   final int longestStreak;
   final int totalDays;

@@ -94,6 +94,23 @@ class DiscoveryProvider extends ChangeNotifier {
   // Persistence
   // ---------------------------------------------------------------------------
 
+  /// How many animals were discovered when it was saved last; for whoever needs
+  /// the number before a provider has loaded.
+  static int savedCount(SharedPreferences? prefs) {
+    final saved = prefs?.getString(_storageKey);
+    if (saved == null) return 0;
+    try {
+      return (json.decode(saved) as Map<String, dynamic>)
+          .values
+          .where((entry) =>
+              AnimalDiscovery.fromJson(entry as Map<String, dynamic>)
+                  .isDiscovered)
+          .length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   Future<void> _loadFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     final jsonString = prefs.getString(_storageKey);

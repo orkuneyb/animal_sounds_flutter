@@ -57,6 +57,7 @@ KEYS = {
     "movement_sound": ("Movement sound", "Hareket sesi", "Звук движения", "Som de movimento", "चलने-फिरने की आवाज़", "Sonido de movimiento", "صوت الحركة", "Bewegungsgeräusch"),
     "ai_generated_sound": ("AI-generated", "Yapay zekâ ile üretildi", "Создано с помощью ИИ", "Gerado por IA", "एआई से बनाई गई", "Generado con IA", "مُولَّد بالذكاء الاصطناعي", "KI-generiert"),
     "put_together_sound": ("Put together from several sounds", "Birkaç sesten birleştirildi", "Собрано из нескольких звуков", "Montado a partir de vários sons", "कई आवाज़ों को जोड़कर बनाई गई", "Compuesto de varios sonidos", "مُركَّب من عدة أصوات", "Aus mehreren Geräuschen zusammengesetzt"),
+    "notifications_off": ("Notifications are off for this app. Tap here to turn them on.", "Bu uygulamanın bildirimleri kapalı. Açmak için buraya dokun.", "Уведомления этого приложения выключены. Нажми здесь, чтобы включить их.", "As notificações deste aplicativo estão desativadas. Toque aqui para ativá-las.", "इस ऐप की सूचनाएँ बंद हैं। चालू करने के लिए यहाँ टैप करें।", "Las notificaciones de esta aplicación están desactivadas. Toca aquí para activarlas.", "إشعارات هذا التطبيق متوقفة. اضغط هنا لتشغيلها.", "Die Benachrichtigungen dieser App sind ausgeschaltet. Tippe hier, um sie einzuschalten."),
 }
 
 

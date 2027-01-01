@@ -11,7 +11,6 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class DailyProvider with ChangeNotifier {
-  static const String _streakPrefsKey = 'daily_streak_data';
   static const String _completedDaysPrefsKey = 'daily_completed_days';
 
   final DateTime Function() _now;
@@ -25,6 +24,9 @@ class DailyProvider with ChangeNotifier {
   DailyStreak _streak = DailyStreak();
   Set<String> _completedDays = {};
   AchievementProvider? _achievementProvider;
+
+  /// Told once a day, when the child has done it and that is saved.
+  VoidCallback? onDayDone;
 
   /// The streak as of today.
   ///
@@ -125,6 +127,7 @@ class DailyProvider with ChangeNotifier {
     // Trigger streak achievements
     _checkStreakAchievements();
     AnalyticsService().dailyDiscoveryCompleted(_streak.currentStreak);
+    onDayDone?.call();
   }
 
   /// Returns the completion status of the last [days] days.
@@ -167,16 +170,7 @@ class DailyProvider with ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
 
     // Load streak
-    final streakJson = prefs.getString(_streakPrefsKey);
-    if (streakJson != null) {
-      try {
-        _streak = DailyStreak.fromJson(
-          jsonDecode(streakJson) as Map<String, dynamic>,
-        );
-      } catch (_) {
-        _streak = DailyStreak();
-      }
-    }
+    _streak = DailyStreak.saved(prefs) ?? DailyStreak();
 
     // Load completed days set
     final daysJson = prefs.getString(_completedDaysPrefsKey);
@@ -192,7 +186,7 @@ class DailyProvider with ChangeNotifier {
 
   Future<void> _saveToPrefs() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_streakPrefsKey, jsonEncode(_streak.toJson()));
+    await prefs.setString(DailyStreak.prefsKey, jsonEncode(_streak.toJson()));
     await prefs.setString(
       _completedDaysPrefsKey,
       jsonEncode(_completedDays.toList()),

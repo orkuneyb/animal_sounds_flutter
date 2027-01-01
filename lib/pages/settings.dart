@@ -34,11 +34,28 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _streakReminderEnabled = false;
   final NotificationService _notificationService = NotificationService();
 
+  /// Whether the phone lets notifications through. Without that no reminder
+  /// counts as on, whatever was saved.
+  bool _allowed = true;
+
+  /// What a parent switched on while it did not; done once it does.
+  bool _wantsDaily = false, _wantsStreak = false;
+
+  late final AppLifecycleListener _lifecycle =
+      AppLifecycleListener(onResume: _lookAgain);
+
   @override
   void initState() {
     super.initState();
     _getAppVersion();
     _loadNotificationPrefs();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   Future<void> _getAppVersion() async {
@@ -53,18 +70,42 @@ class _SettingsPageState extends State<SettingsPage> {
     final dailyEnabled = await _notificationService.isDailyReminderEnabled();
     final dailyTime = await _notificationService.getDailyReminderTime();
     final streakEnabled = await _notificationService.isStreakReminderEnabled();
+    final allowed = await _notificationService.areAllowed();
     if (!mounted) return;
     setState(() {
+      _allowed = allowed;
       _dailyReminderEnabled = dailyEnabled;
       _dailyReminderTime = dailyTime;
       _streakReminderEnabled = streakEnabled;
     });
   }
 
+  /// The parent may come back from the settings of the phone.
+  Future<void> _lookAgain() async {
+    await _loadNotificationPrefs();
+    if (!mounted || !_allowed) return;
+    if (_wantsDaily) await _onDailyReminderToggled(true);
+    if (mounted && _wantsStreak) await _onStreakReminderToggled(true);
+  }
+
+  /// Asks for the permission if it is missing. False when it is refused.
+  Future<bool> _mayRemind() async {
+    final allowed = await _notificationService.requestPermission();
+    if (mounted) setState(() => _allowed = allowed);
+    return allowed;
+  }
+
   Future<void> _onDailyReminderToggled(bool value) async {
-    setState(() => _dailyReminderEnabled = value);
+    if (value && !await _mayRemind()) {
+      _wantsDaily = true;
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _dailyReminderEnabled = value;
+      _wantsDaily = false;
+    });
     if (value) {
-      await _notificationService.requestPermission();
       await _notificationService.scheduleDailyReminder(_dailyReminderTime);
     } else {
       await _notificationService.cancelDailyReminder();
@@ -72,9 +113,16 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _onStreakReminderToggled(bool value) async {
-    setState(() => _streakReminderEnabled = value);
+    if (value && !await _mayRemind()) {
+      _wantsStreak = true;
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _streakReminderEnabled = value;
+      _wantsStreak = false;
+    });
     if (value) {
-      await _notificationService.requestPermission();
       await _notificationService.scheduleStreakReminder();
     } else {
       await _notificationService.cancelStreakReminder();
@@ -207,14 +255,27 @@ class _SettingsPageState extends State<SettingsPage> {
       );
 
   Widget _buildReminders(BuildContext context) {
-    final words = _dailyReminderEnabled ? Tones.bark : PaperRow.resting;
+    final daily = _dailyReminderEnabled && _allowed;
+    final wanted = _dailyReminderEnabled ||
+        _streakReminderEnabled ||
+        _wantsDaily ||
+        _wantsStreak;
+    final words = daily ? Tones.bark : PaperRow.resting;
     return PaperRows(seed: 4, children: [
+      if (!_allowed && wanted)
+        PaperRow(
+          Icons.notifications_off_rounded,
+          color: Tones.berryDark,
+          title: 'notifications_off'.tr(),
+          onTap: () => AppSettings.openAppSettings(
+              type: AppSettingsType.notification),
+        ),
       PaperSwitch(
         Icons.notifications_active_rounded,
         color: Tones.pawDark,
         title: 'daily_reminder'.tr(),
         text: 'daily_reminder_desc'.tr(),
-        value: _dailyReminderEnabled,
+        value: daily,
         onChanged: _onDailyReminderToggled,
       ),
       PaperRow(
@@ -231,18 +292,18 @@ class _SettingsPageState extends State<SettingsPage> {
             child: Text(
               _dailyReminderTime.format(context),
               style: inkText(17,
-                  color: _dailyReminderEnabled ? Tones.leafDark : words),
+                  color: daily ? Tones.leafDark : words),
             ),
           ),
         ),
-        onTap: _dailyReminderEnabled ? _pickReminderTime : null,
+        onTap: daily ? _pickReminderTime : null,
       ),
       PaperSwitch(
         Icons.local_fire_department_rounded,
         color: Tones.berryDark,
         title: 'streak_reminder'.tr(),
         text: 'streak_reminder_desc'.tr(),
-        value: _streakReminderEnabled,
+        value: _streakReminderEnabled && _allowed,
         onChanged: _onStreakReminderToggled,
       ),
     ]);

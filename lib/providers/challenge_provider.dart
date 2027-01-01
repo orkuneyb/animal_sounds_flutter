@@ -8,6 +8,7 @@ import '../models/animal_traits.dart';
 import '../models/challenge_week.dart';
 import '../models/weekly_challenge.dart';
 import '../repositories/animal_repository.dart';
+import 'discovery_provider.dart';
 
 class ChallengeProvider with ChangeNotifier {
   static const String _challengesKey = 'weekly_challenges';
@@ -19,6 +20,7 @@ class ChallengeProvider with ChangeNotifier {
   final DateTime Function() _now;
   late final AppLifecycleListener _lifecycle;
 
+  SharedPreferences? _prefs;
   List<WeeklyChallenge> _challenges = [];
 
   /// The week [_challenges] belong to; null until they are loaded.
@@ -60,7 +62,7 @@ class ChallengeProvider with ChangeNotifier {
   }
 
   Future<void> _loadChallenges() async {
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = _prefs = await SharedPreferences.getInstance();
     final now = _now();
     final week = ChallengeWeek.keyOf(now);
     final savedWeek = prefs.getInt(_weekKey);
@@ -136,7 +138,13 @@ class ChallengeProvider with ChangeNotifier {
     final shuffled = List<Map<String, dynamic>>.from(templates);
     shuffled.shuffle(random);
 
-    return shuffled.take(3).map((t) {
+    // Whoever knows nearly all animals could never find five new ones.
+    final left = AnimalRepository.animals.length -
+        DiscoveryProvider.savedCount(_prefs);
+    final possible =
+        shuffled.where((t) => t['type'] != 'discover' || t['target'] <= left);
+
+    return possible.take(3).map((t) {
       return WeeklyChallenge(
         id: '${t['id']}_w$week',
         titleKey: t['titleKey'] as String,

@@ -261,6 +261,12 @@ class _AppWithDependenciesState extends State<_AppWithDependencies> {
       adBreaks: Provider.of<AdBreaks>(context, listen: false),
     );
 
+    // The reminder of the streak waits for the next evening then.
+    dailyProvider.onDayDone = () => NotificationService()
+        .planStreakReminder()
+        .catchError((Object error) =>
+            debugPrint('Moving the reminder failed: $error'));
+
     achievementProvider.addUnlockListener((achievement) {
       final overlay = _navigatorKey.currentState?.overlay;
       if (mounted && overlay != null) BadgeSigns.show(overlay, achievement);
