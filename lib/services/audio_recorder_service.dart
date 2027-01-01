@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -7,6 +8,10 @@ import 'package:path_provider/path_provider.dart';
 /// Falls back gracefully if recording is not available.
 class AudioRecorderService {
   static const _channel = MethodChannel('com.devork.animalsounds/recorder');
+
+  /// The recorder is written in Kotlin; iOS has none yet. Without it a parent
+  /// would read that the microphone was refused, although nobody was asked.
+  static bool get isSupported => defaultTargetPlatform != TargetPlatform.iOS;
 
   bool _isRecording = false;
   String? _currentPath;

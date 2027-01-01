@@ -18,6 +18,9 @@ class MoreAppsCard extends StatelessWidget {
 
   static const _package = 'com.devork.animalmatch';
 
+  /// Whether the store of this phone has the game.
+  static bool get canOpen => ExternalLinks.hasStorePage(_package);
+
   Future<void> _open(BuildContext context) async {
     AnalyticsService().moreAppsTapped('animal_match');
     final opened = await ExternalLinks.openStorePage(

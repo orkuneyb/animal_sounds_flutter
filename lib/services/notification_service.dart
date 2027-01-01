@@ -49,6 +49,9 @@ class NotificationService {
 
   bool _initialized = false;
 
+  @visibleForTesting
+  void resetForTesting() => _initialized = false;
+
   // ---------------------------------------------------------------------------
   // Initialization
   // ---------------------------------------------------------------------------
@@ -59,10 +62,12 @@ class NotificationService {
     const androidSettings =
         AndroidInitializationSettings(_icon);
 
+    // This runs at every start. Asked for here, the permission would come up
+    // before a parent knows what for; see [requestPermission].
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
 
     const initSettings = InitializationSettings(
@@ -75,7 +80,7 @@ class NotificationService {
   }
 
   // ---------------------------------------------------------------------------
-  // Permission request (mainly for iOS / Android 13+)
+  // Permission request (iOS and Android 13+)
   // ---------------------------------------------------------------------------
 
   Future<bool> requestPermission() async {
@@ -85,7 +90,13 @@ class NotificationService {
       final granted = await androidPlugin.requestNotificationsPermission();
       return granted ?? false;
     }
-    // iOS permissions are handled via initialization settings
+    final iosPlugin = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    if (iosPlugin != null) {
+      await _ensureInitialized();
+      return await iosPlugin.requestPermissions(alert: true, sound: true) ??
+          false;
+    }
     return true;
   }
 

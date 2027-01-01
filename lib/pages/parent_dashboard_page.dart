@@ -69,9 +69,11 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
         gap,
         PaperHeading('dashboard_quick_actions'.tr()),
         const _QuickActions(),
-        gap,
-        PaperHeading('more_apps_title'.tr()),
-        const MoreAppsCard(),
+        if (MoreAppsCard.canOpen) ...[
+          gap,
+          PaperHeading('more_apps_title'.tr()),
+          const MoreAppsCard(),
+        ],
       ]),
     );
   }
@@ -323,16 +325,18 @@ class _QuickActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PaperRows(seed: 4, children: [
-        PaperRow(
-          Icons.star_outline_rounded,
-          title: 'rate_app'.tr(),
-          onTap: () => _openStorePage(context),
-        ),
-        PaperRow(
-          Icons.share_rounded,
-          title: 'share_app'.tr(),
-          onTap: () => ShareService().share(),
-        ),
+        if (ExternalLinks.hasStorePage(ExternalLinks.appPackage)) ...[
+          PaperRow(
+            Icons.star_outline_rounded,
+            title: 'rate_app'.tr(),
+            onTap: () => _openStorePage(context),
+          ),
+          PaperRow(
+            Icons.share_rounded,
+            title: 'share_app'.tr(),
+            onTap: () => ShareService().share(from: _placeOf(context)),
+          ),
+        ],
         PaperRow(
           Icons.notifications_rounded,
           title: 'dashboard_manage_notifications'.tr(),
@@ -349,6 +353,14 @@ class _QuickActions extends StatelessWidget {
           onTap: () => _confirmReset(context),
         ),
       ]);
+
+  /// Where the share window of an iPad points to.
+  static Rect? _placeOf(BuildContext context) {
+    final box = context.findRenderObject();
+    return box is RenderBox && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+  }
 
   /// The parent gate was passed on the way to this page.
   Future<void> _openStorePage(BuildContext context) async {
