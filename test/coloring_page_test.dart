@@ -331,6 +331,39 @@ void main() {
     expect(await pixel(tester, middle), isSameColorAs(Colors.white));
   });
 
+  testWidgets('says so when the picture cannot be saved', (tester) async {
+    // A file where the folder should be: nothing can be written, as on a
+    // phone without room.
+    File('${folder.path}/paintings').writeAsStringSync('');
+    await openPage(tester);
+    await stroke(tester, corner(tester));
+    await tester.runAsync(() async {
+      await tester.tap(tool('save_painting'));
+      await Future<void>.delayed(const Duration(seconds: 1));
+    });
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('painting_save_error'.tr()), findsOneWidget);
+    expect(find.text('painting_saved'.tr()), findsNothing);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
+  test('a painting that was cut off while it was written is not shown',
+      () async {
+    final paintings = Directory('${folder.path}/paintings')..createSync();
+    File('${paintings.path}/painting_lion_1.png.part').writeAsBytesSync([1]);
+    final gallery = ColoringProvider();
+    await gallery.loadSavedPaintings();
+    expect(gallery.savedPaintings, isEmpty);
+
+    final path = await gallery.savePainting(Uint8List.fromList([1, 2]), 'lion');
+    expect(path, endsWith('.png'));
+    expect(File(path!).readAsBytesSync(), [1, 2]);
+    await gallery.loadSavedPaintings();
+    expect(gallery.savedPaintings, hasLength(1));
+  });
+
   testWidgets('says that the picture is saved', (tester) async {
     await openPage(tester);
     await stroke(tester, corner(tester));

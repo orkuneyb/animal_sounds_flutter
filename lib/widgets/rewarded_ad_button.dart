@@ -1,5 +1,6 @@
 import 'package:animal_sounds_flutter/nature/board_button.dart';
 import 'package:animal_sounds_flutter/nature/note.dart';
+import 'package:animal_sounds_flutter/nature/paper.dart';
 import 'package:animal_sounds_flutter/nature/plank.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/purchase_provider.dart';
@@ -77,6 +78,10 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
   final AdService _adService = AdService();
   bool _isLoading = false;
 
+  /// Says below the button that there is no ad: a note at the lower edge of the
+  /// page would lie behind a sheet.
+  bool _saysNoAd = false;
+
   @override
   void initState() {
     super.initState();
@@ -90,7 +95,10 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
   void _onTap() {
     if (_isLoading) return;
 
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _saysNoAd = false;
+    });
 
     // The page may take this button away while the ad plays; the reward must
     // still arrive, for as long as the page itself is open.
@@ -107,12 +115,18 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
       },
       onAdNotReady: () {
         if (mounted) {
-          setState(() => _isLoading = false);
-          showNote(
-            context,
-            'ad_not_ready'.tr(),
-            icon: Icons.hourglass_top_rounded,
-          );
+          final onSheet = page is PopupRoute;
+          setState(() {
+            _isLoading = false;
+            _saysNoAd = onSheet;
+          });
+          if (!onSheet) {
+            showNote(
+              context,
+              'ad_not_ready'.tr(),
+              icon: Icons.hourglass_top_rounded,
+            );
+          }
           // Try loading again for next attempt
           _adService.loadRewardedAd();
         }
@@ -152,7 +166,7 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
         : widget.rewardDescription;
     final onTap = premium ? _grantPremium : (_isLoading ? null : _onTap);
     // It may have come up under a finger that meant something else.
-    return AfterRest(
+    final button = AfterRest(
       child: BoardButton(
         label: label,
         leading: _buildSigns(premium),
@@ -165,6 +179,18 @@ class _RewardedAdButtonState extends State<RewardedAdButton> {
         seed: 8,
         onTap: onTap,
       ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        button,
+        if (_saysNoAd)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text('ad_not_ready'.tr(),
+                textAlign: TextAlign.center, style: readText(15)),
+          ),
+      ],
     );
   }
 

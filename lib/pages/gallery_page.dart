@@ -8,6 +8,7 @@ import 'package:animal_sounds_flutter/nature/question.dart';
 import 'package:animal_sounds_flutter/nature/tones.dart';
 import 'package:animal_sounds_flutter/providers/coloring_provider.dart';
 import 'package:animal_sounds_flutter/stage/animal_photo.dart';
+import 'package:animal_sounds_flutter/utils/local_numbers.dart';
 import 'package:animal_sounds_flutter/widgets/fitted_name.dart';
 import 'package:animal_sounds_flutter/widgets/pressable.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -107,7 +108,7 @@ class _Painting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final file = File(painting.filePath);
-    final date = DateFormat('dd/MM/yyyy HH:mm').format(painting.createdAt);
+    final date = localMoment(painting.createdAt, localeOf(context));
     return GestureDetector(
       onLongPress: onLongPress,
       child: Pressable(
@@ -118,14 +119,11 @@ class _Painting extends StatelessWidget {
               // The file is three times as large as the page it was made on.
               ? Image.file(file,
                   fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const _Broken(),
                   cacheWidth: (_GalleryPageState._widest *
                           MediaQuery.devicePixelRatioOf(context))
                       .ceil())
-              : const ColoredBox(
-                  color: SheetPainter.color,
-                  child: Icon(Icons.broken_image_rounded,
-                      size: 44, color: Tones.plank),
-                ),
+              : const _Broken(),
           fills: true,
           below: [
             // Room for two lines of a long name.
@@ -160,9 +158,25 @@ class _Large extends StatelessWidget {
           child: SizedBox.expand(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
-              child: Image.file(File(painting.filePath), fit: BoxFit.contain),
+              child: Image.file(File(painting.filePath),
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => const _Broken()),
             ),
           ),
+        ),
+      );
+}
+
+/// Stands for a painting that cannot be shown.
+class _Broken extends StatelessWidget {
+  const _Broken();
+
+  @override
+  Widget build(BuildContext context) => const ColoredBox(
+        color: SheetPainter.color,
+        child: Center(
+          child:
+              Icon(Icons.broken_image_rounded, size: 44, color: Tones.plank),
         ),
       );
 }

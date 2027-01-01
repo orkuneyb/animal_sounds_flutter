@@ -76,7 +76,7 @@ class NameReader {
       // It would read with the voice of another language, or spell the letters.
       if (await voice.setLanguage(language) == 0) return _end(reading);
       await voice.setSpeechRate(.45);
-      await voice.setVolume(1);
+      await voice.setVolume(await SPManager.getAnimalSoundLevel());
       await voice.setPitch(1.05);
       // Stopped while the voice was made ready.
       if (reading.isCompleted) return;

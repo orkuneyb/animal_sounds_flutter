@@ -81,6 +81,13 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
     super.initState();
     _picture.addListener(_pictureCame);
     if (_animal.hasSound) SoundPlayer.prepare(_animal.soundPath);
+    // Which animals are painted already; whoever comes from a stage has not
+    // seen the gallery yet.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final gallery = context.read<ColoringProvider>();
+      if (!gallery.isLoaded) gallery.loadSavedPaintings();
+    });
   }
 
   @override
@@ -179,6 +186,7 @@ class _PaintPageState extends State<PaintPage> with TickerProviderStateMixin {
       _call.call(levelsOf(animal));
       if (mounted) countListen(context, animal);
     }
+    if (over()) return;
     _awaitRest();
   }
 

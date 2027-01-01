@@ -18,6 +18,7 @@ import '../services/name_reader.dart';
 import '../services/sound_player.dart';
 import '../stage/animal_photo.dart';
 import '../utils/animal_data_parser.dart';
+import '../utils/local_numbers.dart';
 import '../widgets/comparison_bar_widget.dart';
 import '../widgets/fitted_name.dart';
 import '../widgets/pressable.dart';
@@ -355,7 +356,8 @@ class _Comparison extends StatelessWidget {
               _buildBars(
                 AnimalDataParser.parseSize(left.size.tr()),
                 AnimalDataParser.parseSize(right.size.tr()),
-                (value) => _shortNumericLabel(value, 'cm'),
+                (value) => _shortNumericLabel(
+                    value, 'cm', localeOf(context)),
               ),
             ),
             (
@@ -364,7 +366,7 @@ class _Comparison extends StatelessWidget {
               _buildBars(
                 AnimalDataParser.parseWeight(left.weight.tr()),
                 AnimalDataParser.parseWeight(right.weight.tr()),
-                weightLabel,
+                (value) => weightLabel(value, localeOf(context)),
               ),
             ),
             (
@@ -373,7 +375,8 @@ class _Comparison extends StatelessWidget {
               _buildBars(
                 AnimalDataParser.parseLifespan(left.lifespan.tr()),
                 AnimalDataParser.parseLifespan(right.lifespan.tr()),
-                (value) => _shortNumericLabel(value, 'compare_years'.tr()),
+                (value) => _shortNumericLabel(value, 'compare_years'.tr(),
+                    localeOf(context)),
               ),
             ),
             (
@@ -456,20 +459,17 @@ class _Comparison extends StatelessWidget {
       );
 }
 
-/// A weight with the unit that suits it: "5.5k kg", "3.5 kg", "21 g", "3 mg".
+/// A weight with the unit that suits it: "5.5 t", "3.5 kg", "21 g", "3 mg".
 @visibleForTesting
-String weightLabel(double kilograms) {
+String weightLabel(double kilograms, String locale) {
   final grams = kilograms * 1000;
-  if (grams >= 1000) return _shortNumericLabel(kilograms, 'kg');
-  if (grams >= 1) return _shortNumericLabel(grams, 'g');
-  return _shortNumericLabel(grams * 1000, 'mg');
+  if (kilograms >= 1000) {
+    return _shortNumericLabel(kilograms / 1000, 't', locale);
+  }
+  if (grams >= 1000) return _shortNumericLabel(kilograms, 'kg', locale);
+  if (grams >= 1) return _shortNumericLabel(grams, 'g', locale);
+  return _shortNumericLabel(grams * 1000, 'mg', locale);
 }
 
-String _shortNumericLabel(double value, String unit) {
-  if (value == 0) return '-';
-  if (value >= 1000) {
-    return '${(value / 1000).toStringAsFixed(1)}k $unit';
-  }
-  final text = value.toStringAsFixed(1);
-  return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text} $unit';
-}
+String _shortNumericLabel(double value, String unit, String locale) =>
+    value == 0 ? '-' : '${localNumber(value, locale)} $unit';

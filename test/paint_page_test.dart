@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -268,6 +269,47 @@ void main() {
     }
     expect(breaks.paintings, 2);
     await close(tester);
+  });
+
+  testWidgets('a painting of an earlier day is known, without the gallery',
+      (tester) async {
+    for (var day = 0; day < 2; day++) {
+      await open(tester, PaintPage(animal: lion));
+      await paint(tester, 0, 1);
+      await tester.pump(const Duration(seconds: 1));
+      await outside(tester, times: 14);
+      await tester.pump(const Duration(seconds: 2));
+      expect(files(), hasLength(1), reason: 'day $day');
+      await close(tester);
+    }
+
+    // The page also knows which animals are done: the elephant comes next,
+    // but not if it was painted before.
+    File('${folder.path}/paintings/painting_elephant_5.png')
+        .writeAsBytesSync([1]);
+    await open(tester, PaintPage(animal: lion));
+    await paint(tester, 0, 1);
+    await tester.pump(const Duration(seconds: 1));
+    await outside(tester, times: 14);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.tap(next);
+    await outside(tester);
+    expect(find.bySemanticsLabel('elephant'.tr()), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('leaving while the finished animal begins to call is no error',
+      (tester) async {
+    await open(tester, PaintPage(animal: lion));
+    audio.slowLoad = Completer();
+    await paint(tester, 0, 1);
+    await tester.pump(const Duration(seconds: 1));
+    await outside(tester);
+    await tester.pumpWidget(const SizedBox());
+    audio.slowLoad!.complete();
+    await tester.pump(const Duration(seconds: 3));
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(minutes: 1));
   });
 
   testWidgets('starting again covers the animal, and nothing is kept',

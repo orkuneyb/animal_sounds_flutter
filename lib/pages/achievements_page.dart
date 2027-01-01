@@ -127,7 +127,7 @@ class _AchievementsPageState extends State<AchievementsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$done / ${badges.length}', style: inkText(24)),
+                Text('$done/${badges.length}', style: inkText(24)),
                 const SizedBox(height: 4),
                 FillBar(badges.isEmpty ? 0 : done / badges.length),
               ],

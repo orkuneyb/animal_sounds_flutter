@@ -6,6 +6,7 @@ import 'package:animal_sounds_flutter/models/animal.dart';
 import 'package:animal_sounds_flutter/pages/compare_page.dart';
 import 'package:animal_sounds_flutter/repositories/animal_repository.dart';
 import 'package:animal_sounds_flutter/utils/animal_data_parser.dart';
+import 'package:animal_sounds_flutter/utils/local_numbers.dart';
 import 'package:animal_sounds_flutter/widgets/comparison_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,15 +21,15 @@ void main() {
       ) as Map<String, dynamic>;
 
   test('a weight is given in the unit that suits it', () {
-    expect(weightLabel(0), '-');
-    expect(weightLabel(0.000003), '3 mg');
-    expect(weightLabel(0.0001), '100 mg');
-    expect(weightLabel(0.001), '1 g');
-    expect(weightLabel(0.0125), '12.5 g');
-    expect(weightLabel(0.4), '400 g');
-    expect(weightLabel(1), '1 kg');
-    expect(weightLabel(3.5), '3.5 kg');
-    expect(weightLabel(5500), '5.5k kg');
+    expect(weightLabel(0, 'en_US'), '-');
+    expect(weightLabel(0.000003, 'en_US'), '3 mg');
+    expect(weightLabel(0.0001, 'en_US'), '100 mg');
+    expect(weightLabel(0.001, 'en_US'), '1 g');
+    expect(weightLabel(0.0125, 'en_US'), '12.5 g');
+    expect(weightLabel(0.4, 'en_US'), '400 g');
+    expect(weightLabel(1, 'en_US'), '1 kg');
+    expect(weightLabel(3.5, 'en_US'), '3.5 kg');
+    expect(weightLabel(5500, 'en_US'), '5.5 t');
   });
 
   test('no animal weighs nothing, in any language', () {
@@ -37,6 +38,7 @@ void main() {
       for (final animal in AnimalRepository.animals) {
         final label = weightLabel(
           AnimalDataParser.parseWeight(text[animal.weight] as String),
+          'en_US',
         );
         expect(label, isNot(anyOf('-', startsWith('0 '))),
             reason: '${animal.name} in $language');
@@ -127,7 +129,7 @@ void main() {
     testWidgets('ant and elephant in $language', (tester) async {
       await compare(tester, language, 'ant', 'elephant');
       expect(find.text('3 mg'), findsOneWidget);
-      expect(find.text('5.5k kg'), findsOneWidget);
+      expect(find.text('${localNumber(5.5, language)} t'), findsOneWidget);
       final (ant, elephant) = bars(tester, weight);
       expect(ant, greaterThan(3), reason: 'the bar can be seen');
       expect(ant, lessThan(elephant / 10));
@@ -137,7 +139,7 @@ void main() {
     testWidgets('mouse and cat in $language', (tester) async {
       await compare(tester, language, 'mouse', 'cat');
       expect(find.text('21 g'), findsOneWidget);
-      expect(find.text('3.5 kg'), findsOneWidget);
+      expect(find.text('${localNumber(3.5, language)} kg'), findsOneWidget);
       final (mouse, cat) = bars(tester, weight);
       expect(mouse, greaterThan(3));
       expect(mouse, lessThan(cat / 10));

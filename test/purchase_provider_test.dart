@@ -206,6 +206,11 @@ void main() {
         expect(p.purchasePending, isFalse);
         expect(p.adsRemoved, isFalse);
         expect((await prefs()).getBool('ads_removed'), isFalse);
+        // Who cancelled knows it; a failure has to be said.
+        final failed = status == PurchaseStatus.error;
+        expect(p.lastErrorKey, failed ? 'purchase_failed' : null);
+        expect(eventNames(),
+            failed ? contains('remove_ads_purchase_failed') : isNot(contains('remove_ads_purchase_failed')));
       });
     }
 

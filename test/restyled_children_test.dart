@@ -100,7 +100,7 @@ void main() {
     testWidgets('shows a painting large and comes back', (tester) async {
       await openWith(tester, ['lion', 'sea_turtle']);
       expect(find.text('sea_turtle'.tr()), findsOneWidget);
-      expect(find.text('25/12/2026 14:30'), findsOneWidget);
+      expect(find.text('12/25/2026 14:30'), findsOneWidget);
 
       final large = find.byType(InteractiveViewer);
       for (final name in ['lion', 'sea_turtle']) {
@@ -149,7 +149,7 @@ void main() {
           .read<AchievementProvider>()
           .achievements;
       // The first day counts as soon as the app is opened.
-      expect(find.text('1 / ${all.length}'), findsOneWidget);
+      expect(find.text('1/${all.length}'), findsOneWidget);
       final first = all.first;
       expect(find.text(first.title.tr()), findsOneWidget);
       final hint = '${'achievement_hint_prefix'.tr()}'
@@ -177,7 +177,7 @@ void main() {
       await badges.checkAndUnlock(first.id);
       await badges.setProgress(second.id, 4);
       await wait(tester);
-      expect(find.text('2 / ${badges.achievements.length}'), findsOneWidget);
+      expect(find.text('2/${badges.achievements.length}'), findsOneWidget);
       expect(
           find.text(first.description.tr(args: ['${first.maxProgress}'])),
           findsOneWidget);
